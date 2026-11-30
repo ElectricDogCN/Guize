@@ -1,0 +1,39 @@
+{
+  "taskId": "OPS-036",
+  "frozenSourceCommit": "384416035cfe2b244321f82a7893c1f03684bff1",
+  "validatedCommit": "dccd9524e9e72213a83e30522e69a9b52af43ed8",
+  "commands": {
+    "programIntegrity": {
+      "command": "python3 scripts/check-program-plan-integrity.py --base-ref a2034ef16893ac46b497a62192e6998dc334f5d6",
+      "exitCode": 0,
+      "logPath": "evidence/OPS-036/source-qualification-recovery-v1/native-main-dccd9524e9e7/programIntegrity.txt",
+      "sha256": "4290e8f5c4076aac44171e13570bb5f0e67d3f7ae618d8bcd7dc58a2c5beb93c"
+    },
+    "lifecycle": {
+      "command": "python3 scripts/run-program-lifecycle-gate.py --base-ref a2034ef16893ac46b497a62192e6998dc334f5d6 --head-ref dccd9524e9e72213a83e30522e69a9b52af43ed8 --task OPS-036 --branch-name chore/OPS-036-poc-source-qualification",
+      "exitCode": 0,
+      "logPath": "evidence/OPS-036/source-qualification-recovery-v1/native-main-dccd9524e9e7/lifecycle.txt",
+      "sha256": "d4e445edb14ce0c1aa71461c3cfada69b4e1f9c5e232533a70bdc38d2f937ac3"
+    },
+    "coordination": {
+      "command": "python3 scripts/run-agent-coordination-gate.py --base-ref a2034ef16893ac46b497a62192e6998dc334f5d6 --head-ref dccd9524e9e72213a83e30522e69a9b52af43ed8 --task OPS-036 --branch-name chore/OPS-036-poc-source-qualification",
+      "exitCode": 0,
+      "logPath": "evidence/OPS-036/source-qualification-recovery-v1/native-main-dccd9524e9e7/coordination.txt",
+      "sha256": "9a131b95af85ff2515bb073ae1d55028909aa01db76ef2dcd0dbf1f015aea0fb"
+    },
+    "governance": {
+      "command": "python3 -m pytest tests/governance -q --junitxml=evidence/OPS-036/source-qualification-recovery-v1/native-main-dccd9524e9e7/governance.xml",
+      "exitCode": 0,
+      "logPath": "evidence/OPS-036/source-qualification-recovery-v1/native-main-dccd9524e9e7/governance.txt",
+      "sha256": "69110a5d76a2ad324282c4ef85e5964337859cb6e88644c79b21b6ac8d3b7b57"
+    },
+    "verify": {
+      "command": "make verify TASK=OPS-036 BASE=a2034ef16893ac46b497a62192e6998dc334f5d6 HEAD_REF=dccd9524e9e72213a83e30522e69a9b52af43ed8 BRANCH=chore/OPS-036-poc-source-qualification",
+      "exitCode": 0,
+      "logPath": "evidence/OPS-036/source-qualification-recovery-v1/native-main-dccd9524e9e7/verify.txt",
+      "sha256": "13d4ada097b10f21ad1d8507189597af1eac918b01f4a8249fc9e2cf1dca187c"
+    }
+  },
+  "junitPath": "evidence/OPS-036/source-qualification-recovery-v1/native-main-dccd9524e9e7/governance.xml",
+  "junitSha256": "f4a9cab6ba13f5163d1a32bded64a4f3f8256e060c1845716e96ad2528c8755b"
+}

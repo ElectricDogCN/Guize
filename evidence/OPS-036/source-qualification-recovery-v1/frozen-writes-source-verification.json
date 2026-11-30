@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "taskId": "OPS-036",
+  "base": "a2034ef16893ac46b497a62192e6998dc334f5d6",
+  "testedSource": "982a522bb3a548fd12040ed3f3c3b171d32c935e",
+  "tree": "9a282799da39258bcc1981f0e8bbc493590991a6",
+  "technicalReviewSha256": "76bf175b28bef85bf0819032ef2f8165aca1ef22ed5f3897c0a32afa5b4081a6",
+  "priorOfficialCi": {
+    "source": "0f1feaf1207b53413f26632d9b7bce89c7e5e4b0",
+    "runId": 46093576090,
+    "passed": 1105,
+    "ordinaryMergeApproved": false,
+    "independentReviewSha256": "8055069a6546efdc260fe6f06280a9a6b040f5ce23adf29449a0a24ce49655e5"
+  },
+  "archive": {
+    "pathsDigestVerified": 304,
+    "profileResults": [
+      {
+        "poc": "POC-03",
+        "argv": [
+          "/usr/local/bin/python",
+          "-B",
+          "specs/poc/check_program.py",
+          "--profile",
+          "local-v1",
+          "--require-results",
+          "--poc",
+          "POC-03"
+        ],
+        "exitCode": 0,
+        "log": "POC-03.log",
+        "logSha256": "df6b8c743d19c26e410cc92777c3e77021e315a69b4a520a3069039989f5a2cc",
+        "seconds": 227.51
+      },
+      {
+        "poc": "POC-05",
+        "argv": [
+          "/usr/local/bin/python",
+          "-B",
+          "specs/poc/check_program.py",
+          "--profile",
+          "local-v1",
+          "--require-results",
+          "--poc",
+          "POC-05"
+        ],
+        "exitCode": 0,
+        "log": "POC-05.log",
+        "logSha256": "d6cef440b27d24715dbc3f5808a2574c01faad42d1dc4335293453c7b5e0b26f",
+        "seconds": 997.648
+      }
+    ],
+    "artifactHashes": {
+      "POC-03.log": "df6b8c743d19c26e410cc92777c3e77021e315a69b4a520a3069039989f5a2cc",
+      "POC-05.log": "d6cef440b27d24715dbc3f5808a2574c01faad42d1dc4335293453c7b5e0b26f",
+      "inputs.json": "e398ffe74cfc6a85050af4e7bc75e94477d80af3bdbf98fd7243194d2c984ede",
+      "result.json": "8f45a80cd5cace29e1b12feed75271f0e4108282da9f9a893561cd43877dbf2c",
+      "candidate-982a522bb3a5-argv.txt": "625c90564281263206db1edad5c91b51c1e932570264361081378ddec9b1ec72",
+      "candidate-982a522bb3a5-container.log": "9d35b0f3e32b8d9a62f5c27354ed3226a586e22ddbe704e151e653c8852dfcd0",
+      "candidate-982a522bb3a5-exit-code.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    }
+  },
+  "directPocTests": {
+    "command": "python -B -m pytest -p xdist.plugin -p no:cacheprovider -n 6 --dist load --max-worker-restart=0 -v -ra --junitxml=/results/poc-program.junit.xml specs/poc/test_program.py",
+    "passed": 239,
+    "retainedPrevious": 237,
+    "retainedOriginal": 224,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "historicalEdges": 15,
+    "seconds": 108.181,
+    "artifactHashes": {
+      "argv.txt": "dea60a7ed4f66a8077f6d43bb231152312d8d016501e4421bd3443a38a77168b",
+      "pytest.log": "60178f9fc223f91017293d0d83ce012872370de138e427f240885bd8601e0c9a",
+      "started-at.txt": "6f5ea4a214518f6fdd57708994dd2b0c17772e84cf0f2fc6fd9e1a496eaf15ff",
+      "exit-code.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "finished-at.txt": "728dad4ae4793891038796cfed80aed285821f0848025ca763a6df652290239b",
+      "source.txt": "5f6157dcac82876ea7c67eed9650b6a9145d433aa302c2bf2f9ff9e091b89912",
+      "history.txt": "d5f554e15ae2101a2fabfa9a9c6120155b4731b4c15ec28ff5329d88f1c7fb16",
+      "poc-program.junit.xml": "80c7963fc23086d2efaf1592886e0bf25bbfd0a33840b54414896105aada433b"
+    }
+  },
+  "nativeSourceControls": {
+    "successfulChecks": [
+      "diff",
+      "task",
+      "markdown",
+      "evidence",
+      "scope",
+      "lifecycle"
+    ],
+    "artifactHashes": {
+      "diff.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidence.log": "89e8820d379e06baaf2f6a8b5386da38ed774641ce7fec966eb970f64ce9f9c7",
+      "lifecycle.log": "28e880810100c62f907adfc4c8c83d392ca3d354fcf41c6ee63393ded328415e",
+      "markdown.log": "1635454ce7f2b579fb86c22ec7de9a9e3ae34d4e087c84fdd8686b04aaf9037b",
+      "scope.log": "5265670c063f0470fda824664acf228463fc60c31f8df48ec7510d7c0700857f",
+      "task.log": "d3ce5f37fac8a73db66507c1a34aae736eb7a50644db10427ef918839b24add9",
+      "identity.txt": "8a4e32139ebfa9ef3efe283ed3d7f830d27664ab45f14d8862b5db62f841c924",
+      "paths.txt": "886c36a94fec684899ee062bfec8be251521b1e18874f759130ea0b4be80ceab"
+    }
+  },
+  "officialCi": {
+    "runId": 46097704827,
+    "head": "982a522bb3a548fd12040ed3f3c3b171d32c935e",
+    "preview": "4b9d955c4f863fd044f251ea3f578aac32d07632",
+    "jobDurationsSeconds": {
+      "Governance Tests (shard 0)": 1047,
+      "Governance Tests (shard 1)": 356,
+      "Governance Tests (shard 2)": 586,
+      "Governance Controls": 794,
+      "Governance Checks": 8
+    },
+    "cases": 1105,
+    "sameBaselineIds": true,
+    "summarySha256": "c98b9346bf245f4824e4f6904eb15c12c1742460f5e60f3fcac8c7577aed977f"
+  }
+}

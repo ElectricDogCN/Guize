@@ -1,0 +1,5 @@
+Source Commit: 666326c13a28fed63cbdf92560644e4856addbf3
+Command: python3 scripts/run-agent-coordination-gate.py --base-ref dccd9524e9e72213a83e30522e69a9b52af43ed8 --head-ref 666326c13a28fed63cbdf92560644e4856addbf3 --task OPS-036 --branch-name chore/OPS-036-poc-source-qualification
+{"status": "PASS", "message": "Agent coordination valid: 3 active tasks, 1 high/critical", "details": {"activeTaskIds": ["OPS-036", "POC-007", "POC-008"]}}
+
+Exit Code: 0
