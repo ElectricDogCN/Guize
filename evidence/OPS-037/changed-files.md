@@ -1,4 +1,14 @@
-# OPS-037 实际路径
+# OPS-037 当前规划执行路径
+
+- `evidence/OPS-037/changed-files.md`
+- `evidence/OPS-037/commands.txt`
+- `evidence/OPS-037/handoff.md`
+- `evidence/OPS-037/test-results/README.md`
+- `specs/coordination/active-work.yaml`
+- `specs/coordination/program-plan.yaml`
+- `specs/tasks/OPS-037.md`
+
+## OPS-037 登记历史 实际路径
 
 - `evidence/OPS-037/EVIDENCE-STRUCTURE.md`
 - `evidence/OPS-037/assumptions.md`
