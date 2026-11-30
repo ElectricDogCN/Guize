@@ -1,0 +1,91 @@
+{
+  "taskId": "OPS-037",
+  "phase": "actual-normal-review",
+  "status": "PASS",
+  "actualMain": "0ea0f38f15c76e871d25e476cf801ff9518a56a4",
+  "reviewSource": "7d368bddafd93087a93eb627063cfc311cbbc43e",
+  "reviewTree": "595ed9e0c80975068a60d9f366fbacc9866f0a4a",
+  "actualImplementation": "b737f9b7052a6ff8931933981a4264623f0d5207",
+  "actualReviewOfficialRunId": 46478205661,
+  "exactCaseCount": 1110,
+  "originalCasesPreserved": 1078,
+  "maximumJobLimitSeconds": 1800,
+  "nativeControls": {
+    "taskSpec": {
+      "command": "python3 scripts/check-task-file.py --task OPS-037",
+      "exitCode": 0,
+      "logSha256": "923a572236aa52770c0f42ff13f9476c382211758c75ada5bba6eb2e2b60f30d"
+    },
+    "evidence": {
+      "command": "python3 scripts/check-evidence.py --task OPS-037",
+      "exitCode": 0,
+      "logSha256": "64c6616cf60435a4a836734234861fab1b2053700e7e1a378ccdc2708a6921f9"
+    },
+    "scope": {
+      "command": "python3 scripts/run-task-scope-gate.py --task OPS-037 --base b737f9b7052a6ff8931933981a4264623f0d5207",
+      "exitCode": 0,
+      "logSha256": "a9c37a47fb7a5030fea2d695d8d95517182813549549a3d6e775076bc6b068fa"
+    },
+    "integrity": {
+      "command": "python3 scripts/check-program-plan-integrity.py --base-ref b737f9b7052a6ff8931933981a4264623f0d5207",
+      "exitCode": 0,
+      "logSha256": "99fc42fd16a3c885f63f714b35c19888063aee1631e520cbb0322ad256b7deb6"
+    },
+    "diff": {
+      "command": "git diff --check b737f9b7052a6ff8931933981a4264623f0d5207...HEAD",
+      "exitCode": 0,
+      "logSha256": "e7e2925406fe2472bb5a1f135499a50c95e676f9780a69f6d1ff21bc51c6bc1c"
+    },
+    "schemas": {
+      "command": "python3 scripts/check-schemas.py",
+      "exitCode": 0,
+      "logSha256": "957fd0d6bd5e33967755cc201fbd12192312f13666434231ce3d77401739f7ea"
+    },
+    "transitions": {
+      "command": "python3 scripts/check-program-plan-transitions.py --base-ref b737f9b7052a6ff8931933981a4264623f0d5207 --head-ref HEAD --task OPS-037 --branch-name chore/OPS-037-v1-cli-planning",
+      "exitCode": 0,
+      "logSha256": "45241d5e1df2b2cca4a4f2d5e85fb540110772f6abc40387fc97457094b37c16"
+    },
+    "lifecycle": {
+      "command": "python3 scripts/run-program-lifecycle-gate.py --base-ref b737f9b7052a6ff8931933981a4264623f0d5207 --head-ref HEAD --task OPS-037 --branch-name chore/OPS-037-v1-cli-planning",
+      "exitCode": 0,
+      "logSha256": "b72f79d0f93c3c7be25ed8c31e76044645c3f2dcf17618d0b1354b6e2905419c"
+    },
+    "coordination": {
+      "command": "python3 scripts/run-agent-coordination-gate.py --base-ref b737f9b7052a6ff8931933981a4264623f0d5207 --head-ref HEAD --task OPS-037 --branch-name chore/OPS-037-v1-cli-planning",
+      "exitCode": 0,
+      "logSha256": "2c6fc7e9d3fa682a8e147081ad0c8f45a7840a618911178539e33019f7add83b"
+    },
+    "history": {
+      "command": "python3 scripts/check-program-plan-history.py --base-ref b737f9b7052a6ff8931933981a4264623f0d5207 --head-ref HEAD --task OPS-037 --branch-name chore/OPS-037-v1-cli-planning",
+      "exitCode": 0,
+      "logSha256": "ba0efc6049a8cfb6129659da69a9b0180bbad370a404114c44aa9d40b0fe472c"
+    },
+    "finalization": {
+      "command": "python3 scripts/check-program-plan-finalization.py --base-ref b737f9b7052a6ff8931933981a4264623f0d5207 --head-ref HEAD --task OPS-037",
+      "exitCode": 0,
+      "logSha256": "ec47e1198cdbb1bcaf2f7401aab47bbc853fc3429743dbeb60ad5c359c415659"
+    },
+    "readiness": {
+      "command": "python3 scripts/check-project-readiness.py",
+      "exitCode": 0,
+      "logSha256": "ac8da5acde35474a07e21dbb3c168ef0e8165c564ff62753ad02e2aeeaf5a638"
+    },
+    "markdown": {
+      "command": "python3 scripts/check-markdown.py",
+      "exitCode": 0,
+      "logSha256": "c6d97d77bdfa6b9cfb608433496ffa6b00d88d569ea73a5b83bd7862a0ca015a"
+    }
+  },
+  "nativeManifestSha256": "510577c35462a88a894fc45d46c2daf4a6cc3c6c63b9919b7a8bcd6fc901090c",
+  "independentReviewOriginal": "independent-review.original.json",
+  "independentReviewSha256": "2aa9860ac44bc47b3bebd73bf8193213d01c44a1678d5cf57e23f6add0654f7a",
+  "independentReviewBytes": 19265,
+  "issue": {
+    "number": 373,
+    "state": "closed",
+    "state_reason": "completed",
+    "closed_at": "2026-11-30T18:12:52Z"
+  },
+  "childStatus": "planned"
+}
