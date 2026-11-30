@@ -14,3 +14,11 @@
 - `specs/coordination/active-work.yaml`
 - `specs/coordination/program-plan.yaml`
 - `specs/tasks/OPS-037.md`
+
+## 规划执行的实际路径
+
+- `evidence/OPS-037/changed-files.md`
+- `evidence/OPS-037/handoff.md`
+- `specs/coordination/active-work.yaml`
+- `specs/coordination/program-plan.yaml`
+- `specs/tasks/OPS-037.md`

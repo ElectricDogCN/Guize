@@ -182,7 +182,7 @@ foundationTasks:
     mergeCommit: d74fab7c7674a21a41d020733c41d0e36fa7fb5e
   - taskId: OPS-037
     title: 登记独立的 Go CLI 骨架规划
-    status: reserved
+    status: in_progress
     completionRef: ISSUE-373
     mergeCommit: null
 waves:
@@ -1027,6 +1027,7 @@ tasks:
     - GZ-009
     - POC-008
     - GZ-031
+    - GZ-032
     requirementIds:
     - REQ-V1-0001
     - REQ-V1-0002
@@ -2094,8 +2095,36 @@ tasks:
     branchPattern: chore/GZ-031-*
     exitGate: 核心服务使用空插件注册表可独立构建、启动和响应健康检查。按 GZ-008 固定清单注册测试插件，隔离插件启动失败并保持其他已注册能力可用。Worker 启动骨架验证固定 SDK 摘要和协议 conformance
       输入。分别保存构建、启动、注册、故障隔离与契约消费证据。
+  - taskId: GZ-032
+    title: 建立可独立构建和测试的 Go CLI 骨架
+    kind: scaffold
+    status: planned
+    workPackage: WP-M0-06
+    riskLevel: medium
+    ownerRole: task-owner-agent
+    reviewerRole: independent-review-agent
+    coordinationGroup: gz-032
+    wave: W5
+    integrationOrder: 1
+    dependsOn: []
+    requirementIds:
+    - REQ-V1-0009
+    moduleIds:
+    - MOD-CLI
+    outputPaths:
+    - guizectl/**
+    - evidence/GZ-032/**
+    sharedPaths: []
+    producesContracts: []
+    consumesContracts: []
+    acceptanceIds: []
+    pocIds: []
+    issue: null
+    branchPattern: chore/GZ-032-*
+    exitGate: 固定 Go 工具链，独立构建和执行单元测试，验证版本与帮助入口及退出码，留存可复现命令和制品摘要；部署和回滚实现按后续对应任务验收。
 v1ImplementationSplits:
   GZ-031: GZ-012
+  GZ-032: GZ-012
 planningBaselines:
   - id: BASELINE-GZ-021
     taskId: GZ-021
