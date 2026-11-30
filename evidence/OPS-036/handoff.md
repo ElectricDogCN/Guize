@@ -1,4 +1,12 @@
-# OPS-036 实际主线恢复归档交接
+# OPS-036 GZ-021 独立解冻交接
+
+本阶段从实际归档主线 `7e1c679c865797ec78aa98500d8e33c485ab41fa` 开始，工作分支为 `chore/OPS-036-gz021-thaw`。/root 负责协调、实现和集成，/root/independent_review 独立审查。租约有效至 `2026-12-04T20:46:43Z`。实际来源及范围见 [归档 #362](https://github.com/ElectricDogCN/Guize/pull/362) 和 [主线官方 CI #1242](https://github.com/ElectricDogCN/Guize/actions/runs/46353018084)。
+
+本阶段的四条变更路径为 Program Plan、Active Work、OPS-036 Task Spec 与本交接。Program 执行状态恢复为 active，OPS-036 自身登记和 Task 的基线与分支对齐实际归档主线。原冻结事件记录保留，已归档的 [恢复证明](source-qualification-recovery-v1/proof.json) 仍绑定实际祖先 `666326c13a28fed63cbdf92560644e4856addbf3`、五项原生命令及逐项核对的 JUnit。
+
+使用 Task Spec 中指定的实际基线做定向预检。完整官方源 CI 和同头独立审查通过后普通合入，随后复验实际解冻主线。实际主线接受后，OPS-036 进入独立 Review 与正常 Completion。
+
+## 历史实际主线恢复归档交接
 
 归档 PR #362 的官方运行 #1240 发现 OPS-036 的任务登记仍绑定旧基线。固定提交 `666326c13a28fed63cbdf92560644e4856addbf3` 将登记和 Task Spec 对齐实际目标 `dccd9524e9e72213a83e30522e69a9b52af43ed8`。五项原生命令在固定刷新提交上退出 0，两套完整运行各通过 1,105 项。此提交归档刷新证明与原始日志，刷新提交之后的变化仅限本任务 Evidence。先前实际主线的证明和两项 POC 的原件资格回执继续归属原版本。[官方运行 #1240](https://github.com/ElectricDogCN/Guize/actions/runs/46345656592) · [归档恢复证明](source-qualification-recovery-v1/proof.json)
 
