@@ -1,0 +1,6 @@
+Source Commit: e1d849a6f29934f348e1800966cf0dfb65a30fd8
+Command: python3 scripts/run-program-lifecycle-gate.py --base-ref 4700bf8eaaa6642123eb3e560534430a5a326452 --head-ref HEAD --task OPS-038 --branch-name chore/OPS-038-wait-lease-release
+{"status": "PASS", "message": "Program lifecycle scope, Foundation ownership, rename and Evidence guards passed", "details": {"affectedTaskIds": ["OPS-038"], "changedPathCount": 16, "baseRef": "4700bf8eaaa6642123eb3e560534430a5a326452"}}
+{"status": "PASS", "message": "Exact lifecycle diff and Completion Issue verification passed"}
+
+Exit Code: 0

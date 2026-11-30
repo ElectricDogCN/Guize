@@ -1,0 +1,5 @@
+Source Commit: 35ced3a00941bed6fce6cd724a3500fc0458548c
+Command: python3 scripts/run-program-lifecycle-gate.py --base-ref 4700bf8eaaa6642123eb3e560534430a5a326452 --head-ref HEAD --task OPS-038 --branch-name chore/OPS-038-wait-lease-release
+{"status": "FAIL", "message": "Active Foundation OPS-038 path claim evidence/OPS-038/** is outside governance ownership subsets"}
+
+Exit Code: 1
