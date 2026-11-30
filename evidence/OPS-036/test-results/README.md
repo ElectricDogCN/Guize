@@ -39,3 +39,11 @@
 官方 #1240 的 1,105 项测试完成，其中 1,104 项通过。治理控制和唯一失败用例均要求 OPS-036 的登记基线与实际目标 `dccd9524` 一致。更新后的固定提交 `666326c13a28fed63cbdf92560644e4856addbf3` 通过同一用例及全部三项直接治理控制。
 
 完整原生治理通过 1,105 项，用时 1,868.21 秒，JUnit 与正式清单逐项一致，零失败、错误和跳过。`make verify` 保留全部检查链，1,105 项通过，用时 1,772.79 秒。[首次归档官方运行 #1240](https://github.com/ElectricDogCN/Guize/actions/runs/46345656592) · [刷新恢复证明与原始日志](../source-qualification-recovery-v1/proof.json)
+
+## 实际维护与恢复
+
+实际历史修复 `d74fab7c7674a21a41d020733c41d0e36fa7fb5e` 完整通过官方源与实际主线 CI 和独立审查。1,110 项含所有原 1,109 项和最初 1,078 项。实际维护实施 `21af237661396b716364c0ba29b177105c916e70` 与原范围恢复 `c2df8e74c5956f4b4ee41fda01d99b9ef457fcfb` 的源和主线分别通过完整官方 CI 与独立审查。先前的两轮各审查 1,109 项，覆盖上一版 1,105 项及原 1,078 项。固定原始 ATS 与百万文件报告见 [原资格回执](../source-qualification-recovery-v1/proof.json)。现行资格的角色导入修订由 [#359](https://github.com/ElectricDogCN/Guize/issues/359#issuecomment-7277250344) 另行验收。
+
+Status: PASS — actual maintenance implementation and original scope restoration completed. The Completion PR has its own source and main CI.
+
+[实际维护与恢复验收](../accepted-maintenance-main-21af2376/acceptance.json)

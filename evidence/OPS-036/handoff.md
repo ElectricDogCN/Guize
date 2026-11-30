@@ -1,3 +1,43 @@
+# OPS-036 正常结项交接
+
+## 当前身份
+
+OPS-036 对应 [#357](https://github.com/ElectricDogCN/Guize/issues/357)，结项分支 `chore/OPS-036-normal-completion`，实际目标 `d74fab7c7674a21a41d020733c41d0e36fa7fb5e`。当前提交 SHA 用 `git rev-parse --verify HEAD` 固定。协调、实施与集成人为 `/root`，独立审查人为 `/root/independent_review`，原租约至 2026-12-04T20:46:43Z。本次只写本任务结项元数据和文字证据，集成顺序 28。
+
+实际历史修复 `d74fab7c7674a21a41d020733c41d0e36fa7fb5e` 完整通过官方源与实际主线 CI 和独立审查。1,110 项含所有原 1,109 项和最初 1,078 项。实际维护实施 `21af237661396b716364c0ba29b177105c916e70` 与原范围恢复 `c2df8e74c5956f4b4ee41fda01d99b9ef457fcfb` 的源和主线分别通过完整官方 CI 与独立审查。先前的两轮各审查 1,109 项，覆盖上一版 1,105 项及原 1,078 项。固定原始 ATS 与百万文件报告见 [原资格回执](source-qualification-recovery-v1/proof.json)。现行资格的角色导入修订由 [#359](https://github.com/ElectricDogCN/Guize/issues/359#issuecomment-7277250344) 另行验收。 [实际维护与恢复验收](accepted-maintenance-main-21af2376/acceptance.json)
+
+结项退还本任务原生两路径的活动登记，原 POC 合同仍按各自正式准入。独立审核人核对最新维护实施身份、真实结项 Issue、同头全部原生及官方检查。集成人普通合入并复验实际主线，再逐条清理已结束远端分支。结项未通过时沿用本阶段原登记，并在固定源上回修。已合入的元数据修订按正式流程处理。
+
+Status: PASS — actual maintenance implementation and original scope restoration. Completion workflow runs separately on the fixed candidate.
+
+## 本轮范围
+
+沿用 Program Plan v1、Task Spec v2、Active Work v1 和集成顺序 28。共享写入为空。
+
+- `evidence/OPS-036/accepted-history-isolation-main-d74fab7c/acceptance.json`
+- `evidence/OPS-036/accepted-history-isolation-main-d74fab7c/independent-review.original.json`
+- `evidence/OPS-036/accepted-maintenance-main-21af2376/acceptance.json`
+- `evidence/OPS-036/accepted-maintenance-main-21af2376/implementation-independent-review.original.json`
+- `evidence/OPS-036/accepted-maintenance-main-21af2376/scope-restoration-independent-review.original.json`
+- `evidence/OPS-036/accepted-review-main-dcd4597d/acceptance.json`
+- `evidence/OPS-036/accepted-review-main-dcd4597d/independent-review.original.json`
+- `evidence/OPS-036/commands.txt`
+- `evidence/OPS-036/handoff.md`
+- `evidence/OPS-036/summary.md`
+- `evidence/OPS-036/test-results/README.md`
+- `evidence/OPS-036/test-results/completion-rehearsal-6a2fa9a2.json`
+- `specs/coordination/active-work.yaml`
+- `specs/coordination/program-plan.yaml`
+- `specs/tasks/OPS-036.md`
+
+回读真实 Issue #357 的 closed/completed 状态，再对固定结项候选执行 Task Spec 的现行命令。源与实际主线的完整官方 CI 和独立复核分别留档。前一候选在相同 Git 交叉场景的失败保持原记录。
+
+实际终验依据见 [历史修复实际验收](accepted-history-isolation-main-d74fab7c/acceptance.json)。先前的 [维护实施独审](accepted-maintenance-main-21af2376/implementation-independent-review.original.json) 及 [范围恢复独审](accepted-maintenance-main-21af2376/scope-restoration-independent-review.original.json) 按原件留档。
+
+结项预演 `6a2fa9a2df2c3b22b2f1e2266b04a34ad672637b` 使用相同主线和实施引用，11 项原生检查退出 0，实际 Issue #357 按官方 HTTPS 读取。预演自身没有取得实际实施验收，改用本候选的正式固定证据后分别再验。 [结项预演原件摘要](test-results/completion-rehearsal-6a2fa9a2.json)
+
+## 历史交接
+
 # OPS-036 模块同步历史修复交接
 
 Issue #357，分支 `chore/OPS-036-history-isolation`，实际基线 `1fdd58dcc399fb7b5fabad2fe9148eb581fffac8`。用 `git rev-parse --verify HEAD` 固定实现候选。协调、实施与集成为 /root，独立审查为 /root/independent_review。沿用 Program Plan v1、Task Spec v2、Active Work v1 和集成顺序 28，原租约至 2026-12-04T20:46:43Z。共享写入为空。

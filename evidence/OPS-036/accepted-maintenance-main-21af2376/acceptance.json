@@ -1,0 +1,15 @@
+{
+  "taskId": "OPS-036",
+  "implementationPr": 368,
+  "implementationActualMain": "21af237661396b716364c0ba29b177105c916e70",
+  "officialActualImplementationRun": 46406669221,
+  "originalCasesPreserved": 1078,
+  "fullCases": 1109,
+  "implementationActualIndependentReviewSha256": "6a847c86360da7fbce01b81711794a9040849ef57d3b3f7329dfa36be6b2540a",
+  "originalScopeRestorationPr": 369,
+  "restorationActualMain": "c2df8e74c5956f4b4ee41fda01d99b9ef457fcfb",
+  "restorationActualOfficialCI": "https://github.com/ElectricDogCN/Guize/actions/runs/46414134226",
+  "restorationActualIndependentReviewSha256": "e918f3e75a6d8155cc6181639254f1487a40c63895de7eeef84b584a2af86a52",
+  "implementationActualIndependentReviewRef": "implementation-independent-review.original.json",
+  "restorationActualIndependentReviewRef": "scope-restoration-independent-review.original.json"
+}

@@ -1,0 +1,76 @@
+{
+  "taskId": "OPS-036",
+  "pr": 365,
+  "rehearsalOnly": true,
+  "exactNativeSource": "6a2fa9a2df2c3b22b2f1e2266b04a34ad672637b",
+  "tree": "6d918112c309ce289293aabdf131b17ff24c4de5",
+  "actualBase": "d74fab7c7674a21a41d020733c41d0e36fa7fb5e",
+  "checkoutUsesDefaultGitConfig": true,
+  "githubIssue": {
+    "number": 357,
+    "state": "closed",
+    "stateReason": "completed",
+    "url": "https://github.com/ElectricDogCN/Guize/issues/357"
+  },
+  "originalFilesVerified": 23,
+  "manifestSha256": "a15c8f3da1a104c3fafafe20ebf567effd0470922fc94221149df7ec64b91729",
+  "controls": {
+    "taskSpec": {
+      "command": "python3 scripts/check-task-file.py --task OPS-036",
+      "exitCode": 0,
+      "logSha256": "00e1a4675a305dcc5332bdf87c9e0eb7f250bc27fe607cd081d09814bd0e6fd3"
+    },
+    "evidence": {
+      "command": "python3 scripts/check-evidence.py --task OPS-036",
+      "exitCode": 0,
+      "logSha256": "1d3cb57e5104e6d1d29e401500beba8ae65fc263d294aa294772a93baff44a5a"
+    },
+    "scope": {
+      "command": "python3 scripts/run-task-scope-gate.py --task OPS-036 --base d74fab7c7674a21a41d020733c41d0e36fa7fb5e",
+      "exitCode": 0,
+      "logSha256": "95b57a5d690f14f7806bdbc9e75bd36eac3111160fe2e14a603db961dcbc5b20"
+    },
+    "integrity": {
+      "command": "python3 scripts/check-program-plan-integrity.py --base-ref d74fab7c7674a21a41d020733c41d0e36fa7fb5e",
+      "exitCode": 0,
+      "logSha256": "da6b980e9d6c3f7adb344321ba4eb8f4941136fd16962d71690ab999143db556"
+    },
+    "diff": {
+      "command": "git diff --check d74fab7c7674a21a41d020733c41d0e36fa7fb5e...HEAD",
+      "exitCode": 0,
+      "logSha256": "5bfdff83f0dc0bddb73a531660b5da1f2de756522ca085eceebcf905cdeaecb3"
+    },
+    "schemas": {
+      "command": "python3 scripts/check-schemas.py",
+      "exitCode": 0,
+      "logSha256": "b4a2cc38c089e8f32e3c35a388c4e80ef58b600c34965dd39f85bc11861652cc"
+    },
+    "transitions": {
+      "command": "python3 scripts/check-program-plan-transitions.py --base-ref d74fab7c7674a21a41d020733c41d0e36fa7fb5e --head-ref HEAD --task OPS-036 --branch-name chore/OPS-036-normal-completion",
+      "exitCode": 0,
+      "logSha256": "42ad26c9c320c6121678b3dc746a68166e5ff13621404084e91422cde216aeca"
+    },
+    "lifecycle": {
+      "command": "python3 scripts/run-program-lifecycle-gate.py --base-ref d74fab7c7674a21a41d020733c41d0e36fa7fb5e --head-ref HEAD --task OPS-036 --branch-name chore/OPS-036-normal-completion",
+      "exitCode": 0,
+      "logSha256": "e493e1e8aef6d0452b4d2eebf419f448351629029dd1a666c82e6dc19a7a8476"
+    },
+    "coordination": {
+      "command": "python3 scripts/run-agent-coordination-gate.py --base-ref d74fab7c7674a21a41d020733c41d0e36fa7fb5e --head-ref HEAD --task OPS-036 --branch-name chore/OPS-036-normal-completion",
+      "exitCode": 0,
+      "logSha256": "777085b4fc409929e3c1f9a79c8253ae7ef9955e29660587a25e94115838b34c"
+    },
+    "history": {
+      "command": "python3 scripts/check-program-plan-history.py --base-ref d74fab7c7674a21a41d020733c41d0e36fa7fb5e --head-ref HEAD --task OPS-036 --branch-name chore/OPS-036-normal-completion",
+      "exitCode": 0,
+      "logSha256": "bf730527cd71483ba2a12910a6a5324946835718f85a8b821871cbc3d9bf6d5c"
+    },
+    "finalization": {
+      "command": "python3 scripts/check-program-plan-finalization.py --base-ref d74fab7c7674a21a41d020733c41d0e36fa7fb5e --head-ref HEAD --task OPS-036",
+      "exitCode": 0,
+      "logSha256": "bb699b290661b4ae95fb2dcc84d465fe0122741de3b0ccc0add93196be4727ff"
+    }
+  },
+  "freshWorkloadRan": false,
+  "officialCi": false
+}

@@ -1,0 +1,16 @@
+{
+  "taskId": "OPS-036",
+  "pullRequest": 372,
+  "actualImplementation": "d74fab7c7674a21a41d020733c41d0e36fa7fb5e",
+  "originalScopeRestoration": "c2df8e74c5956f4b4ee41fda01d99b9ef457fcfb",
+  "actualOfficialCi": "https://github.com/ElectricDogCN/Guize/actions/runs/46440452383",
+  "actualIndependentReviewSha256": "acc6dad07fcd20b80689b70784b48bb25a4fa4ede754a1c9b87f7b3365b45f0e",
+  "allTestCases": 1110,
+  "originalCases": 1078,
+  "priorCases": 1109,
+  "completeWorkflow": true,
+  "actualMainAccepted": true,
+  "releaseScope": "two native governance files",
+  "pocContractAuthority": false,
+  "actualIndependentReviewRef": "independent-review.original.json"
+}
