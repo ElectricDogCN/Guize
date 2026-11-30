@@ -1,4 +1,16 @@
-# OPS-037 当前规划执行路径
+# OPS-037 正常 Review 改动
+
+- `evidence/OPS-037/changed-files.md`
+- `evidence/OPS-037/handoff.md`
+- `evidence/OPS-037/planning-main-b737f9b7/.gitattributes`
+- `evidence/OPS-037/planning-main-b737f9b7/acceptance.json`
+- `evidence/OPS-037/planning-main-b737f9b7/independent-review.original.json`
+- `evidence/OPS-037/test-results/README.md`
+- `specs/coordination/active-work.yaml`
+- `specs/coordination/program-plan.yaml`
+- `specs/tasks/OPS-037.md`
+
+## 规划执行历史路径
 
 - `evidence/OPS-037/changed-files.md`
 - `evidence/OPS-037/commands.txt`

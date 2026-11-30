@@ -1,4 +1,8 @@
-# OPS-037 规划执行验证
+# OPS-037 正常 Review 验证
+
+实际规划合入完整 CI 和 13 项原生检查均通过，独立终验接受。[实际规划验收摘要](../planning-main-b737f9b7/acceptance.json) · [实际独立签收原件](../planning-main-b737f9b7/independent-review.original.json) · [实际 CI](https://github.com/ElectricDogCN/Guize/actions/runs/46469452980)
+
+## 规划执行历史
 
 实际登记基线 `9b54271076b69365f17bb9dd7ec0ae8e83bfdc48`，固定受测源 `d91216dc06660cc196b47550b8caacea5fdd5c25`。专用容器 13 项原生检查均退出 0，27 份原件逐项核验，清单 SHA-256 为 `c210de9bd5159bfd6a2ee1ce548b6fe9c5390093e1007361865b358f1cefb8f0`。命令、状态与每项摘要见 [原生明细](../commands.txt)。本候选仅补记证据，固定受测源随真实提交历史保留。
 

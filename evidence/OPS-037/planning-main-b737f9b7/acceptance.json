@@ -1,0 +1,90 @@
+{
+  "taskId": "OPS-037",
+  "stage": "actual-planning-implementation",
+  "status": "PASS",
+  "source": "69d634688d1708fb08efa70f04b9fb663fb514d5",
+  "actualMain": "b737f9b7052a6ff8931933981a4264623f0d5207",
+  "tree": "73808ce0b1434c610fc9860b0cd0cbadd17a877f",
+  "orderedParents": [
+    "9b54271076b69365f17bb9dd7ec0ae8e83bfdc48",
+    "69d634688d1708fb08efa70f04b9fb663fb514d5"
+  ],
+  "sourceOfficialRunId": 46465785609,
+  "actualOfficialRunId": 46469452980,
+  "exactTestsPreserved": 1110,
+  "originalTestsPreserved": 1078,
+  "officialRunLimitSeconds": 1800,
+  "actualReviewReceiptSha256": "8bec21de0ee68d3db05924cc6af10c50634f967a3363726131d3ae017c01d92a",
+  "nativeReceiptSha256": "d92605447c0bf127fbeb05eb539dbce28f5b712595ef9db7798c4bf8dc30d0f1",
+  "nativeManifestSha256": "973f2508ae59f17d3150e08319d884bcf168ad4cfb0aa09f0539685f0093e13c",
+  "nativeControls": {
+    "taskSpec": {
+      "command": "python3 scripts/check-task-file.py --task OPS-037",
+      "exitCode": 0,
+      "logSha256": "8e8859091316deb54a080cc07225d71decd2849d29cd65ad08eed8c963b4e032"
+    },
+    "evidence": {
+      "command": "python3 scripts/check-evidence.py --task OPS-037",
+      "exitCode": 0,
+      "logSha256": "0242a8447b22c6eef682f9d5d9ed243ce87ff84e8beee9a59c943cb5595ca8fd"
+    },
+    "scope": {
+      "command": "python3 scripts/run-task-scope-gate.py --task OPS-037 --base 9b54271076b69365f17bb9dd7ec0ae8e83bfdc48",
+      "exitCode": 0,
+      "logSha256": "d34f135bfd180719925c3e7ae34cf1619359f4c076da79cc0293518d98a3a562"
+    },
+    "integrity": {
+      "command": "python3 scripts/check-program-plan-integrity.py --base-ref 9b54271076b69365f17bb9dd7ec0ae8e83bfdc48",
+      "exitCode": 0,
+      "logSha256": "f7a7ad55090d9961831f066377a326248a0d446e38c822f3423167650dc62eed"
+    },
+    "diff": {
+      "command": "git diff --check 9b54271076b69365f17bb9dd7ec0ae8e83bfdc48...HEAD",
+      "exitCode": 0,
+      "logSha256": "50f20ecd468c590348f0ba53b659fa20fe1053f0c1133f137e39be427375b6ad"
+    },
+    "schemas": {
+      "command": "python3 scripts/check-schemas.py",
+      "exitCode": 0,
+      "logSha256": "1492daadba834ef3b20b70f5d7ddc1225177d103dd6dc97b333d50ae97068e52"
+    },
+    "transitions": {
+      "command": "python3 scripts/check-program-plan-transitions.py --base-ref 9b54271076b69365f17bb9dd7ec0ae8e83bfdc48 --head-ref HEAD --task OPS-037 --branch-name chore/OPS-037-v1-cli-planning",
+      "exitCode": 0,
+      "logSha256": "de778c612b6d58ad588cd2f48d334c0f144ad40c32d07c4731a627af385a359f"
+    },
+    "lifecycle": {
+      "command": "python3 scripts/run-program-lifecycle-gate.py --base-ref 9b54271076b69365f17bb9dd7ec0ae8e83bfdc48 --head-ref HEAD --task OPS-037 --branch-name chore/OPS-037-v1-cli-planning",
+      "exitCode": 0,
+      "logSha256": "7d02a71222abdb5b871264b282e8e39d316b24fba84dc6187c7a6a0f5e21a67e"
+    },
+    "coordination": {
+      "command": "python3 scripts/run-agent-coordination-gate.py --base-ref 9b54271076b69365f17bb9dd7ec0ae8e83bfdc48 --head-ref HEAD --task OPS-037 --branch-name chore/OPS-037-v1-cli-planning",
+      "exitCode": 0,
+      "logSha256": "f251b4c79d68e9c25b780ea581c1c44ec908bfbc22d1065de3f8dbc07cc26f32"
+    },
+    "history": {
+      "command": "python3 scripts/check-program-plan-history.py --base-ref 9b54271076b69365f17bb9dd7ec0ae8e83bfdc48 --head-ref HEAD --task OPS-037 --branch-name chore/OPS-037-v1-cli-planning",
+      "exitCode": 0,
+      "logSha256": "12e3dd1c578738cec8804778aa09c8ce391dd8416ced747ebd1777c885cb0aa1"
+    },
+    "finalization": {
+      "command": "python3 scripts/check-program-plan-finalization.py --base-ref 9b54271076b69365f17bb9dd7ec0ae8e83bfdc48 --head-ref HEAD --task OPS-037",
+      "exitCode": 0,
+      "logSha256": "388af67415d1f52593ac422d3a7af74bc002af800740de6667c572787e360905"
+    },
+    "readiness": {
+      "command": "python3 scripts/check-project-readiness.py",
+      "exitCode": 0,
+      "logSha256": "478d3f6223a9e39d0c6a415794fc2e885792c788c8924548a0e2793d62ce4c08"
+    },
+    "markdown": {
+      "command": "python3 scripts/check-markdown.py",
+      "exitCode": 0,
+      "logSha256": "494639a710bc94c29735fba35db06a23adc603f919d2a3ec27421eb544b714cc"
+    }
+  },
+  "childTaskStatus": "planned",
+  "independentReviewOriginal": "independent-review.original.json",
+  "independentReviewOriginalBytes": 20628
+}

@@ -182,7 +182,7 @@ foundationTasks:
     mergeCommit: d74fab7c7674a21a41d020733c41d0e36fa7fb5e
   - taskId: OPS-037
     title: 登记独立的 Go CLI 骨架规划
-    status: in_progress
+    status: review
     completionRef: ISSUE-373
     mergeCommit: null
 waves:
