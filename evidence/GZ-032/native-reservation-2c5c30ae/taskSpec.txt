@@ -1,0 +1,5 @@
+Source Commit: 2c5c30aee65dd31cc8301e346d694e951a26d5bb
+Command: python3 scripts/check-task-file.py --task GZ-032
+{"status": "PASS", "message": "Task file valid: /results/work/repo/specs/tasks/GZ-032.md"}
+
+Exit Code: 0

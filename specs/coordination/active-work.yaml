@@ -91,3 +91,39 @@ tasks:
   lease:
     acquiredAt: '2026-11-26T07:01:36Z'
     expiresAt: '2026-12-03T07:01:36Z'
+- taskId: GZ-032
+  issue: 378
+  title: 建立可独立构建和测试的 Go CLI 骨架
+  status: reserved
+  riskLevel: medium
+  owner: ElectricDogCN
+  coordinator: /root
+  implementer: /root
+  reviewer: /root/independent_review
+  integrator: /root
+  agentRole: coordinator
+  branch: chore/GZ-032-cli-bootstrap
+  baseBranch: main
+  baseSha: 170c64092f7985f7c14c422aa728e8f1066b5c11
+  workPackage: WP-M0-06
+  programPlan: specs/coordination/program-plan.yaml
+  programTaskId: GZ-032
+  programWave: W5
+  requirementIds:
+  - REQ-V1-0009
+  moduleIds:
+  - MOD-CLI
+  producesContracts: []
+  consumesContracts: []
+  coordinationGroup: gz-032
+  dependsOn: []
+  exclusivePaths:
+  - guizectl/**
+  - evidence/GZ-032/**
+  sharedPaths: []
+  handoffPath: evidence/GZ-032/handoff.md
+  integrationStrategy: merge
+  integrationOrder: 1
+  lease:
+    acquiredAt: '2026-11-30T19:02:47Z'
+    expiresAt: '2026-12-07T19:02:47Z'

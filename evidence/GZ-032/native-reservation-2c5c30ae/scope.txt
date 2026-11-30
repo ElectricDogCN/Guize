@@ -1,0 +1,5 @@
+Source Commit: 2c5c30aee65dd31cc8301e346d694e951a26d5bb
+Command: python3 scripts/run-task-scope-gate.py --task GZ-032 --base 170c64092f7985f7c14c422aa728e8f1066b5c11
+INFO: GZ-032 is a Reservation PR; exact changed-file scope is owned by Program History and Program Transitions against the target branch.
+
+Exit Code: 0
