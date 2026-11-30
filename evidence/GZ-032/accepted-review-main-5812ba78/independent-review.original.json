@@ -1,0 +1,337 @@
+{
+  "reviewer": "/root/independent_review",
+  "approvedAt": "2026-11-30T21:44:42Z",
+  "taskId": "GZ-032",
+  "issue": 378,
+  "pullRequest": 381,
+  "actualMain": "5812ba782a52c0967a62eb5102d71503db01fb99",
+  "source": "a5211fec7c1b8ea958b2a3abeaa6a7dcf6e2838d",
+  "base": "7f168a38dfdf7a98e8445fe8e4ef3799d1b05ea1",
+  "tree": "6dd72ac56932b4cbd09f92ce1b62e4490da94326",
+  "orderedParents": [
+    "7f168a38dfdf7a98e8445fe8e4ef3799d1b05ea1",
+    "a5211fec7c1b8ea958b2a3abeaa6a7dcf6e2838d"
+  ],
+  "decision": "accepted_exact_actual_normal_review_main_issue_closure_and_normal_completion_preparation_may_start",
+  "actualReviewMainAccepted": true,
+  "fullMainCiAccepted": true,
+  "actualMainControlsAccepted": true,
+  "issueClosureApproved": true,
+  "normalCompletionMayStart": true,
+  "actualCompletionMainAccepted": false,
+  "effectiveCapacityReleaseAccepted": false,
+  "guardedBranchCleanupAllowed": false,
+  "branchCleanupAllowed": false,
+  "productionApproved": false,
+  "mustFix": [],
+  "nextPhaseAuthorization": {
+    "issueClosure": {
+      "issue": 378,
+      "allowedState": "closed",
+      "allowedStateReason": "completed",
+      "requiresFreshReviewMainAndNoNewBlockingFindings": true,
+      "reviewerDoesNotPerformClosure": true
+    },
+    "normalCompletion": {
+      "base": "5812ba782a52c0967a62eb5102d71503db01fb99",
+      "mayPrepareOnlyAfterGenuineClosedCompletedIssueReadback": true,
+      "implementationBinding": {
+        "pullRequest": 380,
+        "actualImplementationMain": "7f168a38dfdf7a98e8445fe8e4ef3799d1b05ea1",
+        "registrationPullRequest": 379,
+        "actualRegistrationMain": "a8db2894ff8a6e7d1b5ea4a4dde8e10ec45468a7"
+      },
+      "scope": "only own normal Completion metadata/ledger entry, own Registry release and own Evidence; preserve every product/runtime/original decision byte and peers",
+      "separateExactPrepublicationSourceOfficialSameHeadReviewAndActualCompletionAcceptanceRequired": true
+    },
+    "keepActiveWorkBranchAndAllLeasesUntilActualCompletionAccepted": true,
+    "noCleanupOrCapacityReleaseNow": true
+  },
+  "actualIdentity": {
+    "publicRefAndLocalGitActualMatch": true,
+    "orderedParentsVerified": true,
+    "actualTreeEqualsAcceptedSourceAndPreview": true,
+    "testedPreview": "aca6f263c344b19198a7baa207d2d67cda468cce",
+    "sourceReceipt": ".takeover-tools/gz032-normal-review-a5211fec-final-source-independent-review.json",
+    "sourceReceiptSha256": "b2dd0aa92e42548a2a240d67000f7d79437dee7d31bce64f3192675db946d56f",
+    "sameHeadSourceCommentReview": 6120881304,
+    "sourceReviewCommit": "a5211fec7c1b8ea958b2a3abeaa6a7dcf6e2838d",
+    "sourceReviewState": "COMMENTED",
+    "pr381Merged": true
+  },
+  "actualReviewScope": {
+    "netPaths": 40,
+    "ownMetadataFiles": 3,
+    "ownEvidencePaths": 37,
+    "status": "review",
+    "agentRole": "reviewer",
+    "risk": "medium",
+    "moduleIds": [
+      "MOD-CLI"
+    ],
+    "workBranch": "chore/GZ-032-cli-bootstrap",
+    "baseShaInTaskAndRegistry": "7f168a38dfdf7a98e8445fe8e4ef3799d1b05ea1",
+    "roles": {
+      "owner": "ElectricDogCN",
+      "coordinator": "/root",
+      "implementer": "/root",
+      "reviewer": "/root/independent_review",
+      "integrator": "/root"
+    },
+    "lease": {
+      "acquiredAt": "2026-11-30T19:02:47Z",
+      "expiresAt": "2026-12-07T19:02:47Z"
+    },
+    "exclusivePaths": [
+      "guizectl/**",
+      "evidence/GZ-032/**"
+    ],
+    "sharedPaths": [],
+    "wave": "W5",
+    "integrationOrder": 1,
+    "dependsOn": [],
+    "activeTaskIds": [
+      "POC-007",
+      "POC-008",
+      "GZ-032"
+    ],
+    "activeTasks": 3,
+    "mediumRiskTasks": 3,
+    "highRiskTasks": 0,
+    "onlyOwnProgramStatusReview": true,
+    "onlyOwnRegistryStatusRoleAndBaseUpdated": true,
+    "allPeersRolesLeasesPoliciesAndOtherPlanLedgerUnchanged": true,
+    "taskFrontAndRequiredCommandBasesAgree": true,
+    "noProductOrGovernanceImplementationChanges": true
+  },
+  "officialActualMainCi": {
+    "runNumber": 1278,
+    "runId": 46516979054,
+    "attempt": 1,
+    "event": "push",
+    "allFiveSuccessful": true,
+    "allRequiredStepsSuccessful": true,
+    "jobs": [
+      {
+        "id": 142195112252,
+        "name": "Governance Controls",
+        "seconds": 139,
+        "skippedOnlyKnownPushConditions": [
+          "Task file validation",
+          "Evidence check",
+          "Evidence integrity check",
+          "Task-branch linkage check",
+          "Scope check"
+        ]
+      },
+      {
+        "id": 142195112586,
+        "name": "Governance Tests (shard 1)",
+        "seconds": 495,
+        "skippedOnlyKnownPushConditions": []
+      },
+      {
+        "id": 142195112589,
+        "name": "Governance Tests (shard 2)",
+        "seconds": 563,
+        "skippedOnlyKnownPushConditions": []
+      },
+      {
+        "id": 142195112678,
+        "name": "Governance Tests (shard 0)",
+        "seconds": 951,
+        "skippedOnlyKnownPushConditions": []
+      },
+      {
+        "id": 142204941107,
+        "name": "Governance Checks",
+        "seconds": 6,
+        "skippedOnlyKnownPushConditions": []
+      }
+    ],
+    "maxJobSeconds": 951,
+    "shards": [
+      {
+        "shard": 0,
+        "jobId": 142195112678,
+        "passed": 276,
+        "exactSameIdsAs1277": true,
+        "pytestSummary": "276 passed in 910.28s (0:15:10) ",
+        "logSha256": "58aef41bd60c441b8c93079e0bc9501d14e063a63d43674f5495d6666bd28f0b"
+      },
+      {
+        "shard": 1,
+        "jobId": 142195112586,
+        "passed": 428,
+        "exactSameIdsAs1277": true,
+        "pytestSummary": "428 passed in 445.57s (0:07:25) ",
+        "logSha256": "872be132436a3bd6d8f7bd8520e4ebb2890e7288d119417c6ad769a58aa1e2c4"
+      },
+      {
+        "shard": 2,
+        "jobId": 142195112589,
+        "passed": 406,
+        "exactSameIdsAs1277": true,
+        "pytestSummary": "406 passed in 494.15s (0:08:14) ",
+        "logSha256": "757c29a5c72a9be2860dee702a7cfd9a7270dd72627b9a7602e8720c2b80ce23"
+      }
+    ],
+    "totalUnique": 1110,
+    "original1078Retained": true,
+    "zeroFailuresErrorsSkipsXfailsXpasses": true,
+    "canonicalCollectionSha256": "a0b54ebce4ef759db452a86a32c8fde95bf3d3ca19c709c5eeadd8331943b79e",
+    "sameAttemptArtifactApiDigestsMatchOfficialAggregateDownloadedHashes": true,
+    "actualNative13Original27Verified": true,
+    "status": "completed",
+    "conclusion": "success",
+    "headSha": "5812ba782a52c0967a62eb5102d71503db01fb99",
+    "allFiveActualCheckoutIdentitiesVerified": true,
+    "artifacts": [
+      {
+        "id": 15426522061,
+        "name": "governance-shard-1-0",
+        "digest": "sha256:dfc96594d358849b580efdb9004fc5ef54b7fc5b77e89596e87e2369ba8baada",
+        "runId": 46516979054,
+        "headSha": "5812ba782a52c0967a62eb5102d71503db01fb99",
+        "expired": false
+      },
+      {
+        "id": 15425779010,
+        "name": "governance-shard-1-2",
+        "digest": "sha256:71cb042c4e94599f77738c9a56f334558efa199c9865c13607ddbb31081aa76d",
+        "runId": 46516979054,
+        "headSha": "5812ba782a52c0967a62eb5102d71503db01fb99",
+        "expired": false
+      },
+      {
+        "id": 15424164715,
+        "name": "governance-shard-1-1",
+        "digest": "sha256:639d596e0fd288808558f064a0e1efbe5749ca098c659c0eff0d2c39f6805683",
+        "runId": 46516979054,
+        "headSha": "5812ba782a52c0967a62eb5102d71503db01fb99",
+        "expired": false
+      }
+    ],
+    "allThreeArtifactsSameAttempt1": true,
+    "aggregateJobId": 142204941107,
+    "aggregateMessage": "All 1110 cases covered exactly once",
+    "caseVerificationMethod": "all full PASSED node IDs parsed independently and compared per shard to accepted source1277; original1078 directly compared with original official job136088861597",
+    "artifactVerificationMethod": "API identity/digests matched same-attempt official aggregate expected and downloaded SHA256; no independent local ZIP-byte download claimed",
+    "fiveControlSkipsAreEstablishedPrOnlyConditionsOnPushNotTestSkips": true
+  },
+  "actualNativeControls": {
+    "source": "5812ba782a52c0967a62eb5102d71503db01fb99",
+    "receipt": ".takeover-tools/gz032-product-reservation/formal-review-actual-native-5812ba78/receipt.json",
+    "receiptSha256": "cafcdd28416c81d96b22d3882b835b9cb92d67b413b3f276330cdc636f3881bb",
+    "manifest": ".takeover-tools/gz032-product-reservation/formal-review-actual-native-5812ba78/SHA256SUMS",
+    "manifestSha256": "a4b5ba544e7f6d3c3a370c1610e3678d5f5eef236d1f8317595a29757e2df823",
+    "passed": 13,
+    "failed": 0,
+    "originalFilesVerified": 27,
+    "all27HashesActualExitsAndSourceCommandLogBindingsVerified": true,
+    "orderedParentsAndTreeIdentityVerified": true,
+    "defaultGitConfig": true,
+    "controls": {
+      "taskSpec": {
+        "command": "python3 scripts/check-task-file.py --task GZ-032",
+        "exitCode": 0,
+        "logSha256": "e506e19de560d029741c89e8e29dd9622ec1f23e64cb8952d8c245d4de3b6e60"
+      },
+      "evidence": {
+        "command": "python3 scripts/check-evidence.py --task GZ-032",
+        "exitCode": 0,
+        "logSha256": "0b39853a3546cd638b9cf0ecbe4862fe05dbbb3b0e286710e0eadb3ce2628c76"
+      },
+      "scope": {
+        "command": "python3 scripts/run-task-scope-gate.py --task GZ-032 --base 7f168a38dfdf7a98e8445fe8e4ef3799d1b05ea1",
+        "exitCode": 0,
+        "logSha256": "f5f4fa7bd62a82d53cb1cebf2404341732e305cfa26cec1a423714eab3291834"
+      },
+      "integrity": {
+        "command": "python3 scripts/check-program-plan-integrity.py --base-ref 7f168a38dfdf7a98e8445fe8e4ef3799d1b05ea1",
+        "exitCode": 0,
+        "logSha256": "50c1603f84aadc89129790b31f18cc86e8b47fcb8440985de30cf92b27fbaf05"
+      },
+      "diff": {
+        "command": "git diff --check 7f168a38dfdf7a98e8445fe8e4ef3799d1b05ea1...HEAD",
+        "exitCode": 0,
+        "logSha256": "7ec1e225aad25b3ef97bab4c8ebd5a1a2cf6c831a7ca7135d17fe73d1c28a56f"
+      },
+      "schemas": {
+        "command": "python3 scripts/check-schemas.py",
+        "exitCode": 0,
+        "logSha256": "d8231ab79573e02c63b1f0263f0130f85dfff30facb8690ca7be47358c86f989"
+      },
+      "transitions": {
+        "command": "python3 scripts/check-program-plan-transitions.py --base-ref 7f168a38dfdf7a98e8445fe8e4ef3799d1b05ea1 --head-ref HEAD --task GZ-032 --branch-name chore/GZ-032-cli-bootstrap",
+        "exitCode": 0,
+        "logSha256": "fd1042503b7babb9729019e09bd86fb3f7ec6a177db5c8d5e53667c6efc96da6"
+      },
+      "lifecycle": {
+        "command": "python3 scripts/run-program-lifecycle-gate.py --base-ref 7f168a38dfdf7a98e8445fe8e4ef3799d1b05ea1 --head-ref HEAD --task GZ-032 --branch-name chore/GZ-032-cli-bootstrap",
+        "exitCode": 0,
+        "logSha256": "2ab7fabb60c22bfd7e00617f24604a7aab6d2cbcf0e3a2e4cc3d9688f4e1d77e"
+      },
+      "coordination": {
+        "command": "python3 scripts/run-agent-coordination-gate.py --base-ref 7f168a38dfdf7a98e8445fe8e4ef3799d1b05ea1 --head-ref HEAD --task GZ-032 --branch-name chore/GZ-032-cli-bootstrap",
+        "exitCode": 0,
+        "logSha256": "943188d0da1b296f6a3a49c9f5a35e66f58b456d7f67b5fe1335c7aed61ec81d"
+      },
+      "history": {
+        "command": "python3 scripts/check-program-plan-history.py --base-ref 7f168a38dfdf7a98e8445fe8e4ef3799d1b05ea1 --head-ref HEAD --task GZ-032 --branch-name chore/GZ-032-cli-bootstrap",
+        "exitCode": 0,
+        "logSha256": "6d1a9f3aa5ae1a4a4876e7ffde28e8622fbb6312713acc7280d73a0f6a28275d"
+      },
+      "finalization": {
+        "command": "python3 scripts/check-program-plan-finalization.py --base-ref 7f168a38dfdf7a98e8445fe8e4ef3799d1b05ea1 --head-ref HEAD --task GZ-032",
+        "exitCode": 0,
+        "logSha256": "cd444362b06b17a8c8a044c36b340f1a39befea8cac000a267021b3082161517"
+      },
+      "readiness": {
+        "command": "python3 scripts/check-project-readiness.py",
+        "exitCode": 0,
+        "logSha256": "b62c6b38e96d08a3c42fd2f016e0f61df1cb46f28e7f3386a1bbe54d982d5408"
+      },
+      "markdown": {
+        "command": "python3 scripts/check-markdown.py",
+        "exitCode": 0,
+        "logSha256": "b1c3af5729d9685538c5cf4165d4598e8e80406a8fc0be882975d726cf331610"
+      }
+    },
+    "readinessFinalReleaseWarningsNotClaimedProductionPass": true
+  },
+  "preservedProductAndEvidence": {
+    "productModuleTree": "3d5e748cd420119c836960e51739290a8cb13d2a",
+    "runtimeEvidenceTree": "1261e49f994492b97006fe116158a58c496b3ce3",
+    "bothExactlyEqualAcceptedActualImplementationAndReviewedSource": true,
+    "testedProductSource": "bee2052bfd4108061e1aff2aabbd160d2fe686fc",
+    "runtimeSourceIdentityNotRewritten": true,
+    "linuxWindowsUnitAndTenRealCallsEachPreviouslyAccepted": true,
+    "actualImplementationOriginalSha256": "4fb65ecf5b57ea8e9866d1a8a8e9feaab63807fba8e0df49caecb1e1cb894388",
+    "actualImplementationNativeReceiptSha256": "8bb936f6782224917fe9feab5f819fa4523e229751b5d88ad745532c0b1970e6",
+    "actualImplementationNativeManifestSha256": "d3497588eeb79839d10fad74a025cd32f29fa6732bdaedc69e39f25ce89760d6",
+    "public31ProofFiles32129BytesIndependentlyRetrievedAndByteMatchedInSourceReview": true,
+    "actualSourceTreeEqualityPreservesAllThoseExactBytes": true,
+    "rawNativeOriginalsAndScopedAttrsUnchanged": true,
+    "allHistoricalFailuresPreserved": true
+  },
+  "reviewClosure": {
+    "sourceSameHeadBotCompletedNoFindings": true,
+    "unresolvedThreads": 0,
+    "allSourceRequiredGatesAndIndependentReviewAccepted": true,
+    "noNewImplementationOrResultAuthorityGranted": true
+  },
+  "freshReadOnlyState": {
+    "main": "5812ba782a52c0967a62eb5102d71503db01fb99",
+    "issue378": "open",
+    "pr381": "closed merged",
+    "workRef": "a5211fec7c1b8ea958b2a3abeaa6a7dcf6e2838d",
+    "poc007Ref": "5e4e1178c36e94bb416e3de07bae1acbcf03f53b",
+    "poc008Ref": "611981d256319465d48ebd34cafb3bbf6ac9ae4c",
+    "noEndedRefCleanupAuthorizedAtThisStage": true
+  },
+  "evidenceDirectory": ".takeover-tools/gz032-normal-review-main-5812ba78-independent-actual-ci",
+  "reviewerRemoteMutationsPerformed": false,
+  "reviewerRepositoryMutationsPerformed": false,
+  "reviewerNewTestsExperimentsOrWorkflowRerunsPerformed": false
+}

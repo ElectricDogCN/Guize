@@ -1,0 +1,64 @@
+Source Commit: 5812ba782a52c0967a62eb5102d71503db01fb99
+Command: python3 scripts/check-schemas.py
+OK YAML: .github/workflows/governance-gate.yml
+OK JSON-SCHEMA: contracts/connectors/v1/capability-package.schema.yaml
+OK JSON-SCHEMA: contracts/connectors/v1/release-lock.schema.yaml
+OK JSON-SCHEMA: contracts/events/ai/artifact.published-v1.schema.json
+OK JSON-SCHEMA: contracts/events/asset/asset.created-v1.schema.json
+OK JSON-SCHEMA: contracts/events/asset/asset.version.created-v1.schema.json
+OK CONTRACT DOCUMENT: contracts/events/catalog.json
+OK JSON-SCHEMA: contracts/events/event-envelope.schema.json
+OK JSON-SCHEMA: contracts/events/media/rendition.published-v1.schema.json
+OK JSON-SCHEMA: contracts/events/policy/policy.published-v1.schema.json
+OK JSON-SCHEMA: contracts/events/source/source.object.deleted-v1.schema.json
+OK JSON-SCHEMA: contracts/events/source/source.object.observed-v1.schema.json
+OK JSON-SCHEMA: contracts/events/storage/cache.complete.verified-v1.schema.json
+OK JSON-SCHEMA: contracts/events/storage/replica.verified-v1.schema.json
+OK JSON-SCHEMA: contracts/events/task/task.attempt.cancellation.requested-v1.schema.json
+OK JSON-SCHEMA: contracts/events/task/task.attempt.cancelled-v1.schema.json
+OK JSON-SCHEMA: contracts/events/task/task.attempt.capability.bound-v1.schema.json
+OK JSON-SCHEMA: contracts/events/task/task.attempt.leased-v1.schema.json
+OK JSON-SCHEMA: contracts/events/task/task.attempt.result.accepted-v1.schema.json
+OK JSON-SCHEMA: contracts/events/task/task.plan.accepted-v1.schema.json
+OK JSON-SCHEMA: contracts/events/task/task.resource.released-v1.schema.json
+OK JSON-SCHEMA: contracts/events/task/task.resource.reserved-v1.schema.json
+OK JSON-SCHEMA: contracts/events/task/task.status.changed-v1.schema.json
+OK JSON-SCHEMA: contracts/events/task/task.step.ready-v1.schema.json
+OK CONTRACT DOCUMENT: contracts/openapi/ai/paths.yaml
+OK CONTRACT DOCUMENT: contracts/openapi/asset/paths.yaml
+OK CONTRACT DOCUMENT: contracts/openapi/common/errors.yaml
+OK CONTRACT DOCUMENT: contracts/openapi/common/http-samples.json
+OK CONTRACT DOCUMENT: contracts/openapi/common/openapi.yaml
+OK CONTRACT DOCUMENT: contracts/openapi/common/schemas.yaml
+OK CONTRACT DOCUMENT: contracts/openapi/config/paths.yaml
+OK CONTRACT DOCUMENT: contracts/openapi/iam/paths.yaml
+OK CONTRACT DOCUMENT: contracts/openapi/media/paths.yaml
+OK CONTRACT DOCUMENT: contracts/openapi/playback/paths.yaml
+OK CONTRACT DOCUMENT: contracts/openapi/policy/paths.yaml
+OK CONTRACT DOCUMENT: contracts/openapi/search/paths.yaml
+OK CONTRACT DOCUMENT: contracts/openapi/source/paths.yaml
+OK CONTRACT DOCUMENT: contracts/openapi/storage/paths.yaml
+OK CONTRACT DOCUMENT: contracts/openapi/task/paths.yaml
+OK JSON-SCHEMA: contracts/policies/v1/context.schema.yaml
+OK JSON-SCHEMA: contracts/policies/v1/policy.schema.yaml
+OK JSON-SCHEMA: contracts/schemas/deployment-profile.schema.yaml
+OK JSON-SCHEMA: contracts/schemas/plugin-manifest.schema.yaml
+OK JSON-SCHEMA: contracts/workers/v1/protocol.schema.yaml
+OK JSON-SCHEMA: contracts/workflows/v1/activity-options.schema.yaml
+OK CONTRACT DOCUMENT: contracts/workflows/v1/catalog.yaml
+OK JSON-SCHEMA: contracts/workflows/v1/replay.schema.yaml
+OK JSON-SCHEMA: specs/coordination/active-work.schema.yaml
+OK JSON-SCHEMA: specs/coordination/planning-revision.schema.yaml
+OK JSON-SCHEMA: specs/coordination/program-plan.schema.yaml
+OK JSON-SCHEMA: specs/coordination/task-completions.schema.yaml
+OK SCHEMA INSTANCE: specs/coordination/active-work.yaml <- specs/coordination/active-work.schema.yaml
+OK SCHEMA INSTANCE: specs/coordination/program-plan.yaml <- specs/coordination/program-plan.schema.yaml
+OK TASK REGISTRY LINK: POC-007
+OK PROGRAM ACTIVATION: POC-007 <- W3
+OK TASK REGISTRY LINK: POC-008
+OK PROGRAM ACTIVATION: POC-008 <- W4
+OK TASK REGISTRY LINK: GZ-032
+OK PROGRAM ACTIVATION: GZ-032 <- W5
+OK: Schema, Task Spec, Active Work and Program Plan validation completed
+
+Exit Code: 0

@@ -1,4 +1,14 @@
-# GZ-032 正常审查交接
+# GZ-032 正常结项交接
+
+Status: PASS
+
+此状态对应已受验的实际 Review 主线 5812ba78。结项候选继续经过自己的门禁。
+
+从实际 Review 建立 `chore/GZ-032-normal-completion`。任务为 completed，角色为 integrator。Owner 为 ElectricDogCN，审查人为 /root/independent_review，工作分支结束后以实际结项终验释放租约并清理。登记原序号 W5/1 和其他任务的记录沿用原身份。[验收索引](accepted-review-main-5812ba78/acceptance.json)
+
+正式 Review [PR #381](https://github.com/ElectricDogCN/Guize/pull/381) 在实际提交 `5812ba782a52c0967a62eb5102d71503db01fb99` 获得独立终验。完整官方 #1278 的五个作业和 1,110 个测试成功，原 1,078 项逐一保留。实际 13 项原生检查及登记状态通过独立验证。GitHub Issue #378 已关闭为 completed。结项继续引用原实施 #380 和实际实施 7f168a38。[实际 Review 官方 CI](https://github.com/ElectricDogCN/Guize/actions/runs/46516979054)
+
+## 历史正常审查交接
 
 当前阶段为 review，登记角色为 reviewer。Owner 为 ElectricDogCN，实施与集成为 /root，独立审查人为 /root/independent_review。租约至 2026-12-07T19:02:47Z。工作分支 `chore/GZ-032-cli-bootstrap`，W5 序号 1，无共享路径和模块前置。
 

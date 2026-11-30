@@ -22,3 +22,13 @@
 ## 实际实施主线终验
 
 实际 #1276 的五个官方作业、1,110 个逐 ID 测试和 13 项原生控制已通过独立终验。原 1,078 条 ID 均保留。从 implementation-main-7f168a38/native 运行 sha256sum -c SHA256SUMS 复验 27 个原件。独立原记录和原生清单双向绑定实际提交。[实际终验索引](../implementation-main-7f168a38/acceptance.json) · [独立终验原件](../implementation-main-7f168a38/independent-review.original.json)
+
+## 正常结项
+
+Status: PASS
+
+此状态对应已受验的实际 Review 主线 5812ba78。结项候选继续经过自己的门禁。
+
+正式 Review [PR #381](https://github.com/ElectricDogCN/Guize/pull/381) 在实际提交 `5812ba782a52c0967a62eb5102d71503db01fb99` 获得独立终验。完整官方 #1278 的五个作业和 1,110 个测试成功，原 1,078 项逐一保留。实际 13 项原生检查及登记状态通过独立验证。GitHub Issue #378 已关闭为 completed。结项继续引用原实施 #380 和实际实施 7f168a38。[实际 Review 官方 CI](https://github.com/ElectricDogCN/Guize/actions/runs/46516979054)
+
+[实际原生结果清单](../accepted-review-main-5812ba78/native/SHA256SUMS) · [实际 Issue 回读](../accepted-review-main-5812ba78/issue-closed.json)
