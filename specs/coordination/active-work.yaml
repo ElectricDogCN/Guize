@@ -102,9 +102,9 @@ tasks:
   reviewer: /root/independent_review
   integrator: /root
   agentRole: integrator
-  branch: chore/OPS-036-ci-maintenance-admission
+  branch: chore/OPS-036-ci-maintenance
   baseBranch: main
-  baseSha: a1c498e54d4079a02870ce39ffef9064455dd7fe
+  baseSha: cca60402e4e0082a22ecea66668b06e224669d66
   workPackage: WP-M0-01
   programPlan: specs/coordination/program-plan.yaml
   programTaskId: OPS-036

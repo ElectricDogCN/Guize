@@ -986,6 +986,38 @@ def clean_synchronization_paths(root: str, node: str, paths: set[str], incoming:
         return set()
 
 
+def canonical_planning_sync_parent(root: str, previous: str, node: str, admitted_base: str,
+                                   paths: set[str]) -> str | None:
+    """Use a second parent only for an exact import of integrated planning."""
+    if PLAN not in paths and not any(
+        path.startswith("evidence/") and path in PLANNING.planning_manifest_paths(path.split("/", 2)[1])
+        for path in paths
+    ):
+        return None
+    parents = git(root, "show", "-s", "--format=%P", node)
+    if parents.returncode:
+        return None
+    pair = parents.stdout.split()
+    if len(pair) != 2 or pair[0] != previous:
+        return None
+    incoming = pair[1]
+    canonical = resolve_ref(root, "origin/main") or resolve_ref(root, "main")
+    base = resolve_ref(root, admitted_base)
+    if not canonical or not base:
+        return None
+    first_parent = git(root, "rev-list", "--first-parent", canonical)
+    if first_parent.returncode:
+        return None
+    chain = first_parent.stdout.split()
+    if base not in chain or incoming not in chain[chain.index(base):]:
+        return None
+    # Git replays the merge in a temporary object store. A manual resolution
+    # or extra edit leaves a diff and uses the original first-parent audit.
+    replay = git(root, "--no-replace-objects", "show", "--format=", "--remerge-diff", "--raw",
+                 "--no-ext-diff", "--no-textconv", "--no-renames", "--no-color", node)
+    return incoming if replay.returncode == 0 and not replay.stdout and not replay.stderr else None
+
+
 def historical_foreign_metadata(root: str, previous: str, node: str, incoming: list[str], task_id: str, errors: list[str], clean_imports: set[str], *, admitted_base: str = "") -> None:
     planning = None
     before, after = load_ref(root, previous, PLAN), load_ref(root, node, PLAN)
@@ -1300,6 +1332,13 @@ _OPS026_SNAPSHOT_TREES = {
 }
 _OPS026_SNAPSHOT_INPUTS = (ACTIVE, PLAN, f"{TASK_DIR}/OPS-026.md", "evidence/OPS-026/handoff.md")
 
+# Compared with the dense checkout on the actual OPS-036 Completion preview.
+# Use the same validator and ordinary Git view guard as the OPS-026 snapshots.
+_SOURCE_REPAIR_SNAPSHOT_TREES = {
+    ("OPS-035", "1d4daa8b33f12b771946c9cafa6e13777314f696"): "a868949507598691d84e33f76420360bb4da1a82",
+    ("OPS-036", "fe31506fd3a992bd16353ad0bc88adf5eeac99b9"): "1c33310a2f1a67420c2bb80f0d26e931cc7f3ac3",
+}
+
 
 def _ops023_snapshot_validators_match() -> bool:
     scripts = os.path.dirname(os.path.abspath(__file__))
@@ -1420,9 +1459,15 @@ def _checkout_task_workspace(root: str, temporary: str, commit: str,
                              task_id: str) -> tuple[str, subprocess.CompletedProcess[str] | None]:
     pinned_ops023 = task_id == "OPS-023" and commit in _OPS023_SNAPSHOT_TREES
     pinned_ops026 = task_id == "OPS-026" and commit in _OPS026_SNAPSHOT_TREES
-    if pinned_ops023 or pinned_ops026:
+    source_repair_tree = _SOURCE_REPAIR_SNAPSHOT_TREES.get((task_id, commit))
+    if pinned_ops023 or pinned_ops026 or source_repair_tree:
         try:
-            if pinned_ops023:
+            if source_repair_tree:
+                paths = (ACTIVE, PLAN, f"{TASK_DIR}/{task_id}.md", f"evidence/{task_id}/handoff.md")
+                trial = _try_pinned_task_snapshot(
+                    root, temporary, commit, source_repair_tree, paths, _ops026_snapshot_validators_match,
+                )
+            elif pinned_ops023:
                 trial = _try_ops023_snapshot(root, temporary, commit)
             else:
                 trial = _try_pinned_task_snapshot(
@@ -2507,12 +2552,17 @@ def main() -> int:
         declared = any(PLANNING.registered_manifest_path(root, node, entry.get("taskId")) is not None for entry in after_registry.get("tasks", []))
         if not activation_changed and not declared and "planningBaselines" not in before_node and "planningBaselines" not in after_node:
             continue
-        node_planning = PLANNING.classifier(
-            root, previous, node, before_node, after_node, errors,
-            observed_at=PLANNING.commit_time(root, node),
-            admitted_base_ref=previous if activation_changed else args.base_ref,
-        )
         node_paths = RECOVERY.changed_paths(root, previous, node) or set()
+        planning_base = canonical_planning_sync_parent(root, previous, node, args.base_ref, node_paths) or previous
+        planning_before = before_node if planning_base == previous else load_ref(root, planning_base, PLAN)
+        if not isinstance(planning_before, dict):
+            planning_base, planning_before = previous, before_node
+        planning_activation = PLANNING.activation_order(planning_before) != PLANNING.activation_order(after_node)
+        node_planning = PLANNING.classifier(
+            root, planning_base, node, planning_before, after_node, errors,
+            observed_at=PLANNING.commit_time(root, node),
+            admitted_base_ref=planning_base if planning_activation else args.base_ref,
+        )
         node_affected = RECOVERY.task_ids_from_diff(
             before_node, after_node, before_registry, after_registry,
             load_ref(root, previous, LEDGER) or {"records": []},
