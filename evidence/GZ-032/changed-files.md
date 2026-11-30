@@ -42,3 +42,22 @@
 - `specs/coordination/active-work.yaml`
 - `specs/coordination/program-plan.yaml`
 - `specs/tasks/GZ-032.md`
+
+## 产品实施新增路径
+
+- `guizectl/README.md`
+- `guizectl/go.mod`
+- `guizectl/main.go`
+- `guizectl/main_test.go`
+- `evidence/GZ-032/runtime-bee2052b/.gitattributes`
+- `evidence/GZ-032/runtime-bee2052b/SHA256SUMS`
+- `evidence/GZ-032/runtime-bee2052b/ARTIFACTS.sha256`
+- `evidence/GZ-032/runtime-bee2052b/environment-rejected-4ab303b8.log`
+- `evidence/GZ-032/runtime-bee2052b/linux-build.log`
+- `evidence/GZ-032/runtime-bee2052b/linux-unit.txt`
+- `evidence/GZ-032/runtime-bee2052b/linux-runtime.json`
+- `evidence/GZ-032/runtime-bee2052b/windows-runtime.json`
+- `evidence/GZ-032/runtime-bee2052b/windows-unit.txt`
+- `evidence/GZ-032/runtime-bee2052b/windows-unit-exit.txt`
+- `evidence/GZ-032/runtime-bee2052b/runtime-receipt.json`
+- `evidence/GZ-032/runtime-bee2052b/check-cli-executable.py`

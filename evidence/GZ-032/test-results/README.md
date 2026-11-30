@@ -7,3 +7,14 @@
 ## 取回和复验原件
 
 [原始控制日志和退出码的 SHA-256 清单](../native-reservation-2c5c30ae/SHA256SUMS)。同一目录保存完整 27 份原件和清单。原件以 Git 常规文件保存，目录内属性防止换行转换。从 `evidence/GZ-032/native-reservation-2c5c30ae/` 运行 `sha256sum -c SHA256SUMS` 复验。日志中的容器路径使用当次通用检出目录。原件随本 PR 的证据提交可取回，正式 GitHub CI 继续针对当前完整源运行。
+
+## 产品 Linux 和 Windows 的实际结果
+
+[固定源码与运行身份](../runtime-bee2052b/runtime-receipt.json) · [全部文字原件清单](../runtime-bee2052b/SHA256SUMS) · [编译制品摘要](../runtime-bee2052b/ARTIFACTS.sha256)。
+
+首轮容器以非 root 运行时无法写入挂载的缓存目录，停止在实际 vet 和单测前。修订隔离目录的所有者为该固定镜像用户，重建同一程序源。独立静态审查同步修订 README 中标准输出失败的退出说明，Go 源、单测和模块声明的字节保持一致。[原失败](../runtime-bee2052b/environment-rejected-4ab303b8.log)
+
+- Linux 通过 gofmt、go vet、原生单测和 10 次进程调用。[构建原件](../runtime-bee2052b/linux-build.log) · [单测原件](../runtime-bee2052b/linux-unit.txt) · [进程原件](../runtime-bee2052b/linux-runtime.json)
+- Windows 在实际系统运行已按摘要验证的 CLI 和编译测试程序，单测退出 0，10 次进程调用通过。[单测原件](../runtime-bee2052b/windows-unit.txt) · [进程原件](../runtime-bee2052b/windows-runtime.json)
+
+从 evidence/GZ-032/runtime-bee2052b 运行 sha256sum -c SHA256SUMS 复算归档文字原件。按 [精确命令](../commands.txt) 构建可复现制品，再用 ARTIFACTS.sha256 核对三份二进制。归档保存二进制摘要。

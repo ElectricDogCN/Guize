@@ -1,0 +1,11 @@
++ go version
+Source Commit: 4ab303b876e2f8e8d62a26a4498e168bc69b1898
+Git Archive SHA-256: b26d9ec0b504fc87c078cb466d1498d629d236d3210ff5e4db2e89984e9b9d02
+Container Image: sha256:42053e6de5ceeb45dfa4c924cb97381cba16c36ea3032b1b832e022b774f4668
+go version go1.27.4 linux/amd64
+++ go env GOVERSION
++ test go1.27.4 = go1.27.4
+++ gofmt -l main.go main_test.go
++ test -z ''
++ go vet ./...
+failed to initialize build cache at /work/cache: mkdir /work/cache/00: permission denied

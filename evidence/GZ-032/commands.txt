@@ -1,4 +1,74 @@
 Task: GZ-032
+Base Commit: a8db2894ff8a6e7d1b5ea4a4dde8e10ec45468a7
+Source Commit: bee2052bfd4108061e1aff2aabbd160d2fe686fc
+Module Git Tree: 3d5e748cd420119c836960e51739290a8cb13d2a
+Original Results: runtime-bee2052b/SHA256SUMS
+Original Results Manifest SHA-256: a6842f8b2af07928a149e27c6e6394a96747325fb89c0e34cafb38b4294e213c
+
+Command: go version
+Exit Code: 0
+Log Path: runtime-bee2052b/linux-build.log
+
+Command: gofmt -l main.go main_test.go
+Exit Code: 0
+Log Path: runtime-bee2052b/linux-build.log
+
+Command: go vet ./...
+Exit Code: 0
+Log Path: runtime-bee2052b/linux-build.log
+
+Command: go test -count=1 -v ./...
+Exit Code: 0
+Log Path: runtime-bee2052b/linux-unit.txt
+
+Command: go build -trimpath -buildvcs=false -o /work/results/guizectl-linux-amd64 .
+Exit Code: 0
+Log Path: runtime-bee2052b/linux-build.log
+
+Command: GOOS=windows GOARCH=amd64 go build -trimpath -buildvcs=false -o /work/results/guizectl-windows-amd64.exe .
+Exit Code: 0
+Log Path: runtime-bee2052b/linux-build.log
+
+Command: GOOS=windows GOARCH=amd64 go test -c -trimpath -buildvcs=false -o /work/results/guizectl-windows-amd64.test.exe .
+Exit Code: 0
+Log Path: runtime-bee2052b/linux-build.log
+
+Command: python3 /work/check-cli-executable.py ./guizectl-linux-amd64 d5a29f64fc662bd8eaa2064f50f1b7b1f60d55a16efe860c48db195affd893d1 bee2052bfd4108061e1aff2aabbd160d2fe686fc
+Exit Code: 0
+Log Path: runtime-bee2052b/linux-runtime.json
+
+Command: .\guizectl-windows-amd64.test.exe -test.v
+Exit Code: 0
+Log Path: runtime-bee2052b/windows-unit.txt
+
+Command: python check-cli-executable.py guizectl-windows-amd64.exe dff882800adea255b6ca74a54ee59384c763f3dc202fd437b4bf513dd7a67193 bee2052bfd4108061e1aff2aabbd160d2fe686fc
+Exit Code: 0
+Log Path: runtime-bee2052b/windows-runtime.json
+
+GZ-032 implementation source: bee2052bfd4108061e1aff2aabbd160d2fe686fc
+Module Git tree: 3d5e748cd420119c836960e51739290a8cb13d2a
+Go SDK: go1.27.4 linux/amd64
+Go official SDK archive SHA-256: 7226736c2339719cda28fbf3a54d71aa63bcefe376e98cef00034268dab24840
+Check runtime-bee2052b/SHA256SUMS for original result digests.
+The Linux build log contains exact arguments. Export guizectl from the recorded Git source with git archive.
+Provide the fixed SDK bin on PATH. Use a writable executable GOTMPDIR and GOCACHE. The tested container set GOTOOLCHAIN=local GOENV=off GOPROXY=off CGO_ENABLED=0 and networking disabled.
+From the guizectl source directory:
+  go version
+  gofmt -l main.go main_test.go
+  go vet ./...
+  go test -count=1 -v ./...
+  go build -trimpath -buildvcs=false -o guizectl-linux-amd64 .
+  GOOS=windows GOARCH=amd64 go build -trimpath -buildvcs=false -o guizectl-windows-amd64.exe .
+  GOOS=windows GOARCH=amd64 go test -c -trimpath -buildvcs=false -o guizectl-windows-amd64.test.exe .
+Calculate all three binary SHA-256 values after building and check them against runtime-bee2052b/ARTIFACTS.sha256.
+Run the following runtime check on Linux using the Linux binary and its digest, and on Windows using the Windows binary and its digest:
+  python check-cli-executable.py <native-binary> <binary-sha256> bee2052bfd4108061e1aff2aabbd160d2fe686fc
+Run the compiled Windows test executable on Windows:
+  .\guizectl-windows-amd64.test.exe -test.v
+
+Historical reservation commands
+
+Task: GZ-032
 Base Commit: 170c64092f7985f7c14c422aa728e8f1066b5c11
 Source Commit: 2c5c30aee65dd31cc8301e346d694e951a26d5bb
 Original Results Manifest SHA-256: 4dd29cb3191af63346316c802cca9d064e7df6c814bb2d2c74a05e4a08ed9a61
