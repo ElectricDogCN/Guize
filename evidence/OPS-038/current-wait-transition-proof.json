@@ -1,0 +1,21 @@
+{
+  "actualMain": "7f168a38dfdf7a98e8445fe8e4ef3799d1b05ea1",
+  "nativeTransitionScript": "scripts/check-program-plan-transitions.py",
+  "nativeTransitionScriptObject": "02c0bb8f305c919007c3c82fb87784692e20e383",
+  "taskUsedForReadOnlyFixture": "POC-008",
+  "productionRegistryCount": 3,
+  "policyCapacity": [
+    3,
+    1
+  ],
+  "waitRetainingCurrentRegistryCount": 3,
+  "nativeErrorsForOwnWaitRelease": [
+    "Active transition for POC-008 requires one current Registry entry"
+  ],
+  "nativeErrorsForOrdinaryResumeFromRetainedRecord": [
+    "Reservation transition for POC-008 must introduce its Registry entry"
+  ],
+  "fixtureOnly": true,
+  "productionProgramOrRegistryChanged": false,
+  "suggestedFormalScope": "A recorded wait checkpoint can release only its own write registration. A separate actual-base re-reservation must recheck capacity, scope and dependencies before new writes."
+}

@@ -1,0 +1,6 @@
+Source Commit: e1d849a6f29934f348e1800966cf0dfb65a30fd8
+Command: python3 scripts/run-agent-coordination-gate.py --base-ref 4700bf8eaaa6642123eb3e560534430a5a326452 --head-ref HEAD --task OPS-038 --branch-name chore/OPS-038-wait-lease-release
+{"status": "PASS", "message": "Agent coordination valid: 3 active tasks, 1 high/critical", "details": {"activeTaskIds": ["OPS-038", "POC-007", "POC-008"]}}
+INFO: OPS-038 is a Reservation PR; exact target-base lifecycle and file scope are validated by the mandatory Program History/Transitions/Finalization gates.
+
+Exit Code: 0

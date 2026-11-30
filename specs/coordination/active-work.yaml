@@ -91,3 +91,47 @@ tasks:
   lease:
     acquiredAt: '2026-11-26T07:01:36Z'
     expiresAt: '2026-12-03T07:01:36Z'
+- taskId: OPS-038
+  issue: 383
+  title: 等待任务释放写入租约并从实际主线恢复登记
+  status: reserved
+  riskLevel: high
+  owner: ElectricDogCN
+  coordinator: /root
+  implementer: /root
+  reviewer: /root/independent_review
+  integrator: /root
+  agentRole: coordinator
+  branch: chore/OPS-038-wait-lease-release
+  baseBranch: main
+  baseSha: 4700bf8eaaa6642123eb3e560534430a5a326452
+  workPackage: WP-M0-01
+  programPlan: specs/coordination/program-plan.yaml
+  programTaskId: OPS-038
+  programWave: FOUNDATION
+  requirementIds:
+  - REQ-V1-0010
+  moduleIds:
+  - MOD-GOV
+  producesContracts: []
+  consumesContracts:
+  - CONTRACT-PROGRAM-PLAN
+  - CONTRACT-TASK-SPEC
+  - CONTRACT-ACTIVE-WORK
+  coordinationGroup: wait-lease-release
+  dependsOn:
+  - GZ-003
+  exclusivePaths:
+  - scripts/check-program-plan-transitions.py
+  - scripts/check-program-plan-history.py
+  - scripts/check-program-lifecycle-guards.py
+  - tests/governance/test_program_plan_transitions.py
+  - tests/governance/test_program_plan_history.py
+  - tests/governance/test_program_lifecycle_guards.py
+  sharedPaths: []
+  handoffPath: evidence/OPS-038/handoff.md
+  integrationStrategy: merge
+  integrationOrder: 30
+  lease:
+    acquiredAt: '2026-11-30T22:31:30Z'
+    expiresAt: '2026-12-07T22:31:30Z'

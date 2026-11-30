@@ -1,0 +1,54 @@
+# OPS-038 登记路径
+
+- `evidence/OPS-038/.gitattributes`
+- `evidence/OPS-038/EVIDENCE-STRUCTURE.md`
+- `evidence/OPS-038/assumptions.md`
+- `evidence/OPS-038/changed-files.md`
+- `evidence/OPS-038/commands.txt`
+- `evidence/OPS-038/current-wait-transition-proof.json`
+- `evidence/OPS-038/follow-ups.md`
+- `evidence/OPS-038/handoff.md`
+- `evidence/OPS-038/risks.md`
+- `evidence/OPS-038/scope-readiness.json`
+- `evidence/OPS-038/scope.md`
+- `evidence/OPS-038/summary.md`
+- `evidence/OPS-038/test-results/README.md`
+- `specs/coordination/active-work.yaml`
+- `specs/coordination/program-plan.yaml`
+- `specs/tasks/OPS-038.md`
+
+## 追加的原始验证记录
+
+- `evidence/OPS-038/native-reservation-e1d849a6/identity.txt`
+- `evidence/OPS-038/native-reservation-e1d849a6/coordination.exit`
+- `evidence/OPS-038/native-reservation-e1d849a6/diff.exit`
+- `evidence/OPS-038/native-reservation-e1d849a6/evidence.exit`
+- `evidence/OPS-038/native-reservation-e1d849a6/finalization.exit`
+- `evidence/OPS-038/native-reservation-e1d849a6/history.exit`
+- `evidence/OPS-038/native-reservation-e1d849a6/integrity.exit`
+- `evidence/OPS-038/native-reservation-e1d849a6/lifecycle.exit`
+- `evidence/OPS-038/native-reservation-e1d849a6/markdown.exit`
+- `evidence/OPS-038/native-reservation-e1d849a6/readiness.exit`
+- `evidence/OPS-038/native-reservation-e1d849a6/schemas.exit`
+- `evidence/OPS-038/native-reservation-e1d849a6/scope.exit`
+- `evidence/OPS-038/native-reservation-e1d849a6/taskSpec.exit`
+- `evidence/OPS-038/native-reservation-e1d849a6/transitions.exit`
+- `evidence/OPS-038/native-reservation-e1d849a6/coordination.txt`
+- `evidence/OPS-038/native-reservation-e1d849a6/diff.txt`
+- `evidence/OPS-038/native-reservation-e1d849a6/evidence.txt`
+- `evidence/OPS-038/native-reservation-e1d849a6/finalization.txt`
+- `evidence/OPS-038/native-reservation-e1d849a6/history.txt`
+- `evidence/OPS-038/native-reservation-e1d849a6/integrity.txt`
+- `evidence/OPS-038/native-reservation-e1d849a6/lifecycle.txt`
+- `evidence/OPS-038/native-reservation-e1d849a6/markdown.txt`
+- `evidence/OPS-038/native-reservation-e1d849a6/readiness.txt`
+- `evidence/OPS-038/native-reservation-e1d849a6/schemas.txt`
+- `evidence/OPS-038/native-reservation-e1d849a6/scope.txt`
+- `evidence/OPS-038/native-reservation-e1d849a6/taskSpec.txt`
+- `evidence/OPS-038/native-reservation-e1d849a6/transitions.txt`
+- `evidence/OPS-038/native-reservation-e1d849a6/SHA256SUMS`
+- `evidence/OPS-038/native-reservation-e1d849a6/.gitattributes`
+- `evidence/OPS-038/initial-reservation-35ced3a0/SHA256SUMS`
+- `evidence/OPS-038/initial-reservation-35ced3a0/.gitattributes`
+- `evidence/OPS-038/initial-reservation-35ced3a0/transitions.txt`
+- `evidence/OPS-038/initial-reservation-35ced3a0/lifecycle.txt`

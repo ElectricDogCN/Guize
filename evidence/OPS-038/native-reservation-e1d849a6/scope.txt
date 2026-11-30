@@ -1,0 +1,5 @@
+Source Commit: e1d849a6f29934f348e1800966cf0dfb65a30fd8
+Command: python3 scripts/run-task-scope-gate.py --task OPS-038 --base 4700bf8eaaa6642123eb3e560534430a5a326452
+INFO: OPS-038 is a Reservation PR; exact changed-file scope is owned by Program History and Program Transitions against the target branch.
+
+Exit Code: 0
