@@ -1,4 +1,64 @@
 Task: OPS-037
+Stage: Planning execution
+Base Commit: 9b54271076b69365f17bb9dd7ec0ae8e83bfdc48
+Source Commit: d91216dc06660cc196b47550b8caacea5fdd5c25
+Original Results Manifest SHA-256: c210de9bd5159bfd6a2ee1ce548b6fe9c5390093e1007361865b358f1cefb8f0
+
+Command: python3 scripts/check-task-file.py --task OPS-037
+Exit Code: 0
+Log SHA-256: 22a0c5e52e617663c151eeb0f463379e23d2da75202d16b864132691c9c626ec
+
+Command: python3 scripts/check-evidence.py --task OPS-037
+Exit Code: 0
+Log SHA-256: 6c6859a9fce49f486dcc80a0ffbba1dfab55f9339a3c44c1d7b110501132bfee
+
+Command: python3 scripts/run-task-scope-gate.py --task OPS-037 --base 9b54271076b69365f17bb9dd7ec0ae8e83bfdc48
+Exit Code: 0
+Log SHA-256: 62dad0d288e23070566b0441bffc4efd92fdef80cb8de0958f73568d7a664d56
+
+Command: python3 scripts/check-program-plan-integrity.py --base-ref 9b54271076b69365f17bb9dd7ec0ae8e83bfdc48
+Exit Code: 0
+Log SHA-256: d6dff0559fa227f9157c58b3e7aff61c88baa08b66031db891b010f4309a6b89
+
+Command: git diff --check 9b54271076b69365f17bb9dd7ec0ae8e83bfdc48...HEAD
+Exit Code: 0
+Log SHA-256: 53fa16c1f41c8c9d952a52a583a81c592dad2f7eb44a2b30295bc1327a1ddfaf
+
+Command: python3 scripts/check-schemas.py
+Exit Code: 0
+Log SHA-256: ffb5ce7725734979f698eeb22858c61ea1a1e629dfad0b7e8e11c5915177a9ad
+
+Command: python3 scripts/check-program-plan-transitions.py --base-ref 9b54271076b69365f17bb9dd7ec0ae8e83bfdc48 --head-ref HEAD --task OPS-037 --branch-name chore/OPS-037-v1-cli-planning
+Exit Code: 0
+Log SHA-256: 97a763c35c9923f1ba38e4606fa58a662dcba050534546d42d2023b561f62dbf
+
+Command: python3 scripts/run-program-lifecycle-gate.py --base-ref 9b54271076b69365f17bb9dd7ec0ae8e83bfdc48 --head-ref HEAD --task OPS-037 --branch-name chore/OPS-037-v1-cli-planning
+Exit Code: 0
+Log SHA-256: be8ad0e6403d8c6de390d676466d3d0bb370837379a01d9e61e091433f2e2978
+
+Command: python3 scripts/run-agent-coordination-gate.py --base-ref 9b54271076b69365f17bb9dd7ec0ae8e83bfdc48 --head-ref HEAD --task OPS-037 --branch-name chore/OPS-037-v1-cli-planning
+Exit Code: 0
+Log SHA-256: 1f576747236a417d3c36cb8adeb177852ed370f114dbf7d80e46cd5581f00fc0
+
+Command: python3 scripts/check-program-plan-history.py --base-ref 9b54271076b69365f17bb9dd7ec0ae8e83bfdc48 --head-ref HEAD --task OPS-037 --branch-name chore/OPS-037-v1-cli-planning
+Exit Code: 0
+Log SHA-256: 958b90fdc693d96e5378cedacf1819f79e12c71763901e21c5c1328124fcd2dc
+
+Command: python3 scripts/check-program-plan-finalization.py --base-ref 9b54271076b69365f17bb9dd7ec0ae8e83bfdc48 --head-ref HEAD --task OPS-037
+Exit Code: 0
+Log SHA-256: eff356ecfcea5a8194d116d29cc02f50f0454fa10228da1f95e7632d356ca9cd
+
+Command: python3 scripts/check-project-readiness.py
+Exit Code: 0
+Log SHA-256: 55eae7432a5056a35ee1201b5ae034959d69f7e16b0bb51bf7d73646cb779fa3
+
+Command: python3 scripts/check-markdown.py
+Exit Code: 0
+Log SHA-256: 407bfd720c192b4b2c26155ae74f3a704f4452005f02bc0310a400f511464639
+
+Registration history follows.
+
+Task: OPS-037
 Base Commit: d4d12a82bfb936ed9ee1da6415f436684c76a4c1
 Source Commit: 15b65195f5d6e8bda452cad40c4eb73881d03131
 Original Results Manifest SHA-256: 54921c6426d9d6413eeff45f87dd36fc89c947cd8edd2f6fe1d8e80177f9c8c0
