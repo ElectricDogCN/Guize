@@ -91,3 +91,42 @@ tasks:
   lease:
     acquiredAt: '2026-11-26T07:01:36Z'
     expiresAt: '2026-12-03T07:01:36Z'
+- taskId: OPS-037
+  issue: 373
+  title: 登记独立的 Go CLI 骨架规划
+  status: reserved
+  riskLevel: high
+  owner: ElectricDogCN
+  coordinator: /root
+  implementer: /root
+  reviewer: /root/independent_review
+  integrator: /root
+  agentRole: coordinator
+  branch: chore/OPS-037-v1-cli-planning
+  baseBranch: main
+  baseSha: d4d12a82bfb936ed9ee1da6415f436684c76a4c1
+  workPackage: WP-M0-01
+  programPlan: specs/coordination/program-plan.yaml
+  programTaskId: OPS-037
+  programWave: FOUNDATION
+  requirementIds:
+  - REQ-V1-0010
+  moduleIds:
+  - MOD-GOV
+  producesContracts: []
+  consumesContracts:
+  - CONTRACT-PROGRAM-PLAN
+  - CONTRACT-TASK-SPEC
+  - CONTRACT-ACTIVE-WORK
+  coordinationGroup: v1-cli-split-planning
+  dependsOn:
+  - OPS-033
+  exclusivePaths:
+  - specs/coordination/program-plan.yaml
+  sharedPaths: []
+  handoffPath: evidence/OPS-037/handoff.md
+  integrationStrategy: merge
+  integrationOrder: 29
+  lease:
+    acquiredAt: '2026-11-30T15:48:14Z'
+    expiresAt: '2026-12-07T15:48:14Z'
