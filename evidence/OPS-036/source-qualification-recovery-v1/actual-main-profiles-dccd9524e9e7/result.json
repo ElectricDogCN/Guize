@@ -1,0 +1,45 @@
+{
+  "source": "dccd9524e9e72213a83e30522e69a9b52af43ed8",
+  "tree": "9a282799da39258bcc1981f0e8bbc493590991a6",
+  "archiveReusedFrom": "982a522bb3a548fd12040ed3f3c3b171d32c935e",
+  "pathsDigestVerified": 304,
+  "priorResultSha256": "8f45a80cd5cace29e1b12feed75271f0e4108282da9f9a893561cd43877dbf2c",
+  "checkoutClean": true,
+  "newPerformanceWorkloadsExecuted": false,
+  "profileResults": [
+    {
+      "poc": "POC-03",
+      "argv": [
+        "/usr/local/bin/python",
+        "-B",
+        "specs/poc/check_program.py",
+        "--profile",
+        "local-v1",
+        "--require-results",
+        "--poc",
+        "POC-03"
+      ],
+      "exitCode": 0,
+      "log": "POC-03.log",
+      "logSha256": "a142459ad6f4213ea9e7cf67ed2e249345784c5a1f1bb62293f74d04a20d9af9",
+      "seconds": 335.22
+    },
+    {
+      "poc": "POC-05",
+      "argv": [
+        "/usr/local/bin/python",
+        "-B",
+        "specs/poc/check_program.py",
+        "--profile",
+        "local-v1",
+        "--require-results",
+        "--poc",
+        "POC-05"
+      ],
+      "exitCode": 0,
+      "log": "POC-05.log",
+      "logSha256": "417f820be1a11c0abbcf964285bae9a61750b39bbff995be7408185a110ebf64",
+      "seconds": 1417.499
+    }
+  ]
+}
