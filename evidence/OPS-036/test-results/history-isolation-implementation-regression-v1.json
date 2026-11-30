@@ -1,0 +1,52 @@
+{
+  "taskId": "OPS-036",
+  "acceptedAdmissionMain": "1fdd58dcc399fb7b5fabad2fe9148eb581fffac8",
+  "admissionCi": "https://github.com/ElectricDogCN/Guize/actions/runs/46429077623",
+  "sourceFiles": [
+    {
+      "path": "scripts/check-program-plan-history.py",
+      "sha256": "6af0582b632cf6211d22c07453db1dd21178bacf5e29e6c1fdcfe37005418f39"
+    },
+    {
+      "path": "tests/governance/test_program_plan_history.py",
+      "sha256": "703d4905f6838ebc4d46bd30a4d174271c6fbe8e198b9bbed986bd625475749b"
+    }
+  ],
+  "argv": [
+    "python",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/governance/test_program_plan_history.py",
+    "-k",
+    "foundation_postclaim",
+    "--tb=short"
+  ],
+  "passed": 26,
+  "errors": 0,
+  "failures": 0,
+  "skipped": 0,
+  "deselected": 179,
+  "exitCode": 0,
+  "seconds": 481.07,
+  "fixtureIncludes": [
+    "clean synchronization of admitted first-parent main",
+    "local edits in merge",
+    "write and revert",
+    "frozen peer definitions",
+    "wrong history or role"
+  ],
+  "fullOfficialCi": false,
+  "exactPreviousHistoryFailureRechecked": {
+    "verifiedFixedPreviousCandidate": "0897a7f356fc5792a1d0b14c69946b95c0fcc3ac",
+    "previousActualBase": "74ae45f824395362464d97b6a3503d66d842df10",
+    "candidateTree": "b80bffa2ea8aee3de2f1385717247b4159b74c5e",
+    "effectiveHistoryCodeSha256": "6af0582b632cf6211d22c07453db1dd21178bacf5e29e6c1fdcfe37005418f39",
+    "diagnosticOverlayOnly": true,
+    "rawFilesVerified": 3,
+    "manifestSha256": "9845aeb504218f2565371a34bd6093545377b2a34e231acecabb36b710cc5d5c",
+    "replayLogSha256": "12bf249e425612594ab37797387acefc396aec86f168e6a6056e0d22c6175bd9",
+    "exitCode": 0
+  },
+  "diagnosticReceiptSha256": "997182f9b7f1c1629b3c29aa13decd9ef540b1c73f1a8085a5838accdad46ba2"
+}
