@@ -1,6 +1,8 @@
 # POC-008 source verification
 Commands and actual exit codes are bound to the exact source in its PR and official CI.
 
+Historical registration and prototype records follow. The current implementation check commands are at the end.
+
 Command: git diff --check b9d0a3c4d81f57925e733e4ce800bf15694d8af0...HEAD
 Exit Code: PENDING
 
@@ -63,3 +65,22 @@ Command: node poc/POC-08-frontend-framework/capture-matrix.mjs --policy poc/POC-
 Exit Code: 0
 Output: React 10, Vue 10, 64 browser actions accepted by derive_frontend_browser_scenario.
 Local inventory SHA-256: 3ede90a7968db4c63228f0706b2e106625177a4019f4e7e781db67c6f57ba248
+
+## Current implementation checks
+
+Target base: dcd4597dfe5a8e9a9d4e67c9670fa2beb62f647b
+Branch: chore/POC-008-frontend-comparison
+Source: the exact implementation PR head
+
+Use HEAD for the source checkout after verifying the target and branch above.
+The PR check run records the actual exit codes for that exact source.
+
+git diff --check dcd4597dfe5a8e9a9d4e67c9670fa2beb62f647b...HEAD
+python scripts/check-task-file.py --task POC-008
+python scripts/check-evidence.py --task POC-008
+python scripts/run-task-scope-gate.py --task POC-008 --base dcd4597dfe5a8e9a9d4e67c9670fa2beb62f647b
+python scripts/check-program-plan-history.py --base-ref dcd4597dfe5a8e9a9d4e67c9670fa2beb62f647b --head-ref HEAD --task POC-008 --branch-name chore/POC-008-frontend-comparison
+python scripts/check-program-plan-transitions.py --base-ref dcd4597dfe5a8e9a9d4e67c9670fa2beb62f647b --head-ref HEAD --task POC-008 --branch-name chore/POC-008-frontend-comparison
+python scripts/run-program-lifecycle-gate.py --base-ref dcd4597dfe5a8e9a9d4e67c9670fa2beb62f647b --head-ref HEAD --task POC-008 --branch-name chore/POC-008-frontend-comparison
+python scripts/run-agent-coordination-gate.py --base-ref dcd4597dfe5a8e9a9d4e67c9670fa2beb62f647b --head-ref HEAD --task POC-008 --branch-name chore/POC-008-frontend-comparison
+node --test poc/POC-08-frontend-framework/fixtures.test.mjs

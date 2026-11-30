@@ -30,6 +30,8 @@
 
 ## 原型与完整矩阵采集
 
+下列 36 条路径也是本次实施集成相对于实际目标 `dcd4597dfe5a8e9a9d4e67c9670fa2beb62f647b` 的完整差异。固定实测使用原实现，正式归档及选型由后续产物资格处理。
+
 - `evidence/POC-008/changed-files.md`
 - `evidence/POC-008/commands.txt`
 - `evidence/POC-008/handoff.md`
