@@ -1,16 +1,26 @@
 # OPS-038 登记交接
 
+## 当前 Schema 校验范围补充
+
+实际目标基线 `0a1427110ff7d8921d1021be6e3920d7c840a674`。任务继续为 reserved，使用同一 Issue、分支、角色、到期时间和 Foundation 集成顺序。新增两条精确 MOD-GOV 独占路径，累计八条。当前候选提交以 `git rev-parse HEAD` 固定。
+
+在实际基线用合成普通任务复现总 Schema 校验拒绝无租约的 `blocked` 状态。该校验与批准的等待释放行为直接冲突。补充登记 `scripts/check-schemas.py` 和 `tests/governance/test_check_schemas.py`。历史 Task 与 Registry 绑定函数保持等价，普通无登记的等待状态须有固定检查点。[合成复现](schema-activation-diagnostic.json)
+
+四条语义变更路径是当前 Registry、本 Task Spec、本交接和合成复现。两条新增范围的代码和测试字节均以实际基线为准。保留原 1,078 项、现行 1,110 项和每个作业 30 分钟上限。独立审查、完整官方源 CI 和实际主线验证完成后，从新的实际主线激活。
+
+## 初始登记历史
+
 任务 OPS-038 · [Issue #383](https://github.com/ElectricDogCN/Guize/issues/383) · 分支 `chore/OPS-038-wait-lease-release`。实际基线 `4700bf8eaaa6642123eb3e560534430a5a326452`。当前为 reserved，活动角色为 coordinator，实施和集成为 /root，独立审查为 /root/independent_review。租约 2026-11-30T22:31:30Z 至 2026-12-07T22:31:30Z，Foundation 序号 30，共享路径为空。
 
-当前预留固定实际基线 4700bf8eaaa6642123eb3e560534430a5a326452。受测修订源为 e1d849a6f29934f348e1800966cf0dfb65a30fd8，发起预留审查以 git rev-parse HEAD 固定最终候选。六条 MOD-GOV 的代码和测试列为独占，任务自有证据按现有规则记录。预留阶段仅录入任务、租约、权限和证据。
+初始预留固定实际基线 4700bf8eaaa6642123eb3e560534430a5a326452。受测修订源为 e1d849a6f29934f348e1800966cf0dfb65a30fd8。初始登记包含六条 MOD-GOV 独占路径和任务自有证据。预留阶段录入任务、租约、权限和证据。
 
-## 当前范围与契约
+### 初始范围与契约
 
 Task Spec v2、Program Plan v1、Active Work v1。消费 CONTRACT-TASK-SPEC、CONTRACT-PROGRAM-PLAN 和 CONTRACT-ACTIVE-WORK。相对实际主线净改 49 条路径，均为本任务三个生命周期条目、自有说明和受测原件。[逐路径台账](changed-files.md)
 
 [精确命令与退出码](commands.txt) · [27 份原件清单](native-reservation-e1d849a6/SHA256SUMS) · [初稿两个真实拒绝](initial-reservation-35ced3a0/SHA256SUMS)。后续须通过完整官方源 CI 和同头独立审查后普通合入。实际预留完整复验和独立终验后，实施者从实际主线承接。
 
-## 承接与撤回
+### 初始承接与撤回
 
 实际预留完整 CI 和独立终验通过后，实施者从该实际主线激活本任务。先核对等待和恢复所用的六条现有控制与回归，再按范围实施和验证。独立审查员比较现有状态、恢复后的新登记及真实冲突拒绝结果。
 
