@@ -814,6 +814,131 @@ def source_protected_ref(root: str, base: str, observation: str,
     return base
 
 
+# The original POC authorization and a native CI maintenance lease are distinct.
+SOURCE_CI_BASE = 'a1c498e54d4079a02870ce39ffef9064455dd7fe'
+SOURCE_CI_REGISTRATION = 'b310b8beeed768d30e87b9bb719ef0c4cf9a1986'
+SOURCE_CI_INTENT = 'evidence/OPS-036/ci-maintenance-intent-v1.json'
+SOURCE_CI_INTENT_DIGEST = '0ffa604bef80446c50273bf3bc6cbad52a4dd52d0fed8f4bed034c2d4147d932'
+SOURCE_CI_IMPLEMENTATION_BRANCH = 'chore/OPS-036-ci-maintenance'
+SOURCE_CI_CLOSE_BRANCH = 'chore/OPS-036-ci-maintenance-close'
+SOURCE_CI_REPAIR_BLOBS = {
+    '.github/workflows/governance-gate.yml': '752ec5e17d1809f04b468c73f6ad64daac3aee87',
+    'scripts/check-program-plan-history.py': '71d3c3fb57361e183403f8be32dec181cb1e27b7',
+    'tests/governance/test_program_lifecycle_guards.py': 'f51bb2c9a253e420c05768f0455e7d0aab3f5a8d',
+    'tests/governance/test_program_plan_history.py': '51340bc038bc1b76d4af28d26494cda3f96bda9e',
+}
+
+
+def source_ci_maintenance_nodes(root: str, admitted: str) -> set[str]:
+    """Accept only the actually integrated native-scope interval in original POC history."""
+    relatives = subprocess.run(
+        ['git', '-C', str(root), 'merge-base', '--is-ancestor', SOURCE_CI_BASE, admitted],
+        capture_output=True,
+    )
+    if relatives.returncode:
+        return set()
+    # Detect a removed intent too. The anchored source remains reachable after
+    # deletion and requires the same full proof below.
+    introduced = subprocess.run(
+        ['git', '-C', str(root), 'merge-base', '--is-ancestor', SOURCE_CI_REGISTRATION, admitted],
+        capture_output=True,
+    )
+    record = git(root, 'ls-tree', admitted, '--', SOURCE_CI_INTENT)
+    if introduced.returncode and not record:
+        return set()
+    require(not introduced.returncode and _immutable_git_view(root) is not None,
+            'CI maintenance requires its fixed registration and an immutable Git view')
+
+    trusted = scope_canonical_ref(root)
+    require(trusted is not None, 'CI maintenance cannot resolve actual main')
+    actual_chain = chain(root, trusted)
+    admitted_chain = chain(root, admitted)
+    require(SOURCE_CI_BASE in admitted_chain, 'CI maintenance must descend from its approved base')
+    subsequent = admitted_chain[admitted_chain.index(SOURCE_CI_BASE) + 1:]
+    require(bool(subsequent), 'CI maintenance requires a separate integrated registration')
+    integrated = subsequent[0]
+    parents = git(root, 'show', '-s', '--format=%P', integrated).decode().split()
+    require(integrated in actual_chain and parents == [SOURCE_CI_BASE, SOURCE_CI_REGISTRATION]
+            and git(root, 'rev-parse', integrated + '^{tree}') ==
+                git(root, 'rev-parse', SOURCE_CI_REGISTRATION + '^{tree}'),
+            'CI maintenance requires the reviewed registration on actual first-parent main')
+    expected_record = git(root, 'ls-tree', SOURCE_CI_REGISTRATION, '--', SOURCE_CI_INTENT)
+    raw = blob(root, SOURCE_CI_REGISTRATION, SOURCE_CI_INTENT)
+    require(expected_record.split()[:2] == [b'100644', b'blob'] and
+            hashlib.sha256(raw).hexdigest() == SOURCE_CI_INTENT_DIGEST,
+            'CI maintenance intent differs from the pinned registration')
+    intent = json.loads(raw)
+    task = SOURCE_DEPENDENCY.successor
+    active = entry_at(root, integrated, task)
+    require(active is not None and (active.get('status'), active.get('agentRole')) == ('integration', 'integrator')
+            and set(active.get('exclusivePaths') or []) == set(intent['maintenanceScope']),
+            'CI maintenance registration lost its exact native lease')
+    def fixed_repair_committed(ref: str) -> bool:
+        return all(
+            git(root, 'ls-tree', ref, '--', path).split()[:3] == [b'100644', b'blob', oid.encode()]
+            for path, oid in SOURCE_CI_REPAIR_BLOBS.items()
+        )
+
+    historical: set[str] = set()
+    implementation_entry = None
+    closing = None
+    close_paths = {ACTIVE, 'specs/tasks/OPS-036.md', 'evidence/OPS-036/handoff.md'}
+    for node in subsequent:
+        require(git(root, 'ls-tree', node, '--', SOURCE_CI_INTENT) == expected_record,
+                'CI maintenance original intent was changed or removed')
+        own = entry_at(root, node, task)
+        if own is not None and set(own.get('exclusivePaths') or []) == set(intent['maintenanceScope']):
+            require(closing is None and node in actual_chain,
+                    'CI maintenance cannot re-enter or derive authority from a side branch')
+            if own.get('branch') == SOURCE_CI_IMPLEMENTATION_BRANCH:
+                if implementation_entry is None:
+                    implementation_entry = dict(active, branch=SOURCE_CI_IMPLEMENTATION_BRANCH, baseSha=parent(root, node))
+                require(own == implementation_entry and fixed_repair_committed(node),
+                        'CI maintenance implementation branch lacks its reviewed repair or registered identity')
+            else:
+                require(implementation_entry is None and own == active,
+                        'CI maintenance changed its registered identity, branch or lease')
+            historical.add(node)
+            continue
+        if closing is not None:
+            continue
+        previous = parent(root, node)
+        require(own is not None and own == dict(active, branch=SOURCE_CI_CLOSE_BRANCH, baseSha=previous,
+                exclusivePaths=intent['originalScope']), 'CI maintenance must restore the original POC scope before release')
+        require(changed(root, previous, node) == close_paths,
+                'CI maintenance restoration must be a separate metadata-only change')
+        require(implementation_entry is not None and previous in actual_chain and fixed_repair_committed(previous),
+                'CI maintenance must integrate the fixed CI repair before restoring the original scope')
+        closing = node
+    # Other tasks may complete while maintenance is open. They retain their
+    # ordinary ledger authority, while this phase never owns the ledger.
+    protected = frozenset(intent['protectedBlobs']) - {LEDGER}
+    _audit_original_target_history(root, SOURCE_CI_BASE, closing or admitted, protected, 'CI maintenance')
+    return historical
+
+
+def validate_source_ci_maintenance_edge(root: str, before: str, after: str, paths: set[str]) -> None:
+    if not ({ACTIVE, SOURCE_CI_INTENT} & paths):
+        return
+    source = git(root, 'ls-tree', before, '--', SOURCE_CI_INTENT)
+    if not source:
+        # The separate native-scope registration uses the previous checker.
+        return
+    require(git(root, 'ls-tree', after, '--', SOURCE_CI_INTENT) == source,
+            'CI maintenance original intent was changed or removed')
+    intent = json.loads(blob(root, before, SOURCE_CI_INTENT))
+    task = SOURCE_DEPENDENCY.successor
+    prior = entry_at(root, before, task)
+    current = entry_at(root, after, task)
+    native_paths = set(intent['maintenanceScope'])
+    was_maintenance = prior is not None and set(prior.get('exclusivePaths') or []) == native_paths
+    is_maintenance = current is not None and set(current.get('exclusivePaths') or []) == native_paths
+    if was_maintenance != is_maintenance:
+        # A transition with the intent already present can only use a
+        # metadata-only restoration after the actually integrated repair.
+        source_ci_maintenance_nodes(root, after)
+
+
 def validate_entry(entry: dict[str, Any], task_id: str, paths: set[str], when: datetime,
                    *, historical: bool = False) -> None:
     require(entry.get('taskId') == task_id and entry.get('programTaskId') == task_id,
@@ -1376,11 +1501,14 @@ def prove_claims(root: str, task_id: str, entry: dict[str, Any], base_ref: str,
         require(all(entry.get(k) == reserved.get(k) for k in
                     ('owner','coordinator','implementer','reviewer','integrator','issue','dependsOn')),
                 'Repair stable identity differs from its original reservation')
+        source_ci_nodes = source_ci_maintenance_nodes(root, base) if task_id == SOURCE_DEPENDENCY.successor else set()
         for node in chain(root,base)[chain(root,base).index(registration):]:
             historical = entry_at(root,node,task_id)
             require(historical is not None, 'Repair lease disappeared before its working state')
             moment = datetime.fromtimestamp(int(git(root,'show','-s','--format=%ct',node)),timezone.utc)
-            if node in binding_nodes:
+            if node in source_ci_nodes:
+                historical_paths = set(historical.get('exclusivePaths') or [])
+            elif node in binding_nodes:
                 historical_paths = binding_paths
             elif node in ci_nodes:
                 historical_paths = ci_paths
@@ -1462,6 +1590,8 @@ def validate_repair_changes(root: str, before: str, after: str, task_id: str,
                          source_protected_ref(root,admitted,observation,selected=selected))
             if task_id == PERFORMANCE.successor:
                 audit_performance_governance_phase(root,admitted,protected)
+            elif task_id == SOURCE_DEPENDENCY.successor:
+                validate_source_ci_maintenance_edge(root, admitted, observation, paths)
             authority(root, parent(root, original[0]), protected_through=protected, successor=task_id)
         except (AdmissionError,KeyError,TypeError,ValueError,OSError,yaml.YAMLError) as exc:
             errors.append('Bound POC contract authority audit rejected: '+str(exc))

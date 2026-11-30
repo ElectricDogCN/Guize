@@ -388,6 +388,8 @@ OPS-027 另有一次仅向前的纯治理前置阶段，绑定实际范围登记
 
 POC 按实际输入判定证据资格的独立准入绑定 OPS-035 在实际主线 `1d4daa8b33f12b771946c9cafa6e13777314f696` 登记的原件 `evidence/OPS-035/source-dependency-admission-intent.json`。完整的四条治理路径实施、独立 Review、正常 Completion 和容量释放均须通过绑定的 Git 历史证明。只有后继 OPS-036 可在实际主线另行预留 `specs/poc/check_program.py` 和 `specs/poc/test_program.py`，并在真实 GZ-021 冻结后实施。准入前逐边保护原父基线的五条 Git 对象及原意图。修复验收按原冻结规则独立解冻，保留原实验、原批准、结果、阈值、全部现有官方测试和 30 分钟时限。
 
+OPS-036 的临时 CI 维护依据 [#359](https://github.com/ElectricDogCN/Guize/issues/359) 和 `evidence/OPS-036/ci-maintenance-intent-v1.json` 固定意图，仅在登记源 `b310b8beeed768d30e87b9bb719ef0c4cf9a1986` 已普通合入实际主线且完整官方源和实际主线 CI 受验后进入实施。原两条 POC 合同路径的 Git 对象在维护期受保护。独立审核、完整官方源和实际主线 CI 通过后，用单独的元数据变更恢复原两条路径，再办理结项。原 1,105 项及原 1,078 项覆盖、各作业 30 分钟上限保留。
+
 Program status=frozen 是执行准入阻断状态。恢复任务在 recovery 记录中声明 taskId、具体原因、受影响的 completed Tasks、冻结时主线 sourceCommit、UTC frozenAt 和本任务 verificationPath。冻结转换仅允许自己的 Task/Evidence、Program 恢复元数据与自己的 Lease；不能改变既有任务状态、完成账本、政策或业务实现。
 
 OPS-027 在 `3388d765e6d7de8f8f54c8744cd872c596e9cbf3` 的实际冻结主线上获准一次独立 CI 维护引导，依据 `evidence/OPS-027/ci-recovery-admission-intent-v1.json` 的固定批准原件。保留同一恢复负责人、有效租约、独立角色和 3/1 容量。引导 PR 的第一提交只登记批准的范围，第二提交只实施固定原件中的九条精确文件，并按真实 Git 父关系、原件散列和六条 CI Git 字节核验。之前两个 POC 路径在 CI 维护期间暂停写入。源 PR 和实际合并主线均须完整官方 CI 成功、独立审核，保留原 1,078 项和每作业 30 分钟上限。实际主线接受后单独以仅元数据的范围恢复退出本阶段，再在新冻结主线生成独立解冻证明。

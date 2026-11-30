@@ -2235,6 +2235,78 @@ class TestProgramPlanHistory(unittest.TestCase):
                     self.assertEqual(checkout.returncode, 0, checkout.stderr)
                     self.assertTrue(pathlib.Path(snapshot, extra_path).is_file())
 
+    def test_source_repair_pins_use_exact_checkout_or_dense_fallback(self):
+        spec = importlib.util.spec_from_file_location("source_repair_snapshot_history", SCRIPT)
+        history = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(history)
+        with tempfile.TemporaryDirectory() as root:
+            self.init_git(root)
+            history.git(root, "config", "core.autocrlf", "false").check_returncode()
+            unrelated = "outside-task-inputs.txt"
+            self.write_text(root, unrelated, "The dense checkout retains this file")
+            paths_for_task = {
+                task: (history.ACTIVE, history.PLAN, f"specs/tasks/{task}.md", f"evidence/{task}/handoff.md")
+                for task in ("OPS-035", "OPS-036")
+            }
+            for paths in paths_for_task.values():
+                for path in paths:
+                    self.write_text(root, path, f"Fixed input {path}\n")
+            pinned = self.commit(root, "Pin the repair metadata")
+            other_commit = self.commit(root, "Use the same tree at a different commit")
+            tree = history.git(root, "rev-parse", pinned + "^{tree}").stdout.strip()
+            self.assertTrue(tree)
+            for task, paths in paths_for_task.items():
+                for target, expected_tree, sparse in (
+                    (pinned, tree, True),
+                    (other_commit, tree, False),
+                    (pinned, "0" * 40, False),
+                ):
+                    with self.subTest(task=task, target=target, expected_tree=expected_tree), tempfile.TemporaryDirectory() as working:
+                        with patch.dict(history._SOURCE_REPAIR_SNAPSHOT_TREES, {(task, pinned): expected_tree}, clear=True), patch.object(
+                            history, "_ops026_snapshot_validators_match", return_value=True,
+                        ):
+                            snapshot, checkout = history._checkout_task_workspace(root, working, target, task)
+                        self.assertIsNotNone(checkout)
+                        self.assertEqual(checkout.returncode, 0, checkout.stderr)
+                        self.assertEqual(history.resolve_ref(snapshot, "HEAD"), target)
+                        for path in paths:
+                            self.assertEqual(pathlib.Path(snapshot, path).read_bytes(), pathlib.Path(root, path).read_bytes())
+                        self.assertEqual(pathlib.Path(snapshot, unrelated).is_file(), not sparse)
+
+    def test_planning_merge_requires_a_clean_replay_from_admitted_main(self):
+        spec = importlib.util.spec_from_file_location("canonical_planning_import_history", SCRIPT)
+        history = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(history)
+        with tempfile.TemporaryDirectory() as root:
+            self.init_git(root)
+            self.write_text(root, history.PLAN, "tasks: []\n")
+            common = self.commit(root, "Create the initial plan")
+            self.write_text(root, history.PLAN, "tasks: []\nv1ImplementationSplits: {}\n")
+            accepted = self.commit(root, "Accept planning data on main")
+            history.git(root, "checkout", "--quiet", "--detach", common).check_returncode()
+            self.write_text(root, "task-notes.md", "A separate task's notes")
+            working = self.commit(root, "Add work unrelated to planning")
+            history.git(root, "merge", "--no-ff", "--no-edit", accepted).check_returncode()
+            clean = history.resolve_ref(root, "HEAD")
+            changed = {history.PLAN}
+            self.assertEqual(history.canonical_planning_sync_parent(root, working, clean, accepted, changed), accepted)
+            self.assertIsNone(history.canonical_planning_sync_parent(root, working, clean, common, changed))
+            self.assertIsNone(history.canonical_planning_sync_parent(root, working, clean, accepted, {"task-notes.md"}))
+
+            self.write_text(root, "task-notes.md", "Manually changed in the merge")
+            history.git(root, "add", "task-notes.md").check_returncode()
+            history.git(root, "commit", "--amend", "--no-edit").check_returncode()
+            changed_merge = history.resolve_ref(root, "HEAD")
+            self.assertIsNone(history.canonical_planning_sync_parent(root, working, changed_merge, accepted, changed))
+
+            history.git(root, "checkout", "--quiet", "--detach", common).check_returncode()
+            self.write_text(root, history.PLAN, "tasks: []\nscopeBoundary: {}\n")
+            side = self.commit(root, "Prepare planning data on a side branch")
+            history.git(root, "checkout", "--quiet", "--detach", working).check_returncode()
+            history.git(root, "merge", "--no-ff", "--no-edit", side).check_returncode()
+            unrelated_merge = history.resolve_ref(root, "HEAD")
+            self.assertIsNone(history.canonical_planning_sync_parent(root, working, unrelated_merge, accepted, changed))
+
     def test_foundation_rejects_original_exclusive_claim_conflict(self):
         self.reject_foundation_history("original_exclusive_conflict", "original reservation claims conflict with active task")
 
