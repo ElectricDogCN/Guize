@@ -91,3 +91,9 @@ python -B -m pytest -p xdist.plugin -p no:cacheprovider -n 6 --dist load --max-w
 - `markdown` 退出 0。
 
 实际命令及日志摘要见 [修订版验证](source-qualification-recovery-v1/side-history-source-verification.json)。
+
+## 实际主线恢复验证 dccd9524e9e72213a83e30522e69a9b52af43ed8
+
+配置中保留实际冻结基线、已审源码、固定镜像和所需 Git LFS 夹具。恢复证明记录五个原生命令、实际退出码、各原始日志路径和 SHA-256。治理直接执行与 `make verify` 的默认 pytest 调度分别在独立容器内运行。
+
+[五项原生命令与摘要](source-qualification-recovery-v1/proof.json) · [两项固定原件复验命令](source-qualification-recovery-v1/actual-main-profiles-dccd9524e9e7/result.json)
