@@ -1,4 +1,12 @@
-# OPS-036 GZ-021 独立解冻交接
+# OPS-036 正常 Review 交接
+
+本阶段以解冻后的实际主线 `13a924bc0e6feb66fc3ac8373a4cbf3bf7a7ee29` 为基线，分支为 `chore/OPS-036-normal-review`。/root/independent_review 负责独立审查，/root 负责协调、实施交接和集成。原租约有效至 `2026-12-04T20:46:43Z`，集成顺序 28。
+
+实施 [PR #361](https://github.com/ElectricDogCN/Guize/pull/361) 已普通合入 `dccd9524e9e72213a83e30522e69a9b52af43ed8`。实际主线的两项资格复验已逐路径核对原件。证据经 [归档 #362](https://github.com/ElectricDogCN/Guize/pull/362) 保存。解冻 [PR #363](https://github.com/ElectricDogCN/Guize/pull/363) 的 [实际主线 CI #1244](https://github.com/ElectricDogCN/Guize/actions/runs/46357428921) 确认五项官方作业与 1,105 个用例全部通过，原 1,078 项保留，最长作业 912 秒。三项实际主线原生控制及独立终验均通过。[解冻终验摘要](accepted-thaw-main-13a924bc/acceptance.json) · [独立解冻终验原件](accepted-thaw-main-13a924bc/independent-review.original.json)
+
+Program、Task 与 Active Work 的本任务条目进入 Review。核对 [实际主线证据](source-qualification-recovery-v1/proof.json)、现行范围及完整官方 CI 后记录同头独立审查，普通合入并复验实际 Review 主线。实际 Review 验收后以 completed 关闭 #357，再另行提交正常 Completion。
+
+## 历史 GZ-021 独立解冻交接
 
 本阶段从实际归档主线 `7e1c679c865797ec78aa98500d8e33c485ab41fa` 开始，工作分支为 `chore/OPS-036-gz021-thaw`。/root 负责协调、实现和集成，/root/independent_review 独立审查。租约有效至 `2026-12-04T20:46:43Z`。实际来源及范围见 [归档 #362](https://github.com/ElectricDogCN/Guize/pull/362) 和 [主线官方 CI #1242](https://github.com/ElectricDogCN/Guize/actions/runs/46353018084)。
 

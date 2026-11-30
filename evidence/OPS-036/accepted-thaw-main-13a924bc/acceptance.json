@@ -1,0 +1,46 @@
+{
+  "taskId": "OPS-036",
+  "reviewer": "/root/independent_review",
+  "actualThawMain": "13a924bc0e6feb66fc3ac8373a4cbf3bf7a7ee29",
+  "thawSource": "cf067fd3d5345e491cba01113fa3ddb2547dfa9f",
+  "thawTree": "acbde15cde53bf64ea706e8126b892cbe75668e1",
+  "orderedParents": [
+    "7e1c679c865797ec78aa98500d8e33c485ab41fa",
+    "cf067fd3d5345e491cba01113fa3ddb2547dfa9f"
+  ],
+  "recoveryProof": {
+    "path": "evidence/OPS-036/source-qualification-recovery-v1/proof.json",
+    "sha256": "8e549a363203fd395e1e2b37a2ddad094f16ea0fb73c40b833b1b2f5a2d9eb40"
+  },
+  "officialSource": "https://github.com/ElectricDogCN/Guize/actions/runs/46355370031",
+  "officialMain": {
+    "url": "https://github.com/ElectricDogCN/Guize/actions/runs/46357428921",
+    "status": "success",
+    "jobs": 5,
+    "passed": 1105,
+    "originalCoverage": 1078,
+    "maximumJobSeconds": 912
+  },
+  "nativeControls": {
+    "programIntegrity": {
+      "command": "python3 scripts/check-program-plan-integrity.py --base-ref 7e1c679c865797ec78aa98500d8e33c485ab41fa",
+      "exitCode": 0,
+      "logSha256": "a1fe1877434f089ceb9a7a95c272858aa47c2a02f124c3d563fec040e09a1177"
+    },
+    "lifecycle": {
+      "command": "python3 scripts/run-program-lifecycle-gate.py --base-ref 7e1c679c865797ec78aa98500d8e33c485ab41fa --head-ref 13a924bc0e6feb66fc3ac8373a4cbf3bf7a7ee29 --task OPS-036 --branch-name chore/OPS-036-gz021-thaw",
+      "exitCode": 0,
+      "logSha256": "b0b50f5135422811551cf350bfca02b1d32db591c052819d6073398926ee4898"
+    },
+    "coordination": {
+      "command": "python3 scripts/run-agent-coordination-gate.py --base-ref 7e1c679c865797ec78aa98500d8e33c485ab41fa --head-ref 13a924bc0e6feb66fc3ac8373a4cbf3bf7a7ee29 --task OPS-036 --branch-name chore/OPS-036-gz021-thaw",
+      "exitCode": 0,
+      "logSha256": "12f4f520a3700b20242821ccf0eebbe213c4c815cb5a9ac36c0c5eec98f53ffd"
+    }
+  },
+  "nativeManifestSha256": "093e52418b3d5c6f73a97d67817219d8ca48c7247aa5f67d4214394075d836d4",
+  "independentActualMainReceiptSha256": "cd96cedebf238ba16193bdffce6f3197e272ccd84ce8ef93cee4d4011ea34fbb",
+  "actualThawMainAccepted": true,
+  "normalReviewMayStart": true,
+  "independentActualMainReceiptRef": "independent-review.original.json"
+}
