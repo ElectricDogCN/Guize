@@ -1,0 +1,15 @@
+Task: GZ-032
+Base Commit: 170c64092f7985f7c14c422aa728e8f1066b5c11
+
+Command: git diff --check 170c64092f7985f7c14c422aa728e8f1066b5c11...HEAD
+Exit Code: pending
+Command: python scripts/check-task-file.py --task GZ-032
+Exit Code: pending
+Command: python scripts/check-evidence.py --task GZ-032
+Exit Code: pending
+Command: python scripts/check-schemas.py
+Exit Code: pending
+Command: python scripts/check-markdown.py
+Exit Code: pending
+Command: python scripts/run-program-lifecycle-gate.py --base-ref 170c64092f7985f7c14c422aa728e8f1066b5c11 --head-ref HEAD --task GZ-032 --branch-name chore/GZ-032-cli-bootstrap
+Exit Code: pending
