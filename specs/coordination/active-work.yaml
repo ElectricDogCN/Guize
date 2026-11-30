@@ -128,7 +128,6 @@ tasks:
   - tests/governance/test_program_plan_transitions.py
   - tests/governance/test_program_plan_history.py
   - tests/governance/test_program_lifecycle_guards.py
-  - evidence/OPS-038/**
   sharedPaths: []
   handoffPath: evidence/OPS-038/handoff.md
   integrationStrategy: merge
