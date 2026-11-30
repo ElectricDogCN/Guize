@@ -1,3 +1,9 @@
 # GZ-032 登记摘要
 
 登记独立 Go CLI 骨架及其写入范围。
+
+## 产品实现
+
+实际登记主线 [a8db2894](https://github.com/ElectricDogCN/Guize/commit/a8db2894ff8a6e7d1b5ea4a4dde8e10ec45468a7) 在 [官方 #1274](https://github.com/ElectricDogCN/Guize/actions/runs/46500183727) 通过全部五个作业、1,110 项及独立实际终验。由三项登记元数据激活 f419f168，独立实现 guizectl。产品源 bee2052bfd4108061e1aff2aabbd160d2fe686fc，guizectl Git 树 3d5e748cd420119c836960e51739290a8cb13d2a。
+
+固定 Go 1.27.4，Linux 与 Windows 均执行原生单测和 10 次真实命令调用。无参数、帮助和版本成功时输出标准输出，错误用法写标准错误并退出 2。标准输出写入失败的单元测试也通过。产品代码只用标准库。命令、原始记录和制品摘要可取回。[运行回执](runtime-bee2052b/runtime-receipt.json) · [原件清单](runtime-bee2052b/SHA256SUMS)

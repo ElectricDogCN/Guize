@@ -3,9 +3,9 @@ Issue: 378
 
 | Canonical entry | Compatible target | Reason |
 | --- | --- | --- |
-| screenshots/ | N/A | 当前为登记，实际验证证据在实施阶段产生。 |
-| api-samples/ | N/A | 当前为登记，实际验证证据在实施阶段产生。 |
-| migration-report/ | N/A | 当前为登记，实际验证证据在实施阶段产生。 |
-| performance/ | N/A | 当前为登记，实际验证证据在实施阶段产生。 |
-| security/ | N/A | 当前为登记，实际验证证据在实施阶段产生。 |
-| rollback-verification/ | N/A | 当前为登记，实际验证证据在实施阶段产生。 |
+| screenshots/ | N/A | 本范围为 CLI 帮助和版本，执行过程见 runtime-bee2052b。 |
+| api-samples/ | N/A | 本范围为 CLI 帮助和版本，执行过程见 runtime-bee2052b。 |
+| migration-report/ | N/A | 本范围为 CLI 帮助和版本，执行过程见 runtime-bee2052b。 |
+| performance/ | N/A | 本范围为 CLI 帮助和版本，执行过程见 runtime-bee2052b。 |
+| security/ | N/A | 本范围为 CLI 帮助和版本，执行过程见 runtime-bee2052b。 |
+| rollback-verification/ | N/A | 本范围为 CLI 帮助和版本，执行过程见 runtime-bee2052b。 |

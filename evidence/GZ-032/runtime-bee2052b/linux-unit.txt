@@ -1,0 +1,22 @@
+=== RUN   TestRun
+=== RUN   TestRun/no_arguments
+=== RUN   TestRun/help_command
+=== RUN   TestRun/help_flag
+=== RUN   TestRun/short_help_flag
+=== RUN   TestRun/version_command
+=== RUN   TestRun/version_flag
+=== RUN   TestRun/unknown_command
+=== RUN   TestRun/extra_arguments
+--- PASS: TestRun (0.00s)
+    --- PASS: TestRun/no_arguments (0.00s)
+    --- PASS: TestRun/help_command (0.00s)
+    --- PASS: TestRun/help_flag (0.00s)
+    --- PASS: TestRun/short_help_flag (0.00s)
+    --- PASS: TestRun/version_command (0.00s)
+    --- PASS: TestRun/version_flag (0.00s)
+    --- PASS: TestRun/unknown_command (0.00s)
+    --- PASS: TestRun/extra_arguments (0.00s)
+=== RUN   TestRunOutputFailure
+--- PASS: TestRunOutputFailure (0.00s)
+PASS
+ok  	github.com/ElectricDogCN/Guize/guizectl	0.001s

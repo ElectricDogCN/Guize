@@ -1,0 +1,108 @@
+{
+  "sourceCommit": "bee2052bfd4108061e1aff2aabbd160d2fe686fc",
+  "runtime": "win32",
+  "binarySha256": "dff882800adea255b6ca74a54ee59384c763f3dc202fd437b4bf513dd7a67193",
+  "invocations": [
+    {
+      "arguments": [],
+      "expectedExitCode": 0,
+      "actualExitCode": 0,
+      "stdout": "Usage: guizectl [command]\n\nCommands:\n  help, -h, --help  Show this help.\n  version, --version  Print the version.\n",
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "arguments": [
+        "help"
+      ],
+      "expectedExitCode": 0,
+      "actualExitCode": 0,
+      "stdout": "Usage: guizectl [command]\n\nCommands:\n  help, -h, --help  Show this help.\n  version, --version  Print the version.\n",
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "arguments": [
+        "--help"
+      ],
+      "expectedExitCode": 0,
+      "actualExitCode": 0,
+      "stdout": "Usage: guizectl [command]\n\nCommands:\n  help, -h, --help  Show this help.\n  version, --version  Print the version.\n",
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "arguments": [
+        "-h"
+      ],
+      "expectedExitCode": 0,
+      "actualExitCode": 0,
+      "stdout": "Usage: guizectl [command]\n\nCommands:\n  help, -h, --help  Show this help.\n  version, --version  Print the version.\n",
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "arguments": [
+        "version"
+      ],
+      "expectedExitCode": 0,
+      "actualExitCode": 0,
+      "stdout": "guizectl 0.1.0-dev\n",
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "arguments": [
+        "--version"
+      ],
+      "expectedExitCode": 0,
+      "actualExitCode": 0,
+      "stdout": "guizectl 0.1.0-dev\n",
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "arguments": [
+        "unknown"
+      ],
+      "expectedExitCode": 2,
+      "actualExitCode": 2,
+      "stdout": "",
+      "stderr": "guizectl: unknown command \"unknown\"\nUsage: guizectl [command]\n\nCommands:\n  help, -h, --help  Show this help.\n  version, --version  Print the version.\n",
+      "passed": true
+    },
+    {
+      "arguments": [
+        "help",
+        "extra"
+      ],
+      "expectedExitCode": 2,
+      "actualExitCode": 2,
+      "stdout": "",
+      "stderr": "guizectl: expected a single command\nUsage: guizectl [command]\n\nCommands:\n  help, -h, --help  Show this help.\n  version, --version  Print the version.\n",
+      "passed": true
+    },
+    {
+      "arguments": [
+        "version",
+        "extra"
+      ],
+      "expectedExitCode": 2,
+      "actualExitCode": 2,
+      "stdout": "",
+      "stderr": "guizectl: expected a single command\nUsage: guizectl [command]\n\nCommands:\n  help, -h, --help  Show this help.\n  version, --version  Print the version.\n",
+      "passed": true
+    },
+    {
+      "arguments": [
+        "--version",
+        "--help"
+      ],
+      "expectedExitCode": 2,
+      "actualExitCode": 2,
+      "stdout": "",
+      "stderr": "guizectl: expected a single command\nUsage: guizectl [command]\n\nCommands:\n  help, -h, --help  Show this help.\n  version, --version  Print the version.\n",
+      "passed": true
+    }
+  ]
+}

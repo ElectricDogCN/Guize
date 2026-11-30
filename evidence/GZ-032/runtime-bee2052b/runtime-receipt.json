@@ -1,0 +1,34 @@
+{
+  "taskId": "GZ-032",
+  "sourceCommit": "bee2052bfd4108061e1aff2aabbd160d2fe686fc",
+  "moduleTree": "3d5e748cd420119c836960e51739290a8cb13d2a",
+  "toolchain": "go1.27.4",
+  "linuxAmd64SdkSha256": "7226736c2339719cda28fbf3a54d71aa63bcefe376e98cef00034268dab24840",
+  "image": "sha256:42053e6de5ceeb45dfa4c924cb97381cba16c36ea3032b1b832e022b774f4668",
+  "archivedGitSourceSha256": "437471400a65e591a77a891fb13acf1905a30ca93cb871760eef1479b57e0c88",
+  "networkDisabledDuringBuild": true,
+  "styleAndVetExitCode": 0,
+  "windowsUnitExecutableSha256": "de5c0c8709c8a3d0f1bb324088d7ae249ba05c7f0524f43d93178b90eb612240",
+  "artifactManifestSha256": "90238b9a159f704c945611402a2a7094e6af1cd546e3f0db578b249f69eca3e8",
+  "linuxBuildLogSha256": "ba3f3e9cacbe856d76e679e13779e34069fe19e2105411d11b23a7410638fede",
+  "runnerSha256": "11f6fb7b9f1e4c6be2281f58e65a6a65cef9e2179d2c3ce8c8cd56f16754c7c1",
+  "processCheckerSha256": "355d5320f5061d97414c09554020453dbcbbbe48306612f0017c4f4842254b25",
+  "runtimes": {
+    "linux": {
+      "platform": "linux",
+      "invocations": 10,
+      "binarySha256": "d5a29f64fc662bd8eaa2064f50f1b7b1f60d55a16efe860c48db195affd893d1",
+      "unitExitCode": 0,
+      "unitSha256": "624852c32e0afc562d9102f4cf6a634ab9fe36184d7c1558c80a47ef96f07540",
+      "invocationSha256": "b6525ff85e96e30492803be5324e9d4fdf2ec749136289078ab4d0750b15d373"
+    },
+    "windows": {
+      "platform": "win32",
+      "invocations": 10,
+      "binarySha256": "dff882800adea255b6ca74a54ee59384c763f3dc202fd437b4bf513dd7a67193",
+      "unitExitCode": 0,
+      "unitSha256": "9debabf54b583bd37aba1afb282f46374f94465672150e2a203551fbb70d8b13",
+      "invocationSha256": "3a6197b1450a18fbd281b554eaeffdde0ac715856185e3be699d768faf67fd21"
+    }
+  }
+}
