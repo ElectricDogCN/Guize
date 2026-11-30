@@ -104,7 +104,7 @@ tasks:
   agentRole: integrator
   branch: chore/OPS-036-history-isolation
   baseBranch: main
-  baseSha: 74ae45f824395362464d97b6a3503d66d842df10
+  baseSha: 1fdd58dcc399fb7b5fabad2fe9148eb581fffac8
   workPackage: WP-M0-01
   programPlan: specs/coordination/program-plan.yaml
   programTaskId: OPS-036

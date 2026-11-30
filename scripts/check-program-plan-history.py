@@ -994,6 +994,11 @@ def canonical_planning_sync_parent(root: str, previous: str, node: str, admitted
         for path in paths
     ):
         return None
+    return canonical_history_sync_parent(root, previous, node, admitted_base)
+
+
+def canonical_history_sync_parent(root: str, previous: str, node: str, admitted_base: str) -> str | None:
+    """Recognize a conflict-free merge of already admitted first-parent history."""
     parents = git(root, "show", "-s", "--format=%P", node)
     if parents.returncode:
         return None
@@ -2135,6 +2140,12 @@ def foundation_post_implementation(root: str, task_id: str, implementation: str,
     main_nodes = set(main_history.stdout.split())
     validated_nodes: set[str] = set()
     repair_admission = RECOVERY.repair_module()
+    repair_paths: set[str] = set()
+    if task_id in repair_admission.BOUND_SOURCE_REPAIRS:
+        repair = repair_admission.contract(task_id)
+        repair_paths.update(repair.paths | repair.claims | {repair.intent})
+        if task_id == repair_admission.SOURCE_DEPENDENCY.successor:
+            repair_paths.update(repair_admission.SOURCE_DEPENDENCY_PINS)
     binding_nodes, binding_paths = (set(), set())
     if allow_registered_work and task_id == repair_admission.PERFORMANCE.successor:
         try:
@@ -2143,11 +2154,17 @@ def foundation_post_implementation(root: str, task_id: str, implementation: str,
             errors.append(f"Foundation {task_id} completion binding rejected: {exc}")
     for node in nodes.stdout.split():
         parent = resolve_ref(root, f"{node}^1")
+        imported_parent = None
+        if parent and not allow_registered_work and node not in main_nodes:
+            # The branch's earlier edits still appear in the raw traversal.
+            # At a clean sync, compare only what the branch actually adds to
+            # the trusted incoming tree. Do not count the imported main edits again.
+            imported_parent = canonical_history_sync_parent(root, parent, node, trusted_base)
+            parent = imported_parent or parent
         paths = RECOVERY.changed_paths(root, parent, node) if parent else None
         if paths is None:
             errors.append(f"Foundation {task_id} cannot read post-implementation node diff at {node}")
             continue
-        RECOVERY.validate_bound_repair_changes(root, parent, node, task_id, paths, errors)
         imports: set[str] = set()
         prior_registry = load_ref(root, parent, ACTIVE)
         if allow_registered_work:
@@ -2166,8 +2183,12 @@ def foundation_post_implementation(root: str, task_id: str, implementation: str,
         own_work = {path for path in paths if path not in {PLAN, ACTIVE, *task_paths} and not path.startswith(f"evidence/{task_id}/") and any(RECOVERY.matches_path(path, str(claim)) for claim in claims)}
         own_delta = historical_own_metadata_changed(root, parent, node, task_id)
         parents = git(root, "show", "-s", "--format=%P", node).stdout.split()
-        authoritative = node in main_nodes or len(parents) > 1
+        authoritative = node in main_nodes or (len(parents) > 1 and imported_parent is None)
         related = own_delta or bool(own_work) or any(path.startswith(f"evidence/{task_id}/") for path in paths)
+        # A peer's older branch can predate this task's reservation. Unrelated
+        # edges still go through the ordinary history and scope checks below.
+        if allow_registered_work or node in main_nodes or registered_node or related or paths & repair_paths:
+            RECOVERY.validate_bound_repair_changes(root, parent, node, task_id, paths, errors)
         if (registered_node and (authoritative or related)) or (allow_registered_work and related):
             if allow_registered_work and not registered_node:
                 errors.append(f"Foundation {task_id} preflight related node must descend from original reservation at {node}")

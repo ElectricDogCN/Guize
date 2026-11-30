@@ -1,3 +1,26 @@
+# OPS-036 模块同步历史修复交接
+
+Issue #357，分支 `chore/OPS-036-history-isolation`，实际基线 `1fdd58dcc399fb7b5fabad2fe9148eb581fffac8`。用 `git rev-parse --verify HEAD` 固定实现候选。协调、实施与集成为 /root，独立审查为 /root/independent_review。沿用 Program Plan v1、Task Spec v2、Active Work v1 和集成顺序 28，原租约至 2026-12-04T20:46:43Z。共享写入为空。
+
+## 范围
+
+- `scripts/check-program-plan-history.py`
+- `tests/governance/test_program_plan_history.py`
+- `specs/coordination/active-work.yaml`
+- `specs/tasks/OPS-036.md`
+- `evidence/OPS-036/handoff.md`
+- `evidence/OPS-036/test-results/history-isolation-implementation-regression-v1.json`
+
+在真实合入上继续核对第一父边。在同行分支遇到从实际主线原样重放的合并时，按已验入分支的上下文核对剩余改动。保留对较早本地边的检查，包括本地写入后恢复。同行早于本任务登记且没有触及其保护内容的边继续走一般历史校验。当前登记、原授权记录、已发布证据、原 POC 合同与其他任务保持。
+
+## 本轮检查
+
+`python -m pytest -q tests/governance/test_program_plan_history.py -k foundation_postclaim --tb=short` 退出 0，26 项通过。用例覆盖干净主线同步、合并夹带本地修改、真实写入后恢复及同伴定义变化。[固定代码和回归结果](test-results/history-isolation-implementation-regression-v1.json) · [实际准入 CI #1259](https://github.com/ElectricDogCN/Guize/actions/runs/46429077623)
+
+专用容器以原失败结项源 `0897a7f356fc5792a1d0b14c69946b95c0fcc3ac` 和实际基线 `74ae45f824395362464d97b6a3503d66d842df10` 复验原历史门禁，退出 0。新脚本只注入隔离检出，未合入旧候选。原失败与日志摘要沿用固定证据。正式候选继续用完整官方源 CI、独立终审、普通合入及实际主线复验，之后再更新原结项 PR。保留第一轮原有测试及 30 分钟上限。未合入可回修当前两条代码，合入后走正常前向修订。
+
+## 历史交接
+
 # OPS-036 模块同步历史准入交接
 
 Issue #357，分支 `chore/OPS-036-history-isolation`，目标 `74ae45f824395362464d97b6a3503d66d842df10`，用 `git rev-parse HEAD` 固定候选。协调、实现和集成为 /root，独立审查为 /root/independent_review，集成顺序 28。沿用 Program Plan v1、Task Spec v2、Active Work v1 和原租约。共享写入为空。

@@ -935,6 +935,39 @@ class TestProgramPlanHistory(unittest.TestCase):
     def test_foundation_postclaim_recovery_same_status_restore(self):
         self.assert_postclaim_history('root_recovery_same_status_restore', False, 'Program recovery metadata may only change in freeze/thaw transitions')
 
+    def test_foundation_postclaim_distinguishes_clean_main_import_from_local_edits(self):
+        for local_edit in (False, True):
+            with self.subTest(local_edit=local_edit), tempfile.TemporaryDirectory() as root:
+                sources = self.create_foundation_completion(root, 'valid')
+
+                def git(*args):
+                    return subprocess.check_output(
+                        ['git', *args], cwd=root, text=True, stderr=subprocess.DEVNULL,
+                    ).strip()
+
+                git('checkout', '-B', 'main', sources['base'])
+                git('checkout', '-b', 'peer-sync', sources['reservation'])
+                git('merge', '--no-commit', '--no-ff', 'main')
+                if local_edit:
+                    self.write_text(root, 'scripts/fixture-repair.py', '# peer changed Foundation work\n')
+                    git('add', '--', 'scripts/fixture-repair.py')
+                git('commit', '-m', 'Synchronize the admitted main into a peer branch')
+                git('checkout', 'main')
+                git('merge', '--no-ff', '-m', 'Integrate peer branch', 'peer-sync')
+
+                spec = importlib.util.spec_from_file_location('postclaim_peer_sync_history', SCRIPT)
+                history = importlib.util.module_from_spec(spec)
+                spec.loader.exec_module(history)
+                errors = []
+                history.foundation_post_implementation(
+                    root, 'GZ-014', sources['implementation'], sources['reservation'],
+                    git('rev-parse', 'HEAD'), errors,
+                )
+                if local_edit:
+                    self.assertTrue(any('own code changes after claimed implementation' in error for error in errors), errors)
+                else:
+                    self.assertEqual(errors, [])
+
     def test_foundation_postclaim_accepts_validated_clean_freeze_import(self):
         with tempfile.TemporaryDirectory() as root:
             sources = self.create_foundation_completion(root, 'original_dependency_completed')
