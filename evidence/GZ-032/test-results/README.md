@@ -18,3 +18,7 @@
 - Windows 在实际系统运行已按摘要验证的 CLI 和编译测试程序，单测退出 0，10 次进程调用通过。[单测原件](../runtime-bee2052b/windows-unit.txt) · [进程原件](../runtime-bee2052b/windows-runtime.json)
 
 从 evidence/GZ-032/runtime-bee2052b 运行 sha256sum -c SHA256SUMS 复算归档文字原件。按 [精确命令](../commands.txt) 构建可复现制品，再用 ARTIFACTS.sha256 核对三份二进制。归档保存二进制摘要。
+
+## 实际实施主线终验
+
+实际 #1276 的五个官方作业、1,110 个逐 ID 测试和 13 项原生控制已通过独立终验。原 1,078 条 ID 均保留。从 implementation-main-7f168a38/native 运行 sha256sum -c SHA256SUMS 复验 27 个原件。独立原记录和原生清单双向绑定实际提交。[实际终验索引](../implementation-main-7f168a38/acceptance.json) · [独立终验原件](../implementation-main-7f168a38/independent-review.original.json)

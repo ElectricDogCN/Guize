@@ -1,0 +1,34 @@
+{
+  "taskId": "GZ-032",
+  "actualMain": "7f168a38dfdf7a98e8445fe8e4ef3799d1b05ea1",
+  "parents": [
+    "a8db2894ff8a6e7d1b5ea4a4dde8e10ec45468a7",
+    "5b7fb7530ebfff31fd48c09fc5457746b6cde3e8"
+  ],
+  "tree": "be036c892c8f7fe9ba44e30b13b49aca6fee2274",
+  "productTree": "3d5e748cd420119c836960e51739290a8cb13d2a",
+  "runtimeEvidenceTree": "1261e49f994492b97006fe116158a58c496b3ce3",
+  "reviewer": "/root/independent_review",
+  "approvedAt": "2026-11-30T21:02:30Z",
+  "officialCI": "https://github.com/ElectricDogCN/Guize/actions/runs/46508980401",
+  "coverage": {
+    "head": "7f168a38dfdf7a98e8445fe8e4ef3799d1b05ea1",
+    "run": 46508980401,
+    "attempt": 1,
+    "event": "push",
+    "allFiveSucceeded": true,
+    "sameAsSourceByCaseId": true,
+    "unique": 1110,
+    "originalPresent": 1078,
+    "maxSeconds": 1097,
+    "canonicalCollectionSha256": "a0b54ebce4ef759db452a86a32c8fde95bf3d3ca19c709c5eeadd8331943b79e"
+  },
+  "independentOriginalRef": "independent-review.original.json",
+  "independentOriginalSha256": "4fb65ecf5b57ea8e9866d1a8a8e9feaab63807fba8e0df49caecb1e1cb894388",
+  "nativeOriginalRef": "native-receipt.original.json",
+  "nativeOriginalSha256": "8bb936f6782224917fe9feab5f819fa4523e229751b5d88ad745532c0b1970e6",
+  "nativeManifestRef": "native/SHA256SUMS",
+  "nativeManifestSha256": "d3497588eeb79839d10fad74a025cd32f29fa6732bdaedc69e39f25ce89760d6",
+  "nativeOriginalCount": 27,
+  "runtimeArchive": "../runtime-bee2052b/SHA256SUMS"
+}

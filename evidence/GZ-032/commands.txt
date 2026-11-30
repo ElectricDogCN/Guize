@@ -1,4 +1,12 @@
 Task: GZ-032
+Phase: normal review
+Base Commit: 7f168a38dfdf7a98e8445fe8e4ef3799d1b05ea1
+Accepted implementation official CI: https://github.com/ElectricDogCN/Guize/actions/runs/46508980401
+Actual implementation native commands, exit status and log digests: implementation-main-7f168a38/native-receipt.original.json
+Actual original manifest: implementation-main-7f168a38/native/SHA256SUMS
+Actual original manifest SHA-256: d3497588eeb79839d10fad74a025cd32f29fa6732bdaedc69e39f25ce89760d6
+
+Task: GZ-032
 Base Commit: a8db2894ff8a6e7d1b5ea4a4dde8e10ec45468a7
 Source Commit: bee2052bfd4108061e1aff2aabbd160d2fe686fc
 Module Git Tree: 3d5e748cd420119c836960e51739290a8cb13d2a
