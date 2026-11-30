@@ -4,4 +4,14 @@
 
 当前预留固定实际基线 4700bf8eaaa6642123eb3e560534430a5a326452。受测修订源为 e1d849a6f29934f348e1800966cf0dfb65a30fd8，发起预留审查以 git rev-parse HEAD 固定最终候选。六条 MOD-GOV 的代码和测试列为独占，任务自有证据按现有规则记录。预留阶段仅录入任务、租约、权限和证据。
 
+## 当前范围与契约
+
+Task Spec v2、Program Plan v1、Active Work v1。消费 CONTRACT-TASK-SPEC、CONTRACT-PROGRAM-PLAN 和 CONTRACT-ACTIVE-WORK。相对实际主线净改 49 条路径，均为本任务三个生命周期条目、自有说明和受测原件。[逐路径台账](changed-files.md)
+
 [精确命令与退出码](commands.txt) · [27 份原件清单](native-reservation-e1d849a6/SHA256SUMS) · [初稿两个真实拒绝](initial-reservation-35ced3a0/SHA256SUMS)。后续须通过完整官方源 CI 和同头独立审查后普通合入。实际预留完整复验和独立终验后，实施者从实际主线承接。
+
+## 承接与撤回
+
+实际预留完整 CI 和独立终验通过后，实施者从该实际主线激活本任务。先核对等待和恢复所用的六条现有控制与回归，再按范围实施和验证。独立审查员比较现有状态、恢复后的新登记及真实冲突拒绝结果。
+
+候选未合入时撤回预留 PR，保留原生输出。已合入的错误声明通过新受审元数据变更前向纠正。取消任务时按正常生命周期释放自己的登记并保留原记录。
