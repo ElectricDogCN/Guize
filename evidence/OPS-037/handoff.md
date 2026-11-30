@@ -1,4 +1,10 @@
-# OPS-037 规划执行交接
+# OPS-037 正常 Review 交接
+
+实际基线 `b737f9b7052a6ff8931933981a4264623f0d5207`，对应已受验 #375。本次只推进 OPS-037 的正式 Review，并记录实际规划证据。GZ-032 保持 planned，原规划、实际登记和同伴分支保持。[实际验收摘要](planning-main-b737f9b7/acceptance.json) · [实际独立签收原件](planning-main-b737f9b7/independent-review.original.json) · [实际改动](changed-files.md)
+
+完整官方 Review 源、同头独立审查、正常合入及实际主线终验通过后，才办理 #373 正常结项。GZ-032 后续独立登记产品范围。结束分支在实际结项验收后处理。
+
+## 已受验的规划执行历史
 
 关联 [Issue #373](https://github.com/ElectricDogCN/Guize/issues/373)，实际基线 `9b54271076b69365f17bb9dd7ec0ae8e83bfdc48`，分支 `chore/OPS-037-v1-cli-planning`。实际登记独立签收 SHA-256 `dbf0e025b4f70a692e40797b14d35fafe3ee4a896bfa9c0515408b570ff2861b`。本任务以 implementer 角色执行登记后的单项计划拆分。原任务身份、租约和同伴登记保持。
 
