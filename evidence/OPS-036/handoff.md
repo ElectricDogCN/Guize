@@ -1,12 +1,12 @@
 # OPS-036 实际主线恢复归档交接
 
-归档 PR #362 的官方运行 #1240 在当前仓库生命周期用例中发现任务登记与实际目标的基线不同。此提交把 OPS-036 的登记和 Task Spec 更新到实际目标 `dccd9524e9e72213a83e30522e69a9b52af43ed8`。在本提交上直接执行五项原生命令后，再归档本次恢复证明。先前实际主线的恢复原件与 POC-003、POC-005 的资格回执保留归属和原始字节。[官方运行 #1240](https://github.com/ElectricDogCN/Guize/actions/runs/46345656592)
+归档 PR #362 的官方运行 #1240 发现 OPS-036 的任务登记仍绑定旧基线。固定提交 `666326c13a28fed63cbdf92560644e4856addbf3` 将登记和 Task Spec 对齐实际目标 `dccd9524e9e72213a83e30522e69a9b52af43ed8`。五项原生命令在固定刷新提交上退出 0，两套完整运行各通过 1,105 项。此提交归档刷新证明与原始日志，刷新提交之后的变化仅限本任务 Evidence。先前实际主线的证明和两项 POC 的原件资格回执继续归属原版本。[官方运行 #1240](https://github.com/ElectricDogCN/Guize/actions/runs/46345656592) · [归档恢复证明](source-qualification-recovery-v1/proof.json)
 
 跟踪 Issue #357。归档工作分支为 `chore/OPS-036-poc-source-qualification`，父提交为实际冻结主线 `dccd9524e9e72213a83e30522e69a9b52af43ed8`。PR #361 的受审源码为 `982a522bb3a548fd12040ed3f3c3b171d32c935e`，实际合入树为 `9a282799da39258bcc1981f0e8bbc493590991a6`。归档候选的完整 SHA 用 `git rev-parse HEAD` 核对。
 
 /root 负责协调、实现和集成，/root/independent_review 独立审查。租约有效至 `2026-12-04T20:46:43Z`。使用 Program Plan v1、Task Spec v2 和 Active Work v1。集成组 `poc-source-dependency-admission`，顺序 28。共享写入范围为空。归档阶段的变更路径见 [范围](changed-files.md#实际主线恢复归档)。
 
-受审源码的 239 项直接回归通过。源码和实际主线的完整官方 CI 各通过 1,105 项。实际主线的五项原生命令和两项 `local-v1` 固定原件资格复验均通过。Git 主线仍记录 GZ-021 的冻结事件。[源码 CI #1238](https://github.com/ElectricDogCN/Guize/actions/runs/46097704827) · [实际主线 CI #1239](https://github.com/ElectricDogCN/Guize/actions/runs/46100331131) · [恢复证明](source-qualification-recovery-v1/proof.json) · [验证结果](test-results/README.md)
+受审源码的 239 项直接回归通过。源码和实际主线的完整官方 CI 各通过 1,105 项。实际主线的五项原生命令和两项 `local-v1` 固定原件资格复验均通过。Git 主线仍记录 GZ-021 的冻结事件。[源码 CI #1238](https://github.com/ElectricDogCN/Guize/actions/runs/46097704827) · [实际主线 CI #1239](https://github.com/ElectricDogCN/Guize/actions/runs/46100331131) · [实际主线证明](source-qualification-recovery-v1/proof-dccd9524.json) · [验证结果](test-results/README.md)
 
 先核对归档候选的完整官方 CI 和同头独立审查，普通合入后复验实际归档主线。另以仅元数据的变更办理解冻，随后完成正常 Review 与 Completion。需要回退归档时采用普通前向证据修订。
 
