@@ -761,6 +761,98 @@ class TestBoundPocContractRepair(unittest.TestCase):
             self.claims(base=altered)
 
 
+class TestSourceCiMaintenanceAdmission(unittest.TestCase):
+    git = staticmethod(TestBoundPocContractRepair.git)
+    write = staticmethod(TestBoundPocContractRepair.write)
+    commit = staticmethod(TestBoundPocContractRepair.commit)
+
+    def test_source_ci_maintenance_restores_scope_only_after_canonical_repair(self):
+        with tempfile.TemporaryDirectory(prefix='guize-ci-scope-restoration-') as directory:
+            root = Path(directory)
+            self.git(root, 'init', '--quiet', '-b', 'main')
+            self.git(root, 'config', 'user.email', 'fixture@example.invalid')
+            self.git(root, 'config', 'user.name', 'CI scope restoration fixture')
+            self.git(root, 'config', 'core.autocrlf', 'false')
+            task = 'OPS-036'
+            original = ['specs/poc/check_program.py', 'specs/poc/test_program.py']
+            task_file = 'specs/tasks/OPS-036.md'
+            handoff_file = 'evidence/OPS-036/handoff.md'
+            governance_file = 'scripts/ci-check.py'
+            owner = {'taskId': task, 'status': 'review', 'agentRole': 'reviewer', 'exclusivePaths': original}
+            registry = {'policy': {'maxActiveTasks': 3, 'maxHighRiskTasks': 1}, 'tasks': [owner]}
+            self.write(root, PROOF.ACTIVE, registry)
+            for path in (*original, task_file, handoff_file):
+                self.write(root, path, 'Existing fixture content\n')
+            base = self.commit(root, 'Original repair scope')
+            self.git(root, 'checkout', '--quiet', '--detach', base)
+            active = dict(owner, status='integration', agentRole='integrator', branch='chore/OPS-036-ci-maintenance-admission',
+                          baseSha=base, exclusivePaths=[governance_file])
+            self.write(root, PROOF.ACTIVE, dict(registry, tasks=[active]))
+            intent = {
+                'maintenanceScope': [governance_file],
+                'originalScope': original,
+                'protectedBlobs': {path: self.git(root, 'rev-parse', base + ':' + path) for path in original},
+            }
+            raw = json.dumps(intent, sort_keys=True)
+            self.write(root, PROOF.SOURCE_CI_INTENT, raw)
+            registration = self.commit(root, 'Exact maintenance metadata')
+            self.git(root, 'switch', 'main')
+            self.git(root, 'merge', '--quiet', '--no-ff', '--no-edit', registration)
+            admitted = self.git(root, 'rev-parse', 'HEAD')
+            self.git(root, 'update-ref', 'refs/remotes/origin/main', base)
+
+            def restore(parent):
+                self.git(root, 'checkout', '--quiet', '--detach', parent)
+                entry = dict(active, exclusivePaths=original, baseSha=parent, branch=PROOF.SOURCE_CI_CLOSE_BRANCH)
+                self.write(root, PROOF.ACTIVE, dict(registry, tasks=[entry]))
+                self.write(root, task_file, 'Restored original scope\n')
+                self.write(root, handoff_file, 'Restoration handoff\n')
+                return self.commit(root, 'Separate restoration metadata')
+
+            approved_bytes = 'Approved CI change\n'
+            self.write(root, governance_file, approved_bytes)
+            approved_oid = self.git(root, 'hash-object', str(root / governance_file))
+            (root / governance_file).unlink()
+            with mock.patch.multiple(PROOF, SOURCE_CI_BASE=base, SOURCE_CI_REGISTRATION=registration,
+                                     SOURCE_CI_INTENT_DIGEST=hashlib.sha256(raw.encode()).hexdigest(),
+                                     SOURCE_CI_REPAIR_BLOBS={governance_file: approved_oid}):
+                self.assertEqual(PROOF.source_ci_maintenance_nodes(str(root), base), set())
+                with self.assertRaisesRegex(PROOF.AdmissionError, 'actual first-parent main'):
+                    PROOF.source_ci_maintenance_nodes(str(root), admitted)
+                self.git(root, 'update-ref', 'refs/remotes/origin/main', admitted)
+                self.assertEqual(PROOF.source_ci_maintenance_nodes(str(root), admitted), {admitted})
+                premature = restore(admitted)
+                with self.assertRaisesRegex(PROOF.AdmissionError, 'fixed CI repair'):
+                    PROOF.validate_source_ci_maintenance_edge(str(root), admitted, premature, {PROOF.ACTIVE})
+                self.git(root, 'checkout', '--quiet', '--detach', admitted)
+                self.write(root, PROOF.ACTIVE, dict(registry, tasks=[]))
+                released = self.commit(root, 'Premature release metadata')
+                with self.assertRaisesRegex(PROOF.AdmissionError, 'restore the original POC scope'):
+                    PROOF.validate_source_ci_maintenance_edge(str(root), admitted, released, {PROOF.ACTIVE})
+
+                self.git(root, 'checkout', '--quiet', '--detach', admitted)
+                implementing = dict(active, branch=PROOF.SOURCE_CI_IMPLEMENTATION_BRANCH, baseSha=admitted)
+                self.write(root, PROOF.ACTIVE, dict(registry, tasks=[implementing]))
+                premature_activation = self.commit(root, 'Switch branches without the repair')
+                self.git(root, 'update-ref', 'refs/remotes/origin/main', premature_activation)
+                with self.assertRaisesRegex(PROOF.AdmissionError, 'lacks its reviewed repair'):
+                    PROOF.source_ci_maintenance_nodes(str(root), premature_activation)
+
+                self.git(root, 'checkout', '--quiet', '--detach', admitted)
+                self.write(root, PROOF.ACTIVE, dict(registry, tasks=[implementing]))
+                self.write(root, governance_file, approved_bytes)
+                implementation = self.commit(root, 'Implement the reviewed CI change')
+                self.git(root, 'update-ref', 'refs/remotes/origin/main', implementation)
+                restored = restore(implementation)
+                self.assertEqual(PROOF.source_ci_maintenance_nodes(str(root), restored), {admitted, implementation})
+                PROOF.validate_source_ci_maintenance_edge(str(root), implementation, restored, {PROOF.ACTIVE})
+                self.git(root, 'update-ref', 'refs/remotes/origin/main', restored)
+                self.write(root, PROOF.ACTIVE, dict(registry, tasks=[active]))
+                reopened = self.commit(root, 'Try to reopen the completed CI scope')
+                self.git(root, 'update-ref', 'refs/remotes/origin/main', reopened)
+                with self.assertRaisesRegex(PROOF.AdmissionError, 'cannot re-enter'):
+                    PROOF.source_ci_maintenance_nodes(str(root), reopened)
+
 class TestFoundationCleanImports(unittest.TestCase):
     """Real, small Git graphs reproduce both POC main-import shapes.
 

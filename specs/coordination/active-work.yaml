@@ -15,14 +15,14 @@ tasks:
   integrationOrder: 3
   riskLevel: medium
   issue: 315
-  status: reserved
+  status: in_progress
   coordinator: program-coordinator-agent
   implementer: /root
   reviewer: /root/independent_review
   integrator: integration-agent
-  agentRole: coordinator
+  agentRole: implementer
   baseBranch: main
-  baseSha: 4c83731f60449abd1749cb2be1568c195f42f443
+  baseSha: e0ded7aeacd749f60bdcf9838a0f8c96ce8e1416
   programPlan: specs/coordination/program-plan.yaml
   programTaskId: POC-007
   handoffPath: evidence/POC-007/handoff.md
@@ -58,14 +58,14 @@ tasks:
   integrationOrder: 2
   riskLevel: medium
   issue: 298
-  status: reserved
+  status: in_progress
   coordinator: program-coordinator-agent
   implementer: /root
   reviewer: /root/gz022_planning_independent_review
   integrator: integration-agent
-  agentRole: coordinator
+  agentRole: implementer
   baseBranch: main
-  baseSha: b9d0a3c4d81f57925e733e4ce800bf15694d8af0
+  baseSha: b97135ac94360828e9d29562be593551e231ab30
   programPlan: specs/coordination/program-plan.yaml
   programTaskId: POC-008
   handoffPath: evidence/POC-008/handoff.md

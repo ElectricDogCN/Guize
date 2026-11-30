@@ -1,17 +1,5 @@
 # OPS-036 登记检查
 
-## OPS-036 已验收实际 Review 的原生记录
-
-实施合入 `dccd9524e9e72213a83e30522e69a9b52af43ed8`。下列命令实际在 Review 主线 `dcd4597dfe5a8e9a9d4e67c9670fa2beb62f647b` 执行。日志摘要为 `c21e77040a35aab4f804f47ab0adea744f5a1d9ce4867becaa4bef962bd215a2`。
-
-Command: python3 scripts/check-program-plan-integrity.py --base-ref 13a924bc0e6feb66fc3ac8373a4cbf3bf7a7ee29
-Exit Code: 0
-Result: PASS
-
-[实际 Review 三项命令与摘要](accepted-review-main-dcd4597d/acceptance.json)
-
-## 历史登记命令
-
 git diff --check f132bb93ac03ba39af9b991e9f147e9075031e05...HEAD
 python scripts/check-task-file.py --task OPS-036
 python scripts/check-schemas.py
@@ -113,3 +101,23 @@ python -B -m pytest -p xdist.plugin -p no:cacheprovider -n 6 --dist load --max-w
 ## 刷新归档登记验证 666326c13a28fed63cbdf92560644e4856addbf3
 
 专用容器保留实际 `origin/main=dccd9524e9e72213a83e30522e69a9b52af43ed8`，独立检出固定刷新提交。首先运行 [#1240](https://github.com/ElectricDogCN/Guize/actions/runs/46345656592) 中失败的生命周期用例与三个原生控制，然后在两个独立容器执行完整治理和 `make verify`。五项原生命令、退出码及原件路径见 [刷新归档证明](source-qualification-recovery-v1/proof.json)。
+Actual latest implementation: d74fab7c7674a21a41d020733c41d0e36fa7fb5e
+Actual implementation CI: https://github.com/ElectricDogCN/Guize/actions/runs/46440452383
+Actual reviewed CI maintenance: 21af237661396b716364c0ba29b177105c916e70
+Actual scope restoration: c2df8e74c5956f4b4ee41fda01d99b9ef457fcfb
+Actual completion target: d74fab7c7674a21a41d020733c41d0e36fa7fb5e
+All official implementation and restoration checks succeeded at the fixed sources in accepted-maintenance-main-21af2376/acceptance.json.
+Result: PASS — accepted actual history isolation, prior CI maintenance #1253 and original scope restoration #1255.
+Required native completion commands:
+git diff --check d74fab7c7674a21a41d020733c41d0e36fa7fb5e...HEAD
+python scripts/check-task-file.py --task OPS-036
+python scripts/check-evidence.py --task OPS-036
+python scripts/check-schemas.py
+python scripts/check-program-plan-integrity.py --base-ref d74fab7c7674a21a41d020733c41d0e36fa7fb5e
+python scripts/run-task-scope-gate.py --task OPS-036 --base d74fab7c7674a21a41d020733c41d0e36fa7fb5e
+python scripts/check-program-plan-transitions.py --base-ref d74fab7c7674a21a41d020733c41d0e36fa7fb5e --head-ref HEAD --task OPS-036 --branch-name chore/OPS-036-normal-completion
+python scripts/run-program-lifecycle-gate.py --base-ref d74fab7c7674a21a41d020733c41d0e36fa7fb5e --head-ref HEAD --task OPS-036 --branch-name chore/OPS-036-normal-completion
+python scripts/run-agent-coordination-gate.py --base-ref d74fab7c7674a21a41d020733c41d0e36fa7fb5e --head-ref HEAD --task OPS-036 --branch-name chore/OPS-036-normal-completion
+python scripts/check-program-plan-history.py --base-ref d74fab7c7674a21a41d020733c41d0e36fa7fb5e --head-ref HEAD --task OPS-036 --branch-name chore/OPS-036-normal-completion
+python scripts/check-program-plan-finalization.py --base-ref d74fab7c7674a21a41d020733c41d0e36fa7fb5e --head-ref HEAD --task OPS-036
+Each check records the exact checkout and its exit code.

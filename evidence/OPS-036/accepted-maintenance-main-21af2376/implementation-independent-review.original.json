@@ -1,0 +1,469 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/independent_review",
+  "approvedAt": "2026-11-30T11:29:22Z",
+  "taskId": "OPS-036",
+  "pullRequest": 368,
+  "actualMain": "21af237661396b716364c0ba29b177105c916e70",
+  "source": "2ef934b47fe34151bcfef51f6fd3e33e59f1a638",
+  "base": "cca60402e4e0082a22ecea66668b06e224669d66",
+  "tree": "50c4ae5ad6bbe61fc4eda2bef3a8e8c5fbb6d08b",
+  "orderedActualParents": [
+    "cca60402e4e0082a22ecea66668b06e224669d66",
+    "2ef934b47fe34151bcfef51f6fd3e33e59f1a638"
+  ],
+  "decision": "accepted_exact_actual_maintenance_implementation_main",
+  "actualImplementationMainAccepted": true,
+  "actualMaintenanceImplementationMainAccepted": true,
+  "fullMainCiAccepted": true,
+  "actualMainControlsAccepted": true,
+  "maintenanceAuthorityHistoryAccepted": true,
+  "separateOriginalScopeRecoveryMayStart": true,
+  "originalScopeRestorationMayBePrepared": true,
+  "originalScopeRestorationApproved": false,
+  "actualOriginalScopeRestorationMainAccepted": false,
+  "normalCompletionMayStart": false,
+  "actualCompletionMainAccepted": false,
+  "capacityReleased": false,
+  "mustFix": [],
+  "officialCi": {
+    "runId": 46406669221,
+    "runNumber": 1253,
+    "attempt": 1,
+    "event": "push",
+    "actualCheckout": "21af237661396b716364c0ba29b177105c916e70",
+    "status": "completed",
+    "conclusion": "success",
+    "allFiveJobsSucceeded": true,
+    "allRequiredStepsSucceeded": true,
+    "onlyOriginalPushTaskSpecificConditionalSkips": [
+      "Evidence check",
+      "Evidence integrity check",
+      "Scope check",
+      "Task file validation",
+      "Task-branch linkage check"
+    ],
+    "jobs": [
+      {
+        "id": 141806702524,
+        "name": "Governance Tests (shard 0)",
+        "attempt": 1,
+        "conclusion": "success",
+        "seconds": 1010,
+        "expectedPushConditionalSkips": []
+      },
+      {
+        "id": 141806702720,
+        "name": "Governance Tests (shard 1)",
+        "attempt": 1,
+        "conclusion": "success",
+        "seconds": 498,
+        "expectedPushConditionalSkips": []
+      },
+      {
+        "id": 141806702831,
+        "name": "Governance Tests (shard 2)",
+        "attempt": 1,
+        "conclusion": "success",
+        "seconds": 431,
+        "expectedPushConditionalSkips": []
+      },
+      {
+        "id": 141806702901,
+        "name": "Governance Controls",
+        "attempt": 1,
+        "conclusion": "success",
+        "seconds": 384,
+        "expectedPushConditionalSkips": [
+          "Evidence check",
+          "Evidence integrity check",
+          "Scope check",
+          "Task file validation",
+          "Task-branch linkage check"
+        ]
+      },
+      {
+        "id": 141815845088,
+        "name": "Governance Checks",
+        "attempt": 1,
+        "conclusion": "success",
+        "seconds": 7,
+        "expectedPushConditionalSkips": []
+      }
+    ],
+    "maximumJobSeconds": 1010,
+    "shardCounts": [
+      276,
+      427,
+      406
+    ],
+    "uniquePassedCases": 1109,
+    "sameAcceptedSource1252IdsPerShard": true,
+    "allPrior1105Retained": true,
+    "missingPrior1105": 0,
+    "original1078DirectlyCompared": 1078,
+    "originalBaselineRun": 44669077730,
+    "originalBaselineJob": 136088861597,
+    "missingOriginal1078": 0,
+    "addedCasesSince1105": 4,
+    "canonicalCollectionSha256": "3a52a165348f6e5425482850ebc5e3ddd196b4be846a9f923538a8a90de654f1",
+    "failures": 0,
+    "errors": 0,
+    "testSkips": 0,
+    "xfail": 0,
+    "xpass": 0,
+    "aggregateExactlyOnce": true,
+    "artifacts": [
+      {
+        "id": 15373622828,
+        "name": "governance-shard-1-0",
+        "githubDigest": "sha256:ab89477f7c541d3b6296aeb879b56922e0b2f37aed0e1e9ee7b69c2343489300",
+        "head": "21af237661396b716364c0ba29b177105c916e70"
+      },
+      {
+        "id": 15372832275,
+        "name": "governance-shard-1-1",
+        "githubDigest": "sha256:894a68f9af18cb0b3c36083b16bec81c6e6632ddaad048d34c889b9fa1b4972e",
+        "head": "21af237661396b716364c0ba29b177105c916e70"
+      },
+      {
+        "id": 15372172338,
+        "name": "governance-shard-1-2",
+        "githubDigest": "sha256:bbdcc1d6ba831491b5f76d3ae89f1266fb3a8e6f2e00c02cd000002f056fa0a5",
+        "head": "21af237661396b716364c0ba29b177105c916e70"
+      }
+    ],
+    "verificationBoundary": "All actual-main PASSED node IDs independently recounted and exactly matched accepted source1252, prior actual1105 and original1078 log IDs. Three same-attempt actual-run artifact identities/digests matched aggregate downloads. Reviewer did not separately download ZIP bytes."
+  },
+  "actualState": {
+    "actualMain": "21af237661396b716364c0ba29b177105c916e70",
+    "base": "cca60402e4e0082a22ecea66668b06e224669d66",
+    "source": "2ef934b47fe34151bcfef51f6fd3e33e59f1a638",
+    "tree": "50c4ae5ad6bbe61fc4eda2bef3a8e8c5fbb6d08b",
+    "actualTreeSameAcceptedSourcePreview": true,
+    "sevenGovernanceClaims": [
+      ".github/workflows/governance-gate.yml",
+      "AGENTS.md",
+      "scripts/check-program-plan-history.py",
+      "scripts/poc-contract-repair-admission.py",
+      "tests/governance/test_poc_contract_repair_admission.py",
+      "tests/governance/test_program_lifecycle_guards.py",
+      "tests/governance/test_program_plan_history.py"
+    ],
+    "actualCurrentStatus": "integration",
+    "actualAgentRole": "integrator",
+    "actualBranch": "chore/OPS-036-ci-maintenance",
+    "actualBaseSha": "cca60402e4e0082a22ecea66668b06e224669d66",
+    "originalTwoPocClaimsSuspended": true,
+    "fiveProtectedOriginalObjects": [
+      {
+        "path": "specs/poc/check_program.py",
+        "gitBlob": "0620636e4e1607dcfc4f1c2c18e14547df0b339b"
+      },
+      {
+        "path": "specs/poc/test_program.py",
+        "gitBlob": "90908d65accdf73ef9b234a24109eba64a5cdebc"
+      },
+      {
+        "path": "evidence/OPS-035/source-dependency-admission-intent.json",
+        "gitBlob": "d9852195bc63e453e566832dcca684a9268239de"
+      },
+      {
+        "path": "specs/coordination/task-completions.yaml",
+        "gitBlob": "1d114e35ecb8dd5d5785b4ee1a7c08dc466941cb"
+      },
+      {
+        "path": "evidence/OPS-036/source-qualification-recovery-v1/proof.json",
+        "gitBlob": "80ae7743aa88ac81123f491a67c28c88bd4bb8b8"
+      }
+    ],
+    "peerRegistryPolicyProgramRecoveryLedgerUnchanged": true,
+    "activeCount": 3,
+    "highRiskCount": 1,
+    "oldAdmissionHeadAncestorOfActualMain": true,
+    "oldAdmissionBranchNoLongerActiveTaskBranch": true,
+    "sourceCiMaintenanceAuthorityUsesPinnedCommitNotOldBranchRef": true
+  },
+  "actualNative": {
+    "receiptSha256": "f9c575804aac8e3a5e8e9bd448160bdf8af8352e129b872ea3cafe5a8584a01b",
+    "fourActualChecks": [
+      {
+        "name": "taskSpec",
+        "exitCode": 0,
+        "logSha256": "c4000dd21cf39b0345ac459564a2e015f60fe422fc7ca7c90e9ced240d4fd9a6"
+      },
+      {
+        "name": "evidence",
+        "exitCode": 0,
+        "logSha256": "f9f8c83291279973630a5835202d732509cd56895a0f0b923fde08a2580a6eac"
+      },
+      {
+        "name": "integrity",
+        "exitCode": 0,
+        "logSha256": "0a5fbdc0a51fb950d1affe2970aaaef7e6d4f10534985856173983fee287ad0d"
+      },
+      {
+        "name": "scope",
+        "exitCode": 0,
+        "logSha256": "314ca5bc9bb768a8cca1842752b9f5526b29a288d94c0c010d202bda9abc87d7"
+      }
+    ],
+    "allFourLogsHashVerified": true,
+    "officialNoTaskPushHistoryLifecycleCoordinationSucceeded": true,
+    "officialAffectedTaskIds": [
+      "OPS-036"
+    ],
+    "officialChangedPathCount": 10
+  },
+  "actualProductionMaintenanceProof": {
+    "authorityJsonSha256": "214bcc54466724bdbc9ba5adc5612e16e012b3fa98b8003cd9a21a0e16c039ba",
+    "actualMain": "21af237661396b716364c0ba29b177105c916e70",
+    "immutableDefaultGitView": true,
+    "workingTreeClean": true,
+    "maintenanceNodes": [
+      "cca60402e4e0082a22ecea66668b06e224669d66",
+      "21af237661396b716364c0ba29b177105c916e70"
+    ],
+    "registeredSevenScopesVerified": true,
+    "readOnlyContainerOutputIndependentlyHashAndIdentityVerified": true,
+    "desktopInjectedGitConfigGuardRefusalPreservedSeparately": true,
+    "notRestorationAcceptance": true
+  },
+  "acceptedSource": {
+    "receiptSha256": "5da302744c0d0b2fb8b1c9490afbc1d7d7f0363052bc3193f0431493bd52d36e",
+    "source": "2ef934b47fe34151bcfef51f6fd3e33e59f1a638",
+    "preview": "b0b55644425cfb1659802706908bef3ef4a72552",
+    "tree": "50c4ae5ad6bbe61fc4eda2bef3a8e8c5fbb6d08b",
+    "sameHeadReview": 6111069548,
+    "treeEqualRealActualMain": true
+  },
+  "freshState": {
+    "main": "21af237661396b716364c0ba29b177105c916e70",
+    "activeImplementationRef": "refs/heads/chore/OPS-036-ci-maintenance",
+    "activeImplementationHead": "2ef934b47fe34151bcfef51f6fd3e33e59f1a638",
+    "pr368Merged": true,
+    "unresolvedThreads368": 0,
+    "issue357": {
+      "state": "closed",
+      "reason": "completed"
+    },
+    "issue359": {
+      "state": "open"
+    },
+    "openPullRequests": [
+      {
+        "number": 365,
+        "headRef": "chore/OPS-036-normal-completion",
+        "head": "62f38f3b283fdde200f19fa32c6931d9568bac2f",
+        "baseRef": "main"
+      }
+    ]
+  },
+  "endedAdmissionRefRetirement": {
+    "eligible": true,
+    "remoteOnly": true,
+    "target": "refs/heads/chore/OPS-036-ci-maintenance-admission",
+    "expectedHead": "b310b8beeed768d30e87b9bb719ef0c4cf9a1986",
+    "priorPullRequest": 367,
+    "priorPullRequestMerged": true,
+    "priorActualAdmissionMain": "cca60402e4e0082a22ecea66668b06e224669d66",
+    "headIsActualMainAncestor": true,
+    "currentTaskAndRegistryUseDifferentImplementationBranch": true,
+    "noOpenPrHeadOrBaseRefDependency": true,
+    "maintenanceProofPinsReachableCommitNotOldBranchRef": true,
+    "freshExactCASAndNoDependenciesRequiredImmediatelyBeforeDeletion": true,
+    "doNotDeleteIfHeadOrDependencyChanged": true
+  },
+  "branchCleanupAllowed": true,
+  "branchCleanupTargets": [
+    {
+      "ref": "refs/heads/chore/OPS-036-ci-maintenance-admission",
+      "expectedHead": "b310b8beeed768d30e87b9bb719ef0c4cf9a1986",
+      "remoteOnly": true,
+      "freshCASAndNoReferencesRequired": true
+    }
+  ],
+  "localWorktreeDeletionApproved": false,
+  "cleanupExclusions": [
+    "refs/heads/main",
+    "refs/heads/chore/OPS-036-ci-maintenance",
+    "refs/heads/chore/OPS-036-normal-completion",
+    "all POC work refs",
+    "all other historical refs and worktrees"
+  ],
+  "scopeBoundary": "Accept only the actual seven-path maintenance implementation. A separate exact Registry/Task/Handoff metadata recovery may now be prepared and independently reviewed; source and actual restoration full CI remain required. Original two POC code paths, authorization/proof/measured artifacts remain unchanged and unclaimed until that separate restoration is actually accepted. No Completion, capacity release, new experiment or result rebinding is authorized. Only the one ended admission remote ref may be retired subject to fresh guarded conditions.",
+  "retainedIndependentEvidence": [
+    {
+      "path": ".takeover-tools/ops036-maintenance-implementation-main-21af2376-independent-actual-ci/activeRef.initial.json",
+      "bytes": 420,
+      "sha256": "0e608589684965b3699858af9dddae1ffc916fff541eb3c7fa813915366ab1b5"
+    },
+    {
+      "path": ".takeover-tools/ops036-maintenance-implementation-main-21af2376-independent-actual-ci/activeRef.terminal.json",
+      "bytes": 420,
+      "sha256": "0e608589684965b3699858af9dddae1ffc916fff541eb3c7fa813915366ab1b5"
+    },
+    {
+      "path": ".takeover-tools/ops036-maintenance-implementation-main-21af2376-independent-actual-ci/actual.initial.json",
+      "bytes": 2711,
+      "sha256": "9bb18e6f1d056ee10e5b0ffdeb6d4bbb6b772bd932de9894b26fe601f828104e"
+    },
+    {
+      "path": ".takeover-tools/ops036-maintenance-implementation-main-21af2376-independent-actual-ci/actual.terminal.json",
+      "bytes": 2711,
+      "sha256": "9bb18e6f1d056ee10e5b0ffdeb6d4bbb6b772bd932de9894b26fe601f828104e"
+    },
+    {
+      "path": ".takeover-tools/ops036-maintenance-implementation-main-21af2376-independent-actual-ci/admissionRef.initial.json",
+      "bytes": 453,
+      "sha256": "de0c0e6215bacc4b0f76eb2259bbded65bf6c52a47e89895ce480416480ba5aa"
+    },
+    {
+      "path": ".takeover-tools/ops036-maintenance-implementation-main-21af2376-independent-actual-ci/admissionRef.terminal.json",
+      "bytes": 453,
+      "sha256": "de0c0e6215bacc4b0f76eb2259bbded65bf6c52a47e89895ce480416480ba5aa"
+    },
+    {
+      "path": ".takeover-tools/ops036-maintenance-implementation-main-21af2376-independent-actual-ci/artifacts.terminal.json",
+      "bytes": 2087,
+      "sha256": "6f6394e2fb6e39629955eb2a6a4df5471fd470b1632b96374bbe9889d933181f"
+    },
+    {
+      "path": ".takeover-tools/ops036-maintenance-implementation-main-21af2376-independent-actual-ci/checks.terminal.json",
+      "bytes": 15382,
+      "sha256": "b043b278c691e868345bcf84bfb843b35691b50d304eb0421cdbe2155d34d5cb"
+    },
+    {
+      "path": ".takeover-tools/ops036-maintenance-implementation-main-21af2376-independent-actual-ci/comments368.terminal.json",
+      "bytes": 4878,
+      "sha256": "ed5047d7606dbd1139f1ed79596581e486153e73c99324a903e686c19bf0360c"
+    },
+    {
+      "path": ".takeover-tools/ops036-maintenance-implementation-main-21af2376-independent-actual-ci/coverage-terminal.json",
+      "bytes": 146173,
+      "sha256": "750daa9ff785d3f0c34372bdc9e1db0a77483a0bf1019b018dabd14a51b42b2a"
+    },
+    {
+      "path": ".takeover-tools/ops036-maintenance-implementation-main-21af2376-independent-actual-ci/desktop-helper-guard-observation.json",
+      "bytes": 811,
+      "sha256": "d9bd586e70be58cf59a4fff493013d522094504b79dfd53f3f7818c1aa69a2ad"
+    },
+    {
+      "path": ".takeover-tools/ops036-maintenance-implementation-main-21af2376-independent-actual-ci/issue357.terminal.json",
+      "bytes": 6449,
+      "sha256": "102c483abf22ab69963e8e2b126a066581be23515f2c10f01dc78b23067a7402"
+    },
+    {
+      "path": ".takeover-tools/ops036-maintenance-implementation-main-21af2376-independent-actual-ci/issue359.terminal.json",
+      "bytes": 15828,
+      "sha256": "ff06186f5b1ed3dc2e7d7d1f19af6692174d3c5470426c8edce13a77c5df4927"
+    },
+    {
+      "path": ".takeover-tools/ops036-maintenance-implementation-main-21af2376-independent-actual-ci/job-141806702524.log",
+      "bytes": 131615,
+      "sha256": "f321270656e0239e9c4d4d2ce34ab211145cdb3f7c9965f030a0c45fd58f6e37"
+    },
+    {
+      "path": ".takeover-tools/ops036-maintenance-implementation-main-21af2376-independent-actual-ci/job-141806702720.log",
+      "bytes": 176550,
+      "sha256": "94b92ed5ccb6fc9b36f83d0853eff1c0a6527853c3ce3155bb47fabcd00b03ea"
+    },
+    {
+      "path": ".takeover-tools/ops036-maintenance-implementation-main-21af2376-independent-actual-ci/job-141806702831.log",
+      "bytes": 165629,
+      "sha256": "265d20c55575d14c6ac697ac22b514f0385c9d3cc6e60e659ce1223f327504db"
+    },
+    {
+      "path": ".takeover-tools/ops036-maintenance-implementation-main-21af2376-independent-actual-ci/job-141806702901.log",
+      "bytes": 63133,
+      "sha256": "3c43c58ee3a14d03703f69ea4c81daf2f598a327862d4a327282e15e0919c172"
+    },
+    {
+      "path": ".takeover-tools/ops036-maintenance-implementation-main-21af2376-independent-actual-ci/job-141815845088.log",
+      "bytes": 16172,
+      "sha256": "767f6571aa100d8e32e66dd6a46c7bfb36e48eca6cb7b83b94ab9ca20bd4dd54"
+    },
+    {
+      "path": ".takeover-tools/ops036-maintenance-implementation-main-21af2376-independent-actual-ci/jobs.initial.json",
+      "bytes": 10661,
+      "sha256": "22f30a99ba74aa6b109a89c89f96ab1323a015c4941d21812586ef7a5f6d0e5d"
+    },
+    {
+      "path": ".takeover-tools/ops036-maintenance-implementation-main-21af2376-independent-actual-ci/jobs.terminal.json",
+      "bytes": 14668,
+      "sha256": "822908aba5d920bad7d76328f126453e75d6288818ea37a02a4a9f36028fc693"
+    },
+    {
+      "path": ".takeover-tools/ops036-maintenance-implementation-main-21af2376-independent-actual-ci/main.initial.json",
+      "bytes": 337,
+      "sha256": "21cb3d51be66782f019e5cbf4dd06624ec14c40ec557e98d1ee18afbdbc4fc4c"
+    },
+    {
+      "path": ".takeover-tools/ops036-maintenance-implementation-main-21af2376-independent-actual-ci/main.terminal.json",
+      "bytes": 337,
+      "sha256": "21cb3d51be66782f019e5cbf4dd06624ec14c40ec557e98d1ee18afbdbc4fc4c"
+    },
+    {
+      "path": ".takeover-tools/ops036-maintenance-implementation-main-21af2376-independent-actual-ci/official-terminal-observation.json",
+      "bytes": 3209,
+      "sha256": "0e292c9032ff910b240cf993fa883a7ebe2357af642648927415e830ea626af8"
+    },
+    {
+      "path": ".takeover-tools/ops036-maintenance-implementation-main-21af2376-independent-actual-ci/openPrs.initial.json",
+      "bytes": 16653,
+      "sha256": "544c83c37611780e0f28ad9f8b5aa91ff6e234224af87246e068e24d76f5d081"
+    },
+    {
+      "path": ".takeover-tools/ops036-maintenance-implementation-main-21af2376-independent-actual-ci/openPrs.terminal.json",
+      "bytes": 16653,
+      "sha256": "544c83c37611780e0f28ad9f8b5aa91ff6e234224af87246e068e24d76f5d081"
+    },
+    {
+      "path": ".takeover-tools/ops036-maintenance-implementation-main-21af2376-independent-actual-ci/pr367.initial.json",
+      "bytes": 17837,
+      "sha256": "877ed1dc8ccdf649e21b08296a399d67d3fb9f01d762318c9ccdf838eb95a92d"
+    },
+    {
+      "path": ".takeover-tools/ops036-maintenance-implementation-main-21af2376-independent-actual-ci/pr367.terminal.json",
+      "bytes": 17837,
+      "sha256": "877ed1dc8ccdf649e21b08296a399d67d3fb9f01d762318c9ccdf838eb95a92d"
+    },
+    {
+      "path": ".takeover-tools/ops036-maintenance-implementation-main-21af2376-independent-actual-ci/pr368.initial.json",
+      "bytes": 17898,
+      "sha256": "49ba908c9738f69e23c0571f0e3bd6db0de687c0e6aa67960156309f3e3090bd"
+    },
+    {
+      "path": ".takeover-tools/ops036-maintenance-implementation-main-21af2376-independent-actual-ci/pr368.terminal.json",
+      "bytes": 17898,
+      "sha256": "49ba908c9738f69e23c0571f0e3bd6db0de687c0e6aa67960156309f3e3090bd"
+    },
+    {
+      "path": ".takeover-tools/ops036-maintenance-implementation-main-21af2376-independent-actual-ci/reviews368.terminal.json",
+      "bytes": 2142,
+      "sha256": "795e4afc8212ba75c3e8b890cc0a8d2f792a2147d33e0c7ba8edc50195402369"
+    },
+    {
+      "path": ".takeover-tools/ops036-maintenance-implementation-main-21af2376-independent-actual-ci/run.initial.json",
+      "bytes": 12359,
+      "sha256": "2adf634a845db2499c4d21b1abc19c2f846a65e5cdb4982d525f7b31586906f0"
+    },
+    {
+      "path": ".takeover-tools/ops036-maintenance-implementation-main-21af2376-independent-actual-ci/run.terminal.json",
+      "bytes": 12362,
+      "sha256": "c65f0e18e1906a23a4e07dba3146a5634343844f93fbfd84db3ee076da5ab6b8"
+    },
+    {
+      "path": ".takeover-tools/ops036-maintenance-implementation-main-21af2376-independent-actual-ci/static-actual-observation.json",
+      "bytes": 1840,
+      "sha256": "2c964384c7546957c9a4ef049fc2b35f5b740d714c346b65acf4cea0b8c1207e"
+    },
+    {
+      "path": ".takeover-tools/ops036-maintenance-implementation-main-21af2376-independent-actual-ci/threads368.terminal.json",
+      "bytes": 27,
+      "sha256": "3e8a08aebce453c022e75a478b159f99c0a339d175c62baff78fe85551e8213d"
+    }
+  ],
+  "remoteMutationsPerformed": false,
+  "repositoryMutationsPerformed": false
+}
