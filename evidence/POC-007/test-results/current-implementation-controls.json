@@ -1,0 +1,47 @@
+{
+  "base": "21af237661396b716364c0ba29b177105c916e70",
+  "source": "d1050922d56333dd55301278c86c91943a13e0a5",
+  "tree": "2820c3a3c6a70c463739a215097bc35af6067895",
+  "exactOriginalTestedSource": "e12c0bca286d8ca85817f6467a83191b44068f72",
+  "unchangedModuleTree": "c9124fc342b30833f696e612d5709ea840d22166",
+  "verifiedManifestSha256": "f4f8ccd3599430d7dac4f82fc40dda5b4db60aa05bb1a3b0e67db26e821c6ba2",
+  "nativeChecks": {
+    "taskSpec": {
+      "command": "python3 scripts/check-task-file.py --task POC-007",
+      "exitCode": 0,
+      "outputSha256": "9c09adc10fd8938194b2c205b78314b15fae31a352142b8b46b058a60745c6b2"
+    },
+    "evidence": {
+      "command": "python3 scripts/check-evidence.py --task POC-007",
+      "exitCode": 0,
+      "outputSha256": "591a373dbef4961e609a70e8990d2ba465d6a573319fd65ee6eb1b14bc669cbd"
+    },
+    "scope": {
+      "command": "python3 scripts/run-task-scope-gate.py --task POC-007 --base 21af237661396b716364c0ba29b177105c916e70",
+      "exitCode": 0,
+      "outputSha256": "9b48573e1f91108a97032a1b8bf9139e7f1cfb2d35b0e227eda400c77f8f4e46"
+    },
+    "transitions": {
+      "command": "python3 scripts/check-program-plan-transitions.py --base-ref 21af237661396b716364c0ba29b177105c916e70 --head-ref d1050922d56333dd55301278c86c91943a13e0a5 --task POC-007 --branch-name chore/POC-007-local-range",
+      "exitCode": 0,
+      "outputSha256": "5b57c7ebb3cdf3543901db7a8a44dbac0cb65d95ccb796d94cb9ed979a3071f9"
+    },
+    "lifecycle": {
+      "command": "python3 scripts/run-program-lifecycle-gate.py --base-ref 21af237661396b716364c0ba29b177105c916e70 --head-ref d1050922d56333dd55301278c86c91943a13e0a5 --task POC-007 --branch-name chore/POC-007-local-range",
+      "exitCode": 0,
+      "outputSha256": "dfba25b9ee6941bcd3dacf1ad24776a1142ce61638aaf2f993c65d67235503f3"
+    },
+    "coordination": {
+      "command": "python3 scripts/run-agent-coordination-gate.py --base-ref 21af237661396b716364c0ba29b177105c916e70 --head-ref d1050922d56333dd55301278c86c91943a13e0a5 --task POC-007 --branch-name chore/POC-007-local-range",
+      "exitCode": 0,
+      "outputSha256": "7a933fec69df3f417c7696972c4e582c554e0f2d46bb9bd53189360cb0e89966"
+    },
+    "history": {
+      "command": "python3 scripts/check-program-plan-history.py --base-ref 21af237661396b716364c0ba29b177105c916e70 --head-ref d1050922d56333dd55301278c86c91943a13e0a5 --task POC-007 --branch-name chore/POC-007-local-range",
+      "exitCode": 0,
+      "outputSha256": "7c54f2e93878ad88dee5e19694b767848b349b78868d2a48cc74b7c531f3e3dc"
+    }
+  },
+  "officialImplementationCI": false,
+  "publishedPOCResult": false
+}

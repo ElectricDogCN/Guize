@@ -16,6 +16,18 @@ python scripts/run-agent-coordination-gate.py --base-ref "$BASE_REF" --head-ref 
 python scripts/check-program-plan-history.py --base-ref "$BASE_REF" --head-ref "$HEAD_SHA" --task POC-007 --branch-name "$BRANCH"
 ```
 
+实际预检固定基线 `21af237661396b716364c0ba29b177105c916e70`，固定源 `d1050922d56333dd55301278c86c91943a13e0a5`。以下七项均退出 0。原始输出的 SHA-256 见 [实际预检回执](test-results/current-implementation-controls.json)。
+
+```bash
+python3 scripts/check-task-file.py --task POC-007  # exit 0
+python3 scripts/check-evidence.py --task POC-007  # exit 0
+python3 scripts/run-task-scope-gate.py --task POC-007 --base 21af237661396b716364c0ba29b177105c916e70  # exit 0
+python3 scripts/check-program-plan-transitions.py --base-ref 21af237661396b716364c0ba29b177105c916e70 --head-ref d1050922d56333dd55301278c86c91943a13e0a5 --task POC-007 --branch-name chore/POC-007-local-range  # exit 0
+python3 scripts/run-program-lifecycle-gate.py --base-ref 21af237661396b716364c0ba29b177105c916e70 --head-ref d1050922d56333dd55301278c86c91943a13e0a5 --task POC-007 --branch-name chore/POC-007-local-range  # exit 0
+python3 scripts/run-agent-coordination-gate.py --base-ref 21af237661396b716364c0ba29b177105c916e70 --head-ref d1050922d56333dd55301278c86c91943a13e0a5 --task POC-007 --branch-name chore/POC-007-local-range  # exit 0
+python3 scripts/check-program-plan-history.py --base-ref 21af237661396b716364c0ba29b177105c916e70 --head-ref d1050922d56333dd55301278c86c91943a13e0a5 --task POC-007 --branch-name chore/POC-007-local-range  # exit 0
+```
+
 下方为历史登记模板。当时的实际结果由登记和实际主线 CI 绑定。
 
 ## Historical reservation verification

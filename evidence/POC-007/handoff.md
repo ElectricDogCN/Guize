@@ -2,7 +2,7 @@
 
 ## 当前身份
 
-对应 [#315](https://github.com/ElectricDogCN/Guize/issues/315)。工作分支为 `chore/POC-007-local-range`，以已验登记实施基线 `e0ded7aeacd749f60bdcf9838a0f8c96ce8e1416` 建立。本次同步使用主线快照 `a1c498e54d4079a02870ce39ffef9064455dd7fe`，当前候选 SHA 用 `git rev-parse --verify HEAD` 读取。正式提交以治理修订受验后的实际主线为集成基线。
+对应 [#315](https://github.com/ElectricDogCN/Guize/issues/315)。工作分支为 `chore/POC-007-local-range`，以已验登记实施基线 `e0ded7aeacd749f60bdcf9838a0f8c96ce8e1416` 建立。本次同步的实际目标为 `c2df8e74c5956f4b4ee41fda01d99b9ef457fcfb`，当前候选 SHA 用 `git rev-parse --verify HEAD` 读取。共享历史校验已由 [PR #368](https://github.com/ElectricDogCN/Guize/pull/368) 实施并在实际 [CI #1253](https://github.com/ElectricDogCN/Guize/actions/runs/46406669221) 通过。
 
 本阶段 in_progress，协调人为 `program-coordinator-agent`，实施人为 `/root`，独立审核人为 `/root/independent_review`，集成人为 `integration-agent`。租约从 `2026-11-26T14:30:06Z` 到 `2026-12-03T14:30:06Z`，集成顺序 3。Task Spec v2，Program Plan v1，Active Work v1，输入契约 POC-PROTOCOL-V1。
 
@@ -15,6 +15,8 @@
 治理修订的隔离基线已对同一实现完成七项原生门禁，容器原件清单 SHA-256 为 `04e19551fe0862d2e62c74fe360b2a85fd445a75381abf7a0a9a4acc6a159a4b`。早期工作树覆盖方式只用于确认历史判定，范围和协调按规定拒绝有未提交代码改动的检出。正式实施使用干净提交、[当前命令](commands.txt)、同头独立审查和完整官方 CI。[历史门禁跟踪 #359](https://github.com/ElectricDogCN/Guize/issues/359)
 
 审核人核对实际目标、任务范围、写入顺序和同头 CI。通过后集成人普通合入，复验实际主线。正式结果阶段继续用原件完成资格验证。发布前可撤回候选，合入后用本任务受审的后继修订处理回退。
+
+实际主线 `21af237661396b716364c0ba29b177105c916e70` 上的固定候选 `d1050922d56333dd55301278c86c91943a13e0a5` 已通过七项原生门禁。原生命令、退出码、现行 SHA 和原件摘要见 [实际预检回执](test-results/current-implementation-controls.json)。本次新目标同步以原受测实现树保持一致为条件，并由精确官方源 CI 复验。
 
 ## 历史交接
 

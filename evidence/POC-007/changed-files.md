@@ -49,3 +49,5 @@
 - `specs/coordination/program-plan.yaml`、`specs/coordination/active-work.yaml` 和 `specs/tasks/POC-007.md` 更新本任务的实施状态及已验基线。
 - `poc/POC-07-public-network/` 保存本地实验的样本校验入口。
 - `evidence/POC-007/` 保存实施交接和预检结果。
+
+- `evidence/POC-007/test-results/current-implementation-controls.json` 保存固定实施预检的公开文字回执。
