@@ -189,6 +189,51 @@ class TestProgramPlanHistory(unittest.TestCase):
             command += ["--task", task, "--branch-name", branch]
         return subprocess.run(command, capture_output=True, text=True)
 
+    def test_wait_release_history_cannot_hide_an_invalid_checkpoint(self):
+        for invalid in (False, True):
+            with self.subTest(invalid=invalid), tempfile.TemporaryDirectory() as root:
+                self.init_git(root)
+                seed = self.commit(root, "Seed")
+                task_id = "GZ-004"
+                branch = "chore/GZ-004-implementation"
+                entry = self.entry(task_id, seed, "in_progress", branch)
+                task_path = f"specs/tasks/{task_id}.md"
+                plan = {
+                    "status": "active",
+                    "foundationTasks": [],
+                    "tasks": [{"taskId": task_id, "status": "in_progress"}],
+                }
+                self.write_yaml(root, "specs/coordination/program-plan.yaml", plan)
+                self.write_yaml(root, "specs/coordination/active-work.yaml", self.registry([entry]))
+                self.write_yaml(root, "specs/coordination/task-completions.yaml", {"records": []})
+                self.write_text(root, task_path, self.task_spec(entry, "in_progress", branch, seed))
+                source = self.commit(root, "Active task with a write lease")
+                subprocess.run(["git", "checkout", "-b", branch], cwd=root, check=True, capture_output=True)
+                plan["tasks"][0]["status"] = "blocked"
+                self.write_yaml(root, "specs/coordination/program-plan.yaml", plan)
+                self.write_yaml(root, "specs/coordination/active-work.yaml", self.registry([]))
+                self.write_text(root, task_path, self.task_spec(entry, "blocked", branch, seed))
+                path = f"evidence/{task_id}/wait-checkpoints/{source}.json"
+                checkpoint = {
+                    "taskId": task_id,
+                    "sourceCommit": source,
+                    "priorStatus": "in_progress",
+                    "reason": "Waiting for evidence.",
+                    "resumeWhen": "Evidence is verified.",
+                }
+                original = {**checkpoint, "priorStatus": "review"} if invalid else checkpoint
+                self.write_text(root, path, json.dumps(original))
+                self.commit(root, "Release the task lease")
+                if invalid:
+                    self.write_text(root, path, json.dumps(checkpoint))
+                    self.commit(root, "Correct the visible checkpoint")
+                result = self._run_checker(root)
+                if invalid:
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertIn("does not match the released lease", result.stdout)
+                else:
+                    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
     def create_regular_completion(self, root, unrelated=False):
         self.init_git(root)
         self.write_text(root, "seed.txt", "seed\n")

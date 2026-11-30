@@ -2569,6 +2569,13 @@ def main() -> int:
         before_registry, after_registry = load_ref(root, previous, ACTIVE), load_ref(root, node, ACTIVE)
         if not all(isinstance(item, dict) for item in (before_node, after_node, before_registry, after_registry)):
             continue
+        for waiting in sorted(RECOVERY.wait_release_targets(
+            before_node, after_node, before_registry, after_registry
+        )):
+            TRANSITIONS.validate_active_transition(
+                root, previous, node, waiting, before_node, after_node,
+                before_registry, after_registry, errors,
+            )
         activation_changed = PLANNING.activation_order(before_node) != PLANNING.activation_order(after_node)
         declared = any(PLANNING.registered_manifest_path(root, node, entry.get("taskId")) is not None for entry in after_registry.get("tasks", []))
         if not activation_changed and not declared and "planningBaselines" not in before_node and "planningBaselines" not in after_node:

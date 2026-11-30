@@ -155,6 +155,22 @@ class TestProgramLifecycleGuards(unittest.TestCase):
         )
         self.assertEqual(affected, {"GZ-004"})
 
+    def test_wait_checkpoints_can_only_be_appended_by_the_own_release(self):
+        base = "a" * 40
+        current = GUARDS.wait_checkpoint_path("GZ-004", base)
+        historical = GUARDS.wait_checkpoint_path("GZ-004", "b" * 40)
+        other_task = GUARDS.wait_checkpoint_path("GZ-005", base)
+        errors = []
+        GUARDS.validate_wait_checkpoint_changes({current}, {"GZ-004"}, base, errors)
+        self.assertEqual(errors, [])
+        GUARDS.validate_wait_checkpoint_changes({current, historical, other_task}, {"GZ-004"}, base, errors)
+        self.assertEqual(len(errors), 2)
+        self.assertTrue(any(historical in error for error in errors))
+        self.assertTrue(any(other_task in error for error in errors))
+        errors.clear()
+        GUARDS.validate_wait_checkpoint_changes({current}, set(), base, errors)
+        self.assertEqual(len(errors), 1)
+
     def test_foundation_claim_rejects_business_path_and_stale_base(self):
         entry = {
             "baseSha": "a" * 40,

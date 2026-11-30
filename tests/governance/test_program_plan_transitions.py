@@ -1,4 +1,5 @@
 import importlib.util
+import json
 import copy
 import json
 import os
@@ -6,6 +7,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from datetime import datetime, timedelta, timezone
 
 import yaml
 
@@ -189,6 +191,139 @@ class TestProgramPlanTransitions(unittest.TestCase):
         if task:
             command += ["--task", task, "--branch-name", f"chore/{task}-reservation"]
         return subprocess.run(command, capture_output=True, text=True)
+
+    def write_leased_spec(self, root, entry, status=None):
+        task_id = entry["taskId"]
+        front = {
+            "id": task_id,
+            "coordinationMode": "registry",
+            "programTaskId": task_id,
+            "programPlan": TRANSITIONS.PLAN,
+            "status": status or entry["status"],
+            "leaseExpiresAt": entry["lease"]["expiresAt"],
+            "dependsOn": entry["dependsOn"],
+            "requirementIds": entry["requirementIds"],
+            "moduleIds": entry["moduleIds"],
+            "producesContracts": entry["producesContracts"],
+            "consumesContracts": entry["consumesContracts"],
+        }
+        for key in ("baseBranch", "baseSha", "issue", "workPackage", "coordinator",
+                    "implementer", "reviewer", "integrator", "riskLevel", "coordinationGroup",
+                    "agentRole", "handoffPath", "integrationStrategy", "integrationOrder"):
+            front[key] = entry[key]
+        front["taskOwner"] = entry["owner"]
+        front["workBranch"] = entry["branch"]
+        exclusive = "".join(f"- `{path}`\n" for path in entry["exclusivePaths"])
+        content = f"---\n{yaml.safe_dump(front)}---\n\n## Exclusive write scope\n\n{exclusive}\n## Shared modification scope\n"
+        self.write_text(root, f"specs/tasks/{task_id}.md", content)
+
+    def prepare_wait_source(self, root, status):
+        plan, active, _ = self.prepare_base(root)
+        task = plan["tasks"][0]
+        task["status"] = status
+        entry = self.active_entry(task)
+        entry["baseSha"] = self.git(root, "rev-parse", "HEAD").stdout.strip()
+        active["tasks"] = [entry]
+        self.write_yaml(root, TRANSITIONS.PLAN, plan)
+        self.write_yaml(root, TRANSITIONS.ACTIVE, active)
+        self.write_leased_spec(root, entry)
+        self.write_text(root, "evidence/GZ-004/handoff.md", "Existing task evidence\n")
+        source = self.commit(root, "Actual source with task lease")
+        return plan, active, entry, source
+
+    def write_wait_release(self, root, plan, active, entry, source, **overrides):
+        plan["tasks"][0]["status"] = "blocked"
+        active["tasks"] = []
+        self.write_yaml(root, TRANSITIONS.PLAN, plan)
+        self.write_yaml(root, TRANSITIONS.ACTIVE, active)
+        self.write_leased_spec(root, entry, "blocked")
+        checkpoint = {
+            "taskId": entry["taskId"],
+            "sourceCommit": source,
+            "priorStatus": entry["status"],
+            "reason": "Waiting for the retained verification report.",
+            "resumeWhen": "The report is accepted and the integration path is available.",
+        }
+        path = TRANSITIONS.RECOVERY.wait_checkpoint_path(entry["taskId"], source)
+        self.write_text(root, path, json.dumps({**checkpoint, **overrides}))
+        return path
+
+    def test_wait_release_retains_history_and_frees_open_and_legacy_blocked_tasks(self):
+        for status in ("in_progress", "review", "integration", "blocked"):
+            with self.subTest(status=status), tempfile.TemporaryDirectory() as root:
+                plan, active, entry, source = self.prepare_wait_source(root, status)
+                self.git(root, "checkout", "-b", "chore/GZ-004-reservation")
+                self.write_wait_release(root, plan, active, entry, source)
+                self.commit(root, "Wait without a write lease")
+                result = self.run_script(root, task="")
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_wait_release_rejects_unbound_checkpoints_and_write_changes(self):
+        for change, expected in (
+            ("missing", "must add one checkpoint"),
+            ("wrong-source", "does not match the released lease"),
+            ("empty-recovery", "recovery condition must be non-empty"),
+            ("wrong-prior-role", "must retain the prior Task Spec identity"),
+            ("own-code", "changed files outside its metadata and checkpoint"),
+            ("old-evidence", "changed files outside its metadata and checkpoint"),
+        ):
+            with self.subTest(change=change), tempfile.TemporaryDirectory() as root:
+                plan, active, entry, source = self.prepare_wait_source(root, "in_progress")
+                self.git(root, "checkout", "-b", "chore/GZ-004-reservation")
+                path = self.write_wait_release(root, plan, active, entry, source)
+                if change == "missing":
+                    os.remove(os.path.join(root, path))
+                elif change == "wrong-source":
+                    self.write_wait_release(root, plan, active, entry, source, sourceCommit="0" * 40)
+                elif change == "empty-recovery":
+                    self.write_wait_release(root, plan, active, entry, source, resumeWhen=" ")
+                elif change == "wrong-prior-role":
+                    self.write_leased_spec(root, {**entry, "agentRole": "coordinator"}, "blocked")
+                elif change == "own-code":
+                    self.write_text(root, "specs/gz004/code.txt", "Requires an active scope.\n")
+                else:
+                    self.write_text(root, "evidence/GZ-004/handoff.md", "Changed retained evidence.\n")
+                self.commit(root, "Invalid wait release")
+                result = self.run_script(root)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn(expected, result.stdout)
+
+    def test_wait_resume_requires_the_current_target_base_and_fresh_lease(self):
+        for scenario in ("fresh", "stale-base", "stale-lease", "changed-owner"):
+            with self.subTest(scenario=scenario), tempfile.TemporaryDirectory() as root:
+                plan, active, entry, source = self.prepare_wait_source(root, "in_progress")
+                checkpoint = self.write_wait_release(root, plan, active, entry, source)
+                self.commit(root, "Accepted wait checkpoint")
+                self.write_text(root, "peer.md", "Independent module integrated while waiting.\n")
+                target = self.commit(root, "Actual main advanced")
+                self.git(root, "checkout", "-b", "chore/GZ-004-reservation")
+                plan["tasks"][0]["status"] = "reserved"
+                resumed = self.active_entry(plan["tasks"][0])
+                acquired = datetime.now(timezone.utc).replace(microsecond=0)
+                if scenario == "stale-lease":
+                    acquired -= timedelta(days=1)
+                resumed["lease"] = {
+                    "acquiredAt": acquired.isoformat(),
+                    "expiresAt": (acquired + timedelta(days=2)).isoformat(),
+                }
+                resumed["baseSha"] = source if scenario == "stale-base" else target
+                if scenario == "changed-owner":
+                    resumed["owner"] = "new-owner"
+                active["tasks"] = [resumed]
+                self.write_yaml(root, TRANSITIONS.PLAN, plan)
+                self.write_yaml(root, TRANSITIONS.ACTIVE, active)
+                self.write_leased_spec(root, resumed)
+                self.commit(root, "Reserve against the updated target")
+                result = self.run_script(root)
+                if scenario == "fresh":
+                    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                    diff = self.git(root, "diff", "--name-only", target, "HEAD").stdout.splitlines()
+                    self.assertNotIn(checkpoint, diff)
+                    self.assertTrue(os.path.isfile(os.path.join(root, "peer.md")))
+                elif scenario == "stale-lease":
+                    self.assertIn("invalid refreshed lease", result.stdout)
+                else:
+                    self.assertIn("reserve from the current target base and retain the prior Task Spec identity", result.stdout)
 
     def test_active_registry_scope_must_match_program(self):
         plan, active, _ = self.documents()
