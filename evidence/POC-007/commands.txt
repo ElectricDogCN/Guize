@@ -1,4 +1,24 @@
-# POC-007 reservation verification
+# POC-007 当前实施验证
+
+从受验的实际主线开始。记录目标 SHA、实际 HEAD、每条命令退出码与对应的官方运行。以下命令供下一次精确候选执行。
+
+```bash
+BASE_REF="$(git rev-parse --verify origin/main)"
+HEAD_SHA="$(git rev-parse --verify HEAD)"
+BRANCH=chore/POC-007-local-range
+git diff --check "$BASE_REF" "$HEAD_SHA"
+python scripts/check-task-file.py --task POC-007
+python scripts/check-evidence.py --task POC-007
+python scripts/run-task-scope-gate.py --task POC-007 --base "$BASE_REF"
+python scripts/check-program-plan-transitions.py --base-ref "$BASE_REF" --head-ref "$HEAD_SHA" --task POC-007 --branch-name "$BRANCH"
+python scripts/run-program-lifecycle-gate.py --base-ref "$BASE_REF" --head-ref "$HEAD_SHA" --task POC-007 --branch-name "$BRANCH"
+python scripts/run-agent-coordination-gate.py --base-ref "$BASE_REF" --head-ref "$HEAD_SHA" --task POC-007 --branch-name "$BRANCH"
+python scripts/check-program-plan-history.py --base-ref "$BASE_REF" --head-ref "$HEAD_SHA" --task POC-007 --branch-name "$BRANCH"
+```
+
+下方为历史登记模板。当时的实际结果由登记和实际主线 CI 绑定。
+
+## Historical reservation verification
 Commands are executed against the committed candidate. Record the source commit and exit codes with the PR.
 
 Command: git diff --check 4c83731f60449abd1749cb2be1568c195f42f443...HEAD
