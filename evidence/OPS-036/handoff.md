@@ -1,3 +1,33 @@
+# OPS-036 恢复原 POC 合同范围
+
+## 当前身份
+
+OPS-036 对应 [#357](https://github.com/ElectricDogCN/Guize/issues/357)，维护决定见 [#359](https://github.com/ElectricDogCN/Guize/issues/359)。本阶段以受验的维护实施实际主线 `21af237661396b716364c0ba29b177105c916e70` 为基线，工作分支为 `chore/OPS-036-ci-maintenance-close`。用 `git rev-parse --verify HEAD` 固定恢复源，用同一 SHA 核对 PR、官方检查及审查结论。
+
+协调、实施与集成人为 `/root`，独立审查人为 `/root/independent_review`。仍为 integration 和 integrator，集成顺序 28，租约为 `2026-11-27T20:46:43Z` 至 `2026-12-04T20:46:43Z`。Task Spec、Program Plan、Active Work 的版本分别为 2、1、1。共享写入为空。
+
+## 本次变更与范围
+
+- `specs/coordination/active-work.yaml` 仅将本任务的基线、工作分支和独占范围切回原合同边界。
+- `specs/tasks/OPS-036.md` 与 Registry 同步，并绑定阶段检查与结项顺序。
+- `evidence/OPS-036/handoff.md` 保存固定实施身份、检查证据及范围恢复交接。
+
+恢复为 `specs/poc/check_program.py` 与 `specs/poc/test_program.py`。这两个文件的 Git 对象、[原资格证明](source-qualification-recovery-v1/proof.json)、[固定意图](ci-maintenance-intent-v1.json) 和两条 POC 登记均按原件核对。实际恢复 PR 只涉及上述三份元数据文件。
+
+## 检查记录
+
+维护实施 [#368](https://github.com/ElectricDogCN/Guize/pull/368) 的精确源 `2ef934b47fe34151bcfef51f6fd3e33e59f1a638` 及合入主线 `21af237661396b716364c0ba29b177105c916e70` 均独立接受。完整官方运行保留 1,109 项与原 1,105 和 1,078 项，保持每作业 30 分钟上限。实际终验回执 SHA-256 为 `6a847c86360da7fbce01b81711794a9040849ef57d3b3f7329dfa36be6b2540a`。[实施源 CI #1252](https://github.com/ElectricDogCN/Guize/actions/runs/46403453990) · [实际主线 CI #1253](https://github.com/ElectricDogCN/Guize/actions/runs/46406669221)
+
+隔离 Git 预演 `94f41d28263529b97d62c77ded94d9570a81df71` 的 Task、Evidence、Integrity、Scope、Transitions、Lifecycle、Coordination、History 八项退出 0，原件清单 SHA-256 为 `4d400c03e8180a16e5b65f32d594cdcc5d82d3ce5c4f08589419a1e7d2b16068`。在真实主线 `21af2376` 用默认 Git 配置的隔离容器核对维护历史，精确得到登记和实施两个实际主线节点，回执 SHA-256 为 `214bcc54466724bdbc9ba5adc5612e16e012b3fa98b8003cd9a21a0e16c039ba`。本次恢复以 Task Spec 的命令和同头完整官方检查重新验收。
+
+初次结项预演因容器注入自定义 Git 配置变量被不可变视图检查拒绝。改用正常配置位置后，等价的新候选和保留原结项分支的父链预演均通过完整历史校验。预演结果仅用于选择实际结项路径。
+
+## 下一步与回滚
+
+独立审查人核对实际工作分支的三条元数据及完整源 CI。集成人使用固定头普通合入并复验实际主线。恢复未验收时保留七路径维护登记。恢复主线独立接受后，以实际维护实施、原 POC 资格证明和真实 Issue #357 状态继续更新 [结项 PR #365](https://github.com/ElectricDogCN/Guize/pull/365)，复验其正式源与实际主线，再释放登记和清理结束分支。
+
+## 历史交接
+
 # OPS-036 CI 维护实施交接
 
 ## 当前身份
