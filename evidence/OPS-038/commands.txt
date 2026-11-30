@@ -1,0 +1,16 @@
+Task: OPS-038
+Base Commit: 4700bf8eaaa6642123eb3e560534430a5a326452
+
+git diff --check 4700bf8eaaa6642123eb3e560534430a5a326452...HEAD
+python scripts/check-task-file.py --task OPS-038
+python scripts/check-evidence.py --task OPS-038
+python scripts/check-schemas.py
+python scripts/check-project-readiness.py
+python scripts/check-markdown.py
+python scripts/check-program-plan-integrity.py --base-ref 4700bf8eaaa6642123eb3e560534430a5a326452
+python scripts/run-task-scope-gate.py --task OPS-038 --base 4700bf8eaaa6642123eb3e560534430a5a326452
+python scripts/check-program-plan-transitions.py --base-ref 4700bf8eaaa6642123eb3e560534430a5a326452 --head-ref HEAD --task OPS-038 --branch-name chore/OPS-038-wait-lease-release
+python scripts/check-program-plan-history.py --base-ref 4700bf8eaaa6642123eb3e560534430a5a326452 --head-ref HEAD --task OPS-038 --branch-name chore/OPS-038-wait-lease-release
+python scripts/run-program-lifecycle-gate.py --base-ref 4700bf8eaaa6642123eb3e560534430a5a326452 --head-ref HEAD --task OPS-038 --branch-name chore/OPS-038-wait-lease-release
+python scripts/run-agent-coordination-gate.py --base-ref 4700bf8eaaa6642123eb3e560534430a5a326452 --head-ref HEAD --task OPS-038 --branch-name chore/OPS-038-wait-lease-release
+python scripts/check-program-plan-finalization.py --base-ref 4700bf8eaaa6642123eb3e560534430a5a326452 --head-ref HEAD --task OPS-038

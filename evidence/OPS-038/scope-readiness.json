@@ -1,0 +1,34 @@
+{
+  "actualGitSnapshot": "4700bf8eaaa6642123eb3e560534430a5a326452",
+  "plannedGovernanceIssueParent": 301,
+  "possibleNextFoundationId": "OPS-038",
+  "currentRegistryIds": [
+    "POC-007",
+    "POC-008"
+  ],
+  "currentRegistryCountByTree": {
+    "medium": 2,
+    "high": 0
+  },
+  "intendedReservationRisk": "high",
+  "fixedPolicyWouldFitAfterEffectiveCompletion": true,
+  "possibleScopePaths": [
+    "scripts/check-program-plan-transitions.py",
+    "scripts/check-program-plan-history.py",
+    "scripts/check-program-lifecycle-guards.py",
+    "tests/governance/test_program_plan_transitions.py",
+    "tests/governance/test_program_plan_history.py",
+    "tests/governance/test_program_lifecycle_guards.py"
+  ],
+  "moduleOwnership": "MOD-GOV",
+  "peerWriteOrSharedConflicts": [],
+  "activeRegistryAndPolicyWillStayUnchangedInPreparation": true,
+  "formalAdmissionYet": false,
+  "requiresActualCompletionOfficialAndIndependentTerminal": true,
+  "focusedAcceptance": [
+    "release only the waiting task's own registration after a fixed checkpoint",
+    "reenter through a real new reservation on accepted main",
+    "preserve old blocked records with active leases and reject unregistered writes",
+    "reject unrelated registry changes, forged checkpoints, remaining true loader conflicts and capacity overruns"
+  ]
+}
