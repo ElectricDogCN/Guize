@@ -2098,7 +2098,7 @@ tasks:
   - taskId: GZ-032
     title: 建立可独立构建和测试的 Go CLI 骨架
     kind: scaffold
-    status: review
+    status: completed
     workPackage: WP-M0-06
     riskLevel: medium
     ownerRole: task-owner-agent

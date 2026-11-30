@@ -1,0 +1,80 @@
+{
+  "taskId": "GZ-032",
+  "phase": "normal CLI Review actual main",
+  "exactNativeSource": "5812ba782a52c0967a62eb5102d71503db01fb99",
+  "tree": "6dd72ac56932b4cbd09f92ce1b62e4490da94326",
+  "actualBase": "7f168a38dfdf7a98e8445fe8e4ef3799d1b05ea1",
+  "orderedParents": "7f168a38dfdf7a98e8445fe8e4ef3799d1b05ea1 a5211fec7c1b8ea958b2a3abeaa6a7dcf6e2838d",
+  "checkoutUsesDefaultGitConfig": true,
+  "originalFilesVerified": 27,
+  "manifestSha256": "a4b5ba544e7f6d3c3a370c1610e3678d5f5eef236d1f8317595a29757e2df823",
+  "controls": {
+    "taskSpec": {
+      "command": "python3 scripts/check-task-file.py --task GZ-032",
+      "exitCode": 0,
+      "logSha256": "e506e19de560d029741c89e8e29dd9622ec1f23e64cb8952d8c245d4de3b6e60"
+    },
+    "evidence": {
+      "command": "python3 scripts/check-evidence.py --task GZ-032",
+      "exitCode": 0,
+      "logSha256": "0b39853a3546cd638b9cf0ecbe4862fe05dbbb3b0e286710e0eadb3ce2628c76"
+    },
+    "scope": {
+      "command": "python3 scripts/run-task-scope-gate.py --task GZ-032 --base 7f168a38dfdf7a98e8445fe8e4ef3799d1b05ea1",
+      "exitCode": 0,
+      "logSha256": "f5f4fa7bd62a82d53cb1cebf2404341732e305cfa26cec1a423714eab3291834"
+    },
+    "integrity": {
+      "command": "python3 scripts/check-program-plan-integrity.py --base-ref 7f168a38dfdf7a98e8445fe8e4ef3799d1b05ea1",
+      "exitCode": 0,
+      "logSha256": "50c1603f84aadc89129790b31f18cc86e8b47fcb8440985de30cf92b27fbaf05"
+    },
+    "diff": {
+      "command": "git diff --check 7f168a38dfdf7a98e8445fe8e4ef3799d1b05ea1...HEAD",
+      "exitCode": 0,
+      "logSha256": "7ec1e225aad25b3ef97bab4c8ebd5a1a2cf6c831a7ca7135d17fe73d1c28a56f"
+    },
+    "schemas": {
+      "command": "python3 scripts/check-schemas.py",
+      "exitCode": 0,
+      "logSha256": "d8231ab79573e02c63b1f0263f0130f85dfff30facb8690ca7be47358c86f989"
+    },
+    "transitions": {
+      "command": "python3 scripts/check-program-plan-transitions.py --base-ref 7f168a38dfdf7a98e8445fe8e4ef3799d1b05ea1 --head-ref HEAD --task GZ-032 --branch-name chore/GZ-032-cli-bootstrap",
+      "exitCode": 0,
+      "logSha256": "fd1042503b7babb9729019e09bd86fb3f7ec6a177db5c8d5e53667c6efc96da6"
+    },
+    "lifecycle": {
+      "command": "python3 scripts/run-program-lifecycle-gate.py --base-ref 7f168a38dfdf7a98e8445fe8e4ef3799d1b05ea1 --head-ref HEAD --task GZ-032 --branch-name chore/GZ-032-cli-bootstrap",
+      "exitCode": 0,
+      "logSha256": "2ab7fabb60c22bfd7e00617f24604a7aab6d2cbcf0e3a2e4cc3d9688f4e1d77e"
+    },
+    "coordination": {
+      "command": "python3 scripts/run-agent-coordination-gate.py --base-ref 7f168a38dfdf7a98e8445fe8e4ef3799d1b05ea1 --head-ref HEAD --task GZ-032 --branch-name chore/GZ-032-cli-bootstrap",
+      "exitCode": 0,
+      "logSha256": "943188d0da1b296f6a3a49c9f5a35e66f58b456d7f67b5fe1335c7aed61ec81d"
+    },
+    "history": {
+      "command": "python3 scripts/check-program-plan-history.py --base-ref 7f168a38dfdf7a98e8445fe8e4ef3799d1b05ea1 --head-ref HEAD --task GZ-032 --branch-name chore/GZ-032-cli-bootstrap",
+      "exitCode": 0,
+      "logSha256": "6d1a9f3aa5ae1a4a4876e7ffde28e8622fbb6312713acc7280d73a0f6a28275d"
+    },
+    "finalization": {
+      "command": "python3 scripts/check-program-plan-finalization.py --base-ref 7f168a38dfdf7a98e8445fe8e4ef3799d1b05ea1 --head-ref HEAD --task GZ-032",
+      "exitCode": 0,
+      "logSha256": "cd444362b06b17a8c8a044c36b340f1a39befea8cac000a267021b3082161517"
+    },
+    "readiness": {
+      "command": "python3 scripts/check-project-readiness.py",
+      "exitCode": 0,
+      "logSha256": "b62c6b38e96d08a3c42fd2f016e0f61df1cb46f28e7f3386a1bbe54d982d5408"
+    },
+    "markdown": {
+      "command": "python3 scripts/check-markdown.py",
+      "exitCode": 0,
+      "logSha256": "b1c3af5729d9685538c5cf4165d4598e8e80406a8fc0be882975d726cf331610"
+    }
+  },
+  "freshWorkloadRan": false,
+  "officialCi": false
+}

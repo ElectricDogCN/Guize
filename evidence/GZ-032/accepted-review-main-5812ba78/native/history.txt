@@ -1,0 +1,5 @@
+Source Commit: 5812ba782a52c0967a62eb5102d71503db01fb99
+Command: python3 scripts/check-program-plan-history.py --base-ref 7f168a38dfdf7a98e8445fe8e4ef3799d1b05ea1 --head-ref HEAD --task GZ-032 --branch-name chore/GZ-032-cli-bootstrap
+{"status": "PASS", "message": "Program Plan history transitions are valid", "details": {"baseRef": "7f168a38dfdf7a98e8445fe8e4ef3799d1b05ea1", "headRef": "HEAD", "completionRecords": 12, "auditedOwnerCapacityFailures": []}}
+
+Exit Code: 0

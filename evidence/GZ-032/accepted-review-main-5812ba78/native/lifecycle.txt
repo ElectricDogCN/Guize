@@ -1,0 +1,6 @@
+Source Commit: 5812ba782a52c0967a62eb5102d71503db01fb99
+Command: python3 scripts/run-program-lifecycle-gate.py --base-ref 7f168a38dfdf7a98e8445fe8e4ef3799d1b05ea1 --head-ref HEAD --task GZ-032 --branch-name chore/GZ-032-cli-bootstrap
+{"status": "PASS", "message": "Program lifecycle scope, Foundation ownership, rename and Evidence guards passed", "details": {"affectedTaskIds": ["GZ-032"], "changedPathCount": 40, "baseRef": "7f168a38dfdf7a98e8445fe8e4ef3799d1b05ea1"}}
+{"status": "PASS", "message": "Exact lifecycle diff and Completion Issue verification passed"}
+
+Exit Code: 0

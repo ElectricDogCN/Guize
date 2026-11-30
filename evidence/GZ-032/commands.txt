@@ -1,4 +1,17 @@
 Task: GZ-032
+Phase: normal completion
+Actual Review Base: 5812ba782a52c0967a62eb5102d71503db01fb99
+Actual Review official run: https://github.com/ElectricDogCN/Guize/actions/runs/46516979054
+Issue #378: closed/completed
+
+The following command ran on the accepted actual Review above.
+Command: python3 scripts/check-program-plan-integrity.py --base-ref 7f168a38dfdf7a98e8445fe8e4ef3799d1b05ea1
+Exit Code: 0
+Result: PASS
+Original: accepted-review-main-5812ba78/native/integrity.txt
+Full original manifest: accepted-review-main-5812ba78/native/SHA256SUMS
+
+Task: GZ-032
 Phase: normal review
 Base Commit: 7f168a38dfdf7a98e8445fe8e4ef3799d1b05ea1
 Accepted implementation official CI: https://github.com/ElectricDogCN/Guize/actions/runs/46508980401
