@@ -94,17 +94,17 @@ tasks:
 - taskId: OPS-036
   issue: 357
   title: 按实际依赖验收 POC 证据并限定任务检查范围
-  status: review
+  status: integration
   riskLevel: high
   owner: ElectricDogCN
   coordinator: /root
   implementer: /root
   reviewer: /root/independent_review
   integrator: /root
-  agentRole: reviewer
-  branch: chore/OPS-036-normal-review
+  agentRole: integrator
+  branch: chore/OPS-036-ci-maintenance
   baseBranch: main
-  baseSha: 13a924bc0e6feb66fc3ac8373a4cbf3bf7a7ee29
+  baseSha: cca60402e4e0082a22ecea66668b06e224669d66
   workPackage: WP-M0-01
   programPlan: specs/coordination/program-plan.yaml
   programTaskId: OPS-036
@@ -122,8 +122,13 @@ tasks:
   dependsOn:
   - OPS-035
   exclusivePaths:
-  - specs/poc/check_program.py
-  - specs/poc/test_program.py
+  - .github/workflows/governance-gate.yml
+  - AGENTS.md
+  - scripts/check-program-plan-history.py
+  - scripts/poc-contract-repair-admission.py
+  - tests/governance/test_poc_contract_repair_admission.py
+  - tests/governance/test_program_lifecycle_guards.py
+  - tests/governance/test_program_plan_history.py
   sharedPaths: []
   handoffPath: evidence/OPS-036/handoff.md
   integrationStrategy: merge

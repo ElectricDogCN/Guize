@@ -1,3 +1,89 @@
+# OPS-036 CI 维护实施交接
+
+## 当前身份
+
+任务 OPS-036 对应 [#357](https://github.com/ElectricDogCN/Guize/issues/357)，维护决定由 [#359](https://github.com/ElectricDogCN/Guize/issues/359) 跟踪。实际登记主线为 `cca60402e4e0082a22ecea66668b06e224669d66`，工作分支 `chore/OPS-036-ci-maintenance`。用 `git rev-parse --verify HEAD` 固定实施提交，并用该 SHA 核对 PR 与官方 CI。登记与实施使用 Task Spec v2、Program Plan v1 和 Active Work v1。
+
+协调、实施、集成人为 `/root`，独立审核人为 `/root/independent_review`。本阶段保持 integration 和 integrator，集成顺序 28。租约为 `2026-11-27T20:46:43Z` 到 `2026-12-04T20:46:43Z`。无共享写入路径。两条 POC 保有各自登记。
+
+## 实际变更
+
+- `.github/workflows/governance-gate.yml` 在既有实时 Issue 查验步骤提供只读认证。
+- `scripts/check-program-plan-history.py` 用固定对象省去两处稠密物化，并核对已接受主线同步的真实父链及合并树。
+- `AGENTS.md`、`scripts/poc-contract-repair-admission.py` 绑定临时维护历史和独立恢复条件。
+- `tests/governance/test_poc_contract_repair_admission.py`、`tests/governance/test_program_lifecycle_guards.py`、`tests/governance/test_program_plan_history.py` 覆盖原始检出回退、正式 Issue 查询、真实历史同步和正常恢复。
+- `evidence/OPS-036/handoff.md`、`specs/coordination/active-work.yaml`、`specs/tasks/OPS-036.md` 记录本阶段身份、基线和交接。
+
+## 验证与原件
+
+正式登记的源检查和实际主线复验已独立接受。登记源为 `b310b8beeed768d30e87b9bb719ef0c4cf9a1986`，两轮保留原 1,105 项测试和其中 1,078 项原始清单。实际主线终验回执 SHA-256 为 `b063608dd5d61effe4e16594bcfba314be4611957acc20782265dd955d343a28`。[独立登记 PR #367](https://github.com/ElectricDogCN/Guize/pull/367) · [实际主线 #1251](https://github.com/ElectricDogCN/Guize/actions/runs/46398734074)
+
+在固定登记预览上，私有实施预演 `f6dfe471b8e3505febfb5d415fad368f5884466a` 的 Task、Evidence、Integrity、Scope、Transitions、Lifecycle、Coordination、History 八项退出 0，原始结果清单 SHA-256 为 `d57c3ce8c9aa5ce426a873a177149bfa764db72700fbe9774253e149654d2123`。后续预演 `40068166c0fcfb0d5f247afb11d3e7a7875298d3` 含本提交七份相同代码对象，运行下列命令均退出 0。恢复专项输出 SHA-256 为 `8f5d0c844ac08fa9dbf909e1e81c5431af8d62b5d507a54b40b5d10de71a6b87`。
+
+```bash
+python -m pytest -q tests/governance/test_poc_contract_repair_admission.py::TestSourceCiMaintenanceAdmission::test_source_ci_maintenance_restores_scope_only_after_canonical_repair
+python -m pytest -q tests/governance/test_ci_parallel_execution.py::test_workflow_preserves_full_selection_and_explicit_file_workers tests/governance/test_program_lifecycle_guards.py::TestProgramLifecycleGuards::test_lifecycle_guard_is_mandatory_in_workflow_and_make
+```
+
+原 312 项受影响文件测试 ID 全部保留，新增四项。实际实施提交使用 Task Spec 中的命令和 GitHub 完整测试分片复验。原失败 [#1247](https://github.com/ElectricDogCN/Guize/actions/runs/46367238180/attempts/2) 保留，其固定预览还用于专用容器的历史与查询成本对照。两条 POC 合同文件及 [原资格证明](source-qualification-recovery-v1/proof.json) 保持在登记原有身份下。恢复原范围的预演 `94f41d28263529b97d62c77ded94d9570a81df71` 原件摘要为 `4d400c03e8180a16e5b65f32d594cdcc5d82d3ce5c4f08589419a1e7d2b16068`，实际恢复独立受验。
+
+## 集成与回滚
+
+实施独立审核精确源及 GitHub 合并预览，要求所有官方作业成功、保留原测试清单及新增回归，每项作业在 30 分钟内。集成人只合并固定头，随后复验实际主线。实施验证失败时保留原日志，按具体故障回修同范围。已进入实际主线的实施若需回退，使用正式前向治理变更和完整检查。实施实际主线受验后，集成人另提交 Registry、Task、Handoff 三路径独立恢复，核对原两条合同路径和完成条件后再办理 Completion。原权威与时限见 [固定意图](ci-maintenance-intent-v1.json)。
+
+## 历史交接
+
+# OPS-036 临时 CI 维护登记交接
+
+## 当前身份
+
+OPS-036 绑定 [#357](https://github.com/ElectricDogCN/Guize/issues/357)，CI 维护由 [#359](https://github.com/ElectricDogCN/Guize/issues/359) 跟踪。目标主线为 `a1c498e54d4079a02870ce39ffef9064455dd7fe`，工作分支 `chore/OPS-036-ci-maintenance-admission`。用 `git rev-parse --verify HEAD` 读取提交身份，以该 SHA 核对审查和官方检查。
+
+协调、实施、集成人均为 `/root`，独立审核人为 `/root/independent_review`。本阶段为 integration，角色为 integrator，集成组内顺序 28。租约为 `2026-11-27T20:46:43Z` 到 `2026-12-04T20:46:43Z`。使用 Task Spec v2、Program Plan v1、Active Work v1。两条在用 POC 保留各自租约。
+
+## 本次文件
+
+- `evidence/OPS-036/ci-maintenance-intent-v1.json`
+- `evidence/OPS-036/handoff.md`
+- `specs/coordination/active-work.yaml`
+- `specs/coordination/program-plan.yaml`
+- `specs/tasks/OPS-036.md`
+
+## 维护阶段独占范围
+
+- `.github/workflows/governance-gate.yml`
+- `AGENTS.md`
+- `scripts/check-program-plan-history.py`
+- `scripts/poc-contract-repair-admission.py`
+- `tests/governance/test_poc_contract_repair_admission.py`
+- `tests/governance/test_program_lifecycle_guards.py`
+- `tests/governance/test_program_plan_history.py`
+
+共享写入为空。两条 POC 合同路径的写入暂停，原 POC 实施、解冻、原批准与原件由 [固定意图](ci-maintenance-intent-v1.json) 中的 Git 对象身份和 [恢复证明](source-qualification-recovery-v1/proof.json) 追溯。
+
+## 命令与证据
+
+登记预演 `5af0c15d53b0cb78b8440226af88c7bbb946bf82` 的原生命令及退出码如下。原件及清单归档在该提交对应的项目交付证据，清单 SHA-256 为 `0b01039c5b1a94547747af81b3c9d8787c64a23edb8f8c1917c9835adfc9dab3`。此交接补充只涉及本文件。最终提交的官方结果通过 PR 的同头检查回读。
+
+```bash
+python3 scripts/check-task-file.py --task OPS-036  # 退出 0
+python3 scripts/check-evidence.py --task OPS-036  # 退出 0
+python3 scripts/check-program-plan-integrity.py --base-ref a1c498e54d4079a02870ce39ffef9064455dd7fe  # 退出 0
+python3 scripts/run-task-scope-gate.py --task OPS-036 --base a1c498e54d4079a02870ce39ffef9064455dd7fe  # 退出 0
+python3 scripts/check-program-plan-transitions.py --base-ref a1c498e54d4079a02870ce39ffef9064455dd7fe --head-ref 5af0c15d53b0cb78b8440226af88c7bbb946bf82 --task OPS-036 --branch-name chore/OPS-036-ci-maintenance-admission  # 退出 0
+python3 scripts/run-program-lifecycle-gate.py --base-ref a1c498e54d4079a02870ce39ffef9064455dd7fe --head-ref 5af0c15d53b0cb78b8440226af88c7bbb946bf82 --task OPS-036 --branch-name chore/OPS-036-ci-maintenance-admission  # 退出 0
+python3 scripts/run-agent-coordination-gate.py --base-ref a1c498e54d4079a02870ce39ffef9064455dd7fe --head-ref 5af0c15d53b0cb78b8440226af88c7bbb946bf82 --task OPS-036 --branch-name chore/OPS-036-ci-maintenance-admission  # 退出 0
+python3 scripts/check-program-plan-history.py --base-ref a1c498e54d4079a02870ce39ffef9064455dd7fe --head-ref 5af0c15d53b0cb78b8440226af88c7bbb946bf82 --task OPS-036 --branch-name chore/OPS-036-ci-maintenance-admission  # 退出 0
+```
+
+[结项 CI #1247](https://github.com/ElectricDogCN/Guize/actions/runs/46367238180/attempts/2) 已记录历史超时和 Issue API 限流。登记阶段尚未实施这两项修复。
+
+## 集成与回滚
+
+独立审核人先按精确头核定五条登记路径和完整官方源 CI。通过后集成人普通合入，复验实际主线。实施人从受验主线承接七条治理路径，保持原 1,105 项、原 1,078 项覆盖和每作业 30 分钟上限。实施的独立审查、完整官方源与实际主线 CI 通过后，先用独立元数据修订恢复原范围，再提交正常结项。已合入的登记使用下一次受审元数据修订恢复范围。
+
+## 历史交接
+
 # OPS-036 正常 Review 交接
 
 本阶段以解冻后的实际主线 `13a924bc0e6feb66fc3ac8373a4cbf3bf7a7ee29` 为基线，分支为 `chore/OPS-036-normal-review`。/root/independent_review 负责独立审查，/root 负责协调、实施交接和集成。原租约有效至 `2026-12-04T20:46:43Z`，集成顺序 28。

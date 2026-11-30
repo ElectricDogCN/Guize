@@ -23,6 +23,16 @@ assert WRAPPER_SPEC and WRAPPER_SPEC.loader
 WRAPPER_SPEC.loader.exec_module(WRAPPER)
 
 
+def lifecycle_issue_environment(environment):
+    """Pass the job's credential only to the named live-Issue contract test."""
+    child = dict(environment)
+    issue_token = child.pop("GUIZE_GOVERNANCE_ISSUE_TOKEN", "")
+    api_url = child.get("GUIZE_GITHUB_API_URL", "https://api.github.com").rstrip("/")
+    if issue_token and api_url == "https://api.github.com":
+        child["GITHUB_TOKEN"] = issue_token
+    return child
+
+
 class TestProgramLifecycleGuards(unittest.TestCase):
     def write(self, root, relative, content):
         path = os.path.join(root, relative)
@@ -58,10 +68,28 @@ class TestProgramLifecycleGuards(unittest.TestCase):
                 "HEAD",
             ],
             cwd=REPO_ROOT,
+            env=lifecycle_issue_environment(os.environ),
             capture_output=True,
             text=True,
         )
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_ci_issue_credential_is_limited_to_the_live_api(self):
+        token = "synthetic-ci-test"
+        for endpoint, expected_token in (
+            (None, token),
+            ("https://api.github.com/", token),
+            ("http://127.0.0.1:1", None),
+        ):
+            with self.subTest(endpoint=endpoint):
+                original = {"GUIZE_GOVERNANCE_ISSUE_TOKEN": token}
+                if endpoint is not None:
+                    original["GUIZE_GITHUB_API_URL"] = endpoint
+                environment = lifecycle_issue_environment(original)
+                self.assertNotIn("GUIZE_GOVERNANCE_ISSUE_TOKEN", environment)
+                self.assertEqual(environment.get("GITHUB_TOKEN"), expected_token)
+                self.assertEqual(original["GUIZE_GOVERNANCE_ISSUE_TOKEN"], token)
+        self.assertEqual(lifecycle_issue_environment({"GITHUB_TOKEN": "existing"}), {"GITHUB_TOKEN": "existing"})
 
     def test_wrapper_task_derivation_does_not_recurse(self):
         base_plan = {
