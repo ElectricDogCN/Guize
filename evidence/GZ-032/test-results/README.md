@@ -29,6 +29,6 @@ Status: PASS
 
 此状态对应已受验的实际 Review 主线 5812ba78。结项候选继续经过自己的门禁。
 
-正式 Review [PR #381](https://github.com/ElectricDogCN/Guize/pull/381) 在实际提交 `5812ba782a52c0967a62eb5102d71503db01fb99` 获得独立终验。完整官方 #1278 的五个作业和 1,110 个测试成功，原 1,078 项逐一保留。实际 13 项原生检查及登记状态通过独立验证。GitHub Issue #378 已关闭为 completed。结项继续引用原实施 #380 和实际实施 7f168a38。[实际 Review 官方 CI](https://github.com/ElectricDogCN/Guize/actions/runs/46516979054)
+正式 Review [PR #381](https://github.com/ElectricDogCN/Guize/pull/381) 在实际提交 `5812ba782a52c0967a62eb5102d71503db01fb99` 获得独立终验。完整官方 #1278 的五个作业和 1,110 个测试成功，原 1,078 项逐一保留。实际 13 项原生检查及登记状态通过独立验证。GitHub Issue #378 已关闭为 completed。结项继续引用原实施 #380 和实际实施 7f168a38dfdf7a98e8445fe8e4ef3799d1b05ea1。[实际 Review 官方 CI](https://github.com/ElectricDogCN/Guize/actions/runs/46516979054)
 
 [实际原生结果清单](../accepted-review-main-5812ba78/native/SHA256SUMS) · [实际 Issue 回读](../accepted-review-main-5812ba78/issue-closed.json)
