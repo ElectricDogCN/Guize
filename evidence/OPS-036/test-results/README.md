@@ -1,5 +1,13 @@
 # OPS-036 固定代码源验证
 
+## 完成引用的实际 Review 验证
+
+Status: PASS
+
+OPS-036 的实际实施合入为 `dccd9524e9e72213a83e30522e69a9b52af43ed8`。实际 Review 主线 `dcd4597dfe5a8e9a9d4e67c9670fa2beb62f647b` 的官方 #1246 五项通过，1,105 个用例逐项匹配，原 1,078 项保留，原生控制三项退出 0。官方最长作业 997 秒。当前 Completion 候选的官方运行单独记录。[实际 Review 验收摘要](../accepted-review-main-dcd4597d/acceptance.json) · [完整官方 #1246](https://github.com/ElectricDogCN/Guize/actions/runs/46363968871)
+
+## 历史固定源码验证
+
 代码源 `9b07bc385e455bd5203d430f65b33e8a4104e062` 的 13 项原生检查通过。有效范围检查随任务说明修复在 `c7415161cedee15a9d0aae821c79da9f16f5f2a4` 通过，同头 Task 与生命周期检查通过。任务说明采用实际冻结基线后，`e27382a4d9f1be4b6c1b76c768fd1af7628b60eb` 的 14 项记录检查通过。直接 POC 套件 236 项通过，包含原 224 项及新增 12 项。
 
 - `POC-03` 已在固定代码源上以原件通过，用时 79.986 秒。

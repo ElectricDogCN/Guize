@@ -1,4 +1,16 @@
-# OPS-036 正常 Review 交接
+# OPS-036 正常 Completion 交接
+
+Status: PASS
+
+该状态对应已验收实际 Review 主线 `dcd4597dfe5a8e9a9d4e67c9670fa2beb62f647b` 的原生与官方结果。
+
+本阶段以 [正常 Review #364](https://github.com/ElectricDogCN/Guize/pull/364) 实际主线 `dcd4597dfe5a8e9a9d4e67c9670fa2beb62f647b` 为基线，分支为 `chore/OPS-036-normal-completion`。独立审查角色由 /root/independent_review 承担，/root 负责集成与结项。
+
+Program 的完成引用为 [PR #361](https://github.com/ElectricDogCN/Guize/pull/361) 及实际实现主线 `dccd9524e9e72213a83e30522e69a9b52af43ed8`。本次只更新 OPS-036 的生命周期、移除自身活动登记及归档自身验收证据。两项 POC 的原件和冻结恢复证明保持原字节。候选完整官方 CI 和同头独立审查完成后普通合入，实际主线复验通过后清理本任务结束的远端分支。
+
+实际 Review 的五项官方作业、1,105 项测试和三项直接控制均通过，保留原 1,078 项。最长作业 997 秒。Issue #357 已在实际 Review 验收后以 completed 关闭并回读。[独立终验原件](accepted-review-main-dcd4597d/independent-review.original.json) · [验收摘要](accepted-review-main-dcd4597d/acceptance.json)
+
+## 历史 OPS-036 正常 Review 交接
 
 本阶段以解冻后的实际主线 `13a924bc0e6feb66fc3ac8373a4cbf3bf7a7ee29` 为基线，分支为 `chore/OPS-036-normal-review`。/root/independent_review 负责独立审查，/root 负责协调、实施交接和集成。原租约有效至 `2026-12-04T20:46:43Z`，集成顺序 28。
 

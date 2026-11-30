@@ -1,5 +1,17 @@
 # OPS-036 登记检查
 
+## OPS-036 已验收实际 Review 的原生记录
+
+实施合入 `dccd9524e9e72213a83e30522e69a9b52af43ed8`。下列命令实际在 Review 主线 `dcd4597dfe5a8e9a9d4e67c9670fa2beb62f647b` 执行。日志摘要为 `c21e77040a35aab4f804f47ab0adea744f5a1d9ce4867becaa4bef962bd215a2`。
+
+Command: python3 scripts/check-program-plan-integrity.py --base-ref 13a924bc0e6feb66fc3ac8373a4cbf3bf7a7ee29
+Exit Code: 0
+Result: PASS
+
+[实际 Review 三项命令与摘要](accepted-review-main-dcd4597d/acceptance.json)
+
+## 历史登记命令
+
 git diff --check f132bb93ac03ba39af9b991e9f147e9075031e05...HEAD
 python scripts/check-task-file.py --task OPS-036
 python scripts/check-schemas.py
