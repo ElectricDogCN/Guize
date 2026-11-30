@@ -1,15 +1,56 @@
 Task: GZ-032
 Base Commit: 170c64092f7985f7c14c422aa728e8f1066b5c11
+Source Commit: 2c5c30aee65dd31cc8301e346d694e951a26d5bb
+Original Results Manifest SHA-256: 4dd29cb3191af63346316c802cca9d064e7df6c814bb2d2c74a05e4a08ed9a61
+
+Command: python3 scripts/check-task-file.py --task GZ-032
+Exit Code: 0
+Log SHA-256: 1df0246c2b43ff0086ea3ef047a775c95e254dc015846e4a2d1e7e186fdb5a58
+
+Command: python3 scripts/check-evidence.py --task GZ-032
+Exit Code: 0
+Log SHA-256: 5e84284261555e72d9f1327404f8cca4704c276d6a1d46165680ebc116589e0e
+
+Command: python3 scripts/run-task-scope-gate.py --task GZ-032 --base 170c64092f7985f7c14c422aa728e8f1066b5c11
+Exit Code: 0
+Log SHA-256: db848b66d1d4fbf5e8a3238ade160a15074dc8b5836164c05707529f6a6b1450
+
+Command: python3 scripts/check-program-plan-integrity.py --base-ref 170c64092f7985f7c14c422aa728e8f1066b5c11
+Exit Code: 0
+Log SHA-256: 6b04c0e91f517fbf8a2d3cb1d29418b04dc316ff5fac9da74d79af3c1d06cedd
 
 Command: git diff --check 170c64092f7985f7c14c422aa728e8f1066b5c11...HEAD
-Exit Code: pending
-Command: python scripts/check-task-file.py --task GZ-032
-Exit Code: pending
-Command: python scripts/check-evidence.py --task GZ-032
-Exit Code: pending
-Command: python scripts/check-schemas.py
-Exit Code: pending
-Command: python scripts/check-markdown.py
-Exit Code: pending
-Command: python scripts/run-program-lifecycle-gate.py --base-ref 170c64092f7985f7c14c422aa728e8f1066b5c11 --head-ref HEAD --task GZ-032 --branch-name chore/GZ-032-cli-bootstrap
-Exit Code: pending
+Exit Code: 0
+Log SHA-256: d1b3c54a8e1e81c79bcd1ebe8e83f5453e7f2e585519534699c2acbeefe2e23a
+
+Command: python3 scripts/check-schemas.py
+Exit Code: 0
+Log SHA-256: 2588c0c32a5fc19b79edac135e7b01462902ca513b95fbba09d544c3a6297a4c
+
+Command: python3 scripts/check-program-plan-transitions.py --base-ref 170c64092f7985f7c14c422aa728e8f1066b5c11 --head-ref HEAD --task GZ-032 --branch-name chore/GZ-032-cli-bootstrap
+Exit Code: 0
+Log SHA-256: 0f73a9e71c2a45f17cdce2f62455d95d41b19e2c42a0717ba810d690c790d582
+
+Command: python3 scripts/run-program-lifecycle-gate.py --base-ref 170c64092f7985f7c14c422aa728e8f1066b5c11 --head-ref HEAD --task GZ-032 --branch-name chore/GZ-032-cli-bootstrap
+Exit Code: 0
+Log SHA-256: 9883c2a4738f50ca81a45e582a9864b51c1c8a601f1af8798a82687a300f4624
+
+Command: python3 scripts/run-agent-coordination-gate.py --base-ref 170c64092f7985f7c14c422aa728e8f1066b5c11 --head-ref HEAD --task GZ-032 --branch-name chore/GZ-032-cli-bootstrap
+Exit Code: 0
+Log SHA-256: 10e0d7c0060ab01b0d33909e19e92d728c73b8f5b776c1ed41ce1f71f026cae2
+
+Command: python3 scripts/check-program-plan-history.py --base-ref 170c64092f7985f7c14c422aa728e8f1066b5c11 --head-ref HEAD --task GZ-032 --branch-name chore/GZ-032-cli-bootstrap
+Exit Code: 0
+Log SHA-256: afb532ba160c0fc75511a1134c4501930bdcc301a811aa711a634a2e3ffdc388
+
+Command: python3 scripts/check-program-plan-finalization.py --base-ref 170c64092f7985f7c14c422aa728e8f1066b5c11 --head-ref HEAD --task GZ-032
+Exit Code: 0
+Log SHA-256: 7c16ce9baa93d3e2f855a656e6c2aa2a9e1b833c031ac54c4645ea67cde29154
+
+Command: python3 scripts/check-project-readiness.py
+Exit Code: 0
+Log SHA-256: 278a245f3fc280b628df36f50f19168acadfec8d0dfaf0505cc35c05f5a8fa05
+
+Command: python3 scripts/check-markdown.py
+Exit Code: 0
+Log SHA-256: 5cbbbcac701baac96e730a26bcc236208900d2668c618a329a3ab8e0f0790b9e
