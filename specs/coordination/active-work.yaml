@@ -94,17 +94,17 @@ tasks:
 - taskId: GZ-032
   issue: 378
   title: 建立可独立构建和测试的 Go CLI 骨架
-  status: reserved
+  status: in_progress
   riskLevel: medium
   owner: ElectricDogCN
   coordinator: /root
   implementer: /root
   reviewer: /root/independent_review
   integrator: /root
-  agentRole: coordinator
+  agentRole: implementer
   branch: chore/GZ-032-cli-bootstrap
   baseBranch: main
-  baseSha: 170c64092f7985f7c14c422aa728e8f1066b5c11
+  baseSha: a8db2894ff8a6e7d1b5ea4a4dde8e10ec45468a7
   workPackage: WP-M0-06
   programPlan: specs/coordination/program-plan.yaml
   programTaskId: GZ-032
