@@ -2,6 +2,7 @@ Task: GZ-032
 Base Commit: 170c64092f7985f7c14c422aa728e8f1066b5c11
 Source Commit: 2c5c30aee65dd31cc8301e346d694e951a26d5bb
 Original Results Manifest SHA-256: 4dd29cb3191af63346316c802cca9d064e7df6c814bb2d2c74a05e4a08ed9a61
+Original Results: native-reservation-2c5c30ae/SHA256SUMS
 
 Command: python3 scripts/check-task-file.py --task GZ-032
 Exit Code: 0

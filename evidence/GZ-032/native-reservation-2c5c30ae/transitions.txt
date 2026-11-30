@@ -1,0 +1,5 @@
+Source Commit: 2c5c30aee65dd31cc8301e346d694e951a26d5bb
+Command: python3 scripts/check-program-plan-transitions.py --base-ref 170c64092f7985f7c14c422aa728e8f1066b5c11 --head-ref HEAD --task GZ-032 --branch-name chore/GZ-032-cli-bootstrap
+{"status": "PASS", "message": "Program reservation scope, wave and lifecycle transitions passed", "details": {"task": "GZ-032", "activeTasks": 3, "completionRecords": 12}}
+
+Exit Code: 0

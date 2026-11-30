@@ -1,0 +1,3 @@
+*.txt -text
+*.exit -text
+SHA256SUMS -text

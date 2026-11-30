@@ -1,0 +1,6 @@
+Source Commit: 2c5c30aee65dd31cc8301e346d694e951a26d5bb
+Command: python3 scripts/run-agent-coordination-gate.py --base-ref 170c64092f7985f7c14c422aa728e8f1066b5c11 --head-ref HEAD --task GZ-032 --branch-name chore/GZ-032-cli-bootstrap
+{"status": "PASS", "message": "Agent coordination valid: 3 active tasks, 0 high/critical", "details": {"activeTaskIds": ["GZ-032", "POC-007", "POC-008"]}}
+INFO: GZ-032 is a Reservation PR; exact target-base lifecycle and file scope are validated by the mandatory Program History/Transitions/Finalization gates.
+
+Exit Code: 0
