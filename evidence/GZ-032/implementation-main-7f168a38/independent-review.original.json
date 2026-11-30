@@ -1,0 +1,353 @@
+{
+  "reviewer": "/root/independent_review",
+  "approvedAt": "2026-11-30T21:02:30Z",
+  "taskId": "GZ-032",
+  "issue": 378,
+  "pullRequest": 380,
+  "actualMain": "7f168a38dfdf7a98e8445fe8e4ef3799d1b05ea1",
+  "source": "5b7fb7530ebfff31fd48c09fc5457746b6cde3e8",
+  "base": "a8db2894ff8a6e7d1b5ea4a4dde8e10ec45468a7",
+  "tree": "be036c892c8f7fe9ba44e30b13b49aca6fee2274",
+  "orderedParents": [
+    "a8db2894ff8a6e7d1b5ea4a4dde8e10ec45468a7",
+    "5b7fb7530ebfff31fd48c09fc5457746b6cde3e8"
+  ],
+  "productModuleTree": "3d5e748cd420119c836960e51739290a8cb13d2a",
+  "runtimeEvidenceTree": "1261e49f994492b97006fe116158a58c496b3ce3",
+  "decision": "accepted_exact_actual_cli_implementation_main_normal_review_preparation_may_start",
+  "actualImplementationMainAccepted": true,
+  "fullMainCiAccepted": true,
+  "actualMainControlsAccepted": true,
+  "normalReviewMayStart": true,
+  "normalReviewPreparationApproved": true,
+  "actualReviewMainAccepted": false,
+  "normalCompletionMayStart": false,
+  "issueClosureApproved": false,
+  "effectiveCapacityReleaseAccepted": false,
+  "guardedBranchCleanupAllowed": false,
+  "branchCleanupAllowed": false,
+  "productionApproved": false,
+  "mustFix": [],
+  "nextPhaseAuthorization": {
+    "taskId": "GZ-032",
+    "phase": "normal Review preparation",
+    "acceptedImplementationMain": "7f168a38dfdf7a98e8445fe8e4ef3799d1b05ea1",
+    "registeredBranch": "chore/GZ-032-cli-bootstrap",
+    "conditions": [
+      "Fresh-check main, Task/Registry roles, lease and work ref before normal Review preparation",
+      "Synchronize exact accepted actual implementation main and revalidate before Review",
+      "Restrict normal Review to own lifecycle status/reviewer/base metadata and own Evidence; preserve implementation and runtime originals",
+      "Obtain separate fixed-head prepublication review, complete official source CI and same-head independent review for the Review PR",
+      "Actual Review acceptance precedes Issue closure and separate normal Completion",
+      "Retain Issue378 open, own active lease/work branch, and both POC work branches now"
+    ],
+    "doesNotAuthorize": [
+      "Review PR publication or merge without its own checks/review",
+      "Issue closure or Completion",
+      "capacity release or branch cleanup",
+      "deployment/production or new CLI capability outside the declared scaffold",
+      "POC experiments or result/source qualification"
+    ]
+  },
+  "actualIdentity": {
+    "publicMainAndLocalGitActualMatch": true,
+    "orderedParentsAndActualMergeMessageVerified": true,
+    "actualTreeEqualReviewedPreviewAndSource": true,
+    "sourcePreview": "81f2c10db4f3a3b8907d30006ff77d80de6e6559",
+    "sourceFinalReceipt": ".takeover-tools/gz032-implementation-5b7fb753-final-source-independent-review.json",
+    "sourceFinalReceiptSha256": "0954484da0e3905093a83dabfe21d60e350db921f2ff14fec5b30cb27b6a89cd",
+    "sourceCommentReview": 6120206662,
+    "sourceReviewCommit": "5b7fb7530ebfff31fd48c09fc5457746b6cde3e8",
+    "sourceReviewState": "COMMENTED",
+    "pr380MergedNormally": true
+  },
+  "scopeAndLifecycle": {
+    "netPaths": 25,
+    "productFiles": 4,
+    "ownMetadataFiles": 3,
+    "ownEvidenceFiles": 18,
+    "productPaths": [
+      "guizectl/README.md",
+      "guizectl/go.mod",
+      "guizectl/main.go",
+      "guizectl/main_test.go"
+    ],
+    "exclusivePaths": [
+      "guizectl/**",
+      "evidence/GZ-032/**"
+    ],
+    "sharedPaths": [],
+    "status": "in_progress",
+    "agentRole": "implementer",
+    "risk": "medium",
+    "module": "MOD-CLI",
+    "wave": "W5",
+    "integrationOrder": 1,
+    "dependsOn": [],
+    "baseShaInTaskAndRegistry": "a8db2894ff8a6e7d1b5ea4a4dde8e10ec45468a7",
+    "lease": {
+      "acquiredAt": "2026-11-30T19:02:47Z",
+      "expiresAt": "2026-12-07T19:02:47Z"
+    },
+    "roles": {
+      "owner": "ElectricDogCN",
+      "coordinator": "/root",
+      "implementer": "/root",
+      "reviewer": "/root/independent_review",
+      "integrator": "/root"
+    },
+    "activeTaskIds": [
+      "POC-007",
+      "POC-008",
+      "GZ-032"
+    ],
+    "activeTasks": 3,
+    "mediumRiskTasks": 3,
+    "highRiskTasks": 0,
+    "peerRowsActorsLeasesScopesAndPoliciesUnchanged": true,
+    "allOtherPlanTasksAndSplitsAndLedgerUnchanged": true,
+    "originalGZ012AndFinalGZ020ObligationsPreserved": true,
+    "noGovernanceWorkflowSchemaContractsOrOtherModuleCodeChanges": true
+  },
+  "officialActualMainCi": {
+    "runNumber": 1276,
+    "runId": 46508980401,
+    "attempt": 1,
+    "allFiveSuccessful": true,
+    "allRequiredStepsSuccessful": true,
+    "jobs": [
+      {
+        "id": 142166850536,
+        "name": "Governance Controls",
+        "seconds": 169,
+        "skippedOnlyKnownPushConditions": [
+          "Task file validation",
+          "Evidence check",
+          "Evidence integrity check",
+          "Task-branch linkage check",
+          "Scope check"
+        ]
+      },
+      {
+        "id": 142166850678,
+        "name": "Governance Tests (shard 2)",
+        "seconds": 386,
+        "skippedOnlyKnownPushConditions": []
+      },
+      {
+        "id": 142166850921,
+        "name": "Governance Tests (shard 0)",
+        "seconds": 1097,
+        "skippedOnlyKnownPushConditions": []
+      },
+      {
+        "id": 142166851060,
+        "name": "Governance Tests (shard 1)",
+        "seconds": 587,
+        "skippedOnlyKnownPushConditions": []
+      },
+      {
+        "id": 142178078733,
+        "name": "Governance Checks",
+        "seconds": 6,
+        "skippedOnlyKnownPushConditions": []
+      }
+    ],
+    "maxJobSeconds": 1097,
+    "shards": [
+      {
+        "shard": 0,
+        "jobId": 142166850921,
+        "passed": 276,
+        "exactSameIdsAs1275": true,
+        "pytestSummary": "276 passed in 1058.52s (0:17:38) ",
+        "logSha256": "7d216530de4b70b3ea8266f6d6b671dab91ef2ee64002c1ba863a55149280585"
+      },
+      {
+        "shard": 1,
+        "jobId": 142166851060,
+        "passed": 428,
+        "exactSameIdsAs1275": true,
+        "pytestSummary": "428 passed in 528.27s (0:08:48) ",
+        "logSha256": "596ff82be19f612fc1154c9127d7c8c7d84f7e49fced2fa76554313b77c6c88b"
+      },
+      {
+        "shard": 2,
+        "jobId": 142166850678,
+        "passed": 406,
+        "exactSameIdsAs1275": true,
+        "pytestSummary": "406 passed in 333.33s (0:05:33) ",
+        "logSha256": "546d4f0834ab9799a3039b4b3608d56b151b268e72937a4c0717145ca2a8aa04"
+      }
+    ],
+    "totalUnique": 1110,
+    "original1078Retained": true,
+    "zeroFailuresErrorsSkipsXfailsXpasses": true,
+    "canonicalCollectionSha256": "a0b54ebce4ef759db452a86a32c8fde95bf3d3ca19c709c5eeadd8331943b79e",
+    "sameAttemptArtifactApiDigestsMatchOfficialAggregateDownloadedHashes": true,
+    "actualNative13Original27AllVerified": true,
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "headSha": "7f168a38dfdf7a98e8445fe8e4ef3799d1b05ea1",
+    "artifacts": [
+      {
+        "id": 15423221656,
+        "name": "governance-shard-1-1",
+        "digest": "sha256:10b101363e4a7b9becc87772f20212b697649e70f7b64d6ecd270f1ad0b56a3b",
+        "runId": 46508980401,
+        "headSha": "7f168a38dfdf7a98e8445fe8e4ef3799d1b05ea1",
+        "expired": false
+      },
+      {
+        "id": 15422017047,
+        "name": "governance-shard-1-2",
+        "digest": "sha256:27cdfd6a422c58780c755228a41520720dfb5cbf006c70a667f558aa1126551b",
+        "runId": 46508980401,
+        "headSha": "7f168a38dfdf7a98e8445fe8e4ef3799d1b05ea1",
+        "expired": false
+      },
+      {
+        "id": 15421894469,
+        "name": "governance-shard-1-0",
+        "digest": "sha256:127ab74a4bff297d3402178382b1654a54c03dee7aaf03d74852df6f9cff4cf1",
+        "runId": 46508980401,
+        "headSha": "7f168a38dfdf7a98e8445fe8e4ef3799d1b05ea1",
+        "expired": false
+      }
+    ],
+    "allThreeSameAttempt1": true,
+    "aggregateJobId": 142178078733,
+    "aggregateMessage": "All 1110 cases covered exactly once",
+    "allFiveActualCheckoutIdentitiesVerified": true,
+    "artifactVerificationMethod": "same-attempt GitHub API artifact IDs/digests matched official aggregate expected and downloaded SHA256; no independent local ZIP-byte download is claimed",
+    "caseVerificationMethod": "every full PASSED node ID compared shard-by-shard with accepted source1275; original1078 directly compared with original official job136088861597",
+    "fiveSkippedControlStepsAreEstablishedPushConditionsNotTestSkips": true
+  },
+  "actualNativeControls": {
+    "source": "7f168a38dfdf7a98e8445fe8e4ef3799d1b05ea1",
+    "receipt": ".takeover-tools/gz032-product-reservation/implementation-actual-native-7f168a38/receipt.json",
+    "receiptSha256": "8bb936f6782224917fe9feab5f819fa4523e229751b5d88ad745532c0b1970e6",
+    "manifest": ".takeover-tools/gz032-product-reservation/implementation-actual-native-7f168a38/SHA256SUMS",
+    "manifestSha256": "d3497588eeb79839d10fad74a025cd32f29fa6732bdaedc69e39f25ce89760d6",
+    "passed": 13,
+    "failed": 0,
+    "originalFilesVerified": 27,
+    "identityOrderedParentsAndTreeVerified": true,
+    "allOriginalHashesActualExitFilesAndSourceCommandLogBindingsVerified": true,
+    "defaultGitConfig": true,
+    "controls": {
+      "taskSpec": {
+        "command": "python3 scripts/check-task-file.py --task GZ-032",
+        "exitCode": 0,
+        "logSha256": "f297892dd8ad008a7b2aabddad662d7a2dba094f55f13d86d933e9a9cfaf362a"
+      },
+      "evidence": {
+        "command": "python3 scripts/check-evidence.py --task GZ-032",
+        "exitCode": 0,
+        "logSha256": "0929a643f5184af1bea2fcd0320fc767a627bc25636ec6ffab0526e892fc8d07"
+      },
+      "scope": {
+        "command": "python3 scripts/run-task-scope-gate.py --task GZ-032 --base a8db2894ff8a6e7d1b5ea4a4dde8e10ec45468a7",
+        "exitCode": 0,
+        "logSha256": "fc30707f941255f15e2c19c371c655dbb7f54e9c2f067e75b3f76708d2e6c99e"
+      },
+      "integrity": {
+        "command": "python3 scripts/check-program-plan-integrity.py --base-ref a8db2894ff8a6e7d1b5ea4a4dde8e10ec45468a7",
+        "exitCode": 0,
+        "logSha256": "7d5e4463d71e2d34b283d324143a862644e94ab12098e62e8b85130d8c73f7ad"
+      },
+      "diff": {
+        "command": "git diff --check a8db2894ff8a6e7d1b5ea4a4dde8e10ec45468a7...HEAD",
+        "exitCode": 0,
+        "logSha256": "925981728a9a6379635cc8991b0dc87fc50b8488367e65f01cccf551b559eb35"
+      },
+      "schemas": {
+        "command": "python3 scripts/check-schemas.py",
+        "exitCode": 0,
+        "logSha256": "3d0b17cfb97a219d13f7bb28e0084e8d249ced23d9eb822da79252c4e062b67d"
+      },
+      "transitions": {
+        "command": "python3 scripts/check-program-plan-transitions.py --base-ref a8db2894ff8a6e7d1b5ea4a4dde8e10ec45468a7 --head-ref HEAD --task GZ-032 --branch-name chore/GZ-032-cli-bootstrap",
+        "exitCode": 0,
+        "logSha256": "1b52644f78bcbacc59a3e050a8d2fdf1a2fabb0a4f9b018dbbf53553e8b12ae0"
+      },
+      "lifecycle": {
+        "command": "python3 scripts/run-program-lifecycle-gate.py --base-ref a8db2894ff8a6e7d1b5ea4a4dde8e10ec45468a7 --head-ref HEAD --task GZ-032 --branch-name chore/GZ-032-cli-bootstrap",
+        "exitCode": 0,
+        "logSha256": "4b667bff335e69c64ec95523b15b98d992ef31a2eaaaa3c98242891bcd4508e1"
+      },
+      "coordination": {
+        "command": "python3 scripts/run-agent-coordination-gate.py --base-ref a8db2894ff8a6e7d1b5ea4a4dde8e10ec45468a7 --head-ref HEAD --task GZ-032 --branch-name chore/GZ-032-cli-bootstrap",
+        "exitCode": 0,
+        "logSha256": "4879dd87ae9ec3aa493abeb1162526f9332c435a82fb72526bb616a4d0a22e59"
+      },
+      "history": {
+        "command": "python3 scripts/check-program-plan-history.py --base-ref a8db2894ff8a6e7d1b5ea4a4dde8e10ec45468a7 --head-ref HEAD --task GZ-032 --branch-name chore/GZ-032-cli-bootstrap",
+        "exitCode": 0,
+        "logSha256": "59102c7434a9f499f8a5e5cb4139c8db8397bd2f2677a13849d958d9d56fc531"
+      },
+      "finalization": {
+        "command": "python3 scripts/check-program-plan-finalization.py --base-ref a8db2894ff8a6e7d1b5ea4a4dde8e10ec45468a7 --head-ref HEAD --task GZ-032",
+        "exitCode": 0,
+        "logSha256": "69c37b6009b9b7f4dde620f901e03a0806def1de1ba0c2ce6371cc18d69a2d64"
+      },
+      "readiness": {
+        "command": "python3 scripts/check-project-readiness.py",
+        "exitCode": 0,
+        "logSha256": "6a70c286f99d0fce33de2802e7794704de9a0b96acfcc9d27c2b48a23a3ce915"
+      },
+      "markdown": {
+        "command": "python3 scripts/check-markdown.py",
+        "exitCode": 0,
+        "logSha256": "e709e5be3342bfb0a3c156557d057c59c114329d040edd01522b9f882bedcbcc"
+      }
+    },
+    "readinessFinalReleaseWarningsNotClaimedProductionPass": true
+  },
+  "runtimeEvidenceReuse": {
+    "testedProductSource": "bee2052bfd4108061e1aff2aabbd160d2fe686fc",
+    "originalSourceIdentityPreservedNotRewritten": true,
+    "actualProductTreeEqualsTested3d5e": true,
+    "actualRuntimeProofTreeEqualsAccepted1261": true,
+    "reuseBasis": "exact complete product and evidence Git-tree equality with reviewed/tested source, not a new claim of rerun on actual Git commit",
+    "publicOriginalCount": 10,
+    "publicFilesIncludingManifest": 11,
+    "publicTotalBytes": 15359,
+    "publicOriginalBytesIndependentlyFetchedAndComparedInSourceReview": true,
+    "runtimeManifestSha256": "a6842f8b2af07928a149e27c6e6394a96747325fb89c0e34cafb38b4294e213c",
+    "runtimeReceiptSha256": "4cf085379c163d595d03b8e589525f0bc7788e4d3996edc60ef964fce73f46a9",
+    "toolchain": "go1.27.4",
+    "sourceArchiveSha256": "437471400a65e591a77a891fb13acf1905a30ca93cb871760eef1479b57e0c88",
+    "sourceArchive4FilesBytewiseEqualTestedGit": true,
+    "linuxUnitBuildStyleVetPassed": true,
+    "linuxActualProcessInvocations": 10,
+    "windowsActualUnitExecutableExit": 0,
+    "windowsActualProcessInvocations": 10,
+    "allRuntimeExpectedOutputsAndExitCodesPassed": true,
+    "stdoutFailureUnitCasePassedOnBoth": true,
+    "initialPermissionFailurePreservedAsFailure": true,
+    "noRuntimeReplayByReviewer": true
+  },
+  "reviewClosure": {
+    "allThreePriorP2FindingsClosed": true,
+    "sourceBotSameHeadCompletedNoFindings": true,
+    "unresolvedThreads": 0,
+    "sourceNativeAndEvidenceAttributionPreserved": true,
+    "publicSafeOriginalsUnchanged": true
+  },
+  "freshReadOnlyPublicState": {
+    "main": "7f168a38dfdf7a98e8445fe8e4ef3799d1b05ea1",
+    "issue378": "open",
+    "pullRequest380": "closed merged",
+    "activeWorkRef": "refs/heads/chore/GZ-032-cli-bootstrap",
+    "activeWorkHead": "5b7fb7530ebfff31fd48c09fc5457746b6cde3e8",
+    "poc007Head": "5e4e1178c36e94bb416e3de07bae1acbcf03f53b",
+    "poc008Head": "611981d256319465d48ebd34cafb3bbf6ac9ae4c",
+    "noBranchRetirementAllowed": true
+  },
+  "evidenceDirectory": ".takeover-tools/gz032-implementation-main-7f168a38-independent-actual-ci",
+  "reviewerRemoteMutationsPerformed": false,
+  "reviewerRepositoryMutationsPerformed": false,
+  "newExperimentsOrWorkflowRerunsPerformed": false
+}

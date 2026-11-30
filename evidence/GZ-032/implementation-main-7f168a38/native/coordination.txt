@@ -1,0 +1,5 @@
+Source Commit: 7f168a38dfdf7a98e8445fe8e4ef3799d1b05ea1
+Command: python3 scripts/run-agent-coordination-gate.py --base-ref a8db2894ff8a6e7d1b5ea4a4dde8e10ec45468a7 --head-ref HEAD --task GZ-032 --branch-name chore/GZ-032-cli-bootstrap
+{"status": "PASS", "message": "Agent coordination valid: 3 active tasks, 0 high/critical", "details": {"activeTaskIds": ["GZ-032", "POC-007", "POC-008"]}}
+
+Exit Code: 0

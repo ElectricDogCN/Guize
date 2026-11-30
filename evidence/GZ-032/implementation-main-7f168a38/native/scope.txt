@@ -1,0 +1,7 @@
+Source Commit: 7f168a38dfdf7a98e8445fe8e4ef3799d1b05ea1
+Command: python3 scripts/run-task-scope-gate.py --task GZ-032 --base a8db2894ff8a6e7d1b5ea4a4dde8e10ec45468a7
+{"status": "INFO", "message": "Changed files: 25, Allowed: 25, Forbidden: 0, Out-of-scope: 0"}
+{"status": "PASS", "message": "Allowed files", "details": {"files": ["evidence/GZ-032/EVIDENCE-STRUCTURE.md", "evidence/GZ-032/changed-files.md", "evidence/GZ-032/commands.txt", "evidence/GZ-032/handoff.md", "evidence/GZ-032/runtime-bee2052b/.gitattributes", "evidence/GZ-032/runtime-bee2052b/ARTIFACTS.sha256", "evidence/GZ-032/runtime-bee2052b/SHA256SUMS", "evidence/GZ-032/runtime-bee2052b/check-cli-executable.py", "evidence/GZ-032/runtime-bee2052b/environment-rejected-4ab303b8.log", "evidence/GZ-032/runtime-bee2052b/linux-build.log", "evidence/GZ-032/runtime-bee2052b/linux-runtime.json", "evidence/GZ-032/runtime-bee2052b/linux-unit.txt", "evidence/GZ-032/runtime-bee2052b/runtime-receipt.json", "evidence/GZ-032/runtime-bee2052b/windows-runtime.json", "evidence/GZ-032/runtime-bee2052b/windows-unit-exit.txt", "evidence/GZ-032/runtime-bee2052b/windows-unit.txt", "evidence/GZ-032/summary.md", "evidence/GZ-032/test-results/README.md", "guizectl/README.md", "guizectl/go.mod", "guizectl/main.go", "guizectl/main_test.go", "specs/coordination/active-work.yaml", "specs/coordination/program-plan.yaml", "specs/tasks/GZ-032.md"]}}
+{"status": "PASS", "message": "All changed files are within allowed scope and outside forbidden scope."}
+
+Exit Code: 0

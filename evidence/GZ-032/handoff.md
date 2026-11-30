@@ -1,4 +1,12 @@
-# GZ-032 实施交接
+# GZ-032 正常审查交接
+
+当前阶段为 review，登记角色为 reviewer。Owner 为 ElectricDogCN，实施与集成为 /root，独立审查人为 /root/independent_review。租约至 2026-12-07T19:02:47Z。工作分支 `chore/GZ-032-cli-bootstrap`，W5 序号 1，无共享路径和模块前置。
+
+实际实施基线 `7f168a38dfdf7a98e8445fe8e4ef3799d1b05ea1`，程序与各平台原件沿用同一受测内容。本次更改三份自身任务元数据和本任务文字证据。[已验实际主线](implementation-main-7f168a38/acceptance.json) · [原生原件](implementation-main-7f168a38/native/SHA256SUMS)
+
+独立审查核对当前固定头与完整官方源 CI，普通合入后复验实际 Review 主线。Issue #378 和活动工作分支保留至后续正常结项。正式结项按同一受验实施及 Review 顺序记录并释放租约。
+
+## 历史实施交接
 
 任务 GZ-032 · [Issue #378](https://github.com/ElectricDogCN/Guize/issues/378) · 分支 `chore/GZ-032-cli-bootstrap`。实际主线基线 `a8db2894ff8a6e7d1b5ea4a4dde8e10ec45468a7`，固定产品受测源 `bee2052bfd4108061e1aff2aabbd160d2fe686fc`，guizectl Git 树 `3d5e748cd420119c836960e51739290a8cb13d2a`。证据提交沿用该产品树，发起审查以 `git rev-parse HEAD` 固定 PR 头。
 

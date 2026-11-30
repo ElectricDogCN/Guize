@@ -1,0 +1,5 @@
+Source Commit: 7f168a38dfdf7a98e8445fe8e4ef3799d1b05ea1
+Command: python3 scripts/check-evidence.py --task GZ-032
+{"status": "PASS", "message": "Evidence contract passed for GZ-032."}
+
+Exit Code: 0

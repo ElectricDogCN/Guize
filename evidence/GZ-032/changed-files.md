@@ -61,3 +61,38 @@
 - `evidence/GZ-032/runtime-bee2052b/windows-unit-exit.txt`
 - `evidence/GZ-032/runtime-bee2052b/runtime-receipt.json`
 - `evidence/GZ-032/runtime-bee2052b/check-cli-executable.py`
+
+## 正常 Review 新增的回执路径
+
+- `evidence/GZ-032/implementation-main-7f168a38/.gitattributes`
+- `evidence/GZ-032/implementation-main-7f168a38/acceptance.json`
+- `evidence/GZ-032/implementation-main-7f168a38/independent-review.original.json`
+- `evidence/GZ-032/implementation-main-7f168a38/native-receipt.original.json`
+- `evidence/GZ-032/implementation-main-7f168a38/native/SHA256SUMS`
+- `evidence/GZ-032/implementation-main-7f168a38/native/identity.txt`
+- `evidence/GZ-032/implementation-main-7f168a38/native/coordination.exit`
+- `evidence/GZ-032/implementation-main-7f168a38/native/diff.exit`
+- `evidence/GZ-032/implementation-main-7f168a38/native/evidence.exit`
+- `evidence/GZ-032/implementation-main-7f168a38/native/finalization.exit`
+- `evidence/GZ-032/implementation-main-7f168a38/native/history.exit`
+- `evidence/GZ-032/implementation-main-7f168a38/native/integrity.exit`
+- `evidence/GZ-032/implementation-main-7f168a38/native/lifecycle.exit`
+- `evidence/GZ-032/implementation-main-7f168a38/native/markdown.exit`
+- `evidence/GZ-032/implementation-main-7f168a38/native/readiness.exit`
+- `evidence/GZ-032/implementation-main-7f168a38/native/schemas.exit`
+- `evidence/GZ-032/implementation-main-7f168a38/native/scope.exit`
+- `evidence/GZ-032/implementation-main-7f168a38/native/taskSpec.exit`
+- `evidence/GZ-032/implementation-main-7f168a38/native/transitions.exit`
+- `evidence/GZ-032/implementation-main-7f168a38/native/coordination.txt`
+- `evidence/GZ-032/implementation-main-7f168a38/native/diff.txt`
+- `evidence/GZ-032/implementation-main-7f168a38/native/evidence.txt`
+- `evidence/GZ-032/implementation-main-7f168a38/native/finalization.txt`
+- `evidence/GZ-032/implementation-main-7f168a38/native/history.txt`
+- `evidence/GZ-032/implementation-main-7f168a38/native/integrity.txt`
+- `evidence/GZ-032/implementation-main-7f168a38/native/lifecycle.txt`
+- `evidence/GZ-032/implementation-main-7f168a38/native/markdown.txt`
+- `evidence/GZ-032/implementation-main-7f168a38/native/readiness.txt`
+- `evidence/GZ-032/implementation-main-7f168a38/native/schemas.txt`
+- `evidence/GZ-032/implementation-main-7f168a38/native/scope.txt`
+- `evidence/GZ-032/implementation-main-7f168a38/native/taskSpec.txt`
+- `evidence/GZ-032/implementation-main-7f168a38/native/transitions.txt`
