@@ -182,9 +182,9 @@ foundationTasks:
     mergeCommit: d74fab7c7674a21a41d020733c41d0e36fa7fb5e
   - taskId: OPS-037
     title: 登记独立的 Go CLI 骨架规划
-    status: review
-    completionRef: ISSUE-373
-    mergeCommit: null
+    status: completed
+    completionRef: PR-375
+    mergeCommit: b737f9b7052a6ff8931933981a4264623f0d5207
 waves:
   - {id: W1, order: 1, name: "需求与 POC 计划", maxConcurrent: 2, maxHighRisk: 1}
   - {id: W2, order: 2, name: "OpenAPI + 独立 POC", maxConcurrent: 3, maxHighRisk: 1}

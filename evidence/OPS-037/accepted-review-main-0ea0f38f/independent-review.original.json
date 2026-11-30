@@ -1,0 +1,452 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/independent_review",
+  "approvedAt": "2026-11-30T18:12:18Z",
+  "taskId": "OPS-037",
+  "issue": 373,
+  "pullRequest": 376,
+  "actualMain": "0ea0f38f15c76e871d25e476cf801ff9518a56a4",
+  "source": "7d368bddafd93087a93eb627063cfc311cbbc43e",
+  "base": "b737f9b7052a6ff8931933981a4264623f0d5207",
+  "tree": "595ed9e0c80975068a60d9f366fbacc9866f0a4a",
+  "orderedParents": [
+    "b737f9b7052a6ff8931933981a4264623f0d5207",
+    "7d368bddafd93087a93eb627063cfc311cbbc43e"
+  ],
+  "decision": "accepted_exact_actual_normal_review_main",
+  "actualReviewMainAccepted": true,
+  "fullMainCiAccepted": true,
+  "actualMainControlsAccepted": true,
+  "issueClosureApproved": true,
+  "normalCompletionMayStart": true,
+  "normalCompletionMayPrepare": true,
+  "actualCompletionMainAccepted": false,
+  "capacityReleaseApproved": false,
+  "branchCleanupAllowed": false,
+  "gz032ProductReservationApproved": false,
+  "gz032ProductImplementationApproved": false,
+  "pocLatestSourceQualificationAccepted": false,
+  "mustFix": [],
+  "ordinaryMergeProvenance": {
+    "pullRequest": 376,
+    "merged": true,
+    "actualMerge": "0ea0f38f15c76e871d25e476cf801ff9518a56a4",
+    "orderedParents": [
+      "b737f9b7052a6ff8931933981a4264623f0d5207",
+      "7d368bddafd93087a93eb627063cfc311cbbc43e"
+    ],
+    "treeEqualsReviewedSourceAndOfficialPreview": true,
+    "sameHeadIndependentReviewId": 6117521772,
+    "reviewState": "COMMENTED",
+    "reviewCommit": "7d368bddafd93087a93eb627063cfc311cbbc43e",
+    "sourceAcceptance": {
+      "path": ".takeover-tools/ops037-normal-review-7d368bdd-final-source-independent-review.json",
+      "sha256": "eaeb918b45cfbe9581644e3414132c4854eaf646717b6f39c9d3bbf44f48e239",
+      "approvedAt": "2026-11-30T17:52:13Z"
+    }
+  },
+  "actualState": {
+    "actualMain": "0ea0f38f15c76e871d25e476cf801ff9518a56a4",
+    "base": "b737f9b7052a6ff8931933981a4264623f0d5207",
+    "source": "7d368bddafd93087a93eb627063cfc311cbbc43e",
+    "tree": "595ed9e0c80975068a60d9f366fbacc9866f0a4a",
+    "orderedParents": [
+      "b737f9b7052a6ff8931933981a4264623f0d5207",
+      "7d368bddafd93087a93eb627063cfc311cbbc43e"
+    ],
+    "actualSourceTreesIdentical": true,
+    "changedPaths": [
+      "evidence/OPS-037/changed-files.md",
+      "evidence/OPS-037/handoff.md",
+      "evidence/OPS-037/planning-main-b737f9b7/.gitattributes",
+      "evidence/OPS-037/planning-main-b737f9b7/acceptance.json",
+      "evidence/OPS-037/planning-main-b737f9b7/independent-review.original.json",
+      "evidence/OPS-037/test-results/README.md",
+      "specs/coordination/active-work.yaml",
+      "specs/coordination/program-plan.yaml",
+      "specs/tasks/OPS-037.md"
+    ],
+    "onlyOwnReviewMetadataAndEvidence": true,
+    "ownFoundationStatus": "review",
+    "ownRegistry": {
+      "taskId": "OPS-037",
+      "issue": 373,
+      "title": "登记独立的 Go CLI 骨架规划",
+      "status": "review",
+      "riskLevel": "high",
+      "owner": "ElectricDogCN",
+      "coordinator": "/root",
+      "implementer": "/root",
+      "reviewer": "/root/independent_review",
+      "integrator": "/root",
+      "agentRole": "reviewer",
+      "branch": "chore/OPS-037-v1-cli-planning",
+      "baseBranch": "main",
+      "baseSha": "b737f9b7052a6ff8931933981a4264623f0d5207",
+      "workPackage": "WP-M0-01",
+      "programPlan": "specs/coordination/program-plan.yaml",
+      "programTaskId": "OPS-037",
+      "programWave": "FOUNDATION",
+      "requirementIds": [
+        "REQ-V1-0010"
+      ],
+      "moduleIds": [
+        "MOD-GOV"
+      ],
+      "producesContracts": [],
+      "consumesContracts": [
+        "CONTRACT-PROGRAM-PLAN",
+        "CONTRACT-TASK-SPEC",
+        "CONTRACT-ACTIVE-WORK"
+      ],
+      "coordinationGroup": "v1-cli-split-planning",
+      "dependsOn": [
+        "OPS-033"
+      ],
+      "exclusivePaths": [
+        "specs/coordination/program-plan.yaml"
+      ],
+      "sharedPaths": [],
+      "handoffPath": "evidence/OPS-037/handoff.md",
+      "integrationStrategy": "merge",
+      "integrationOrder": 29,
+      "lease": {
+        "acquiredAt": "2026-11-30T15:48:14Z",
+        "expiresAt": "2026-12-07T15:48:14Z"
+      }
+    },
+    "capacity": {
+      "active": 3,
+      "high": 1
+    },
+    "peerRecordsAndLeasesUnchanged": true,
+    "allPlanningRowsMapParentAndFinalClosureUnchanged": true,
+    "GZ032Status": "planned",
+    "GZ032ActiveReservationAbsent": true,
+    "independentActualPlanningOriginal": {
+      "path": "evidence/OPS-037/planning-main-b737f9b7/independent-review.original.json",
+      "bytes": 20628,
+      "sha256": "8bec21de0ee68d3db05924cc6af10c50634f967a3363726131d3ae017c01d92a"
+    },
+    "unchangedGitTreesOrBlobs": [
+      "scripts",
+      "tests",
+      ".github",
+      "contracts",
+      "rules",
+      "poc",
+      "AGENTS.md",
+      "specs/coordination/task-completions.yaml",
+      "evidence/OPS-036",
+      "evidence/OPS-037/v1-implementation-split.json"
+    ]
+  },
+  "actualPlanningPrerequisite": {
+    "actualMain": "b737f9b7052a6ff8931933981a4264623f0d5207",
+    "receiptPath": ".takeover-tools/ops037-planning-main-b737f9b7-final-actual-main-independent-review.json",
+    "sha256": "8bec21de0ee68d3db05924cc6af10c50634f967a3363726131d3ae017c01d92a",
+    "actualPlanningImplementationMainAccepted": true,
+    "normalReviewMayStart": true
+  },
+  "publicIndependentOriginalRetrieval": {
+    "url": "https://raw.githubusercontent.com/ElectricDogCN/Guize/7d368bddafd93087a93eb627063cfc311cbbc43e/evidence/OPS-037/planning-main-b737f9b7/independent-review.original.json",
+    "bytes": 20628,
+    "sha256": "8bec21de0ee68d3db05924cc6af10c50634f967a3363726131d3ae017c01d92a",
+    "exactEqualGitAndPrivateIndependentOriginal": true,
+    "relativeReferencesResolve": true
+  },
+  "resolvedFindings": [
+    {
+      "priority": "P1",
+      "priorSource": "8de3c862c766b22363436ec3cbecc33d5ac07caf",
+      "finding": "Actual planning independent acceptance was cited only by digest without retrievable original.",
+      "fixedSource": "7d368bddafd93087a93eb627063cfc311cbbc43e",
+      "originalPath": "evidence/OPS-037/planning-main-b737f9b7/independent-review.original.json",
+      "originalBytes": 20628,
+      "originalSha256": "8bec21de0ee68d3db05924cc6af10c50634f967a3363726131d3ae017c01d92a",
+      "exactGitBlobBytesEqualIndependentOriginal": true,
+      "summaryHandoffAndReportRelativeReferencesPresent": true,
+      "changedFileIndexUpdated": true,
+      "gitattributesScope": "Only this original filename in its own Evidence directory; text unset to preserve bytes.",
+      "closed": true
+    }
+  ],
+  "handoffAndDisclosure": {
+    "currentReviewStageAndActualBaseCorrect": true,
+    "originalPlanningAndRegistrationClearlyHistorical": true,
+    "stableRolesLeaseVersionsOrderAndBranchRecoverable": true,
+    "nineActualPathsListed": true,
+    "thirteenActualPlanningNativeCommandExitHashEntriesMatchOriginal": true,
+    "actualPlanningIndependentOriginalRetrievable": true,
+    "sourceAndActualReviewThenNormalCompletionSequenceExplicit": true,
+    "publicChangedTextHasNoPrivateAbsolutePathsOrSecrets": true,
+    "onlyPublicGitHubUrlsInOriginal": true,
+    "noRawNativeLogsMediaCredentialsOrResultsPublished": true
+  },
+  "actualNativeControls": {
+    "source": "0ea0f38f15c76e871d25e476cf801ff9518a56a4",
+    "base": "b737f9b7052a6ff8931933981a4264623f0d5207",
+    "tree": "595ed9e0c80975068a60d9f366fbacc9866f0a4a",
+    "orderedParents": [
+      "b737f9b7052a6ff8931933981a4264623f0d5207",
+      "7d368bddafd93087a93eb627063cfc311cbbc43e"
+    ],
+    "path": ".takeover-tools/ops037-cli-planning-admission/normal-review-actual-native-0ea0f38f/receipt.json",
+    "sha256": "614684196d074dd5a72a2cb8730e3ba8326d591849a8db4dbd610ffd0e64a42f",
+    "manifestPath": ".takeover-tools/ops037-cli-planning-admission/normal-review-actual-native-0ea0f38f/SHA256SUMS",
+    "manifestSha256": "510577c35462a88a894fc45d46c2daf4a6cc3c6c63b9919b7a8bcd6fc901090c",
+    "originalFilesIndependentlyVerified": 27,
+    "defaultGitConfiguration": true,
+    "allThirteenExitZero": true,
+    "controls": {
+      "taskSpec": {
+        "command": "python3 scripts/check-task-file.py --task OPS-037",
+        "exitCode": 0,
+        "logSha256": "923a572236aa52770c0f42ff13f9476c382211758c75ada5bba6eb2e2b60f30d"
+      },
+      "evidence": {
+        "command": "python3 scripts/check-evidence.py --task OPS-037",
+        "exitCode": 0,
+        "logSha256": "64c6616cf60435a4a836734234861fab1b2053700e7e1a378ccdc2708a6921f9"
+      },
+      "scope": {
+        "command": "python3 scripts/run-task-scope-gate.py --task OPS-037 --base b737f9b7052a6ff8931933981a4264623f0d5207",
+        "exitCode": 0,
+        "logSha256": "a9c37a47fb7a5030fea2d695d8d95517182813549549a3d6e775076bc6b068fa"
+      },
+      "integrity": {
+        "command": "python3 scripts/check-program-plan-integrity.py --base-ref b737f9b7052a6ff8931933981a4264623f0d5207",
+        "exitCode": 0,
+        "logSha256": "99fc42fd16a3c885f63f714b35c19888063aee1631e520cbb0322ad256b7deb6"
+      },
+      "diff": {
+        "command": "git diff --check b737f9b7052a6ff8931933981a4264623f0d5207...HEAD",
+        "exitCode": 0,
+        "logSha256": "e7e2925406fe2472bb5a1f135499a50c95e676f9780a69f6d1ff21bc51c6bc1c"
+      },
+      "schemas": {
+        "command": "python3 scripts/check-schemas.py",
+        "exitCode": 0,
+        "logSha256": "957fd0d6bd5e33967755cc201fbd12192312f13666434231ce3d77401739f7ea"
+      },
+      "transitions": {
+        "command": "python3 scripts/check-program-plan-transitions.py --base-ref b737f9b7052a6ff8931933981a4264623f0d5207 --head-ref HEAD --task OPS-037 --branch-name chore/OPS-037-v1-cli-planning",
+        "exitCode": 0,
+        "logSha256": "45241d5e1df2b2cca4a4f2d5e85fb540110772f6abc40387fc97457094b37c16"
+      },
+      "lifecycle": {
+        "command": "python3 scripts/run-program-lifecycle-gate.py --base-ref b737f9b7052a6ff8931933981a4264623f0d5207 --head-ref HEAD --task OPS-037 --branch-name chore/OPS-037-v1-cli-planning",
+        "exitCode": 0,
+        "logSha256": "b72f79d0f93c3c7be25ed8c31e76044645c3f2dcf17618d0b1354b6e2905419c"
+      },
+      "coordination": {
+        "command": "python3 scripts/run-agent-coordination-gate.py --base-ref b737f9b7052a6ff8931933981a4264623f0d5207 --head-ref HEAD --task OPS-037 --branch-name chore/OPS-037-v1-cli-planning",
+        "exitCode": 0,
+        "logSha256": "2c6fc7e9d3fa682a8e147081ad0c8f45a7840a618911178539e33019f7add83b"
+      },
+      "history": {
+        "command": "python3 scripts/check-program-plan-history.py --base-ref b737f9b7052a6ff8931933981a4264623f0d5207 --head-ref HEAD --task OPS-037 --branch-name chore/OPS-037-v1-cli-planning",
+        "exitCode": 0,
+        "logSha256": "ba0efc6049a8cfb6129659da69a9b0180bbad370a404114c44aa9d40b0fe472c"
+      },
+      "finalization": {
+        "command": "python3 scripts/check-program-plan-finalization.py --base-ref b737f9b7052a6ff8931933981a4264623f0d5207 --head-ref HEAD --task OPS-037",
+        "exitCode": 0,
+        "logSha256": "ec47e1198cdbb1bcaf2f7401aab47bbc853fc3429743dbeb60ad5c359c415659"
+      },
+      "readiness": {
+        "command": "python3 scripts/check-project-readiness.py",
+        "exitCode": 0,
+        "logSha256": "ac8da5acde35474a07e21dbb3c168ef0e8165c564ff62753ad02e2aeeaf5a638"
+      },
+      "markdown": {
+        "command": "python3 scripts/check-markdown.py",
+        "exitCode": 0,
+        "logSha256": "c6d97d77bdfa6b9cfb608433496ffa6b00d88d569ea73a5b83bd7862a0ca015a"
+      }
+    },
+    "scopeChanged": 9,
+    "scopeAllowed": 9,
+    "scopeForbidden": 0,
+    "scopeOutOfScope": 0,
+    "lifecycleAffectedTaskIds": [
+      "OPS-037"
+    ],
+    "lifecycleChangedPaths": 9,
+    "historyCapacityFailures": [],
+    "readinessWarningsAreNotReleaseAcceptance": true,
+    "freshWorkloadRan": false
+  },
+  "officialActualMainCi": {
+    "runNumber": 1269,
+    "runId": 46478205661,
+    "attempt": 1,
+    "event": "push",
+    "branch": "main",
+    "head": "0ea0f38f15c76e871d25e476cf801ff9518a56a4",
+    "actualCheckout": "0ea0f38f15c76e871d25e476cf801ff9518a56a4",
+    "url": "https://github.com/ElectricDogCN/Guize/actions/runs/46478205661",
+    "status": "completed",
+    "conclusion": "success",
+    "jobCount": 5,
+    "allRequiredStepsSuccess": true,
+    "maximumJobSeconds": 1031,
+    "jobLimitSeconds": 1800,
+    "jobs": [
+      {
+        "id": 142058028662,
+        "name": "Governance Controls",
+        "conclusion": "success",
+        "durationSeconds": 169,
+        "allRequiredStepsSuccess": true,
+        "conditionalPushStepsSkipped": [
+          "Task file validation",
+          "Evidence check",
+          "Evidence integrity check",
+          "Task-branch linkage check",
+          "Scope check"
+        ],
+        "decodedOfficialLog": ".takeover-tools/ops037-normal-review-main-0ea0f38f-independent-actual-ci/job-142058028662.log",
+        "decodedLogSha256": "0f58dcbbf10c406eea4e4eff089f5e62d255c37e3e69b9e6e6b4fe6c60e22c53"
+      },
+      {
+        "id": 142058029032,
+        "name": "Governance Tests (shard 1)",
+        "conclusion": "success",
+        "durationSeconds": 479,
+        "allRequiredStepsSuccess": true,
+        "conditionalPushStepsSkipped": [],
+        "decodedOfficialLog": ".takeover-tools/ops037-normal-review-main-0ea0f38f-independent-actual-ci/job-142058029032.log",
+        "decodedLogSha256": "0f4faa79ab7ce2eb8f9759830ec3e5fb112ceb73739243fdf560f10d3de1ebe2"
+      },
+      {
+        "id": 142058029052,
+        "name": "Governance Tests (shard 0)",
+        "conclusion": "success",
+        "durationSeconds": 1031,
+        "allRequiredStepsSuccess": true,
+        "conditionalPushStepsSkipped": [],
+        "decodedOfficialLog": ".takeover-tools/ops037-normal-review-main-0ea0f38f-independent-actual-ci/job-142058029052.log",
+        "decodedLogSha256": "c491981d62f0973c4addff939359dba9c017b8f2d23b3282085351ad2a4590ae"
+      },
+      {
+        "id": 142058029131,
+        "name": "Governance Tests (shard 2)",
+        "conclusion": "success",
+        "durationSeconds": 380,
+        "allRequiredStepsSuccess": true,
+        "conditionalPushStepsSkipped": [],
+        "decodedOfficialLog": ".takeover-tools/ops037-normal-review-main-0ea0f38f-independent-actual-ci/job-142058029131.log",
+        "decodedLogSha256": "9746281c17386ba38c7679ba517953520fe4122032d352bd1f2af66286ec1767"
+      },
+      {
+        "id": 142069121776,
+        "name": "Governance Checks",
+        "conclusion": "success",
+        "durationSeconds": 5,
+        "allRequiredStepsSuccess": true,
+        "conditionalPushStepsSkipped": [],
+        "decodedOfficialLog": ".takeover-tools/ops037-normal-review-main-0ea0f38f-independent-actual-ci/job-142069121776.log",
+        "decodedLogSha256": "2eca56e34e11e4a01f2ba7d42628c3c5bec53cea197c7137f82b71149a7aa3eb"
+      }
+    ],
+    "artifacts": [
+      {
+        "id": 15407576769,
+        "name": "governance-shard-1-0",
+        "digest": "sha256:87812ea18121e5db40a6809241aabe35cd9d35216bb2af19d03add378b5933b1",
+        "sizeInBytes": 5673
+      },
+      {
+        "id": 15407141968,
+        "name": "governance-shard-1-1",
+        "digest": "sha256:d812083e304d393ddba65258ea02905202af82e5989e4d87688c7f689172f5b8",
+        "sizeInBytes": 6293
+      },
+      {
+        "id": 15406742564,
+        "name": "governance-shard-1-2",
+        "digest": "sha256:a6b102fec234ea10076ad392f5282999c5187552410dbb1624b5610eea3c98e5",
+        "sizeInBytes": 6698
+      }
+    ],
+    "sameAttemptArtifactsAccepted": true,
+    "artifactVerification": "Current attempt-1 API artifact IDs/digests match aggregate downloaded-artifact SHA-256 verification and successful combine. No separate local ZIP byte verification is claimed.",
+    "aggregateJobId": 142069121776,
+    "aggregateMessage": "All 1110 cases covered exactly once",
+    "conditionalStepPolicy": "Only the five established PR-only Controls steps are skipped on push; all other steps and every test succeed."
+  },
+  "coverage": {
+    "uniquePassed": 1110,
+    "shards": [
+      {
+        "shard": 0,
+        "jobId": 142058029052,
+        "passed": 276,
+        "pytestSummary": "276 passed in 997.22s (0:16:37) ========================",
+        "sameExactIdsAsSource1268": true
+      },
+      {
+        "shard": 1,
+        "jobId": 142058029032,
+        "passed": 428,
+        "pytestSummary": "428 passed in 440.97s (0:07:20) ========================",
+        "sameExactIdsAsSource1268": true
+      },
+      {
+        "shard": 2,
+        "jobId": 142058029131,
+        "passed": 406,
+        "pytestSummary": "406 passed in 333.55s (0:05:33) ========================",
+        "sameExactIdsAsSource1268": true
+      }
+    ],
+    "canonicalization": "Sorted full pytest node IDs joined with LF and no trailing LF",
+    "canonicalSha256": "a0b54ebce4ef759db452a86a32c8fde95bf3d3ca19c709c5eeadd8331943b79e",
+    "prior1109And1105Retained": true,
+    "original1078DirectlyComparedRetained": 1078,
+    "missingOriginalCases": 0,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "xfailed": 0,
+    "xpassed": 0,
+    "all26FoundationPostclaimCasesPassed": true,
+    "exactIdsFile": ".takeover-tools/ops037-normal-review-main-0ea0f38f-independent-actual-ci/coverage-terminal.json",
+    "exactIdsFileSha256": "c2026f3dfce1b469b67ffe3772868ffacbe1eb5b2db8c171e17f601585450f86"
+  },
+  "freshFinalState": {
+    "main": "0ea0f38f15c76e871d25e476cf801ff9518a56a4",
+    "activeWorkBranch": "chore/OPS-037-v1-cli-planning",
+    "activeWorkHead": "7d368bddafd93087a93eb627063cfc311cbbc43e",
+    "issue373": "open",
+    "pullRequest376": "closed/merged",
+    "sameHeadReviewId": 6117521772,
+    "unresolvedThreads": 0,
+    "ownTaskRegistryFoundationStatus": "review",
+    "ownAgentRole": "reviewer",
+    "ownBase": "b737f9b7052a6ff8931933981a4264623f0d5207",
+    "activeTasks": 3,
+    "highRiskTasks": 1,
+    "peerRecordsAndLeasesUnchanged": true,
+    "GZ032Status": "planned",
+    "GZ032ActiveReservationAbsent": true
+  },
+  "requiredCompletionBinding": {
+    "completionRef": "PR-375",
+    "implementationMerge": "b737f9b7052a6ff8931933981a4264623f0d5207",
+    "reviewBase": "0ea0f38f15c76e871d25e476cf801ff9518a56a4",
+    "reviewPullRequest": 376,
+    "reviewMergeIsNotImplementationReference": true
+  },
+  "permittedNextStage": [
+    "Close Issue373 as completed through the ordinary authorized process and read back the live closed/completed state.",
+    "Prepare a separate normal OPS037 Completion source from the latest accepted actual Review main, preserving this original independent acceptance and the true PR375/b737 planning implementation binding.",
+    "Completion source and actual-main full CI/native/independent gates remain mandatory before effective capacity release or ended-ref cleanup.",
+    "Keep current work branch and capacity occupied until actual Completion is accepted.",
+    "GZ032 product reservation/code, POC qualifications/results, deployment and production remain outside this acceptance."
+  ],
+  "boundary": "Accepted actual normal Review only. Issue373 closure as completed and subsequent normal Completion preparation are authorized, not performed here. No actual Completion, capacity release, branch cleanup or GZ032 product admission is granted.",
+  "remoteMutationsPerformed": false,
+  "repositoryMutationsPerformed": false
+}

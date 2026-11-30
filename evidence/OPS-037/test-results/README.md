@@ -1,4 +1,12 @@
-# OPS-037 正常 Review 验证
+# OPS-037 正常结项验证
+
+Status: PASS
+
+已接受实际 Review `0ea0f38f15c76e871d25e476cf801ff9518a56a4` 及规划实施 PR-375 `b737f9b7052a6ff8931933981a4264623f0d5207`。状态只适用于这两个已受验提交。当前 Completion 候选继续接受自己的完整源 CI 和实际验收。
+
+实际 Review 的完整官方验证及 13 项原生检查已通过，独立结项准备回执接受。[实际官方结果](https://github.com/ElectricDogCN/Guize/actions/runs/46478205661) · [公开摘要](../accepted-review-main-0ea0f38f/acceptance.json)
+
+## Review 历史
 
 实际规划合入完整 CI 和 13 项原生检查均通过，独立终验接受。[实际规划验收摘要](../planning-main-b737f9b7/acceptance.json) · [实际独立签收原件](../planning-main-b737f9b7/independent-review.original.json) · [实际 CI](https://github.com/ElectricDogCN/Guize/actions/runs/46469452980)
 

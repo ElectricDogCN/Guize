@@ -1,4 +1,18 @@
-# OPS-037 正常 Review 改动
+# OPS-037 本次正常结项路径
+
+- `evidence/OPS-037/accepted-review-main-0ea0f38f/.gitattributes`
+- `evidence/OPS-037/accepted-review-main-0ea0f38f/acceptance.json`
+- `evidence/OPS-037/accepted-review-main-0ea0f38f/independent-review.original.json`
+- `evidence/OPS-037/changed-files.md`
+- `evidence/OPS-037/commands.txt`
+- `evidence/OPS-037/handoff.md`
+- `evidence/OPS-037/summary.md`
+- `evidence/OPS-037/test-results/README.md`
+- `specs/coordination/active-work.yaml`
+- `specs/coordination/program-plan.yaml`
+- `specs/tasks/OPS-037.md`
+
+## 正常 Review 历史路径
 
 - `evidence/OPS-037/changed-files.md`
 - `evidence/OPS-037/handoff.md`
