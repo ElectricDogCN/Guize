@@ -192,7 +192,7 @@ foundationTasks:
     mergeCommit: 473e7d1b74e72828ccc187738e0af9e7f7c45a3d
   - taskId: OPS-041
     title: 修复 Schema 测试夹具的等待任务输入
-    status: reserved
+    status: in_progress
     completionRef: ISSUE-393
     mergeCommit: null
 waves:
