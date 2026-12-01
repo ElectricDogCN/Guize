@@ -94,17 +94,17 @@ tasks:
 - taskId: OPS-038
   issue: 383
   title: 等待任务释放写入租约并从实际主线恢复登记
-  status: reserved
+  status: in_progress
   riskLevel: high
   owner: ElectricDogCN
   coordinator: /root
   implementer: /root
   reviewer: /root/independent_review
   integrator: /root
-  agentRole: coordinator
+  agentRole: implementer
   branch: chore/OPS-038-wait-lease-release
   baseBranch: main
-  baseSha: eb9949c1eaf7a6ab186c2bfc5e644fc426ed037a
+  baseSha: 9816953253c86eed657f3817d774871c006ce6fd
   workPackage: WP-M0-01
   programPlan: specs/coordination/program-plan.yaml
   programTaskId: OPS-038
