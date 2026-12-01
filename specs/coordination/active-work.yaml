@@ -104,7 +104,7 @@ tasks:
   agentRole: coordinator
   branch: chore/OPS-038-wait-lease-release
   baseBranch: main
-  baseSha: 0a1427110ff7d8921d1021be6e3920d7c840a674
+  baseSha: eb9949c1eaf7a6ab186c2bfc5e644fc426ed037a
   workPackage: WP-M0-01
   programPlan: specs/coordination/program-plan.yaml
   programTaskId: OPS-038
@@ -130,6 +130,8 @@ tasks:
   - tests/governance/test_program_lifecycle_guards.py
   - scripts/check-schemas.py
   - tests/governance/test_check_schemas.py
+  - scripts/check-program-plan-finalization.py
+  - tests/governance/test_program_plan_finalization.py
   sharedPaths: []
   handoffPath: evidence/OPS-038/handoff.md
   integrationStrategy: merge

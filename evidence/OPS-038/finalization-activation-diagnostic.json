@@ -1,0 +1,43 @@
+{
+  "taskId": "OPS-038",
+  "actualBase": "eb9949c1eaf7a6ab186c2bfc5e644fc426ed037a",
+  "localSyntheticWaitingTask": {
+    "taskId": "POC-007",
+    "writeLeasesBefore": 3,
+    "writeLeasesAfter": 2,
+    "syntheticBefore": "4ba5807df1f0ab182a8bf6c6c36e93901e1263f7",
+    "syntheticAfter": "f2a5916df5e4d53519adfd4aa7825e33c9cca0bc",
+    "controls": {
+      "diff": 0,
+      "taskSpec": 0,
+      "readiness": 0,
+      "integrity": 0,
+      "history": 0,
+      "transitions": 0,
+      "finalization": 1,
+      "lifecycle": 0,
+      "coordination": 0,
+      "markdown": 0,
+      "schemas": 1,
+      "secrets": 0,
+      "evidence": 0,
+      "linkage": 0,
+      "scope": 0,
+      "specSync": 0
+    },
+    "rawResultsManifestSha256": "7250f593db805ed181a4d7893e8983a932c9b779c159100acc307658910d74b2",
+    "expectedOriginalSchemaFailure": "Program Plan marks tasks active but Active Work Registry has no lease: POC-007",
+    "originalFinalizationFailure": "Executing task POC-007 must have exactly one Active Work entry; got 0",
+    "physicalPocRerun": false
+  },
+  "additionalExclusivePathGitBlobs": {
+    "scripts/check-program-plan-finalization.py": "315fd41fd76afe9ff45694c51e5a262f448dc178",
+    "tests/governance/test_program_plan_finalization.py": "01c16e16366eaa454f66de7a164c9f928b0b5bc2"
+  },
+  "implementationWrittenUnderAdditionalPaths": false,
+  "fullGovernanceCI": {
+    "minimumRetainedTestIds": 1110,
+    "originalTestIds": 1078,
+    "jobTimeoutMinutes": 30
+  }
+}
