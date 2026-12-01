@@ -1,3 +1,33 @@
+OPS-039 生命周期实际入口复验
+Source Commit: 2276948b9141aa9cc7199cf4acd9657683c777ef
+Command: python -m pytest -p no:cacheprovider -q tests/governance/test_poc_contract_repair_admission.py::TestSourceDependencyRepairAdmission --junitxml=<隔离输出目录>/junit.xml
+Exit Code: 0
+Result: PASS
+Original JUnit SHA-256: e3c3fe232a1c113a7937dbded0ae1d6bf3760f82b357c24f9e4bed9edca4635c
+Evidence: implementation/lifecycle-entry-validation.json
+
+OPS-039 影响范围复验
+Source Commit: 8ab53a71fd6321b51e8f34a4c88c37005c5cf3da
+Command: python -m pytest -p no:cacheprovider -q tests/governance/test_poc_contract_repair_admission.py::TestSourceDependencyRepairAdmission --junitxml=<隔离输出目录>/junit.xml
+Exit Code: 0
+Result: PASS
+Original JUnit SHA-256: e6330e296bf40a794dd892bc894ba63390cd10b8ecbca58ca40508033be55242
+Evidence: implementation/scope-selection-validation.json
+
+OPS-039 实施定向验证
+Source Commit: 9b424b6f0930c4a67cdec6db12527a383c440c76
+Command: python -m pytest -p no:cacheprovider -q tests/governance/test_poc_contract_repair_admission.py::TestSourceDependencyRepairAdmission --junitxml=<隔离输出目录>/junit.xml
+Exit Code: 0
+Result: PASS
+Original JUnit SHA-256: c26e26b64bcd2b4fb92ff876d700451257251f7bb4f9b98e8b890a0106237d28
+Command: python scripts/run-program-lifecycle-gate.py --base-ref d5619fc661991ccc8431d9841f3126962c914d32 --head-ref 9b424b6f0930c4a67cdec6db12527a383c440c76 --task OPS-039 --branch-name chore/OPS-039-scoped-poc-qualification
+Exit Code: 0
+Result: PASS
+Log SHA-256: 08b54811648a1a44d2fc332c2b843d53a8f29c4be94df6a818e43c898031bec1
+Evidence: implementation/targeted-validation.json
+
+初始登记命令
+
 git diff --check 1cd235dfa9a9056da09baa65f503855693039b10...HEAD
 python scripts/check-task-file.py --task OPS-039
 python scripts/check-evidence.py --task OPS-039

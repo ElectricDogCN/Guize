@@ -1588,6 +1588,67 @@ class TestSourceDependencyRepairAdmission(unittest.TestCase):
                 with self.assertRaisesRegex(PROOF.AdmissionError,expected):
                     PROOF.approved_paths(self.root,self.base,changed,self.original)
 
+    def test_recorded_qualification_preserves_pins_and_active_scope_intent(self):
+        selected = PROOF.RECORDED_QUALIFICATION
+        actual = PROOF.RECORDED_QUALIFICATION_REGISTRATION
+        preceding = PROOF.parent(self.root, actual)
+        intent = json.loads(PROOF.blob(self.root, actual, selected.intent))
+        self.assertEqual(PROOF.contract('OPS-040'), selected)
+        records = PROOF.approved_paths(self.root, preceding, intent, selected)
+        self.assertEqual({item['path'] for item in records}, PROOF.SOURCE_DEPENDENCY_PINS)
+        for field, invalid in (
+            ('unrelatedWorkMayContinueUnderExistingCoordination', False),
+            ('historicalExecutionRebindingAllowed', True),
+            ('repairRequiresActualValidatedAuthorityCompletion', False),
+        ):
+            with self.subTest(field=field):
+                altered = dict(intent, **{field: invalid})
+                with self.assertRaisesRegex(PROOF.AdmissionError, 'different release obligations'):
+                    PROOF.approved_paths(self.root, preceding, altered, selected)
+        with self.assertRaisesRegex(PROOF.AdmissionError, 'not normally completed and released capacity'):
+            PROOF.authority(self.root, actual, successor=selected.successor)
+
+        guard = PROOF.history_module().RECOVERY
+        errors = []
+        guard.validate_bound_repair_changes(self.root, preceding, actual, selected.successor, selected.paths, errors)
+        self.assertEqual(len(errors), 1)
+        self.assertIn('no original canonical reservation', errors[0])
+
+        active = {'status': 'active', 'tasks': [{'taskId': 'GZ-021', 'status': 'completed'}]}
+        with self.assertRaisesRegex(PROOF.AdmissionError, 'stable active Program'):
+            PROOF.validate_active_recorded_qualification_write(
+                self.root, preceding, actual, active, dict(active, status='frozen'))
+        with self.assertRaisesRegex(PROOF.AdmissionError, 'preserve the completed producer'):
+            PROOF.validate_active_recorded_qualification_write(
+                self.root, preceding, actual, active, dict(active, tasks=[]))
+        work = {'taskId': selected.successor, 'status': 'in_progress'}
+        with (mock.patch.object(PROOF, 'entry_at', return_value=work),
+              mock.patch.object(PROOF, '_audit_original_target_history') as pinned,
+              mock.patch.object(PROOF, 'prove_claims') as claims):
+            PROOF.validate_active_recorded_qualification_write(
+                self.root, preceding, actual, active, active)
+        pinned.assert_called_once_with(
+            self.root, preceding, actual, PROOF.SOURCE_DEPENDENCY_PINS - selected.paths,
+            'Recorded qualification repair')
+        claims.assert_called_once_with(
+            self.root, selected.successor, work, preceding, observed_ref=actual)
+
+        changed = PROOF.recorded_qualification_scope_changed
+        self.assertTrue(changed(self.root, preceding, actual, selected.paths))
+        with (mock.patch.object(PROOF, 'git', return_value=b''),
+              mock.patch.object(PROOF, 'entry_at', return_value=work)):
+            self.assertFalse(changed(self.root, preceding, actual, {'docs/peer.md'}))
+        restored = 'a' * 40
+        event_parent = 'b' * 40
+        def history(*args):
+            return (restored + '\n').encode() if args[-1] == PROOF.ACTIVE else b''
+        def entry(root, node, task):
+            return dict(work, status='review') if node == restored else work
+        with (mock.patch.object(PROOF, 'git', side_effect=history),
+              mock.patch.object(PROOF, 'entry_at', side_effect=entry),
+              mock.patch.object(PROOF, 'parent', return_value=event_parent)):
+            self.assertTrue(changed(self.root, preceding, actual, {'docs/peer.md'}))
+
     def test_pins_require_unchanged_and_unique_real_git_objects(self):
         for field, invalid, expected in (
             ('path','specs/poc/check_program.py','unique original target'),

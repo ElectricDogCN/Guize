@@ -1,0 +1,39 @@
+{
+  "taskId": "OPS-039",
+  "actualAcceptedReservation": "d5619fc661991ccc8431d9841f3126962c914d32",
+  "testedCode": "8ab53a71fd6321b51e8f34a4c88c37005c5cf3da",
+  "testedTree": "0487ff04b9030e4cdfee1b531cc630948fbdb750",
+  "passed": 5,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "caseIdentities": [
+    {
+      "classname": "tests.governance.test_poc_contract_repair_admission.TestSourceDependencyRepairAdmission",
+      "name": "test_exact_original_pins_are_distinct_from_the_two_write_claims"
+    },
+    {
+      "classname": "tests.governance.test_poc_contract_repair_admission.TestSourceDependencyRepairAdmission",
+      "name": "test_exact_scope_and_release_obligations_are_required"
+    },
+    {
+      "classname": "tests.governance.test_poc_contract_repair_admission.TestSourceDependencyRepairAdmission",
+      "name": "test_pins_require_unchanged_and_unique_real_git_objects"
+    },
+    {
+      "classname": "tests.governance.test_poc_contract_repair_admission.TestSourceDependencyRepairAdmission",
+      "name": "test_real_registration_protects_intent_without_authorizing_the_successor"
+    },
+    {
+      "classname": "tests.governance.test_poc_contract_repair_admission.TestSourceDependencyRepairAdmission",
+      "name": "test_recorded_qualification_preserves_pins_and_active_scope_intent"
+    }
+  ],
+  "durationSeconds": 7.906,
+  "originalJunitSha256": "e6330e296bf40a794dd892bc894ba63390cd10b8ecbca58ca40508033be55242",
+  "scopeSelectionCases": [
+    "direct protected input",
+    "unchanged unrelated peer",
+    "own historical Registry edit and restore"
+  ]
+}

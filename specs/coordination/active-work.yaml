@@ -94,17 +94,17 @@ tasks:
 - taskId: OPS-039
   issue: 390
   title: 限定固定 POC 证据资格修订的治理准入范围
-  status: reserved
+  status: in_progress
   riskLevel: high
   owner: ElectricDogCN
   coordinator: /root
   implementer: /root
   reviewer: /root/gz022_planning_independent_review
   integrator: /root
-  agentRole: coordinator
+  agentRole: implementer
   branch: chore/OPS-039-scoped-poc-qualification
   baseBranch: main
-  baseSha: 1cd235dfa9a9056da09baa65f503855693039b10
+  baseSha: d5619fc661991ccc8431d9841f3126962c914d32
   workPackage: WP-M0-01
   programPlan: specs/coordination/program-plan.yaml
   programTaskId: OPS-039
