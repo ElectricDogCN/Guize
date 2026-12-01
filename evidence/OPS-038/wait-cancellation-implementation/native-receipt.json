@@ -1,0 +1,96 @@
+{
+  "taskId": "OPS-038",
+  "phase": "OPS-038 parked cancellation implementation native source",
+  "exactNativeSource": "a28ca623619909fd7cf39389c6b9872e6f8baa2f",
+  "tree": "e29668df4cda6d1978d4523fe64be47ab202dd97",
+  "actualBase": "9816953253c86eed657f3817d774871c006ce6fd",
+  "orderedParents": "5b1de33d6926c9859f4c0e6d127e653d5cbe4c7f",
+  "checkoutUsesDefaultGitConfig": true,
+  "originalFilesVerified": 30,
+  "manifestSha256": "960c5537efca639a694e0e2fb62e9aed22c7d4cb9675ac7cadc814702d03df32",
+  "controls": {
+    "taskSpec": {
+      "command": "python3 scripts/check-task-file.py --task OPS-038",
+      "exitCode": 0,
+      "logSha256": "766fd8196f8387b60761d2355083c5c3dc8282b52475b912bb8cca173933640d"
+    },
+    "evidence": {
+      "command": "python3 scripts/check-evidence.py --task OPS-038",
+      "exitCode": 0,
+      "logSha256": "195681340e4fe09bd58859d73a853a44831ba5ec13219ae3cc35f19c0c8c8fb1"
+    },
+    "scope": {
+      "command": "python3 scripts/run-task-scope-gate.py --task OPS-038 --base 9816953253c86eed657f3817d774871c006ce6fd",
+      "exitCode": 0,
+      "logSha256": "640b3016f1ca3f219d63fbeaaf13a41f40749b13d339e770af217944ab33889b"
+    },
+    "integrity": {
+      "command": "python3 scripts/check-program-plan-integrity.py --base-ref 9816953253c86eed657f3817d774871c006ce6fd",
+      "exitCode": 0,
+      "logSha256": "365b43d9e880c2d69ead0db5719fb12c3073c33762b5245ecff98f44eb56d538"
+    },
+    "diff": {
+      "command": "git diff --check 9816953253c86eed657f3817d774871c006ce6fd...HEAD",
+      "exitCode": 0,
+      "logSha256": "981c1073dc54870634188a5c264b2b0f7935f994471e85b31e8d0937d5fa8664"
+    },
+    "schemas": {
+      "command": "python3 scripts/check-schemas.py",
+      "exitCode": 0,
+      "logSha256": "09e5693d1e0cfa0e108bbaa2ccfdd536be6f41970d5e5c399ecc3f87e8dbb93d"
+    },
+    "transitions": {
+      "command": "python3 scripts/check-program-plan-transitions.py --base-ref 9816953253c86eed657f3817d774871c006ce6fd --head-ref HEAD --task OPS-038 --branch-name chore/OPS-038-wait-lease-release",
+      "exitCode": 0,
+      "logSha256": "990610e4236b803b29c86b0726ac2a1a794ae4e967927d0007c0175821188071"
+    },
+    "lifecycle": {
+      "command": "python3 scripts/run-program-lifecycle-gate.py --base-ref 9816953253c86eed657f3817d774871c006ce6fd --head-ref HEAD --task OPS-038 --branch-name chore/OPS-038-wait-lease-release",
+      "exitCode": 0,
+      "logSha256": "792d4a3d6e351545e581334bde041a677c3f5ee7bab7cc11b103a0f362b2228e"
+    },
+    "coordination": {
+      "command": "python3 scripts/run-agent-coordination-gate.py --base-ref 9816953253c86eed657f3817d774871c006ce6fd --head-ref HEAD --task OPS-038 --branch-name chore/OPS-038-wait-lease-release",
+      "exitCode": 0,
+      "logSha256": "2aa649a3cfd63b2cbbedfb7f1a8c4050eb771c88112a6634faf2b0f2e44c22f7"
+    },
+    "history": {
+      "command": "python3 scripts/check-program-plan-history.py --base-ref 9816953253c86eed657f3817d774871c006ce6fd --head-ref HEAD --task OPS-038 --branch-name chore/OPS-038-wait-lease-release",
+      "exitCode": 0,
+      "logSha256": "c70b62a62d9d1d3745d819eef1e0a9a0ce3e6bc132efa12e4e164f0eb6fbbcf0"
+    },
+    "finalization": {
+      "command": "python3 scripts/check-program-plan-finalization.py --base-ref 9816953253c86eed657f3817d774871c006ce6fd --head-ref HEAD --task OPS-038",
+      "exitCode": 0,
+      "logSha256": "a7fc38318cbea91f28a3d6dab88c433907380b173337c9082515fe60ab66a9f0"
+    },
+    "readiness": {
+      "command": "python3 scripts/check-project-readiness.py",
+      "exitCode": 0,
+      "logSha256": "943d107bc7437dec4776448089ac1fef1da7b875238fc02fabbfbcaa002a3715"
+    },
+    "markdown": {
+      "command": "python3 scripts/check-markdown.py",
+      "exitCode": 0,
+      "logSha256": "20b616f0a12aeffdbf05183de50f4fd96d4a5405d521b32eba40863031b30fe2"
+    },
+    "parkedCancellation": {
+      "command": "python3 -m pytest -q --junitxml=/results/cancellation.xml tests/governance/test_program_plan_transitions.py tests/governance/test_remaining_lifecycle_guards.py tests/governance/test_forward_recovery.py -k parked_task or test_valid_cancellation_passes or test_cancellation_rejects or test_frozen_block_or_cancel",
+      "exitCode": 0,
+      "logSha256": "72059950727d59a29fdba18d47441c52004a5fd88564203aaee1f4d8cd95effa"
+    }
+  },
+  "focusedCases": [
+    "tests.governance.test_program_plan_transitions.TestProgramPlanTransitions::test_parked_task_cancellation_preserves_peer_lease_and_retained_evidence",
+    "tests.governance.test_program_plan_transitions.TestProgramPlanTransitions::test_parked_task_cancellation_rejects_missing_checkpoint_or_changed_identity",
+    "tests.governance.test_program_plan_transitions.TestProgramPlanTransitions::test_parked_task_cancellation_requires_evidence_and_keeps_checkpoint_immutable",
+    "tests.governance.test_remaining_lifecycle_guards.TestRemainingLifecycleGuards::test_cancellation_rejects_ledger_mutation",
+    "tests.governance.test_remaining_lifecycle_guards.TestRemainingLifecycleGuards::test_cancellation_rejects_unrelated_files",
+    "tests.governance.test_remaining_lifecycle_guards.TestRemainingLifecycleGuards::test_valid_cancellation_passes",
+    "tests.governance.test_forward_recovery::test_frozen_block_or_cancel_cannot_keep_stale_task_status[blocked]",
+    "tests.governance.test_forward_recovery::test_frozen_block_or_cancel_cannot_keep_stale_task_status[cancelled]"
+  ],
+  "focusedJUnitSha256": "3a3fec7409f53e4ae1fb4c9cabdf3ee9d5d103972c263ca6e2e0b46c905b1c8a",
+  "fixedPhysicalWorkloadReran": false,
+  "officialCi": false
+}
