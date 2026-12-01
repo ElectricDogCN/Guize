@@ -1,0 +1,1 @@
+{"status": "PASS", "message": "Task file valid: $(WORKTREE)\\specs/tasks\\POC-007.md"}

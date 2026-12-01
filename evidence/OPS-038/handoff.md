@@ -1,6 +1,14 @@
 # OPS-038 登记交接
 
-## 当前 Schema 校验范围补充
+## 当前结项校验范围补充
+
+实际目标基线 `eb9949c1eaf7a6ab186c2bfc5e644fc426ed037a`。任务继续为 reserved，沿用同一 Issue、分支、角色、租约到期时间和 Foundation 集成顺序。补登记结项校验及其直接回归两个 MOD-GOV 路径，累计十条明确独占路径。以 `git rev-parse HEAD` 固定候选。
+
+用 POC-007 的现有任务登记构造隔离等待快照，写入名额从三个减到两个。现有转换、历史、协作及范围检查接受这一状态。结项校验独立把该普通等待任务视为正在执行，要求已经释放的租约。结项与 Schema 将共同核对相同的等待证据和 Task 身份。Foundation 和执行中的普通任务继续要求有效登记。
+
+本次只更新 Registry、Task Spec、交接和隔离诊断材料。两条新增范围的代码与测试保留实际基线字节。正式实现以前进的实际主线和准确登记为准，原 1,078 项、当前 1,110 项、官方 CI 以及每个作业 30 分钟上限继续纳入验收。[隔离诊断](finalization-activation-diagnostic.json) · [公开复现、输入和原件索引](finalization-activation-reproduction/README.md)
+
+## Schema 校验补充历史
 
 实际目标基线 `0a1427110ff7d8921d1021be6e3920d7c840a674`。任务继续为 reserved，使用同一 Issue、分支、角色、到期时间和 Foundation 集成顺序。新增两条精确 MOD-GOV 独占路径，累计八条。当前候选提交以 `git rev-parse HEAD` 固定。
 

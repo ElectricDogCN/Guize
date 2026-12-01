@@ -1,0 +1,83 @@
+"""Reproduce the two baseline denials from public Git inputs."""
+
+import argparse
+import json
+from pathlib import Path
+import runpy
+import subprocess
+from tempfile import TemporaryDirectory
+
+import yaml
+
+
+BASE = "eb9949c1eaf7a6ab186c2bfc5e644fc426ed037a"
+TASK = "POC-007"
+PLAN = "specs/coordination/program-plan.yaml"
+REGISTRY = "specs/coordination/active-work.yaml"
+SCHEMAS = "scripts/check-schemas.py"
+FINALIZATION = "scripts/check-program-plan-finalization.py"
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("checkout", type=Path)
+    checkout = parser.parse_args().checkout.resolve(strict=True)
+
+    def git(*args):
+        return subprocess.check_output(["git", "-C", str(checkout), *args])
+
+    def baseline(path):
+        return git("show", f"{BASE}:{path}")
+
+    for path in (SCHEMAS, FINALIZATION):
+        if (checkout / path).read_bytes() != baseline(path):
+            raise SystemExit(f"Use the original public version of {path} from {BASE}.")
+
+    plan = yaml.safe_load(baseline(PLAN))
+    registry = yaml.safe_load(baseline(REGISTRY))
+    original_leases = [row["taskId"] for row in registry["tasks"]]
+    if original_leases != [TASK, "POC-008", "OPS-038"]:
+        raise SystemExit("Unexpected public baseline Registry identity.")
+
+    for section in ("tasks", "pocs"):
+        row = next(row for row in plan[section] if row["taskId"] == TASK)
+        if row["status"] != "in_progress":
+            raise SystemExit(f"Unexpected public baseline status for {TASK}.")
+        row["status"] = "blocked"
+    registry["tasks"] = [row for row in registry["tasks"] if row["taskId"] != TASK]
+
+    schema_errors = []
+    finalization_errors = []
+    with TemporaryDirectory(prefix="guize-wait-diagnostic-") as temporary:
+        task_dir = Path(temporary, "specs", "tasks")
+        task_dir.mkdir(parents=True)
+        for task_id in original_leases:
+            path = f"specs/tasks/{task_id}.md"
+            content = baseline(path)
+            if task_id == TASK:
+                original_status = b"\nstatus: in_progress\n"
+                if content.count(original_status) != 1:
+                    raise SystemExit("Unexpected public baseline Task Spec.")
+                content = content.replace(original_status, b"\nstatus: blocked\n")
+            (task_dir / f"{task_id}.md").write_bytes(content)
+        schema = runpy.run_path(str(checkout / SCHEMAS))
+        finalization = runpy.run_path(str(checkout / FINALIZATION))
+        schema["validate_program_activation"](temporary, registry, plan, schema_errors)
+        finalization["validate_execution_mapping"](plan, registry, finalization_errors)
+
+    summary = {
+        "publicBase": BASE,
+        "task": TASK,
+        "leasesBefore": original_leases,
+        "leasesAfter": [row["taskId"] for row in registry["tasks"]],
+        "schemaErrors": schema_errors,
+        "finalizationErrors": finalization_errors,
+    }
+    print(json.dumps(summary, indent=2))
+    expected_schema = [f"Program Plan marks tasks active but Active Work Registry has no lease: {TASK}"]
+    expected_finalization = [f"Executing task {TASK} must have exactly one Active Work entry; got 0"]
+    return int(schema_errors != expected_schema or finalization_errors != expected_finalization)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
