@@ -785,8 +785,12 @@ def validate_cancel_transition(
     prior_entries = [
         item for item in base_active.get("tasks") or [] if item.get("taskId") == task_id
     ]
-    if len(prior_entries) != 1:
-        errors.append(f"Cancellation task {task_id} requires one prior Active Work entry")
+    parked = (
+        not prior_entries and before.get("status") == "blocked"
+        and RECOVERY.has_wait_checkpoint(root, task_id, base_ref)
+    )
+    if len(prior_entries) != 1 and not parked:
+        errors.append(f"Cancellation task {task_id} requires one prior Active Work entry or a retained wait checkpoint")
         return
     if registry_without_task(base_active, task_id) != current_active:
         errors.append(f"Cancellation task {task_id} may only remove its own Active Work entry")
@@ -804,7 +808,21 @@ def validate_cancel_transition(
         errors.append(f"Cancellation task {task_id} Task Spec baseSha must equal target base")
     if branch_name and str(front.get("workBranch") or "") != branch_name:
         errors.append(f"Cancellation task {task_id} Task Spec branch does not match PR branch")
-    stable_spec_matches(task_id, prior_entries[0], front, body, errors)
+    if parked:
+        prior_path = find_task_path(root, task_id, base_ref)
+        prior_front, prior_body = parse_front_matter(read_ref(root, base_ref, prior_path or ""))
+        lifecycle_fields = {"status", "baseSha", "workBranch"}
+        if not resolved_base or not RECOVERY.is_ancestor(root, resolved_base, head_ref):
+            errors.append(f"Cancellation task {task_id} must descend from the exact parked target base")
+        if base_plan.get("externalBlockers") != current_plan.get("externalBlockers"):
+            errors.append(f"Cancellation task {task_id} must preserve external blockers")
+        if (
+            task_path != prior_path or body != prior_body
+            or entry_without_fields(front, lifecycle_fields) != entry_without_fields(prior_front, lifecycle_fields)
+        ):
+            errors.append(f"Cancellation task {task_id} must retain the parked Task Spec identity")
+    else:
+        stable_spec_matches(task_id, prior_entries[0], front, body, errors)
     files = changed_files(root, base_ref, head_ref)
     if files is None:
         errors.append(f"Cancellation task {task_id} cannot determine changed files")

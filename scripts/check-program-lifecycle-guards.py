@@ -596,15 +596,16 @@ def parse_wait_checkpoint(data: bytes, task_id: str, source: str) -> dict[str, A
     return checkpoint
 
 
-def has_wait_checkpoint(root: str, task_id: str) -> bool:
-    """Check the parked Task and its evidence in the current snapshot."""
+def has_wait_checkpoint(root: str, task_id: str, ref: str | None = None) -> bool:
+    """Check a parked Task in the worktree or at a fixed Git snapshot."""
     if not re.fullmatch(r"[A-Z]+-[0-9]+", task_id):
         return False
-    task_path = find_task_path(root, task_id)
+    task_path = find_task_path(root, task_id, ref)
     if not task_path:
         return False
     try:
-        task = parse_front(Path(root, task_path).read_text(encoding="utf-8"))
+        text = read_ref(root, ref, task_path) if ref else Path(root, task_path).read_text(encoding="utf-8")
+        task = parse_front(text)
     except (OSError, UnicodeError):
         return False
     if (
@@ -613,7 +614,33 @@ def has_wait_checkpoint(root: str, task_id: str) -> bool:
         or task.get("status") != "blocked"
     ):
         return False
-    directory = Path(root, "evidence", task_id, "wait-checkpoints")
+    prefix = f"evidence/{task_id}/wait-checkpoints"
+    if ref:
+        tree = git(root, "ls-tree", "-r", "--name-only", ref, "--", prefix)
+        if tree.returncode:
+            return False
+        for relative in tree.stdout.splitlines():
+            name = relative.removeprefix(prefix + "/")
+            if not re.fullmatch(r"[0-9a-f]{40}\.json", name):
+                continue
+            source = name.removesuffix(".json")
+            try:
+                checkpoint = parse_wait_checkpoint(recovery_log(root, ref, relative, task_id), task_id, source)
+            except (OSError, ValueError):
+                continue
+            if not is_ancestor(root, source, ref):
+                continue
+            source_registry = load_ref(root, source, ACTIVE)
+            if not isinstance(source_registry, dict):
+                continue
+            prior = [
+                row for row in source_registry.get("tasks") or []
+                if isinstance(row, dict) and row.get("taskId") == task_id
+            ]
+            if len(prior) == 1 and prior[0].get("status") == checkpoint["priorStatus"]:
+                return True
+        return False
+    directory = Path(root, prefix)
     if directory.is_symlink():
         return False
     for path in directory.glob("*.json"):

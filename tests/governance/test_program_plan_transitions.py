@@ -1,5 +1,4 @@
 import importlib.util
-import json
 import copy
 import json
 import os
@@ -324,6 +323,127 @@ class TestProgramPlanTransitions(unittest.TestCase):
                     self.assertIn("invalid refreshed lease", result.stdout)
                 else:
                     self.assertIn("reserve from the current target base and retain the prior Task Spec identity", result.stdout)
+
+    def prepare_parked_cancel(self, root, *, scenario="valid", frozen=False):
+        plan, active, entry, source = self.prepare_wait_source(root, "in_progress")
+        checkpoint = self.write_wait_release(root, plan, active, entry, source)
+        checkpoint_file = os.path.join(root, checkpoint)
+        with open(checkpoint_file, encoding="utf-8") as handle:
+            checkpoint_text = handle.read()
+        if scenario in {"missing", "introduced"}:
+            os.remove(checkpoint_file)
+        elif scenario == "wrong-source":
+            self.write_wait_release(root, plan, active, entry, source, sourceCommit="0" * 40)
+        elif scenario == "ancestor-without-lease":
+            os.remove(checkpoint_file)
+            ancestor = self.git(root, "rev-parse", f"{source}^").stdout.strip()
+            self.write_wait_release(root, plan, active, entry, ancestor)
+        self.commit(root, "Park the task")
+
+        peer = self.program_task("GZ-006", "W1", "in_progress", "specs/gz006/**")
+        peer.update(coordinationGroup="peer", integrationOrder=2)
+        plan["tasks"].append(peer)
+        peer_entry = self.active_entry(peer)
+        active["tasks"].append(peer_entry)
+        self.write_yaml(root, TRANSITIONS.PLAN, plan)
+        self.write_yaml(root, TRANSITIONS.ACTIVE, active)
+        self.write_leased_spec(root, peer_entry)
+        self.write_yaml(root, TRANSITIONS.RECOVERY.OWNERSHIP,
+                        {"modules": [{"id": "MOD-GOV", "ownedPaths": ["scripts/**"]}]})
+        target = self.commit(root, "Accepted independent peer")
+
+        if frozen:
+            plan["tasks"][1]["status"] = "completed"
+            self.write_yaml(root, TRANSITIONS.PLAN, plan)
+            self.write_text(root, "specs/tasks/GZ-005.md",
+                            "---\nstatus: completed\nevidencePath: evidence/GZ-005\nhandoffPath: evidence/GZ-005/handoff.md\n---\n")
+            active_base = self.commit(root, "An unaffected completed task")
+            now = datetime.now(timezone.utc)
+            owner = self.program_task("OPS-003", "FOUNDATION", "reserved", "scripts/repair.py")
+            owner.update(moduleIds=["MOD-GOV"], riskLevel="high")
+            recovery_entry = self.active_entry(owner)
+            recovery_entry["lease"] = {"acquiredAt": (now - timedelta(minutes=1)).isoformat(),
+                                       "expiresAt": (now + timedelta(days=1)).isoformat()}
+            recovery_entry["baseSha"] = active_base
+            active["tasks"].append(recovery_entry)
+            self.write_leased_spec(root, recovery_entry)
+            plan["foundationTasks"].append({"taskId": "OPS-003", "status": "reserved",
+                                           "completionRef": "ISSUE-3", "mergeCommit": None})
+            plan.update(status="frozen", recovery={"taskId": "OPS-003", "reason": "Correct an independent result",
+                        "affectedTasks": ["GZ-005"], "sourceCommit": active_base, "frozenAt": now.isoformat(),
+                        "verificationPath": "evidence/OPS-003/recovery.json"})
+            self.write_yaml(root, TRANSITIONS.PLAN, plan)
+            self.write_yaml(root, TRANSITIONS.ACTIVE, active)
+            target = self.commit(root, "Frozen Program with its own recovery owner")
+
+        self.git(root, "checkout", "-b", "chore/GZ-004-reservation")
+        plan["tasks"][0]["status"] = "cancelled"
+        self.write_yaml(root, TRANSITIONS.PLAN, plan)
+        cancelled = {**entry, "baseSha": target, "branch": "chore/GZ-004-reservation"}
+        if scenario == "identity":
+            cancelled["owner"] = "another-owner"
+        self.write_leased_spec(root, cancelled, "cancelled")
+        if scenario == "peer":
+            self.write_yaml(root, TRANSITIONS.ACTIVE, {**active, "tasks": []})
+        elif scenario == "unrelated-path":
+            self.write_text(root, "specs/gz006/peer.txt", "Unexpected peer edit.\n")
+        elif scenario == "ledger":
+            self.write_yaml(root, TRANSITIONS.LEDGER, {"records": [{"taskId": "GZ-004"}]})
+        if scenario in {"introduced", "rewrite"}:
+            self.write_text(root, checkpoint, checkpoint_text + "\n")
+        evidence = "evidence/GZ-004/cancellation.md"
+        if scenario != "no-evidence":
+            self.write_text(root, evidence, "Task: GZ-004\nTransition: blocked -> cancelled\n"
+                            "Reason: The planned module is retired.\nRetained Artifacts: Original handoff and checkpoint.\n"
+                            "Validation: PASS\n")
+        self.commit(root, "Cancel the parked task")
+        return target, checkpoint, evidence
+
+    def run_lifecycle_guard(self, root):
+        return subprocess.run(
+            [sys.executable, TRANSITIONS.RECOVERY.__file__, "--repo-root", root, "--base-ref", "main",
+             "--head-ref", "HEAD", "--task", "GZ-004", "--branch-name", "chore/GZ-004-reservation"],
+            capture_output=True, text=True,
+        )
+
+    def test_parked_task_cancellation_preserves_peer_lease_and_retained_evidence(self):
+        for frozen in (False, True):
+            with self.subTest(frozen=frozen), tempfile.TemporaryDirectory() as root:
+                target, checkpoint, evidence = self.prepare_parked_cancel(root, frozen=frozen)
+                changes = self.git(root, "diff", "--name-only", target, "HEAD").stdout.splitlines()
+                self.assertEqual(set(changes), {TRANSITIONS.PLAN, "specs/tasks/GZ-004.md", evidence})
+                self.assertEqual(self.git(root, "show", f"{target}:{checkpoint}").stdout,
+                                 self.git(root, "show", f"HEAD:{checkpoint}").stdout)
+                for result in (self.run_script(root), self.run_lifecycle_guard(root)):
+                    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_parked_task_cancellation_rejects_missing_checkpoint_or_changed_identity(self):
+        for scenario, expected in (
+            ("missing", "requires one prior Active Work entry or a retained wait checkpoint"),
+            ("introduced", "requires one prior Active Work entry or a retained wait checkpoint"),
+            ("wrong-source", "requires one prior Active Work entry or a retained wait checkpoint"),
+            ("ancestor-without-lease", "requires one prior Active Work entry or a retained wait checkpoint"),
+            ("identity", "must retain the parked Task Spec identity"),
+            ("peer", "may only remove its own Active Work entry"),
+            ("unrelated-path", "changed unrelated files"),
+            ("ledger", "must not modify the completion ledger"),
+        ):
+            with self.subTest(scenario=scenario), tempfile.TemporaryDirectory() as root:
+                self.prepare_parked_cancel(root, scenario=scenario)
+                result = self.run_script(root)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn(expected, result.stdout)
+
+    def test_parked_task_cancellation_requires_evidence_and_keeps_checkpoint_immutable(self):
+        for scenario, expected in (
+            ("no-evidence", "must refresh evidence/GZ-004/cancellation.md"),
+            ("rewrite", "Wait checkpoint can only be added by its own lease release"),
+        ):
+            with self.subTest(scenario=scenario), tempfile.TemporaryDirectory() as root:
+                self.prepare_parked_cancel(root, scenario=scenario)
+                result = self.run_lifecycle_guard(root)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn(expected, result.stdout)
 
     def test_active_registry_scope_must_match_program(self):
         plan, active, _ = self.documents()
