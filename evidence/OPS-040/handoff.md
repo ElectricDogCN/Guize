@@ -13,3 +13,5 @@
 实施定向复核在 `3588e8aac1b858a56f8ca9700eae5f3159df542c` 增加实际主线归属逐条验证。普通源分支和 PR 预览可引用早先已实际合入的历史边，未合入的边必须经过原有门禁。原始 POC 资格待实际实施上固定原件验收。[源码对照](./implementation/preview-canonical-landing-validation.json)
 
 PR #405 审查修订在 `be8a1a2966d5010105126bb951b8444559902669` 通过 15 项定向测试。上一源提交的官方 CI 结果保留在原提交，修订后的源和实际主线执行各自的完整 CI。POC-003 与 POC-005 的当前资格仍待实际主线上的归档复验。[审查修订回执](implementation/review-boundary-validation.json)
+
+PR #405 等待检查点范围修订在 `0296a2897086c5b126fe792239bc8f92aa2c23b6` 通过 15 项定向回归。原等待检查点规则优先于登记草稿与结项的延后校验。新头仍分别运行完整官方源与实际主线验证，两个原 POC 继续按固定归档复核。[定向回执](implementation/wait-checkpoint-boundary-validation.json)

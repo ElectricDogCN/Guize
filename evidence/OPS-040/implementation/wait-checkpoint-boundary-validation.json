@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "taskId": "OPS-040",
+  "acceptedActualReservation": "815548cb41e2ec8a73aef694d8a20955bfad5471",
+  "testedCodeCommit": "0296a2897086c5b126fe792239bc8f92aa2c23b6",
+  "testedCodeTree": "a3a62db35a2dc26f0f94076fbfc7234e602d8c0c",
+  "testedCodeParent": "f74f9ce38c1259d2508778f220d3d55f67ffd0d2",
+  "pullRequest": 405,
+  "corrections": [
+    "Exclude protected wait checkpoint paths from both the complete corrected reservation difference and every individual draft difference.",
+    "Apply the existing checkpoint guard to checkpoint changes before any reservation or Completion deferral can apply."
+  ],
+  "currentChecks": {
+    "command": "python3 -m unittest discover -s specs/poc -p test_program.py -k RecordedSourceScope -v",
+    "platform": "WSL Linux",
+    "caseIds": [
+      "test_program.TestRecordedSourceScope.test_clean_import_preserves_types_in_nested_registry_policy",
+      "test_program.TestRecordedSourceScope.test_clean_import_proves_each_lifecycle_row_without_ignoring_conflicts",
+      "test_program.TestRecordedSourceScope.test_corrected_foundation_reservation_uses_real_approved_landing",
+      "test_program.TestRecordedSourceScope.test_expired_lease_and_incomplete_dependency_are_rejected_at_registration",
+      "test_program.TestRecordedSourceScope.test_recorded_candidate_imports_an_already_accepted_wait_checkpoint",
+      "test_program.TestRecordedSourceScope.test_recorded_candidate_reuses_only_landings_on_actual_main",
+      "test_program.TestRecordedSourceScope.test_recorded_frozen_history_checks_code_without_metadata",
+      "test_program.TestRecordedSourceScope.test_recorded_frozen_writes_require_current_working_claims_and_exact_repair",
+      "test_program.TestRecordedSourceScope.test_recorded_scope_audits_side_history_when_merge_has_no_metadata_delta",
+      "test_program.TestRecordedSourceScope.test_recorded_wait_release_reuses_the_checkpoint_guard",
+      "test_program.TestRecordedSourceScope.test_registered_base_must_precede_the_observed_lifecycle_edge",
+      "test_program.TestRecordedSourceScope.test_scope_binds_archive_records_and_runtime_without_rebinding_source",
+      "test_program.TestRecordedSourceScope.test_shared_input_digest_binds_modes_and_own_plan",
+      "test_program.TestRecordedSourceScope.test_source_on_merge_side_uses_real_parent_edges",
+      "test_program.TestRecordedSourceScope.test_unregistered_lifecycle_status_edit_is_rejected"
+    ],
+    "elapsedSeconds": 51.864,
+    "exitCode": 0,
+    "logSha256": "83a3cea479811f44a6c4a1c920cd149974f038bf31a6a2467eae164a0f7fb945"
+  },
+  "controls": [
+    "Ordinary own evidence and the checkpoint directory family are classified separately.",
+    "The already-landed reservation and its legitimate correction remain accepted.",
+    "The existing legitimate wait release and its subsequent ordinary source synchronization remain accepted."
+  ],
+  "actualProfileQualificationExecuted": false
+}
