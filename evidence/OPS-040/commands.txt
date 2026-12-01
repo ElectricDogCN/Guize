@@ -27,3 +27,11 @@ Exit Code: 0
 Result: PASS
 Log SHA-256: 169141cd887eb1017b406b4b288274477353ef8723ba338527b2f2f97948e8dc
 Evidence: implementation/preview-canonical-landing-validation.json
+
+OPS-040 实施审查修订定向验证
+Source Commit: be8a1a2966d5010105126bb951b8444559902669
+Command: python3 -m unittest discover -s specs/poc -p test_program.py -k RecordedSourceScope -v
+Exit Code: 0
+Result: PASS (15 cases, 51.055 seconds)
+Log SHA-256: a0f4c9b4cdafe5e01d2263558d92c71590ec489f5c9ca983bf047de348dba4e5
+Evidence: implementation/review-boundary-validation.json
