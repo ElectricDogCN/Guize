@@ -1,0 +1,36 @@
+{
+  "actualReservationMain": "c2dace852d87ebad2ca3d421dba809e4e14e15a4",
+  "activation": "b3b0b0e9e72d9b05e2d0e874148b9fca72389a40",
+  "fixtureImplementation": "a78d6c6f571da960cfe4dd4dfed74b3046cb7368",
+  "codeScope": [
+    "tests/governance/test_check_schemas.py"
+  ],
+  "normalExactCaseIds": [
+    "TestCheckSchemas.test_active_policy_must_match_program_policy",
+    "TestCheckSchemas.test_blocked_program_task_can_release_its_lease_with_a_bound_checkpoint",
+    "TestCheckSchemas.test_copied_current_instances_pass",
+    "TestCheckSchemas.test_core_program_safety_policy_cannot_be_disabled",
+    "TestCheckSchemas.test_current_repository_coordination_files_pass",
+    "TestCheckSchemas.test_foundation_wave_must_be_foundation",
+    "TestCheckSchemas.test_program_active_task_requires_registry_lease",
+    "TestCheckSchemas.test_program_task_id_must_equal_registry_task_id",
+    "TestCheckSchemas.test_regular_program_task_activation_passes",
+    "TestCheckSchemas.test_regular_program_task_branch_mismatch_fails",
+    "TestCheckSchemas.test_regular_program_task_cannot_downgrade_output_to_shared",
+    "TestCheckSchemas.test_regular_program_task_cannot_expand_exclusive_paths",
+    "TestCheckSchemas.test_regular_program_task_contract_mismatch_fails",
+    "TestCheckSchemas.test_task_spec_wave_must_match_registry"
+  ],
+  "normalPassed": 14,
+  "normalExit": 0,
+  "normalLocalJunitSha256": "fd82652955724f8162073f501bda3853c32be351b6dc5d65c9b180234f16e7b8",
+  "normalLocalStdoutSha256": "97a0808902bf4d225250382070bcf7267427e42f461c3f7bd7683b67feee7f69",
+  "normalWindowsSeconds": 26.35,
+  "originalFailedOfficialRun": 46590677430,
+  "originalFailedOfficialLogSha256": "b26afda4d1337d38763338bc44f685fb49b61cbb5ad925e095605b2b3b62cfb8",
+  "combinedReplayPassed": 14,
+  "testIdentitiesUnchanged": true,
+  "runtimeSchemaValidatorUnchanged": true,
+  "nativeOfflineControlsPassed": 12,
+  "nativeOfflineControlManifestSha256": "bf83bc2a84eac5a7fe93b94494d271ef30f13d2eab5ac587afbbfdcefd4eee95"
+}

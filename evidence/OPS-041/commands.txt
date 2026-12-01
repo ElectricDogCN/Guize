@@ -11,3 +11,10 @@ python scripts/check-program-plan-history.py --base-ref 6ffb51f075e1329b27661f44
 python scripts/run-program-lifecycle-gate.py --base-ref 6ffb51f075e1329b27661f4451bb8f1410f5fb4a --head-ref HEAD --task OPS-041 --branch-name chore/OPS-041-schema-wait-fixture
 python scripts/run-agent-coordination-gate.py --base-ref 6ffb51f075e1329b27661f4451bb8f1410f5fb4a --head-ref HEAD --task OPS-041 --branch-name chore/OPS-041-schema-wait-fixture
 python scripts/check-program-plan-finalization.py --base-ref 6ffb51f075e1329b27661f4451bb8f1410f5fb4a --head-ref HEAD --task OPS-041
+
+OPS-041 固定实施测试
+Source Commit: a78d6c6f571da960cfe4dd4dfed74b3046cb7368
+Command: python -m pytest -p no:cacheprovider -q tests/governance/test_check_schemas.py --junitxml=<本次临时输出>
+Exit Code: 0
+Command: python evidence/OPS-041/fixture-replay/verify-original-wait-replay.py <包含本实施提交的检出> a78d6c6f571da960cfe4dd4dfed74b3046cb7368 <固定17e81006的旧等待检出> <新输出目录>
+Exit Code: 0
