@@ -1,0 +1,11 @@
+POC-006 登记检查
+git diff --check 62dce9869b2147f6d34af00d5d5203939b993986...HEAD
+python scripts/check-task-file.py --task POC-006
+python scripts/check-evidence.py --task POC-006
+python scripts/check-program-plan-transitions.py --base-ref 62dce9869b2147f6d34af00d5d5203939b993986 --head-ref HEAD --task POC-006 --branch-name chore/POC-006-local-webdav
+python scripts/check-program-plan-history.py --base-ref 62dce9869b2147f6d34af00d5d5203939b993986 --head-ref HEAD --task POC-006 --branch-name chore/POC-006-local-webdav
+python scripts/run-program-lifecycle-gate.py --base-ref 62dce9869b2147f6d34af00d5d5203939b993986 --head-ref HEAD --task POC-006 --branch-name chore/POC-006-local-webdav
+python scripts/run-agent-coordination-gate.py --base-ref 62dce9869b2147f6d34af00d5d5203939b993986 --head-ref HEAD --task POC-006 --branch-name chore/POC-006-local-webdav
+python scripts/check-program-plan-finalization.py --base-ref 62dce9869b2147f6d34af00d5d5203939b993986 --head-ref HEAD --task POC-006
+python scripts/run-task-scope-gate.py --task POC-006 --base 62dce9869b2147f6d34af00d5d5203939b993986
+python scripts/check-schemas.py

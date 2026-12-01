@@ -88,3 +88,45 @@ tasks:
   lease:
     acquiredAt: '2026-12-01T06:40:25Z'
     expiresAt: '2026-12-08T06:40:25Z'
+- taskId: POC-006
+  title: 百度云合法、稳定、可维护的生产接入路径
+  owner: ElectricDogCN
+  branch: chore/POC-006-local-webdav
+  workPackage: WP-M0-POC-06
+  coordinationGroup: poc-results
+  integrationOrder: 2
+  riskLevel: medium
+  issue: 314
+  status: reserved
+  coordinator: /root
+  implementer: /root
+  reviewer: /root/gz022_planning_independent_review
+  integrator: /root
+  agentRole: coordinator
+  baseBranch: main
+  baseSha: 62dce9869b2147f6d34af00d5d5203939b993986
+  programPlan: specs/coordination/program-plan.yaml
+  programTaskId: POC-006
+  handoffPath: evidence/POC-006/handoff.md
+  integrationStrategy: merge
+  requirementIds:
+  - REQ-V1-0001
+  moduleIds:
+  - MOD-SOURCE
+  - MOD-CONNECTOR
+  producesContracts:
+  - POC-06-EVIDENCE
+  consumesContracts:
+  - POC-PROTOCOL-V1
+  dependsOn:
+  - GZ-010
+  programWave: W3
+  exclusivePaths:
+  - poc/POC-06-baidu-cloud/**
+  - evidence/POC-006/**
+  sharedPaths:
+  - adr/**
+  - specs/poc/results-index.yaml
+  lease:
+    acquiredAt: '2026-12-01T09:05:49Z'
+    expiresAt: '2026-12-08T09:05:49Z'
