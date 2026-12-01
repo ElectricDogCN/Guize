@@ -1,0 +1,19 @@
+test_active_policy_must_match_program_policy (guize_wait_fixture_compatibility.TestCheckSchemas.test_active_policy_must_match_program_policy) ... ok
+test_blocked_program_task_can_release_its_lease_with_a_bound_checkpoint (guize_wait_fixture_compatibility.TestCheckSchemas.test_blocked_program_task_can_release_its_lease_with_a_bound_checkpoint) ... ok
+test_copied_current_instances_pass (guize_wait_fixture_compatibility.TestCheckSchemas.test_copied_current_instances_pass) ... ok
+test_core_program_safety_policy_cannot_be_disabled (guize_wait_fixture_compatibility.TestCheckSchemas.test_core_program_safety_policy_cannot_be_disabled) ... ok
+test_current_repository_coordination_files_pass (guize_wait_fixture_compatibility.TestCheckSchemas.test_current_repository_coordination_files_pass) ... ok
+test_foundation_wave_must_be_foundation (guize_wait_fixture_compatibility.TestCheckSchemas.test_foundation_wave_must_be_foundation) ... ok
+test_program_active_task_requires_registry_lease (guize_wait_fixture_compatibility.TestCheckSchemas.test_program_active_task_requires_registry_lease) ... ok
+test_program_task_id_must_equal_registry_task_id (guize_wait_fixture_compatibility.TestCheckSchemas.test_program_task_id_must_equal_registry_task_id) ... ok
+test_regular_program_task_activation_passes (guize_wait_fixture_compatibility.TestCheckSchemas.test_regular_program_task_activation_passes) ... ok
+test_regular_program_task_branch_mismatch_fails (guize_wait_fixture_compatibility.TestCheckSchemas.test_regular_program_task_branch_mismatch_fails) ... ok
+test_regular_program_task_cannot_downgrade_output_to_shared (guize_wait_fixture_compatibility.TestCheckSchemas.test_regular_program_task_cannot_downgrade_output_to_shared) ... ok
+test_regular_program_task_cannot_expand_exclusive_paths (guize_wait_fixture_compatibility.TestCheckSchemas.test_regular_program_task_cannot_expand_exclusive_paths) ... ok
+test_regular_program_task_contract_mismatch_fails (guize_wait_fixture_compatibility.TestCheckSchemas.test_regular_program_task_contract_mismatch_fails) ... ok
+test_task_spec_wave_must_match_registry (guize_wait_fixture_compatibility.TestCheckSchemas.test_task_spec_wave_must_match_registry) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 26.519s
+
+OK

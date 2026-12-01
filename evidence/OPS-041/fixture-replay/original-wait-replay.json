@@ -1,0 +1,29 @@
+{
+  "incomingWaitingCommit": "17e81006623f4f6da6da9da326a891e965385827",
+  "fixtureImplementation": "a78d6c6f571da960cfe4dd4dfed74b3046cb7368",
+  "testBlobSha256": "e1edbb7c48a10c701b88960a622d87ea45ad2f73ce26d22e375d54c0a7333f78",
+  "runtimeCheckerSha256Both": "623cd20165bd83c4fba0b8f20b598ba2093c9a5b0580b28560826591e28014a1",
+  "methods": [
+    "TestCheckSchemas.test_active_policy_must_match_program_policy",
+    "TestCheckSchemas.test_blocked_program_task_can_release_its_lease_with_a_bound_checkpoint",
+    "TestCheckSchemas.test_copied_current_instances_pass",
+    "TestCheckSchemas.test_core_program_safety_policy_cannot_be_disabled",
+    "TestCheckSchemas.test_current_repository_coordination_files_pass",
+    "TestCheckSchemas.test_foundation_wave_must_be_foundation",
+    "TestCheckSchemas.test_program_active_task_requires_registry_lease",
+    "TestCheckSchemas.test_program_task_id_must_equal_registry_task_id",
+    "TestCheckSchemas.test_regular_program_task_activation_passes",
+    "TestCheckSchemas.test_regular_program_task_branch_mismatch_fails",
+    "TestCheckSchemas.test_regular_program_task_cannot_downgrade_output_to_shared",
+    "TestCheckSchemas.test_regular_program_task_cannot_expand_exclusive_paths",
+    "TestCheckSchemas.test_regular_program_task_contract_mismatch_fails",
+    "TestCheckSchemas.test_task_spec_wave_must_match_registry"
+  ],
+  "tested": 14,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "combinedReplayLogSha256": "cc717010e4681fca994b503ed48fbe96fa0079d997ce28a554c0eb85cf2d8215",
+  "canonicalCheckoutUnchanged": true,
+  "officialCiReplacement": false
+}
