@@ -1,0 +1,46 @@
+{
+  "source": "1126b5a96fb4176692577dc1b4e2f97af4ffb3ae",
+  "tree": "10cc80e79d1400976bc82869c31bc45882d69f0e",
+  "archiveSha256": {
+    "compare.py": "41711e3148ef063d3fb4d6fcdb2d9048bdf0c3c02f9d2f5300b1289c587557a7",
+    "objects.tar": "39dfeb6f9ccc4f79e16ee75b354817df4a8df243d82c05fdbdfb4787c0288729",
+    "pointers.json": "e417dc04c507e895a660129fb00442a55fa6728ba39b90cf8b2a349c7ede668f",
+    "git-lfs-linux-amd64-v3.5.1.tar.gz": "6f28eb19faa7a968882dca190d92adc82493378b933958d67ceaeb9ebe4d731e"
+  },
+  "performanceWorkloadsExecuted": false,
+  "pathsMaterialized": 304,
+  "verifiedObjects": 137,
+  "gitLfsVersion": "3.5.1",
+  "poc": "POC-03",
+  "invocationKind": "combined",
+  "selectedPocs": [
+    "POC-03",
+    "POC-05"
+  ],
+  "combinedCommandReceiptSha256": "f2dcb697c6a4325c0f5445c89678ab6189573b6c7fd20405831072186c18e077",
+  "exitCode": 0,
+  "seconds": 2960,
+  "argv": [
+    "python3",
+    "-B",
+    "specs/poc/check_program.py",
+    "--profile",
+    "local-v1",
+    "--require-results",
+    "--poc",
+    "POC-03",
+    "--poc",
+    "POC-05"
+  ],
+  "log": "qualification.txt",
+  "logSha256": "8c952744f2ea9a7c7a5f6868a1dbb7978d42a773aeb433ddfc28978a04bf3b27",
+  "checkoutClean": true,
+  "recordSha256": {
+    "evidence/POC-003/profiles/local-v1/v1/index.yaml": "94c9a8bdb5850eb65d7d80a373f2feb00c932116e9cb62219eec2442ddca43bd",
+    "evidence/POC-003/profiles/local-v1/v1/attempt-010/result.yaml": "68c6920a6dc0b6c4cd9c23dbc7fad539f61e67e037ed93a80fb1d34aa67a938c",
+    "evidence/POC-003/profiles/local-v1/v1/attempt-010/execution.json": "82acc6c9db011c156b5e18b08466186686a3f0d5a437c912707cf990e6868e30",
+    "evidence/POC-003/profiles/local-v1/v1/attempt-010/profile-configuration.json": "e241e1078f6022c8ba4502b74599b7c7b356ca9d34f72921c13e0353cb837966"
+  },
+  "nativeEnvironmentReceiptSha256": "8d114fbca19cce5611f7516f8b4af2981dbfa5d6c9d592fda9a423e745653f06",
+  "originalLogSha256": "e2d249691cff81b6a0928302b2d865b59ce474468d1a174d8fba2bb6c13724f7"
+}

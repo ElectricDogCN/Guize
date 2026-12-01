@@ -1,0 +1,11 @@
+Network namespace isolated
+git version 2.43.0
+3.12.3 6.0.3 4.26.0 0.37.0
+ext4
+7fe566804eb52235f8dfaa983457792a57415c8fea43e8c8d49cc86b103b1584  relocate.py
+85414afff2346fb657ec0a3bc1f206e46545eb51e8e6d7a8cb8e9f7e245034c4  replay.py
+c2902196bc5abb5c539a76d87b3371c1cdbe90dcb33bf5309d8888d2416494d1  work/replay-base.py
+41711e3148ef063d3fb4d6fcdb2d9048bdf0c3c02f9d2f5300b1289c587557a7  archive/compare.py
+39dfeb6f9ccc4f79e16ee75b354817df4a8df243d82c05fdbdfb4787c0288729  archive/objects.tar
+e417dc04c507e895a660129fb00442a55fa6728ba39b90cf8b2a349c7ede668f  archive/pointers.json
+6f28eb19faa7a968882dca190d92adc82493378b933958d67ceaeb9ebe4d731e  archive/git-lfs-linux-amd64-v3.5.1.tar.gz

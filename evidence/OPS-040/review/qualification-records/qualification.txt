@@ -1,0 +1,6 @@
+Source Commit: 1126b5a96fb4176692577dc1b4e2f97af4ffb3ae
+Command: python3 -B specs/poc/check_program.py --profile local-v1 --require-results --poc POC-03 --poc POC-05
+PASS: POC-PROTOCOL-V1 immutable planning baseline and task-owned Evidence contracts are consistent with Program Plan
+PASS: qualified POC prerequisites for local-v1; milestone=scoped contract; no platform/runtime/production release granted
+
+Exit Code: 0
