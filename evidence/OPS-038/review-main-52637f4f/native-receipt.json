@@ -1,0 +1,78 @@
+{
+  "taskId": "OPS-038",
+  "phase": "actual main native controls",
+  "platform": "Ubuntu WSL 2, Linux object cache, governance venv Py3.12.3, Git LFS 3.8.1",
+  "exactNativeSource": "52637f4f3b244e50e500e853862304452452a55c",
+  "actualBase": "473e7d1b74e72828ccc187738e0af9e7f7c45a3d",
+  "orderedParents": "473e7d1b74e72828ccc187738e0af9e7f7c45a3d 78f4e2db26e2b4a20297e0914128ad1ac6dcdad5",
+  "tree": "8f3127ba867403c3a01fcfa75cf0651fbff9f55a",
+  "controls": {
+    "history": {
+      "command": "python3 scripts/check-program-plan-history.py --base-ref 473e7d1b74e72828ccc187738e0af9e7f7c45a3d --head-ref HEAD --task OPS-038 --branch-name chore/OPS-038-wait-lease-release",
+      "exitCode": 0,
+      "logSha256": "a36519590efa696cab6d948be49fc68714af11bc329df857e43afbfbcb16ce73"
+    },
+    "taskSpec": {
+      "command": "python3 scripts/check-task-file.py --task OPS-038",
+      "exitCode": 0,
+      "logSha256": "d1a1b93bc51de44f0d4ca3333a5f1286c3bc44beca84a66e95f7c2ed8fa554b7"
+    },
+    "evidence": {
+      "command": "python3 scripts/check-evidence.py --task OPS-038",
+      "exitCode": 0,
+      "logSha256": "f5a627267d1507ba4b71beff63a58a48df41e04f2d1ec7299b944ab23b475d69"
+    },
+    "integrity": {
+      "command": "python3 scripts/check-program-plan-integrity.py --base-ref 473e7d1b74e72828ccc187738e0af9e7f7c45a3d",
+      "exitCode": 0,
+      "logSha256": "b825ed5dd7a9aa22b2fb69fb2dbc92a39ace99d88d4761ad1a5a767a35c0ab62"
+    },
+    "scope": {
+      "command": "python3 scripts/run-task-scope-gate.py --task OPS-038 --base 473e7d1b74e72828ccc187738e0af9e7f7c45a3d",
+      "exitCode": 0,
+      "logSha256": "32174621556ec61752dacdb8ea978e9d75585d682a57f828bcebce6c835df712"
+    },
+    "diff": {
+      "command": "git diff --check 473e7d1b74e72828ccc187738e0af9e7f7c45a3d...HEAD",
+      "exitCode": 0,
+      "logSha256": "53dadb8ece997435cd8ce1e3a295ce0e0476d9dc9ecfc1bc6e88488c9ee278f6"
+    },
+    "schemas": {
+      "command": "python3 scripts/check-schemas.py",
+      "exitCode": 0,
+      "logSha256": "bddd52f6f041607c7b09ef4afc687f5c5aaf80019951e5fdf5340777fd5849a1"
+    },
+    "transitions": {
+      "command": "python3 scripts/check-program-plan-transitions.py --base-ref 473e7d1b74e72828ccc187738e0af9e7f7c45a3d --head-ref HEAD --task OPS-038 --branch-name chore/OPS-038-wait-lease-release",
+      "exitCode": 0,
+      "logSha256": "4408973405147c557414412d046197dccd1854f9055f9e6a98d0b1ff17e25fef"
+    },
+    "lifecycle": {
+      "command": "python3 scripts/run-program-lifecycle-gate.py --base-ref 473e7d1b74e72828ccc187738e0af9e7f7c45a3d --head-ref HEAD --task OPS-038 --branch-name chore/OPS-038-wait-lease-release",
+      "exitCode": 0,
+      "logSha256": "b43ae91a899b6862511cdd6e6fadf0c5e5da5701143692ec7d445095014df754"
+    },
+    "coordination": {
+      "command": "python3 scripts/run-agent-coordination-gate.py --base-ref 473e7d1b74e72828ccc187738e0af9e7f7c45a3d --head-ref HEAD --task OPS-038 --branch-name chore/OPS-038-wait-lease-release",
+      "exitCode": 0,
+      "logSha256": "dfe7373edef36114b22200ad36c8069bc00db21d7fed2c8582fc087d0198a001"
+    },
+    "finalization": {
+      "command": "python3 scripts/check-program-plan-finalization.py --base-ref 473e7d1b74e72828ccc187738e0af9e7f7c45a3d --head-ref HEAD --task OPS-038",
+      "exitCode": 0,
+      "logSha256": "789fbe15ffb40758c0bc30b8abd26461c2d445a358e0e59c2092ef39d3e2c2ab"
+    },
+    "readiness": {
+      "command": "python3 scripts/check-project-readiness.py",
+      "exitCode": 0,
+      "logSha256": "ec04a570796e309047ec173a2e42e919659744fc25b0629365d7ba3296649e42"
+    },
+    "markdown": {
+      "command": "python3 scripts/check-markdown.py",
+      "exitCode": 0,
+      "logSha256": "42827e51aaf2a6391b3792208c171c2d234b156fe5be969809580531f0468b18"
+    }
+  },
+  "originalFilesVerified": 27,
+  "manifestSha256": "10ff86d7a36c500c37e9ea18cf429f76c8f83251caa44f9e7b88b19311653f1b"
+}

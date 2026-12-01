@@ -1,0 +1,5 @@
+Source Commit: 52637f4f3b244e50e500e853862304452452a55c
+Command: python3 scripts/run-agent-coordination-gate.py --base-ref 473e7d1b74e72828ccc187738e0af9e7f7c45a3d --head-ref HEAD --task OPS-038 --branch-name chore/OPS-038-wait-lease-release
+{"status": "PASS", "message": "Agent coordination valid: 3 active tasks, 1 high/critical", "details": {"activeTaskIds": ["OPS-038", "POC-007", "POC-008"]}}
+
+Exit Code: 0

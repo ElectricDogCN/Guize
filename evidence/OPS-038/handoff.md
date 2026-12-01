@@ -1,3 +1,15 @@
+# OPS-038 正常结项交接
+
+Status: COMPLETED
+
+Owner 为 ElectricDogCN，协调、实施和集成为 /root，审查为 /root/independent_review。结项候选角色为 integrator，Issue #383 实际已关闭。分支 chore/OPS-038-normal-completion，实际基线 52637f4f3b244e50e500e853862304452452a55c，使用 Task Spec v2、Program Plan v1 和 Active Work v1。Foundation 顺序 30，协调组 wait-lease-release，共享范围为空；本任务的原登记自 2026-11-30T22:31:30Z 起生效。
+
+实施合入 473e7d1b74e72828ccc187738e0af9e7f7c45a3d，发起审查时以 git rev-parse HEAD 固定结项候选。[当前逐路径清单](changed-files.md#当前结项) · [结项依据与实际命令](review-main-52637f4f/acceptance.json) · [原生结果](review-main-52637f4f/native/SHA256SUMS)
+
+独立审查核对固定源、真实议题和完整官方 CI 后办理正常合入。实际结项通过官方 CI 与独立验证后，按固定远端头清理两条结束分支。若源验收受阻，保留原证据并修订结项候选，核对真实议题和实际登记状态后再推进。
+
+## 以前阶段的交接记录
+
 # OPS-038 正常审查交接
 
 当前 Program 和 Task 为 review，活动角色 reviewer。Owner 为 ElectricDogCN，协调、实施、集成为 /root，独立审查为 /root/independent_review。登记租约自 2026-11-30T22:31:30Z 至 2026-12-07T22:31:30Z。Foundation 集成顺序为 30，协调组 `wait-lease-release`，共享范围为空。采用 Task Spec v2、Program Plan v1 和 Active Work v1，消费三个对应登记契约。
