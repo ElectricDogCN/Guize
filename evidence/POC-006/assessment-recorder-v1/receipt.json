@@ -1,0 +1,25 @@
+{
+  "taskId": "POC-006",
+  "base": "4c2e7e6d56c70d97529bbf6e4fb5a68f0ce8d34f",
+  "checkedFiles": {
+    "poc/POC-06-baidu-cloud/record_openlist_assessment.py": "f8c61ae7255fa115c0a6477ff1b74c614f166ddff08c930c2d510a01a5ff7573",
+    "poc/POC-06-baidu-cloud/test_record_openlist_assessment.py": "1e3b2ade12fb9b890785c3fcb9880b8cf32cc70eb508a926170143169fda6bec"
+  },
+  "command": "python -B -m unittest discover -s poc/POC-06-baidu-cloud -v",
+  "syntheticFixture": true,
+  "maintainabilityScoreAwarded": false,
+  "results": {
+    "windows": {
+      "exitCode": 0,
+      "passingUnitTests": 7,
+      "sha256": "b7d9c1242b24497d6f0950cc89a64770cebcb6cc14986cf2044029b9b0919c9b",
+      "nativeSha256": "bddaf71b6d72ea646c370a8cae15913dec906acedc28ae83372c2500672dd503",
+      "publicLogTransform": "Native CRLF converted to LF without changing any lines."
+    },
+    "linux": {
+      "exitCode": 0,
+      "passingUnitTests": 7,
+      "sha256": "1379f121d15f0daca9ed9bd70f0217b72f7a1ce67da8afc3e470a2f85dc4596b"
+    }
+  }
+}

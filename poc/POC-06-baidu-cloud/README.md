@@ -13,3 +13,9 @@
 连接器边界遵循 [ADR-0009](../../adr/0009-alist-openlist-webdav-only.md)。固定指标和记录要求见 [POC-006 计划](../../specs/poc/plans/POC-006.yaml)。
 
 `run_local_sync.py` 从批准的样本清单摘要、回环 WebDAV 地址和独立 PostgreSQL socket 读取输入。先执行 `checkpoint` 保存发现进度，再用 `ingest` 读取和重放，来源副本删除后用 `reconcile` 比较完整目录。每次调用指向不同的结果文件，输出读取摘要、真实重试时间以及数据库前后状态。
+
+## 维护性评价
+
+先固定审查人、评分判据、版本和各项来源文档的 Git 身份与摘要。`record_openlist_assessment.py` 将审查人对 API、SDK、版本和支持四项中任一项的书面结论，转成 POC 协议的结构化输出。工具核对已批准的政策摘要和文档字节，再写入当次评价时间。评分由审查人作出。
+
+记录工具读取已批准的本地范围和执行上下文，并复用 `assessmentExecution` 中的评价器、审查人和版本，以及 `criteria` 中各项的文档顺序与摘要。审查记录固定 `reviewerId` 和 `policySha256`，四项结论共用其 `judgments` 列表，每项记录 `criterionId`、`disposition` 和 `rationale`。文档、政策、审查记录和输出均使用 POC-006 证据目录内的仓库相对路径。正式执行还需绑定实际批准窗口和所选结果目录。[维护性输出定义](../../specs/poc/program.schema.yaml)
