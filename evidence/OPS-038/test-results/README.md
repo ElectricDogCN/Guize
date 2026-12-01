@@ -2,6 +2,8 @@
 
 Status: PASS
 
+Completion status: completed in the candidate after Issue #383 closed as completed.
+
 实施合入 473e7d1b74e72828ccc187738e0af9e7f7c45a3d 及实际 Review 52637f4f3b244e50e500e853862304452452a55c 均已验证。正式 Review 完整官方结果和原生结果见[验收绑定](../review-main-52637f4f/acceptance.json)。结项按固定头跑自己的官方 CI，普通合入后复验实际结项状态。
 
 ## 历史结果

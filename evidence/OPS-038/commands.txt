@@ -2,6 +2,8 @@ Task: OPS-038
 Implementation Merge: 473e7d1b74e72828ccc187738e0af9e7f7c45a3d
 Source Commit: 52637f4f3b244e50e500e853862304452452a55c
 Stage: Accepted actual Review
+Completion record: completed candidate after GitHub Issue #383 closure
+Initial candidate 95511aa2c8f58a8efcb96b4308c6092fe8ead084 reported Finalization exit 1 because commands.txt and test-results/README.md lacked an explicit completion statement. Both files now describe Completion.
 
 Command: python3 scripts/check-program-plan-history.py --base-ref 473e7d1b74e72828ccc187738e0af9e7f7c45a3d --head-ref HEAD --task OPS-038 --branch-name chore/OPS-038-wait-lease-release
 Exit Code: 0
