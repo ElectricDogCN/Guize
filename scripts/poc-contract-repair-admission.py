@@ -77,8 +77,14 @@ SOURCE_DEPENDENCY = RepairContract(
 SOURCE_DEPENDENCY_REGISTRATION = '1d4daa8b33f12b771946c9cafa6e13777314f696'
 SOURCE_DEPENDENCY_PINS = SOURCE_DEPENDENCY.paths | frozenset({
     'specs/poc/program.schema.yaml', 'specs/poc/program.yaml', 'docs/18-testing-and-acceptance.md'})
+RECORDED_QUALIFICATION = RepairContract(
+    'OPS-039', 'OPS-040', 'evidence/OPS-039/recorded-poc-qualification-intent-v1.json',
+    'a9e7ae62b95f8095362979f454e2b8f87f3d70407895b66f4911a3d4e0b15927',
+    SOURCE_DEPENDENCY.claims, SOURCE_DEPENDENCY.paths)
+RECORDED_QUALIFICATION_REGISTRATION = 'd5619fc661991ccc8431d9841f3126962c914d32'
+
 BOUND_SOURCE_REPAIRS = frozenset({SOURCE_COMPATIBILITY.successor, PERFORMANCE.successor,
-                                  SOURCE_DEPENDENCY.successor})
+                                  SOURCE_DEPENDENCY.successor, RECORDED_QUALIFICATION.successor})
 SOURCE_AUDIT_CACHE_REPAIRS = frozenset({SOURCE_COMPATIBILITY.successor, SOURCE_DEPENDENCY.successor})
 
 PERFORMANCE_SEMANTICS = (
@@ -339,6 +345,8 @@ def contract(task_id: str) -> RepairContract:
         return PERFORMANCE
     if task_id == SOURCE_DEPENDENCY.successor:
         return SOURCE_DEPENDENCY
+    if task_id == RECORDED_QUALIFICATION.successor:
+        return RECORDED_QUALIFICATION
     raise AdmissionError('No declared repair for this identity')
 
 
@@ -414,6 +422,28 @@ def approved_paths(root: str, preceding: str, intent: dict[str, Any],
                 'Source dependency intent has different release obligations')
         return _explicit_parent_records(root, preceding, intent.get('targetParentBindings'),
                                         SOURCE_DEPENDENCY_PINS, 'Source dependency repair')
+    if selected.successor == RECORDED_QUALIFICATION.successor:
+        require(type(intent.get('schemaVersion')) is int and intent['schemaVersion'] == 1
+                and intent.get('kind') == 'recorded_poc_qualification_scope_authorization'
+                and intent.get('authorityTaskId') == selected.authority
+                and intent.get('successorTaskId') == selected.successor
+                and intent.get('reservationParent') == preceding
+                and intent.get('issue') == 390 and intent.get('defect') == 280,
+                'Recorded qualification intent is not parent-bound')
+        for field, expected in (('authorityClaims', selected.claims), ('repairPaths', selected.paths)):
+            value = intent.get(field)
+            require(isinstance(value, list) and len(value) == len(expected)
+                    and all(isinstance(path, str) for path in value) and set(value) == expected,
+                    'Recorded qualification intent has different exact paths')
+        require(all(intent.get(field) is True for field in (
+                    'repairRequiresIndependentReservation',
+                    'repairRequiresActualValidatedAuthorityCompletion',
+                    'unrelatedWorkMayContinueUnderExistingCoordination',
+                    'thresholdsProductionPlatformAndFullCiUnchanged'))
+                and intent.get('historicalExecutionRebindingAllowed') is False,
+                'Recorded qualification intent has different release obligations')
+        return _explicit_parent_records(root, preceding, intent.get('targetParentBindings'),
+                                        SOURCE_DEPENDENCY_PINS, 'Recorded qualification repair')
     require(intent.get('schemaVersion') == 1
             and intent.get('kind') == 'one_versioned_poc_source_compatibility_repair_authorization_intent'
             and intent.get('authorityTaskId') == selected.authority
@@ -797,7 +827,7 @@ def source_protected_ref(root: str, base: str, observation: str,
     fixed = set(selected.claims) | set(selected.paths) | {selected.intent,*task_paths.values()}
     if selected.successor == PERFORMANCE.successor:
         fixed |= set(GOVERNANCE_PATHS) | {GOVERNANCE_MANIFEST}
-    elif selected.successor == SOURCE_DEPENDENCY.successor:
+    elif selected.successor in {SOURCE_DEPENDENCY.successor, RECORDED_QUALIFICATION.successor}:
         fixed.update(SOURCE_DEPENDENCY_PINS)
     for node in git(root,'rev-list','--reverse',base+'..'+observation).decode().split():
         previous = parent(root,node)
@@ -1285,6 +1315,9 @@ def _authority(root: str, base: str, *, protected_through: str | None = None,
     if SUCCESSOR == SOURCE_DEPENDENCY.successor:
         require(registration == SOURCE_DEPENDENCY_REGISTRATION,
                 'Source dependency repair requires its original actual main registration')
+    if SUCCESSOR == RECORDED_QUALIFICATION.successor:
+        require(registration == RECORDED_QUALIFICATION_REGISTRATION,
+                'Recorded qualification repair requires its original actual main registration')
     preceding = parent(root, registration)
     raw = blob(root, registration, INTENT)
     require(hashlib.sha256(raw).hexdigest() == INTENT_SHA256, 'Original authorization intent differs')
@@ -1414,6 +1447,9 @@ def _authority(root: str, base: str, *, protected_through: str | None = None,
         _audit_original_target_history(root,preceding,base,PERFORMANCE.paths,'Performance repair')
     elif SUCCESSOR == SOURCE_DEPENDENCY.successor:
         _audit_original_target_history(root,preceding,base,SOURCE_DEPENDENCY_PINS,'Source dependency repair')
+    elif SUCCESSOR == RECORDED_QUALIFICATION.successor:
+        _audit_original_target_history(root, preceding, base, SOURCE_DEPENDENCY_PINS,
+                                       'Recorded qualification repair')
     return intent, registration
 
 
@@ -1556,6 +1592,27 @@ def authenticated_claims(root: str | None, task_id: str, entry: dict[str, Any], 
         return set()
 
 
+def validate_active_recorded_qualification_write(root: str, before: str, after: str,
+                                                 left: dict[str, Any], right: dict[str, Any]) -> None:
+    """Validate the registered evidence-validator change within its active scope."""
+    require(left.get('status') == right.get('status') == 'active'
+            and left.get('recovery') == right.get('recovery'),
+            'Recorded qualification repair requires a stable active Program')
+    producer = rows(left.get('tasks')).get('GZ-021')
+    require(isinstance(producer, dict) and producer.get('status') == 'completed'
+            and producer == rows(right.get('tasks')).get('GZ-021'),
+            'Recorded qualification repair must preserve the completed producer')
+    _audit_original_target_history(
+        root, resolve(root, before), resolve(root, after),
+        SOURCE_DEPENDENCY_PINS - RECORDED_QUALIFICATION.paths,
+        'Recorded qualification repair')
+    task = RECORDED_QUALIFICATION.successor
+    work = entry_at(root, after, task)
+    require(work is not None and work.get('status') in {'in_progress', 'review', 'integration'},
+            'Recorded qualification edits require a separately registered working repair')
+    prove_claims(root, task, work, before, observed_ref=after)
+
+
 def validate_repair_changes(root: str, before: str, after: str, task_id: str,
                             paths: set[str], errors: list[str]) -> None:
     """Claim admission cannot authorize changing a completed contract while active."""
@@ -1600,6 +1657,9 @@ def validate_repair_changes(root: str, before: str, after: str, task_id: str,
         return
     try:
         left, right = document(root,before,PLAN), document(root,after,PLAN)
+        if task_id == RECORDED_QUALIFICATION.successor:
+            validate_active_recorded_qualification_write(root, before, after, left, right)
+            return
         recovery = left.get('recovery')
         require(left.get('status') == right.get('status') == 'frozen'
                 and isinstance(recovery,dict) and right.get('recovery') == recovery,

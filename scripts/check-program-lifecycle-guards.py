@@ -66,7 +66,7 @@ def repair_module():
 def authenticated_repair_claims(root, task_id, entry, base_ref, *, observed_ref=None):
     # Old normal/legacy histories do not need the new repair mechanism. The
     # identity selects a proof, never permission; absent proof denies all paths.
-    if not root or task_id not in {"OPS-014", "OPS-018", "OPS-027", "OPS-036"}:
+    if not root or task_id not in {"OPS-014", "OPS-018", "OPS-027", "OPS-036", "OPS-040"}:
         return set()
     try:
         return repair_module().authenticated_claims(root, task_id, entry, base_ref, observed_ref=observed_ref)
@@ -1203,7 +1203,18 @@ def _main() -> int:
                                                    selected=module.SOURCE_DEPENDENCY)
         except (OSError,ImportError,ValueError) as exc:
             errors.append('Bound POC source dependency authority intent proof is unavailable: '+str(exc))
-    for repair_id in ('OPS-014', 'OPS-017', 'OPS-018', 'OPS-026', 'OPS-027', 'OPS-036'):
+    qualification_intent = 'evidence/OPS-039/recorded-poc-qualification-intent-v1.json'
+    if qualification_intent in paths or git(
+        root, "rev-list", "-1", "--full-history", args.base_ref + ".." + args.head_ref,
+        "--", qualification_intent,
+    ).stdout.strip():
+        try:
+            module = repair_module()
+            module.validate_source_authority_intent(
+                root, args.base_ref, args.head_ref, errors, selected=module.RECORDED_QUALIFICATION)
+        except (OSError, ImportError, ValueError) as exc:
+            errors.append('Bound recorded POC qualification intent proof is unavailable: ' + str(exc))
+    for repair_id in ('OPS-014', 'OPS-017', 'OPS-018', 'OPS-026', 'OPS-027', 'OPS-036', 'OPS-040'):
         if any(e.get('taskId') == repair_id for e in current_active.get('tasks', []) + base_active.get('tasks', [])):
             validate_bound_repair_changes(root, args.base_ref, args.head_ref, repair_id, paths, errors)
     validate_frozen_changes(root, args.base_ref, args.head_ref, errors)
