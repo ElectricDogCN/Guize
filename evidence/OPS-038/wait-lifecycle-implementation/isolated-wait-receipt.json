@@ -1,0 +1,129 @@
+{
+  "source": "c1a1cc80c2bc8848719782ef4f457e0226eeaa20",
+  "fixture": "f2a5916df5e4d53519adfd4aa7825e33c9cca0bc",
+  "runner": "Windows Python 3.12.4",
+  "controls": {
+    "diff": {
+      "exitCode": 0,
+      "rawOutputSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "originalBaselineExitCode": 0,
+      "archivedPath": "isolated-wait-results/diff.txt",
+      "archivedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "taskSpec": {
+      "exitCode": 0,
+      "rawOutputSha256": "8896a0b53f8f2064eb3901b2c590fa466eed725d80bc0042bb30c89f6aa187be",
+      "originalBaselineExitCode": 0,
+      "archivedPath": "isolated-wait-results/taskSpec.txt",
+      "archivedSha256": "4403e5c0eff4bbabdaf7a1a3a1bcd77bbb220dc63cead33d62e33a9d4ab62350"
+    },
+    "readiness": {
+      "exitCode": 0,
+      "rawOutputSha256": "a08d05c29adb48d7f134a25a02a4d039a01fff3efe4ef65f7f32166fd1af5dce",
+      "originalBaselineExitCode": 0,
+      "archivedPath": "isolated-wait-results/readiness.txt",
+      "archivedSha256": "563bdbf0ca11ac425d648cd9b46e25ae5ac15e5b570ef81dad2289793f35f57b"
+    },
+    "integrity": {
+      "exitCode": 0,
+      "rawOutputSha256": "c7288c054504b937f8dfc826deb6f8993757b5db5438276fe83bbf3656015c4b",
+      "originalBaselineExitCode": 0,
+      "archivedPath": "isolated-wait-results/integrity.txt",
+      "archivedSha256": "e459eb9605399818ea21bd236993ff702d607efbd2efeef8afe5f57ce66c1527"
+    },
+    "history": {
+      "exitCode": 0,
+      "rawOutputSha256": "ae3dcceeeede7d0c5dedb4dfb9e4b6c8a58fffece5c4d76572b5398561fa0b3a",
+      "originalBaselineExitCode": 0,
+      "archivedPath": "isolated-wait-results/history.txt",
+      "archivedSha256": "97f4c9d2c2b8b24fb0e28171766070a78e4eb19567a7c30e13c013a81f001599"
+    },
+    "transitions": {
+      "exitCode": 0,
+      "rawOutputSha256": "c2f04c24242b4ea82f55af6b3425097dc0abdc218651f0f3b831d9fd037e4b2c",
+      "originalBaselineExitCode": 0,
+      "archivedPath": "isolated-wait-results/transitions.txt",
+      "archivedSha256": "5837fbf3d071f634c4a249760afabfcfbb6148d9b14df93d7f6c6c0151e73ec1"
+    },
+    "finalization": {
+      "exitCode": 0,
+      "rawOutputSha256": "3a7f6ebf29211d5a92ef33db5dcdc1a6604afbe4daf56b5b79d3c7be30cd4ab0",
+      "originalBaselineExitCode": 1,
+      "archivedPath": "isolated-wait-results/finalization.txt",
+      "archivedSha256": "c3c78ae83fdb403e64d809cc6ce40e979d0dcb11aef17bfbdf9ac85304e3d690"
+    },
+    "lifecycle": {
+      "exitCode": 0,
+      "rawOutputSha256": "68c34b3efe613b17f447b9341fb5653ad23b0a339082a14ab9c1582acb8c8de9",
+      "originalBaselineExitCode": 0,
+      "archivedPath": "isolated-wait-results/lifecycle.txt",
+      "archivedSha256": "4283b40e8d00bd5e45ce38fb1ad2ea0e6a309ad0e73f46ea254eaf6e30c5d86f"
+    },
+    "coordination": {
+      "exitCode": 0,
+      "rawOutputSha256": "a144317bf849792c7479e8ccdc7ed9374338507ec0d011c0549accdaaaf52d93",
+      "originalBaselineExitCode": 0,
+      "archivedPath": "isolated-wait-results/coordination.txt",
+      "archivedSha256": "7c32bbbed0e4f3a8d7d19b48a41fcafa8333b32a837144d3d2a10ae28bee78a6"
+    },
+    "markdown": {
+      "exitCode": 0,
+      "rawOutputSha256": "c619a695e1574da6a96b21a30e201207aa165b3dc0a902b2534c007cac940d4e",
+      "originalBaselineExitCode": 0,
+      "archivedPath": "isolated-wait-results/markdown.txt",
+      "archivedSha256": "a34f995b77a874c45017b732bc1574f10ccc68fb320f65b205671096ac2eabf6"
+    },
+    "schemas": {
+      "exitCode": 0,
+      "rawOutputSha256": "705699a6b7916b3c369c8f2e0924ae5409e25bc057f5d45d9ef234fb2c461978",
+      "originalBaselineExitCode": 1,
+      "archivedPath": "isolated-wait-results/schemas.txt",
+      "archivedSha256": "4437640825808635dcac0dbc7fae149326761b51941393cc03e74a96a219f008"
+    },
+    "secrets": {
+      "exitCode": 0,
+      "rawOutputSha256": "61d60973f29786c5071e885944efbc77338b5938dd690605f40012189cd4c96a",
+      "originalBaselineExitCode": 0,
+      "archivedPath": "isolated-wait-results/secrets.txt",
+      "archivedSha256": "8450f06a27232c7af386fcc1a4d49fb72d6d0f8dc78dd0a53029f58dfecdceae"
+    },
+    "evidence": {
+      "exitCode": 0,
+      "rawOutputSha256": "2170df416d953812bde7d42c9f0ccabe0bcea45ea56588835de06217ce4a657a",
+      "originalBaselineExitCode": 0,
+      "archivedPath": "isolated-wait-results/evidence.txt",
+      "archivedSha256": "4d99a4d36fcb1d5f5b231fc4bf103b576262736d484d9ab70ff281b60c0ff57d"
+    },
+    "linkage": {
+      "exitCode": 0,
+      "rawOutputSha256": "5fdbe7a922f08b97398b8d405409b7d0c3d05131fb5e02b36c769baf8a690ff5",
+      "originalBaselineExitCode": 0,
+      "archivedPath": "isolated-wait-results/linkage.txt",
+      "archivedSha256": "d88bc31dbc832ae087a23e419931ba17e244c9f80c648962b796fd55b1734008"
+    },
+    "scope": {
+      "exitCode": 0,
+      "rawOutputSha256": "2c3be47f1a49dc8596ee0e278352530660c91beb947d44b73c750b89ebb93f38",
+      "originalBaselineExitCode": 0,
+      "archivedPath": "isolated-wait-results/scope.txt",
+      "archivedSha256": "b8de3694c4c8b7a4c4499493ccb88b3b60f56184703d7c77c406a0ea6173d4b3"
+    },
+    "specSync": {
+      "exitCode": 0,
+      "rawOutputSha256": "2d2f3bf336db04513273e8b5613253ba81955647f91a4996c60e342c7b341b08",
+      "originalBaselineExitCode": 0,
+      "archivedPath": "isolated-wait-results/specSync.txt",
+      "archivedSha256": "f1d47d7f6c872eb35af7d3203d3f221d0c282ef6ee2181ed93031742dc939324"
+    }
+  },
+  "count": 16,
+  "physicalPocRerun": false,
+  "originalPrivateReceiptSha256": "6be7ccf6893ec826493ca6b220fede753a58a27a318c7acff9be7e3855b79abe",
+  "archivedOutputNormalization": "CRLF to LF and replacement of the isolated Windows checkout prefix in the Task Spec output.",
+  "scope": "Historical local regression of the published synthetic inputs against the initial complete five-checker implementation.",
+  "laterRechecks": {
+    "updatedHistory": "PASS",
+    "updatedLifecycle": "PASS",
+    "source": "031db58fe733e792b7035d469b7561226cdf54e9"
+  }
+}

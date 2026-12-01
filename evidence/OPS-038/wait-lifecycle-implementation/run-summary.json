@@ -1,0 +1,17 @@
+{
+  "taskId": "OPS-038",
+  "actualBase": "9816953253c86eed657f3817d774871c006ce6fd",
+  "testedSource": "031db58fe733e792b7035d469b7561226cdf54e9",
+  "nativeEnvironment": "Isolated Linux container with exact Git history, read-only object pool and verified 4 KiB Git LFS fixture.",
+  "nativeControlsPassed": 13,
+  "targetedCasesPassed": 10,
+  "targetedFailuresErrorsSkips": 0,
+  "nativeRawReceiptSha256": "516e1e11975627a7f8199a0bca67fa80ea74697407789478d40f6f954623f0bd",
+  "nativeManifest": "native-semantic/SHA256SUMS",
+  "nativeManifestSha256": "ffd5c378a0f9966f3986b3012a57788a1ceb1728838cf4c41c2d323adc6904bb",
+  "targetedJUnit": "native-semantic/targeted-junit.xml",
+  "targetedJunitSha256": "1064daab17196e4e570b91202dc35d94959b988c745e3d6e8d59f290fbf50ba4",
+  "collection": "test-collection.json",
+  "localSyntheticRegression": "isolated-wait-receipt.json",
+  "sourceOfficialCISatisfied": false
+}

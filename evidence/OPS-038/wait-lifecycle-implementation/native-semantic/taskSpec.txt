@@ -1,0 +1,5 @@
+Source Commit: 031db58fe733e792b7035d469b7561226cdf54e9
+Command: python3 scripts/check-task-file.py --task OPS-038
+{"status": "PASS", "message": "Task file valid: /results/work/repo/specs/tasks/OPS-038.md"}
+
+Exit Code: 0
