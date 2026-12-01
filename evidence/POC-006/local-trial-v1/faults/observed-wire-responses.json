@@ -1,0 +1,22 @@
+{
+  "http_429": {
+    "base64": "SFRUUC8xLjEgNDI5IFRvbyBNYW55IFJlcXVlc3RzDQpSZXRyeS1BZnRlcjogMQ0KQ29udGVudC1MZW5ndGg6IDANCkNvbm5lY3Rpb246IGNsb3NlDQoNCg==",
+    "byteCount": 88,
+    "sha256": "c377e607a4d59d73ef8c85264488e2ec392139ee8510e29ea67fba8d487f5267"
+  },
+  "http_5xx": {
+    "base64": "SFRUUC8xLjEgNTAzIFNlcnZpY2UgVW5hdmFpbGFibGUNCkNvbnRlbnQtTGVuZ3RoOiAwDQpDb25uZWN0aW9uOiBjbG9zZQ0KDQo=",
+    "byteCount": 74,
+    "sha256": "03d50455a5e5fc0650a851dfd896384c0820a9e254e1068b08f09a3c0d2875c2"
+  },
+  "network_disconnect": {
+    "base64": "",
+    "byteCount": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "auth_expired": {
+    "base64": "SFRUUC8xLjEgNDAzIEZvcmJpZGRlbg0KQ29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uDQpDb250ZW50LUxlbmd0aDogMjUNCkNvbm5lY3Rpb246IGNsb3NlDQoNCnsiZXJyb3IiOiJhY2Nlc3NfZGVuaWVkIn0=",
+    "byteCount": 122,
+    "sha256": "8e282295f31062228f07914a33e1909fb8189dc6c10748cfd0956c51c300bbd5"
+  }
+}

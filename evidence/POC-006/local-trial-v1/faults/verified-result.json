@@ -1,0 +1,33 @@
+{
+  "taskId": "POC-006",
+  "source": "de2bf104152aedef3695bea7f3e23a9f15032d69",
+  "scope": "GENERIC_OPENLIST_SANDBOX",
+  "outcomes": {
+    "http_429": {
+      "outcome": "SUCCEEDED",
+      "attempts": 2,
+      "receiptSha256": "f44b7392d9bb3916de217cb5ca9fbbfea35705557540a4d7f31eeee60f19bdc5",
+      "wireResponseSha256": "c377e607a4d59d73ef8c85264488e2ec392139ee8510e29ea67fba8d487f5267"
+    },
+    "http_5xx": {
+      "outcome": "SUCCEEDED",
+      "attempts": 2,
+      "receiptSha256": "1b02d9f44e387288fa6c992b6c0fd86b126ffaffb42d8d747a177065eb68f164",
+      "wireResponseSha256": "03d50455a5e5fc0650a851dfd896384c0820a9e254e1068b08f09a3c0d2875c2"
+    },
+    "network_disconnect": {
+      "outcome": "SUCCEEDED",
+      "attempts": 2,
+      "receiptSha256": "7a68b297d9c57fbb368280a12288a199a1f91c3431d3b3bdb356827f36910be3",
+      "wireResponseSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "auth_expired": {
+      "outcome": "FAILED",
+      "attempts": 1,
+      "receiptSha256": "afca7c1788fd7cd83b608d590b8bd3d1a5d96b8fd0e3dbf35ac08ca0e3127d6b",
+      "wireResponseSha256": "8e282295f31062228f07914a33e1909fb8189dc6c10748cfd0956c51c300bbd5"
+    }
+  },
+  "fixtureCopiesUnchanged": true,
+  "formalQualificationAwarded": false
+}

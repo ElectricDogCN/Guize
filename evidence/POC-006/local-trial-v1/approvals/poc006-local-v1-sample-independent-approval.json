@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "pocId": "POC-06",
+  "taskId": "POC-006",
+  "sampleId": "SAMPLE-CLOUD-NONSENSITIVE",
+  "immutableId": "sha256:a60b8750a30e9a37aab59cccf34ff0aeb601c27ed8deeeb9e07e1613bb643258",
+  "checksum": "sha256:a60b8750a30e9a37aab59cccf34ff0aeb601c27ed8deeeb9e07e1613bb643258",
+  "decision": "approved",
+  "approver": "/root/gz022_planning_independent_review",
+  "approvedAt": "2026-12-01T10:26:01Z"
+}

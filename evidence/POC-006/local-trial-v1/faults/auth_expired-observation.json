@@ -1,0 +1,8 @@
+{
+  "case": "auth_expired",
+  "observedAt": "2026-12-01T10:34:56.033888+00:00",
+  "method": "GET",
+  "path": "/dav/fixture/listing-a.bin",
+  "wireResponseBytes": 122,
+  "forwardedOriginRequests": 0
+}
