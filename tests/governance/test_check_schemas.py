@@ -36,28 +36,37 @@ class TestCheckSchemas(unittest.TestCase):
         )
         return matches[0]
 
-    def _copy_coordination(self, root):
+    def _copy_coordination(self, root, *, source_root=REPO_ROOT):
         target = os.path.join(root, "specs", "coordination")
         os.makedirs(target, exist_ok=True)
-        source = os.path.join(REPO_ROOT, "specs", "coordination")
+        source = os.path.join(source_root, "specs", "coordination")
         for name in COORDINATION_FILES:
             shutil.copyfile(os.path.join(source, name), os.path.join(target, name))
         task_target = os.path.join(root, "specs", "tasks")
         os.makedirs(task_target, exist_ok=True)
         active = self._load(os.path.join(source, "active-work.yaml"))
-        task_ids = {"GZ-014"}
-        task_ids.update(
-            item["taskId"]
-            for item in active.get("tasks", [])
-            if item.get("taskId")
-        )
-        source_tasks = os.path.join(REPO_ROOT, "specs", "tasks")
+        active_ids = {
+            item["taskId"] for item in active.get("tasks", []) if item.get("taskId")
+        }
+        plan = self._load(os.path.join(source, "program-plan.yaml"))
+        parked_ids = {
+            task["taskId"]
+            for task in plan.get("tasks", [])
+            if task["status"] == "blocked" and task["taskId"] not in active_ids
+        }
+        task_ids = {"GZ-014"} | active_ids | parked_ids
+        source_tasks = os.path.join(source_root, "specs", "tasks")
         for task_id in sorted(task_ids):
             source_path = self._resolve_task_spec(source_tasks, task_id)
             shutil.copyfile(
                 source_path,
                 os.path.join(task_target, os.path.basename(source_path)),
             )
+        for task_id in sorted(parked_ids):
+            relative = os.path.join("evidence", task_id, "wait-checkpoints")
+            checkpoints = os.path.join(source_root, relative)
+            if os.path.isdir(checkpoints) and not os.path.islink(checkpoints):
+                shutil.copytree(checkpoints, os.path.join(root, relative), symlinks=True)
         return target
 
     def _load(self, path):
@@ -375,6 +384,17 @@ leaseExpiresAt: {registry['lease']['expiresAt']}
                 json.dump(checkpoint, handle)
             released = self._run(root)
             self.assertEqual(released.returncode, 0, released.stdout + released.stderr)
+
+            with tempfile.TemporaryDirectory() as copied_root:
+                self._copy_coordination(copied_root, source_root=root)
+                copied = self._run(copied_root)
+                self.assertEqual(copied.returncode, 0, copied.stdout + copied.stderr)
+
+                copied_checkpoint = os.path.join(copied_root, os.path.relpath(path, root))
+                os.remove(copied_checkpoint)
+                missing_copy = self._run(copied_root)
+                self.assertEqual(missing_copy.returncode, 1)
+                self.assertIn("has no lease: GZ-004", missing_copy.stdout)
 
     def test_active_policy_must_match_program_policy(self):
         with tempfile.TemporaryDirectory() as root:
