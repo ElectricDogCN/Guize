@@ -1627,6 +1627,22 @@ class TestSourceDependencyRepairAdmission(unittest.TestCase):
         claims.assert_called_once_with(
             self.root, selected.successor, work, preceding, observed_ref=actual)
 
+        changed = PROOF.recorded_qualification_scope_changed
+        self.assertTrue(changed(self.root, preceding, actual, selected.paths))
+        with (mock.patch.object(PROOF, 'git', return_value=b''),
+              mock.patch.object(PROOF, 'entry_at', return_value=work)):
+            self.assertFalse(changed(self.root, preceding, actual, {'docs/peer.md'}))
+        restored = 'a' * 40
+        event_parent = 'b' * 40
+        def history(*args):
+            return (restored + '\n').encode() if args[-1] == PROOF.ACTIVE else b''
+        def entry(root, node, task):
+            return dict(work, status='review') if node == restored else work
+        with (mock.patch.object(PROOF, 'git', side_effect=history),
+              mock.patch.object(PROOF, 'entry_at', side_effect=entry),
+              mock.patch.object(PROOF, 'parent', return_value=event_parent)):
+            self.assertTrue(changed(self.root, preceding, actual, {'docs/peer.md'}))
+
     def test_pins_require_unchanged_and_unique_real_git_objects(self):
         for field, invalid, expected in (
             ('path','specs/poc/check_program.py','unique original target'),

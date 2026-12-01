@@ -1592,6 +1592,24 @@ def authenticated_claims(root: str | None, task_id: str, entry: dict[str, Any], 
         return set()
 
 
+def recorded_qualification_scope_changed(root: str, before: str, after: str, paths: set[str]) -> bool:
+    """Check the affected history when peers share the active Registry."""
+    task = RECORDED_QUALIFICATION.successor
+    evidence = f'evidence/{task}/'
+    watched = SOURCE_DEPENDENCY_PINS | {RECORDED_QUALIFICATION.intent, f'specs/tasks/{task}.md'}
+    if watched.intersection(paths) or any(path.startswith(evidence) for path in paths):
+        return True
+    if entry_at(root, before, task) != entry_at(root, after, task):
+        return True
+    span = f'{before}..{after}'
+    if git(root, 'rev-list', '-1', '--full-history', span, '--', *sorted(watched), evidence).strip():
+        return True
+    for node in git(root, 'rev-list', '--full-history', span, '--', ACTIVE).decode().splitlines():
+        if entry_at(root, parent(root, node), task) != entry_at(root, node, task):
+            return True
+    return False
+
+
 def validate_active_recorded_qualification_write(root: str, before: str, after: str,
                                                  left: dict[str, Any], right: dict[str, Any]) -> None:
     """Validate the registered evidence-validator change within its active scope."""
@@ -1638,6 +1656,10 @@ def validate_repair_changes(root: str, before: str, after: str, task_id: str,
         try:
             observation = resolve(root, after)
             admitted = resolve(root,before)
+            if task_id == RECORDED_QUALIFICATION.successor and not recorded_qualification_scope_changed(
+                root, admitted, observation, paths
+            ):
+                return
             original = introduction(root, chain(root, admitted), task_id)
             if original is None:
                 original = introduction(root, chain(root, observation), task_id)
