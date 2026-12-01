@@ -1,3 +1,12 @@
+OPS-041 正常结项依据
+Implementation Merge: e836f8b492dd5a9432c237f689493e6f2b3561c7
+Executed Revision: ba8d0d330fb03975a74f5ba397f213979b76f105
+Command: python3 scripts/check-evidence.py --task OPS-041
+Exit Code: 0
+Result: PASS
+Log SHA-256: 508b6883fbfbe6a6f55ab0abde2608a0335b41018fffe7e6fed7df72445f8634
+Evidence: completion/normal-review-acceptance.md
+
 git diff --check 6ffb51f075e1329b27661f4451bb8f1410f5fb4a...HEAD
 python scripts/check-task-file.py --task OPS-041
 python scripts/check-evidence.py --task OPS-041
