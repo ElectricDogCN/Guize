@@ -1,3 +1,11 @@
+# OPS-039 结项验证
+
+Status: PASS
+
+实施 PR #401 合入 eed6d9c8049cbc454c0fc158a06f89caa6fb9edd。正常 Review 实际主线 f1cc215a8cfef00f87a2739b06bd028ced0c0d69 完成 1,124 项官方用例及 13 项原生检查，通过独立验收。Issue #390 按 completed 关闭。 [验证记录](../completion/normal-review-acceptance.md)
+
+## 历史记录
+
 # OPS-039 实施验证
 
 固定代码 9b424b6f0930c4a67cdec6db12527a383c440c76 的五项定向测试均通过，其中四项覆盖既有证据资格准入，一项覆盖实际登记绑定、五个固定输入、缺少结项的拒绝和 active 状态范围。真实 Issue #390 的生命周期检查退出码为 0。[报告及原输出摘要](../implementation/targeted-validation.json)

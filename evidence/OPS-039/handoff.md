@@ -1,3 +1,11 @@
+# OPS-039 结项交接
+
+Status: COMPLETED
+
+实施 PR #401 合入 eed6d9c8049cbc454c0fc158a06f89caa6fb9edd。正常 Review 实际主线 f1cc215a8cfef00f87a2739b06bd028ced0c0d69 完成 1,124 项官方用例及 13 项原生检查，通过独立验收。Issue #390 按 completed 关闭。 当前授权供后继任务独立登记并核对固定输入。[正式验收依据](completion/normal-review-acceptance.md)
+
+## 历史记录
+
 # OPS-039 实施交接
 
 Issue [#390](https://github.com/ElectricDogCN/Guize/issues/390) 保持开放。角色 implementer，协调和集成为 /root，独立审查为 /root/gz022_planning_independent_review。正式分支 chore/OPS-039-scoped-poc-qualification，实际登记 d5619fc661991ccc8431d9841f3126962c914d32。Foundation 顺序与租约沿用登记，消费 Program、Task Spec 与 Active Work v1 对应契约。

@@ -1,3 +1,14 @@
+OPS-039 正常结项依据
+Implementation Merge: eed6d9c8049cbc454c0fc158a06f89caa6fb9edd
+Executed Revision: f1cc215a8cfef00f87a2739b06bd028ced0c0d69
+Command: python3 scripts/check-evidence.py --task OPS-039
+Exit Code: 0
+Result: PASS
+Log SHA-256: 24f52210980b3fa1c7c9685ec4f36b96f49e8b0be8ac65e15dd6d7fd2e3dca35
+Evidence: completion/normal-review-acceptance.md
+
+原有验证命令
+
 OPS-039 生命周期实际入口复验
 Source Commit: 2276948b9141aa9cc7199cf4acd9657683c777ef
 Command: python -m pytest -p no:cacheprovider -q tests/governance/test_poc_contract_repair_admission.py::TestSourceDependencyRepairAdmission --junitxml=<隔离输出目录>/junit.xml
