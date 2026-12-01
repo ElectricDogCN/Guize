@@ -12,3 +12,7 @@
 | POC-005 | `attempt-023` | 0 | 2960 | `e2d249691cff81b6a0928302b2d865b59ce474468d1a174d8fba2bb6c13724f7` |
 
 两项现行归档资格都通过独立审查。原试验输入、历史来源、批准、样本和阈值按归档引用。复验记录及官方、原生和独立回执摘要见 [资格记录](recorded-qualification.json)。
+
+审查可直接打开 [完整命令输出](qualification-records/qualification.txt)、[原执行回执](qualification-records/command-receipt.json)、[退出原件](qualification-records/program-exit.txt)、[Git 身份](qualification-records/actual-identity.txt)、[运行环境与输入](qualification-records/runtime-and-inputs.txt)、[装载回执](qualification-records/preparation.json) 与 [独立资格回执](qualification-records/independent-qualification-review.json)。[POC-003](qualification-records/POC-03.result.json) 和 [POC-005](qualification-records/POC-05.result.json) 的回执都指向该次完整执行。
+
+公开副本把 Python 的本机绝对路径写成 `python3`，公开 JSON 同时标明日志原件摘要及当前可打开副本的路径和摘要。命令参数、检查输出、退出、证明范围和独立审查结论来自原件。记录清单逐项提供原件和可取回副本的 SHA-256，命令回执、装载回执、运行信息、退出及 Git 身份按原字节留存。

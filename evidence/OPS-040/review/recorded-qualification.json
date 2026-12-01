@@ -96,5 +96,65 @@
       "invocationKind": "combined",
       "combinedCommandReceiptSha256": "f2dcb697c6a4325c0f5445c89678ab6189573b6c7fd20405831072186c18e077"
     }
-  ]
+  ],
+  "qualificationRecords": {
+    "qualification.txt": {
+      "ref": "qualification-records/qualification.txt",
+      "sha256": "8c952744f2ea9a7c7a5f6868a1dbb7978d42a773aeb433ddfc28978a04bf3b27",
+      "bytes": 419,
+      "originalSha256": "e2d249691cff81b6a0928302b2d865b59ce474468d1a174d8fba2bb6c13724f7",
+      "normalization": "The absolute Python executable path is represented as python3."
+    },
+    "independent-qualification-review.json": {
+      "ref": "qualification-records/independent-qualification-review.json",
+      "sha256": "99ef13765c22ff4ec5f68fcc7d79912ed92051f60e6ac21ae2a8e554f179512f",
+      "bytes": 6928,
+      "originalSha256": "d1872b79a48b510b57e9a216e881aada2ab18c1fe8371a492387bd59f53eb2fd",
+      "normalization": "The Python executable and log link use the portable archive. The original log hash is separate."
+    },
+    "POC-03.result.json": {
+      "ref": "qualification-records/POC-03.result.json",
+      "sha256": "dacada33858ada58942ec0d334b56d304af60841345f56fd5ebe76b731f74b53",
+      "bytes": 1970,
+      "originalSha256": "5a6e0da418ad4b51ba73d32030417aa2ad7c35fb81a013ae1f5a2ab496912cdc",
+      "normalization": "The Python executable, the log reference and its checksum use the portable archive. The original log hash is separate."
+    },
+    "POC-05.result.json": {
+      "ref": "qualification-records/POC-05.result.json",
+      "sha256": "5d83abda9519c06d1b4d2777a5bd55fab9d246bb1bbd4db0b13f605eedd06fff",
+      "bytes": 1980,
+      "originalSha256": "17b2394177fdd94582864f8b89c026f7ead6218a2c2ea46629d5209b5b4def0d",
+      "normalization": "The Python executable, the log reference and its checksum use the portable archive. The original log hash is separate."
+    },
+    "command-receipt.json": {
+      "ref": "qualification-records/command-receipt.json",
+      "sha256": "f2dcb697c6a4325c0f5445c89678ab6189573b6c7fd20405831072186c18e077",
+      "bytes": 754,
+      "originalSha256": "f2dcb697c6a4325c0f5445c89678ab6189573b6c7fd20405831072186c18e077"
+    },
+    "program-exit.txt": {
+      "ref": "qualification-records/program-exit.txt",
+      "sha256": "d012c249b4fa655722b20264a1ccd81f42c8f8665dd312a698b3c7be4c38be0b",
+      "bytes": 7,
+      "originalSha256": "d012c249b4fa655722b20264a1ccd81f42c8f8665dd312a698b3c7be4c38be0b"
+    },
+    "actual-identity.txt": {
+      "ref": "qualification-records/actual-identity.txt",
+      "sha256": "54f84d3c18da6567821951d5dcb1fda4167d02a5ffd8db7c3c493ae62ae6062f",
+      "bytes": 164,
+      "originalSha256": "54f84d3c18da6567821951d5dcb1fda4167d02a5ffd8db7c3c493ae62ae6062f"
+    },
+    "runtime-and-inputs.txt": {
+      "ref": "qualification-records/runtime-and-inputs.txt",
+      "sha256": "8d114fbca19cce5611f7516f8b4af2981dbfa5d6c9d592fda9a423e745653f06",
+      "bytes": 685,
+      "originalSha256": "8d114fbca19cce5611f7516f8b4af2981dbfa5d6c9d592fda9a423e745653f06"
+    },
+    "preparation.json": {
+      "ref": "qualification-records/preparation.json",
+      "sha256": "eb4531c9371d04a644dc8b968e446521ef8b77deea3b2e97fc93a652bf3b76bc",
+      "bytes": 632,
+      "originalSha256": "eb4531c9371d04a644dc8b968e446521ef8b77deea3b2e97fc93a652bf3b76bc"
+    }
+  }
 }

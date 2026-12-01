@@ -1,0 +1,14 @@
+{
+  "source": "1126b5a96fb4176692577dc1b4e2f97af4ffb3ae",
+  "tree": "10cc80e79d1400976bc82869c31bc45882d69f0e",
+  "archiveSha256": {
+    "compare.py": "41711e3148ef063d3fb4d6fcdb2d9048bdf0c3c02f9d2f5300b1289c587557a7",
+    "objects.tar": "39dfeb6f9ccc4f79e16ee75b354817df4a8df243d82c05fdbdfb4787c0288729",
+    "pointers.json": "e417dc04c507e895a660129fb00442a55fa6728ba39b90cf8b2a349c7ede668f",
+    "git-lfs-linux-amd64-v3.5.1.tar.gz": "6f28eb19faa7a968882dca190d92adc82493378b933958d67ceaeb9ebe4d731e"
+  },
+  "performanceWorkloadsExecuted": false,
+  "pathsMaterialized": 304,
+  "verifiedObjects": 137,
+  "gitLfsVersion": "3.5.1"
+}

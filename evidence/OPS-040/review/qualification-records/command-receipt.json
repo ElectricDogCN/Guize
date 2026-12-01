@@ -1,0 +1,20 @@
+{
+  "source": "1126b5a96fb4176692577dc1b4e2f97af4ffb3ae",
+  "tree": "10cc80e79d1400976bc82869c31bc45882d69f0e",
+  "orderedParents": [
+    "815548cb41e2ec8a73aef694d8a20955bfad5471",
+    "d9f6b01bb3a724a12a998879a6c29f0be559d389"
+  ],
+  "selectedPocs": [
+    "POC-03",
+    "POC-05"
+  ],
+  "offlineCommandTimeoutSeconds": 2700,
+  "originalPreparationSha256": "eb4531c9371d04a644dc8b968e446521ef8b77deea3b2e97fc93a652bf3b76bc",
+  "originalTimedRunSha256": "f9086f2b46d9cab3d8300754bc6a1b53e6e718740e3f96f10436bd22e310bd4f",
+  "launcherSha256": "76beebd069c9617067ae8ddab5b38a8418c48d6317ebf1b9fd4707d6c740ace6",
+  "exitCode": 0,
+  "seconds": 2960,
+  "logSha256": "e2d249691cff81b6a0928302b2d865b59ce474468d1a174d8fba2bb6c13724f7",
+  "checkoutClean": true
+}
