@@ -8,6 +8,7 @@ import fnmatch
 import glob
 import json
 import os
+import runpy
 import sys
 from typing import Any
 
@@ -291,11 +292,19 @@ def validate_program_activation(root: str, active_work: dict[str, Any], program_
         for task_id, task in foundation_tasks.items()
         if task.get("status") in ACTIVE_PROGRAM_STATUSES
     }
-    missing = sorted(expected_active - set(active_tasks))
+    missing = expected_active - set(active_tasks)
+    waiting = {
+        task_id for task_id in missing
+        if task_id in planned_tasks and task_id not in foundation_tasks
+        and planned_tasks[task_id].get("status") == "blocked"
+    }
+    if waiting:
+        guards = runpy.run_path(os.path.join(os.path.dirname(__file__), "check-program-lifecycle-guards.py"))
+        missing.difference_update(task_id for task_id in waiting if guards["has_wait_checkpoint"](root, task_id))
     if missing:
         errors.append(
             "Program Plan marks tasks active but Active Work Registry has no lease: "
-            + ", ".join(missing)
+            + ", ".join(sorted(missing))
         )
 
 

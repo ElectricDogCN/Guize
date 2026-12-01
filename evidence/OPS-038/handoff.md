@@ -1,6 +1,14 @@
 # OPS-038 登记交接
 
-## 当前结项校验范围补充
+## 当前实施
+
+实际实施基线 `9816953253c86eed657f3817d774871c006ce6fd`，固定修订 `a28ca623619909fd7cf39389c6b9872e6f8baa2f`。任务为 in_progress，活动角色 implementer，沿用已登记的十条独占路径。修订处理 #387 首轮审查发现的无租约取消路径。原等待检查点、角色、同伴登记和结项台账均保留。专用 Linux 原生及定向测试和独立技术复评通过。最终源头继续经过完整官方 CI 和独立审查，实际主线通过复验后进入正常 Review。[修订验证与原件](wait-cancellation-implementation/README.md) · [当前逐路径台账](changed-files.md#当前实施)
+
+## 首轮实施历史
+
+实际实施基线 `9816953253c86eed657f3817d774871c006ce6fd`。正常激活后为 in_progress，当前活动角色为 implementer，十条独占路径生效。源实现固定于 `031db58fe733e792b7035d469b7561226cdf54e9`。Schema 与结项检查共用普通等待状态的固定记录判定，写入恢复走现有预留。独立技术审查发现的历史校验问题已加入定向修复和回归。实施源和实际主线继续经过完整官方 CI 与独立审查，随后按正常 Review 和结项流程办理。[当前逐路径台账](changed-files.md#当前实施) · [实现与复验](wait-lifecycle-implementation/README.md) · [实际补登记 CI #1287](https://github.com/ElectricDogCN/Guize/actions/runs/46552141539)
+
+## 结项校验补充历史
 
 实际目标基线 `eb9949c1eaf7a6ab186c2bfc5e644fc426ed037a`。任务继续为 reserved，沿用同一 Issue、分支、角色、租约到期时间和 Foundation 集成顺序。补登记结项校验及其直接回归两个 MOD-GOV 路径，累计十条明确独占路径。以 `git rev-parse HEAD` 固定候选。
 

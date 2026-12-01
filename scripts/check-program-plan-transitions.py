@@ -108,7 +108,9 @@ def resolve_ref(root: str, ref: str) -> str | None:
 
 
 def read_ref(root: str, ref: str, path: str) -> str | None:
-    result = git(root, "show", f"{ref}:{path}")
+    result = subprocess.run(
+        ["git", "show", f"{ref}:{path}"], cwd=root, capture_output=True, encoding="utf-8", check=False
+    )
     return result.stdout if result.returncode == 0 else None
 
 
@@ -507,15 +509,29 @@ def validate_active_transition(
     current_entries = [
         item for item in current_active.get("tasks") or [] if item.get("taskId") == task_id
     ]
-    if len(current_entries) != 1:
-        errors.append(f"Active transition for {task_id} requires one current Registry entry")
-        return
     if registry_without_task(base_active, task_id) != registry_without_task(
         current_active, task_id
     ):
         errors.append(
             f"Active transition for {task_id} may not modify Registry policy or another task"
         )
+
+    if (
+        section == "tasks" and current_status == "blocked" and not current_entries
+        and base_status in RECOVERY.WAIT_SOURCE_STATES
+        and base_plan.get("status") == current_plan.get("status") == "active"
+    ):
+        if len(base_entries) != 1 or base_entries[0].get("status") != base_status:
+            errors.append(f"Wait release {task_id} requires its matching prior Registry entry")
+            return
+        if base_plan.get("externalBlockers") != current_plan.get("externalBlockers"):
+            errors.append(f"Wait release {task_id} must preserve external blockers")
+        validate_wait_release(root, base_ref, head_ref, task_id, base_entries[0], errors)
+        return
+
+    if len(current_entries) != 1:
+        errors.append(f"Active transition for {task_id} requires one current Registry entry")
+        return
 
     ordinary_reservation = (
         section == "tasks"
@@ -542,6 +558,8 @@ def validate_active_transition(
             errors.append(
                 f"Reservation transition for {task_id} contains implementation or unrelated files: {invalid}"
             )
+        if base_status == "blocked" and not base_entries:
+            validate_wait_resume(root, base_ref, head_ref, task_id, task_path, current_entries[0], errors)
     else:
         if len(base_entries) != 1:
             errors.append(
@@ -558,6 +576,76 @@ def validate_active_transition(
             errors.append(
                 f"Active transition for {task_id} changed stable Registry identity or scope"
             )
+
+
+def validate_wait_release(
+    root: str, base_ref: str, head_ref: str, task_id: str,
+    entry: dict[str, Any], errors: list[str],
+) -> None:
+    task_path = find_task_path(root, task_id, head_ref)
+    paths = changed_files(root, base_ref, head_ref)
+    source = resolve_ref(root, base_ref)
+    if not task_path or paths is None or not source or not RECOVERY.is_ancestor(root, source, head_ref):
+        errors.append(f"Wait release {task_id} cannot resolve its Task, diff or exact base ancestry")
+        return
+    checkpoint = RECOVERY.wait_checkpoint_path(task_id, source)
+    invalid = paths - {PLAN, ACTIVE, task_path, checkpoint}
+    if invalid:
+        errors.append(f"Wait release {task_id} changed files outside its metadata and checkpoint: {sorted(invalid)}")
+    before, before_body = parse_front_matter(read_ref(root, source, task_path))
+    after, after_body = parse_front_matter(read_ref(root, head_ref, task_path))
+    expected = {**before, "status": "blocked"}
+    if (
+        before.get("status") != entry.get("status") or after != expected
+        or before_body != after_body or before.get("coordinationMode") != "registry"
+        or before.get("programTaskId") != task_id or before.get("programPlan") != PLAN
+        or before.get("workBranch") != entry.get("branch")
+        or before.get("baseSha") != entry.get("baseSha")
+        or before.get("agentRole") != entry.get("agentRole")
+    ):
+        errors.append(f"Wait release {task_id} must retain the prior Task Spec identity and change only its status")
+    stable_spec_matches(task_id, entry, before, before_body, errors)
+    RECOVERY.validate_wait_checkpoint(root, source, head_ref, task_id, entry["status"], paths, errors)
+
+
+def validate_wait_resume(
+    root: str, base_ref: str, head_ref: str, task_id: str, task_path: str,
+    entry: dict[str, Any], errors: list[str],
+) -> None:
+    checkpoints = git(root, "ls-tree", base_ref, "--", f"evidence/{task_id}/wait-checkpoints")
+    if checkpoints.returncode:
+        errors.append(f"Reservation transition for {task_id} could not read prior wait checkpoints")
+        return
+    if not checkpoints.stdout:
+        return  # Preserve reservations from legacy blocked states.
+    if not checkpoints.stdout.startswith("040000 tree "):
+        errors.append(f"Wait resume {task_id} requires retained wait checkpoint files")
+        return
+    source = resolve_ref(root, base_ref)
+    before, _ = parse_front_matter(read_ref(root, base_ref, task_path))
+    after, body = parse_front_matter(read_ref(root, head_ref, task_path))
+    refreshable = {"status", "baseSha", "workBranch", "agentRole", "leaseExpiresAt"}
+    if (
+        not source or not RECOVERY.is_ancestor(root, source, head_ref)
+        or entry.get("baseSha") != source or after.get("baseSha") != source
+        or before.get("status") != "blocked" or after.get("status") != "reserved"
+        or after.get("workBranch") != entry.get("branch")
+        or after.get("agentRole") != entry.get("agentRole") or entry.get("agentRole") != "coordinator"
+        or entry_without_fields(before, refreshable) != entry_without_fields(after, refreshable)
+    ):
+        errors.append(f"Wait resume {task_id} must reserve from the current target base and retain the prior Task Spec identity")
+    stable_spec_matches(task_id, entry, after, body, errors)
+    try:
+        acquired = PLANNING.utc(str(entry["lease"]["acquiredAt"]))
+        expires = PLANNING.utc(str(entry["lease"]["expiresAt"]))
+        if (
+            acquired < PLANNING.commit_time(root, base_ref)
+            or not acquired <= PLANNING.commit_time(root, head_ref) < expires
+            or expires != PLANNING.utc(str(after.get("leaseExpiresAt")))
+        ):
+            raise ValueError("lease must be acquired on the new base and match the reserved Task Spec")
+    except (KeyError, TypeError, ValueError) as exc:
+        errors.append(f"Wait resume {task_id} has invalid refreshed lease: {exc}")
 
 
 def validate_foundation_registration(
@@ -697,8 +785,12 @@ def validate_cancel_transition(
     prior_entries = [
         item for item in base_active.get("tasks") or [] if item.get("taskId") == task_id
     ]
-    if len(prior_entries) != 1:
-        errors.append(f"Cancellation task {task_id} requires one prior Active Work entry")
+    parked = (
+        not prior_entries and before.get("status") == "blocked"
+        and RECOVERY.has_wait_checkpoint(root, task_id, base_ref)
+    )
+    if len(prior_entries) != 1 and not parked:
+        errors.append(f"Cancellation task {task_id} requires one prior Active Work entry or a retained wait checkpoint")
         return
     if registry_without_task(base_active, task_id) != current_active:
         errors.append(f"Cancellation task {task_id} may only remove its own Active Work entry")
@@ -716,7 +808,21 @@ def validate_cancel_transition(
         errors.append(f"Cancellation task {task_id} Task Spec baseSha must equal target base")
     if branch_name and str(front.get("workBranch") or "") != branch_name:
         errors.append(f"Cancellation task {task_id} Task Spec branch does not match PR branch")
-    stable_spec_matches(task_id, prior_entries[0], front, body, errors)
+    if parked:
+        prior_path = find_task_path(root, task_id, base_ref)
+        prior_front, prior_body = parse_front_matter(read_ref(root, base_ref, prior_path or ""))
+        lifecycle_fields = {"status", "baseSha", "workBranch"}
+        if not resolved_base or not RECOVERY.is_ancestor(root, resolved_base, head_ref):
+            errors.append(f"Cancellation task {task_id} must descend from the exact parked target base")
+        if base_plan.get("externalBlockers") != current_plan.get("externalBlockers"):
+            errors.append(f"Cancellation task {task_id} must preserve external blockers")
+        if (
+            task_path != prior_path or body != prior_body
+            or entry_without_fields(front, lifecycle_fields) != entry_without_fields(prior_front, lifecycle_fields)
+        ):
+            errors.append(f"Cancellation task {task_id} must retain the parked Task Spec identity")
+    else:
+        stable_spec_matches(task_id, prior_entries[0], front, body, errors)
     files = changed_files(root, base_ref, head_ref)
     if files is None:
         errors.append(f"Cancellation task {task_id} cannot determine changed files")

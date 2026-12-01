@@ -126,7 +126,7 @@ def changed_files(root: str, base_ref: str, head_ref: str) -> set[str] | None:
 
 
 def validate_execution_mapping(
-    plan: dict[str, Any], active: dict[str, Any], errors: list[str]
+    plan: dict[str, Any], active: dict[str, Any], errors: list[str], *, root: str | None = None
 ) -> None:
     """Require exactly one matching lease for every executing Program task."""
     planned = mapping(plan.get("tasks"))
@@ -141,6 +141,12 @@ def validate_execution_mapping(
     for task_id, task in {**foundations, **planned}.items():
         status = task.get("status")
         entries = active_entries.get(task_id, [])
+        if (
+            status == "blocked" and not entries and root is not None
+            and task_id in planned and task_id not in foundations
+            and RECOVERY.has_wait_checkpoint(root, task_id)
+        ):
+            continue
         if status in ACTIVE_STATES:
             if len(entries) != 1:
                 errors.append(
@@ -426,7 +432,7 @@ def main() -> int:
         emit("FAIL", "Program finalization documents must be mappings")
         return 1
 
-    validate_execution_mapping(plan, active, errors)
+    validate_execution_mapping(plan, active, errors, root=root)
     validate_foundation_specs(root, plan, errors)
     validate_resolved_blockers(plan, errors)
     affected = {args.task} if args.task else set()

@@ -1,0 +1,7 @@
+Source Commit: a28ca623619909fd7cf39389c6b9872e6f8baa2f
+Command: python3 -m pytest -q --junitxml=/results/cancellation.xml tests/governance/test_program_plan_transitions.py tests/governance/test_remaining_lifecycle_guards.py tests/governance/test_forward_recovery.py -k parked_task or test_valid_cancellation_passes or test_cancellation_rejects or test_frozen_block_or_cancel
+........                                                                 [100%]
+---------------- generated xml file: /results/cancellation.xml -----------------
+8 passed, 80 deselected in 28.98s
+
+Exit Code: 0

@@ -1,3 +1,4 @@
+import json
 import os
 import shutil
 import subprocess
@@ -333,6 +334,47 @@ leaseExpiresAt: {registry['lease']['expiresAt']}
             result = self._run(root)
             self.assertEqual(result.returncode, 1)
             self.assertIn("has no lease: GZ-004", result.stdout)
+
+    def test_blocked_program_task_can_release_its_lease_with_a_bound_checkpoint(self):
+        with tempfile.TemporaryDirectory() as root:
+            coordination = self._copy_coordination(root)
+            self._activate_gz004(root, coordination)
+            plan_path = os.path.join(coordination, "program-plan.yaml")
+            active_path = os.path.join(coordination, "active-work.yaml")
+            plan = self._load(plan_path)
+            active = self._load(active_path)
+            task_id = "GZ-004"
+            task = next(item for item in plan["tasks"] if item["taskId"] == task_id)
+            entry = next(item for item in active["tasks"] if item["taskId"] == task_id)
+            task["status"] = entry["status"] = "blocked"
+            self._write(plan_path, plan)
+            self._write(active_path, active)
+            self._write_task_spec(root, entry)
+            original = self._run(root)
+            self.assertEqual(original.returncode, 0, original.stdout + original.stderr)
+
+            active["tasks"].remove(entry)
+            self._write(active_path, active)
+            missing = self._run(root)
+            self.assertEqual(missing.returncode, 1)
+            self.assertIn("has no lease: GZ-004", missing.stdout)
+            directory = os.path.join(root, "evidence", task_id, "wait-checkpoints")
+            os.makedirs(directory)
+            source = "a" * 40
+            checkpoint = {
+                "taskId": task_id, "sourceCommit": source, "priorStatus": "in_progress",
+                "reason": "Waiting for evidence.", "resumeWhen": "Evidence accepted.",
+            }
+            path = os.path.join(directory, f"{source}.json")
+            with open(path, "w", encoding="utf-8") as handle:
+                json.dump({**checkpoint, "taskId": "GZ-005"}, handle)
+            unbound = self._run(root)
+            self.assertEqual(unbound.returncode, 1)
+            self.assertIn("has no lease: GZ-004", unbound.stdout)
+            with open(path, "w", encoding="utf-8") as handle:
+                json.dump(checkpoint, handle)
+            released = self._run(root)
+            self.assertEqual(released.returncode, 0, released.stdout + released.stderr)
 
     def test_active_policy_must_match_program_policy(self):
         with tempfile.TemporaryDirectory() as root:

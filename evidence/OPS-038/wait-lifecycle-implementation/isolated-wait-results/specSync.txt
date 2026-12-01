@@ -1,0 +1,1 @@
+{"status": "PASS", "message": "Spec sync check passed. No synchronization issues detected."}

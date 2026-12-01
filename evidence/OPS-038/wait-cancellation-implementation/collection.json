@@ -1,0 +1,24 @@
+{
+  "source": "a28ca623619909fd7cf39389c6b9872e6f8baa2f",
+  "base": "9816953253c86eed657f3817d774871c006ce6fd",
+  "baseCount": 1110,
+  "candidateCount": 1123,
+  "priorOrderIdentical": true,
+  "baseCollectionSha256": "bc6947b01475cbfe09b79f2fe0b05428a42dc0fb739a4f44a6f1df005bceeffa",
+  "candidateCollectionSha256": "251d4930649d8cd63a859e29fd309bc4c133386a5868911c2891a56f3dec1e71",
+  "added": [
+    "tests/governance/test_check_schemas.py::TestCheckSchemas::test_blocked_program_task_can_release_its_lease_with_a_bound_checkpoint",
+    "tests/governance/test_program_lifecycle_guards.py::TestProgramLifecycleGuards::test_wait_checkpoints_can_only_be_appended_by_the_own_release",
+    "tests/governance/test_program_lifecycle_guards.py::TestProgramLifecycleGuards::test_wait_snapshot_binds_the_blocked_spec_and_checkpoint",
+    "tests/governance/test_program_plan_finalization.py::TestProgramPlanFinalization::test_only_ordinary_blocked_tasks_can_release_a_lease_using_a_wait_checkpoint",
+    "tests/governance/test_program_plan_history.py::TestProgramPlanHistory::test_wait_checkpoint_history_accepts_clean_main_sync_without_authorizing_edits",
+    "tests/governance/test_program_plan_history.py::TestProgramPlanHistory::test_wait_checkpoint_history_rejects_edit_or_removal_hidden_before_resume",
+    "tests/governance/test_program_plan_history.py::TestProgramPlanHistory::test_wait_release_history_cannot_hide_an_invalid_checkpoint",
+    "tests/governance/test_program_plan_transitions.py::TestProgramPlanTransitions::test_parked_task_cancellation_preserves_peer_lease_and_retained_evidence",
+    "tests/governance/test_program_plan_transitions.py::TestProgramPlanTransitions::test_parked_task_cancellation_rejects_missing_checkpoint_or_changed_identity",
+    "tests/governance/test_program_plan_transitions.py::TestProgramPlanTransitions::test_parked_task_cancellation_requires_evidence_and_keeps_checkpoint_immutable",
+    "tests/governance/test_program_plan_transitions.py::TestProgramPlanTransitions::test_wait_release_rejects_unbound_checkpoints_and_write_changes",
+    "tests/governance/test_program_plan_transitions.py::TestProgramPlanTransitions::test_wait_release_retains_history_and_frees_open_and_legacy_blocked_tasks",
+    "tests/governance/test_program_plan_transitions.py::TestProgramPlanTransitions::test_wait_resume_requires_the_current_target_base_and_fresh_lease"
+  ]
+}

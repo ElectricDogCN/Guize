@@ -1,0 +1,7 @@
+Source Commit: 031db58fe733e792b7035d469b7561226cdf54e9
+Command: python3 -m pytest --color=no -q -p no:cacheprovider tests/governance/test_program_plan_transitions.py tests/governance/test_program_plan_history.py tests/governance/test_program_lifecycle_guards.py tests/governance/test_check_schemas.py tests/governance/test_program_plan_finalization.py -k wait_release or wait_resume or wait_checkpoints or wait_checkpoint_history or wait_snapshot or blocked_program_task or ordinary_blocked_tasks --junitxml=/results/targeted-junit.xml
+..........                                                               [100%]
+--------------- generated xml file: /results/targeted-junit.xml ----------------
+10 passed, 258 deselected in 22.36s
+
+Exit Code: 0

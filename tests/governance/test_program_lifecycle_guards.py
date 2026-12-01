@@ -1,4 +1,5 @@
 import importlib.util
+import json
 import os
 import subprocess
 import sys
@@ -154,6 +155,48 @@ class TestProgramLifecycleGuards(unittest.TestCase):
             {"specs/tasks/GZ-004.md"},
         )
         self.assertEqual(affected, {"GZ-004"})
+
+    def test_wait_checkpoints_can_only_be_appended_by_the_own_release(self):
+        base = "a" * 40
+        current = GUARDS.wait_checkpoint_path("GZ-004", base)
+        historical = GUARDS.wait_checkpoint_path("GZ-004", "b" * 40)
+        other_task = GUARDS.wait_checkpoint_path("GZ-005", base)
+        errors = []
+        GUARDS.validate_wait_checkpoint_changes({current}, {"GZ-004"}, base, errors)
+        self.assertEqual(errors, [])
+        GUARDS.validate_wait_checkpoint_changes({current, historical, other_task}, {"GZ-004"}, base, errors)
+        self.assertEqual(len(errors), 2)
+        self.assertTrue(any(historical in error for error in errors))
+        self.assertTrue(any(other_task in error for error in errors))
+        errors.clear()
+        GUARDS.validate_wait_checkpoint_changes({current}, set(), base, errors)
+        self.assertEqual(len(errors), 1)
+
+    def test_wait_snapshot_binds_the_blocked_spec_and_checkpoint(self):
+        with tempfile.TemporaryDirectory() as root:
+            task_id = "GZ-004"
+            source = "a" * 40
+            task_path = f"specs/tasks/{task_id}.md"
+            front = (
+                f"---\nid: {task_id}\nprogramTaskId: {task_id}\nprogramPlan: {GUARDS.PLAN}\n"
+                "coordinationMode: registry\nstatus: blocked\n---\n"
+            )
+            checkpoint = {
+                "taskId": task_id,
+                "sourceCommit": source,
+                "priorStatus": "review",
+                "reason": "Waiting for the shared contract review.",
+                "resumeWhen": "The contract review is complete.",
+            }
+            path = GUARDS.wait_checkpoint_path(task_id, source)
+            self.write(root, task_path, front)
+            self.assertFalse(GUARDS.has_wait_checkpoint(root, task_id))
+            self.write(root, path, json.dumps({**checkpoint, "sourceCommit": "b" * 40}))
+            self.assertFalse(GUARDS.has_wait_checkpoint(root, task_id))
+            self.write(root, path, json.dumps(checkpoint))
+            self.assertTrue(GUARDS.has_wait_checkpoint(root, task_id))
+            self.write(root, task_path, front.replace("status: blocked", "status: reserved"))
+            self.assertFalse(GUARDS.has_wait_checkpoint(root, task_id))
 
     def test_foundation_claim_rejects_business_path_and_stale_base(self):
         entry = {

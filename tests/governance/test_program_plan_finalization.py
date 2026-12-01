@@ -1,4 +1,5 @@
 import importlib.util
+import json
 import os
 import subprocess
 import tempfile
@@ -102,6 +103,43 @@ class TestProgramPlanFinalization(unittest.TestCase):
         errors = []
         FINALIZATION.validate_execution_mapping(plan, active, errors)
         self.assertTrue(any("exactly one Active Work" in error for error in errors))
+
+    def test_only_ordinary_blocked_tasks_can_release_a_lease_using_a_wait_checkpoint(self):
+        with tempfile.TemporaryDirectory() as root:
+            ordinary = "GZ-004"
+            foundation = "GZ-014"
+            source = "a" * 40
+            for task_id in (ordinary, foundation):
+                self.write_text(
+                    root, f"specs/tasks/{task_id}.md",
+                    f"---\nid: {task_id}\nprogramTaskId: {task_id}\n"
+                    "programPlan: specs/coordination/program-plan.yaml\n"
+                    "coordinationMode: registry\nstatus: blocked\n---\n",
+                )
+                self.write_text(
+                    root, f"evidence/{task_id}/wait-checkpoints/{source}.json",
+                    json.dumps({"taskId": task_id, "sourceCommit": source, "priorStatus": "review",
+                                "reason": "Waiting for evidence.", "resumeWhen": "Evidence is accepted."}),
+                )
+            plan = {
+                "tasks": [{"taskId": ordinary, "status": "blocked"}],
+                "foundationTasks": [{"taskId": foundation, "status": "blocked"}],
+            }
+            errors = []
+            active = {"tasks": []}
+            FINALIZATION.validate_execution_mapping(plan, active, errors, root=root)
+            self.assertEqual(errors, [f"Executing task {foundation} must have exactly one Active Work entry; got 0"])
+            active["tasks"].append({"taskId": foundation, "status": "blocked"})
+            errors.clear()
+            FINALIZATION.validate_execution_mapping(plan, active, errors, root=root)
+            self.assertEqual(errors, [])
+            os.remove(os.path.join(root, f"evidence/{ordinary}/wait-checkpoints/{source}.json"))
+            FINALIZATION.validate_execution_mapping(plan, active, errors, root=root)
+            self.assertEqual(errors, [f"Executing task {ordinary} must have exactly one Active Work entry; got 0"])
+            errors.clear()
+            active["tasks"].append({"taskId": ordinary, "status": "blocked"})
+            FINALIZATION.validate_execution_mapping(plan, active, errors, root=root)
+            self.assertEqual(errors, [])
 
     def test_planned_program_task_rejects_active_lease(self):
         plan = {

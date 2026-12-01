@@ -89,6 +89,12 @@ OWNERSHIP = "specs/designs/module-ownership.yaml"
 TASK_DIR = "specs/tasks"
 IMPLEMENTATION_STATES = {"in_progress", "review", "integration"}
 METADATA_STATES = {"reserved", "blocked", "cancelled", "completed"}
+WAIT_SOURCE_STATES = {"in_progress", "review", "integration", "blocked"}
+WAIT_CHECKPOINT_PATH = re.compile(r"^evidence/([A-Z]+-[0-9]+)/wait-checkpoints(?:/|$)")
+WAIT_CHECKPOINT_PATHSPECS = (
+    ":(glob)evidence/*/wait-checkpoints",
+    ":(glob)evidence/*/wait-checkpoints/**",
+)
 COMPLETION_BASE_STATES = {"review", "integration"}
 GLOB_CHARS = "*?["
 TASK_PATH_RE = re.compile(r"^specs/tasks/([A-Z]+-[0-9]+)(?:-[^/]+)?\.md$")
@@ -544,6 +550,125 @@ def safe_evidence_path(path: str, task_id: str) -> bool:
         and "\\" not in path
         and all(part not in {"", ".", ".."} for part in path.split("/"))
     )
+
+
+def wait_release_targets(
+    before_plan: dict[str, Any], after_plan: dict[str, Any],
+    before_registry: dict[str, Any], after_registry: dict[str, Any],
+) -> set[str]:
+    """Identify ordinary blocked tasks whose write lease was removed."""
+    before = mapping(before_plan.get("tasks"))
+    after = mapping(after_plan.get("tasks"))
+    return {
+        task_id for task_id in mapping(before_registry.get("tasks")).keys()
+        - mapping(after_registry.get("tasks")).keys()
+        if before.get(task_id, {}).get("status") in WAIT_SOURCE_STATES
+        and after.get(task_id, {}).get("status") == "blocked"
+    }
+
+
+def wait_checkpoint_path(task_id: str, source: str) -> str:
+    return f"evidence/{task_id}/wait-checkpoints/{source}.json"
+
+
+def validate_wait_checkpoint_changes(
+    checkpoint_changes: set[str], released: set[str], source: str, errors: list[str],
+) -> None:
+    expected = {wait_checkpoint_path(task_id, source) for task_id in released}
+    for path in sorted(checkpoint_changes - expected):
+        errors.append(f"Wait checkpoint can only be added by its own lease release: {path}")
+
+
+def parse_wait_checkpoint(data: bytes, task_id: str, source: str) -> dict[str, Any]:
+    checkpoint = json.loads(data)
+    if not isinstance(checkpoint, dict) or set(checkpoint) != {
+        "taskId", "sourceCommit", "priorStatus", "reason", "resumeWhen"
+    }:
+        raise ValueError("expected task, source, prior status, reason and recovery condition")
+    if (checkpoint["taskId"], checkpoint["sourceCommit"]) != (task_id, source):
+        raise ValueError("task or source does not match the released lease")
+    status = checkpoint["priorStatus"]
+    if not isinstance(status, str) or status not in WAIT_SOURCE_STATES:
+        raise ValueError("invalid prior lease status")
+    if any(not isinstance(checkpoint[key], str) or not checkpoint[key].strip()
+           for key in ("reason", "resumeWhen")):
+        raise ValueError("reason and recovery condition must be non-empty text")
+    return checkpoint
+
+
+def has_wait_checkpoint(root: str, task_id: str, ref: str | None = None) -> bool:
+    """Check a parked Task in the worktree or at a fixed Git snapshot."""
+    if not re.fullmatch(r"[A-Z]+-[0-9]+", task_id):
+        return False
+    task_path = find_task_path(root, task_id, ref)
+    if not task_path:
+        return False
+    try:
+        text = read_ref(root, ref, task_path) if ref else Path(root, task_path).read_text(encoding="utf-8")
+        task = parse_front(text)
+    except (OSError, UnicodeError):
+        return False
+    if (
+        task.get("id") != task_id or task.get("programTaskId") != task_id
+        or task.get("programPlan") != PLAN or task.get("coordinationMode") != "registry"
+        or task.get("status") != "blocked"
+    ):
+        return False
+    prefix = f"evidence/{task_id}/wait-checkpoints"
+    if ref:
+        tree = git(root, "ls-tree", "-r", "--name-only", ref, "--", prefix)
+        if tree.returncode:
+            return False
+        for relative in tree.stdout.splitlines():
+            name = relative.removeprefix(prefix + "/")
+            if not re.fullmatch(r"[0-9a-f]{40}\.json", name):
+                continue
+            source = name.removesuffix(".json")
+            try:
+                checkpoint = parse_wait_checkpoint(recovery_log(root, ref, relative, task_id), task_id, source)
+            except (OSError, ValueError):
+                continue
+            if not is_ancestor(root, source, ref):
+                continue
+            source_registry = load_ref(root, source, ACTIVE)
+            if not isinstance(source_registry, dict):
+                continue
+            prior = [
+                row for row in source_registry.get("tasks") or []
+                if isinstance(row, dict) and row.get("taskId") == task_id
+            ]
+            if len(prior) == 1 and prior[0].get("status") == checkpoint["priorStatus"]:
+                return True
+        return False
+    directory = Path(root, prefix)
+    if directory.is_symlink():
+        return False
+    for path in directory.glob("*.json"):
+        if not re.fullmatch(r"[0-9a-f]{40}\.json", path.name) or path.is_symlink() or not path.is_file():
+            continue
+        try:
+            parse_wait_checkpoint(path.read_bytes(), task_id, path.stem)
+        except (OSError, ValueError):
+            continue
+        return True
+    return False
+
+
+def validate_wait_checkpoint(
+    root: str, base_ref: str, head_ref: str, task_id: str, prior_status: str,
+    paths: set[str], errors: list[str],
+) -> None:
+    source = resolve_ref(root, base_ref)
+    path = wait_checkpoint_path(task_id, source or "")
+    if not source or path not in paths or read_ref(root, source, path) is not None:
+        errors.append(f"Wait release {task_id} must add one checkpoint for its exact target base")
+        return
+    try:
+        checkpoint = parse_wait_checkpoint(recovery_log(root, head_ref, path, task_id), task_id, source)
+        if checkpoint["priorStatus"] != prior_status:
+            raise ValueError("prior status does not match the released lease")
+    except (ValueError, OSError) as exc:
+        errors.append(f"Wait release {task_id} has invalid checkpoint: {exc}")
 
 
 def unchanged_bytes(root: str, base_ref: str, paths: list[str], head_ref: str = "HEAD") -> bool:
@@ -1099,6 +1224,10 @@ def _main() -> int:
     if args.task:
         affected.add(args.task)
     affected.update(evidence_task_ids(paths))
+    checkpoint_changes = {path for path in paths if WAIT_CHECKPOINT_PATH.match(path)}
+    if checkpoint_changes:
+        releases = wait_release_targets(base_plan, current_plan, base_active, current_active)
+        validate_wait_checkpoint_changes(checkpoint_changes, releases, resolved_base, errors)
     affected.update(frozen_repair_task_ids(root, args.base_ref, args.head_ref))
     if recovery_task:
         affected.add(recovery_task)
