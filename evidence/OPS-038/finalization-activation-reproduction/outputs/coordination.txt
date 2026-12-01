@@ -1,0 +1,2 @@
+{"status": "PASS", "message": "Agent coordination valid: 2 active tasks, 1 high/critical", "details": {"activeTaskIds": ["OPS-038", "POC-008"]}}
+INFO: POC-007 is a Blocked-state metadata PR; exact target-base lifecycle and file scope are validated by the mandatory Program History/Transitions/Finalization gates.

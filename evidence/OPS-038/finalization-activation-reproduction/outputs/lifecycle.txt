@@ -1,0 +1,2 @@
+{"status": "PASS", "message": "Program lifecycle scope, Foundation ownership, rename and Evidence guards passed", "details": {"affectedTaskIds": ["POC-007"], "changedPathCount": 4, "baseRef": "4ba5807df1f0ab182a8bf6c6c36e93901e1263f7"}}
+{"status": "PASS", "message": "Exact lifecycle diff and Completion Issue verification passed"}

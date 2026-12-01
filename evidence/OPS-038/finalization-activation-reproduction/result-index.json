@@ -1,0 +1,250 @@
+{
+  "purpose": "Archived outputs from a private isolated waiting-state diagnostic. The two baseline denials are independently reproducible from public Git.",
+  "environment": "Windows and Python 3.12.4, local isolated checkout",
+  "publicBaselineForDenialReproduction": "eb9949c1eaf7a6ab186c2bfc5e644fc426ed037a",
+  "originalLocalInput": {
+    "testedTaskId": "POC-007",
+    "base": "4ba5807df1f0ab182a8bf6c6c36e93901e1263f7",
+    "head": "f2a5916df5e4d53519adfd4aa7825e33c9cca0bc",
+    "originalReceiptSha256": "7250f593db805ed181a4d7893e8983a932c9b779c159100acc307658910d74b2"
+  },
+  "normalization": [
+    "Changed CRLF to LF where present.",
+    "Replaced the private checkout path in the Task Spec output with $(WORKTREE).",
+    "Replaced the absolute Python interpreter in command arguments with python."
+  ],
+  "archivedControls": {
+    "diff": {
+      "argv": [
+        "git",
+        "diff",
+        "--check",
+        "4ba5807df1f0ab182a8bf6c6c36e93901e1263f7...HEAD"
+      ],
+      "originalExitCode": 0,
+      "originalOutputSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archivedOutput": "outputs/diff.txt",
+      "archivedOutputSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "taskSpec": {
+      "argv": [
+        "python",
+        "scripts/check-task-file.py",
+        "--task",
+        "POC-007"
+      ],
+      "originalExitCode": 0,
+      "originalOutputSha256": "8896a0b53f8f2064eb3901b2c590fa466eed725d80bc0042bb30c89f6aa187be",
+      "archivedOutput": "outputs/taskSpec.txt",
+      "archivedOutputSha256": "4403e5c0eff4bbabdaf7a1a3a1bcd77bbb220dc63cead33d62e33a9d4ab62350"
+    },
+    "readiness": {
+      "argv": [
+        "python",
+        "scripts/check-project-readiness.py"
+      ],
+      "originalExitCode": 0,
+      "originalOutputSha256": "a08d05c29adb48d7f134a25a02a4d039a01fff3efe4ef65f7f32166fd1af5dce",
+      "archivedOutput": "outputs/readiness.txt",
+      "archivedOutputSha256": "563bdbf0ca11ac425d648cd9b46e25ae5ac15e5b570ef81dad2289793f35f57b"
+    },
+    "integrity": {
+      "argv": [
+        "python",
+        "scripts/check-program-plan-integrity.py",
+        "--base-ref",
+        "4ba5807df1f0ab182a8bf6c6c36e93901e1263f7"
+      ],
+      "originalExitCode": 0,
+      "originalOutputSha256": "c7288c054504b937f8dfc826deb6f8993757b5db5438276fe83bbf3656015c4b",
+      "archivedOutput": "outputs/integrity.txt",
+      "archivedOutputSha256": "e459eb9605399818ea21bd236993ff702d607efbd2efeef8afe5f57ce66c1527"
+    },
+    "history": {
+      "argv": [
+        "python",
+        "scripts/check-program-plan-history.py",
+        "--base-ref",
+        "4ba5807df1f0ab182a8bf6c6c36e93901e1263f7",
+        "--head-ref",
+        "HEAD",
+        "--task",
+        "POC-007",
+        "--branch-name",
+        "chore/POC-007-local-range"
+      ],
+      "originalExitCode": 0,
+      "originalOutputSha256": "ae3dcceeeede7d0c5dedb4dfb9e4b6c8a58fffece5c4d76572b5398561fa0b3a",
+      "archivedOutput": "outputs/history.txt",
+      "archivedOutputSha256": "97f4c9d2c2b8b24fb0e28171766070a78e4eb19567a7c30e13c013a81f001599"
+    },
+    "transitions": {
+      "argv": [
+        "python",
+        "scripts/check-program-plan-transitions.py",
+        "--base-ref",
+        "4ba5807df1f0ab182a8bf6c6c36e93901e1263f7",
+        "--head-ref",
+        "HEAD",
+        "--task",
+        "POC-007",
+        "--branch-name",
+        "chore/POC-007-local-range"
+      ],
+      "originalExitCode": 0,
+      "originalOutputSha256": "c2f04c24242b4ea82f55af6b3425097dc0abdc218651f0f3b831d9fd037e4b2c",
+      "archivedOutput": "outputs/transitions.txt",
+      "archivedOutputSha256": "5837fbf3d071f634c4a249760afabfcfbb6148d9b14df93d7f6c6c0151e73ec1"
+    },
+    "finalization": {
+      "argv": [
+        "python",
+        "scripts/check-program-plan-finalization.py",
+        "--base-ref",
+        "4ba5807df1f0ab182a8bf6c6c36e93901e1263f7",
+        "--head-ref",
+        "HEAD",
+        "--task",
+        "POC-007"
+      ],
+      "originalExitCode": 1,
+      "originalOutputSha256": "645a899b84ef1bf1bd099c9c589b552c36cb56a5e212c99cbf24ee39798caf98",
+      "archivedOutput": "outputs/finalization.txt",
+      "archivedOutputSha256": "85b9394c1937d66225f03504fd89435eb9750c68ca939033d94a928bfab050cf"
+    },
+    "lifecycle": {
+      "argv": [
+        "python",
+        "scripts/run-program-lifecycle-gate.py",
+        "--base-ref",
+        "4ba5807df1f0ab182a8bf6c6c36e93901e1263f7",
+        "--head-ref",
+        "HEAD",
+        "--task",
+        "POC-007",
+        "--branch-name",
+        "chore/POC-007-local-range"
+      ],
+      "originalExitCode": 0,
+      "originalOutputSha256": "68c34b3efe613b17f447b9341fb5653ad23b0a339082a14ab9c1582acb8c8de9",
+      "archivedOutput": "outputs/lifecycle.txt",
+      "archivedOutputSha256": "4283b40e8d00bd5e45ce38fb1ad2ea0e6a309ad0e73f46ea254eaf6e30c5d86f"
+    },
+    "coordination": {
+      "argv": [
+        "python",
+        "scripts/run-agent-coordination-gate.py",
+        "--base-ref",
+        "4ba5807df1f0ab182a8bf6c6c36e93901e1263f7",
+        "--head-ref",
+        "HEAD",
+        "--task",
+        "POC-007",
+        "--branch-name",
+        "chore/POC-007-local-range"
+      ],
+      "originalExitCode": 0,
+      "originalOutputSha256": "a144317bf849792c7479e8ccdc7ed9374338507ec0d011c0549accdaaaf52d93",
+      "archivedOutput": "outputs/coordination.txt",
+      "archivedOutputSha256": "7c32bbbed0e4f3a8d7d19b48a41fcafa8333b32a837144d3d2a10ae28bee78a6"
+    },
+    "markdown": {
+      "argv": [
+        "python",
+        "scripts/check-markdown.py"
+      ],
+      "originalExitCode": 0,
+      "originalOutputSha256": "c619a695e1574da6a96b21a30e201207aa165b3dc0a902b2534c007cac940d4e",
+      "archivedOutput": "outputs/markdown.txt",
+      "archivedOutputSha256": "a34f995b77a874c45017b732bc1574f10ccc68fb320f65b205671096ac2eabf6"
+    },
+    "schemas": {
+      "argv": [
+        "python",
+        "scripts/check-schemas.py"
+      ],
+      "originalExitCode": 1,
+      "originalOutputSha256": "17bae3c398796e732ac59a703f6e3d336de763dc90f1c40a4513f78ac53faa48",
+      "archivedOutput": "outputs/schemas.txt",
+      "archivedOutputSha256": "b5a048f2d7561e9beafe0ad932ac9dd6f1535dde8963a89f11d075e95bda702b"
+    },
+    "secrets": {
+      "argv": [
+        "python",
+        "scripts/check-secrets.py"
+      ],
+      "originalExitCode": 0,
+      "originalOutputSha256": "61d60973f29786c5071e885944efbc77338b5938dd690605f40012189cd4c96a",
+      "archivedOutput": "outputs/secrets.txt",
+      "archivedOutputSha256": "8450f06a27232c7af386fcc1a4d49fb72d6d0f8dc78dd0a53029f58dfecdceae"
+    },
+    "evidence": {
+      "argv": [
+        "python",
+        "scripts/check-evidence.py",
+        "--task",
+        "POC-007"
+      ],
+      "originalExitCode": 0,
+      "originalOutputSha256": "2170df416d953812bde7d42c9f0ccabe0bcea45ea56588835de06217ce4a657a",
+      "archivedOutput": "outputs/evidence.txt",
+      "archivedOutputSha256": "4d99a4d36fcb1d5f5b231fc4bf103b576262736d484d9ab70ff281b60c0ff57d"
+    },
+    "linkage": {
+      "argv": [
+        "python",
+        "scripts/check-pr-task-link.py",
+        "--branch",
+        "chore/POC-007-local-range"
+      ],
+      "originalExitCode": 0,
+      "originalOutputSha256": "5fdbe7a922f08b97398b8d405409b7d0c3d05131fb5e02b36c769baf8a690ff5",
+      "archivedOutput": "outputs/linkage.txt",
+      "archivedOutputSha256": "d88bc31dbc832ae087a23e419931ba17e244c9f80c648962b796fd55b1734008"
+    },
+    "scope": {
+      "argv": [
+        "python",
+        "scripts/run-task-scope-gate.py",
+        "--task",
+        "POC-007",
+        "--base",
+        "4ba5807df1f0ab182a8bf6c6c36e93901e1263f7"
+      ],
+      "originalExitCode": 0,
+      "originalOutputSha256": "2c3be47f1a49dc8596ee0e278352530660c91beb947d44b73c750b89ebb93f38",
+      "archivedOutput": "outputs/scope.txt",
+      "archivedOutputSha256": "b8de3694c4c8b7a4c4499493ccb88b3b60f56184703d7c77c406a0ea6173d4b3"
+    },
+    "specSync": {
+      "argv": [
+        "python",
+        "scripts/check-spec-sync.py",
+        "--base",
+        "4ba5807df1f0ab182a8bf6c6c36e93901e1263f7"
+      ],
+      "originalExitCode": 0,
+      "originalOutputSha256": "2d2f3bf336db04513273e8b5613253ba81955647f91a4996c60e342c7b341b08",
+      "archivedOutput": "outputs/specSync.txt",
+      "archivedOutputSha256": "f1d47d7f6c872eb35af7d3203d3f221d0c282ef6ee2181ed93031742dc939324"
+    }
+  },
+  "fixtureFiles": {
+    "fixture/program-plan.yaml.txt": {
+      "originalGitPath": "specs/coordination/program-plan.yaml",
+      "sha256": "4f542d052d10fe192d2a3cab882b5e53bbe1e25540cb8ce50694fcbfd343bd57"
+    },
+    "fixture/active-work.yaml.txt": {
+      "originalGitPath": "specs/coordination/active-work.yaml",
+      "sha256": "de8dfc2fd1c4714e16e32779ba684cf7c931596ea65c47c2dcb41b484f7a74a1"
+    },
+    "fixture/task-spec.md.txt": {
+      "originalGitPath": "specs/tasks/POC-007.md",
+      "sha256": "167cfd2dafc2ddcf6dc18215fbdf123d6bad40e170c1e0282bb5cfbf9d021ed5"
+    },
+    "fixture/wait-checkpoint.json.txt": {
+      "originalGitPath": "evidence/POC-007/wait-checkpoints/4ba5807df1f0ab182a8bf6c6c36e93901e1263f7.json",
+      "sha256": "538c2c636cd7fdd74ac8982c20ff7f6098f7cbf7e7a024979357d1ca7b4e13a5"
+    }
+  }
+}

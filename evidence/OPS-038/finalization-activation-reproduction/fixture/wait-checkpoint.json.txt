@@ -1,0 +1,7 @@
+{
+  "taskId": "POC-007",
+  "sourceCommit": "4ba5807df1f0ab182a8bf6c6c36e93901e1263f7",
+  "priorStatus": "in_progress",
+  "reason": "Local diagnostic simulates an outstanding evidence review.",
+  "resumeWhen": "Repeat admission against actual main after evidence approval."
+}

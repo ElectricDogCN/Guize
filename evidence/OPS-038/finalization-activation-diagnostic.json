@@ -25,10 +25,10 @@
       "scope": 0,
       "specSync": 0
     },
-    "rawResultsManifestSha256": "7250f593db805ed181a4d7893e8983a932c9b779c159100acc307658910d74b2",
     "expectedOriginalSchemaFailure": "Program Plan marks tasks active but Active Work Registry has no lease: POC-007",
     "originalFinalizationFailure": "Executing task POC-007 must have exactly one Active Work entry; got 0",
-    "physicalPocRerun": false
+    "physicalPocRerun": false,
+    "originalReceiptSha256": "7250f593db805ed181a4d7893e8983a932c9b779c159100acc307658910d74b2"
   },
   "additionalExclusivePathGitBlobs": {
     "scripts/check-program-plan-finalization.py": "315fd41fd76afe9ff45694c51e5a262f448dc178",
@@ -39,5 +39,11 @@
     "minimumRetainedTestIds": 1110,
     "originalTestIds": 1078,
     "jobTimeoutMinutes": 30
+  },
+  "publicReproduction": {
+    "instructions": "finalization-activation-reproduction/README.md",
+    "resultIndex": "finalization-activation-reproduction/result-index.json",
+    "publicBaselineOutput": "finalization-activation-reproduction/public-baseline-reproduction.txt",
+    "publishedFileManifest": "finalization-activation-reproduction/SHA256SUMS"
   }
 }

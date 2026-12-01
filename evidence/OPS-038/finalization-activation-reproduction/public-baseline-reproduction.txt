@@ -1,0 +1,23 @@
+OK TASK REGISTRY LINK: POC-008
+OK PROGRAM ACTIVATION: POC-008 <- W4
+OK TASK REGISTRY LINK: OPS-038
+OK FOUNDATION ACTIVATION: OPS-038
+{
+  "publicBase": "eb9949c1eaf7a6ab186c2bfc5e644fc426ed037a",
+  "task": "POC-007",
+  "leasesBefore": [
+    "POC-007",
+    "POC-008",
+    "OPS-038"
+  ],
+  "leasesAfter": [
+    "POC-008",
+    "OPS-038"
+  ],
+  "schemaErrors": [
+    "Program Plan marks tasks active but Active Work Registry has no lease: POC-007"
+  ],
+  "finalizationErrors": [
+    "Executing task POC-007 must have exactly one Active Work entry; got 0"
+  ]
+}
