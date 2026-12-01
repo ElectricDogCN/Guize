@@ -1,0 +1,19 @@
+{
+  "taskId": "OPS-041",
+  "issue": 393,
+  "actualBase": "6ffb51f075e1329b27661f4451bb8f1410f5fb4a",
+  "incomingPoc": "POC-008",
+  "blockedPr": 391,
+  "blockedSource": "17e81006623f4f6da6da9da326a891e965385827",
+  "failedOfficialRun": 46590677430,
+  "failedOfficialJob": 142447474556,
+  "exactFailedCases": [
+    "test_blocked_program_task_can_release_its_lease_with_a_bound_checkpoint",
+    "test_copied_current_instances_pass",
+    "test_regular_program_task_activation_passes"
+  ],
+  "allowedTestPath": "tests/governance/test_check_schemas.py",
+  "baseTestGitBlob": "76f741ae463a99d91bb19f724f45adf59ff963fa",
+  "productionChangesPermitted": false,
+  "repairImplemented": false
+}
