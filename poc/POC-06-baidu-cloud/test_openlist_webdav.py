@@ -17,12 +17,12 @@ MANIFEST = Path(__file__).resolve().parents[2] / "evidence/POC-006/local-trial-v
 APPROVED_MANIFEST_SHA256 = "788d63d4e97b77dcbebcd2e1ecf96af6d0ffc80430ac011064e61799cad3b83b"
 
 
-def reply(data, expected):
+def reply(data, expected, *, status=200, retry_after=None):
     response = MagicMock()
     response.length = expected
-    response.status = 200
+    response.status = status
     response.read.return_value = data
-    response.getheader.return_value = None
+    response.getheader.side_effect = {"Retry-After": retry_after}.get
     response.__enter__.return_value = response
     return response
 
@@ -43,6 +43,29 @@ class TestWebDavRead(TestCase):
         self.assertEqual(result.value.body, payload)
         for response in (partial, complete):
             response.read.assert_called_once_with(MAX_RESPONSE_BYTES + 1)
+
+    @patch("openlist_webdav.HTTPConnection")
+    def test_short_denial_remains_a_single_permanent_failure(self, connection):
+        denied = reply(b"denied", 32, status=403)
+        connection.return_value.getresponse.return_value = denied
+        result = retry_source(lambda: self.client.read_file("listing-a.bin"), max_attempts=3, max_backoff=2)
+
+        self.assertEqual([(attempt.classification, attempt.status) for attempt in result.attempts],
+                         [("http_failure", 403)])
+        self.assertFalse(result.succeeded)
+
+    @patch("source_retry.sleep")
+    @patch("openlist_webdav.HTTPConnection")
+    def test_short_rate_limit_uses_retry_after(self, connection, wait):
+        limited = reply(b"later", 32, status=429, retry_after="1")
+        complete = reply(b"fixture bytes", len(b"fixture bytes"))
+        connection.return_value.getresponse.side_effect = [limited, complete]
+        result = retry_source(lambda: self.client.read_file("listing-a.bin"), max_attempts=2, max_backoff=2)
+
+        self.assertEqual([(attempt.classification, attempt.status) for attempt in result.attempts],
+                         [("http_429", 429), ("success", None)])
+        wait.assert_called_once_with(1.0)
+        self.assertEqual(result.value.body, b"fixture bytes")
 
     @patch("openlist_webdav.HTTPConnection")
     def test_oversize_declared_body_is_rejected_before_reading(self, connection):

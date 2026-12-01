@@ -121,7 +121,8 @@ class OpenListWebdav:
         try:
             connection.request(method, path, body=body, headers=headers)
             with connection.getresponse() as response:
-                expected_bytes = response.length
+                expected_status = 207 if method == "PROPFIND" else 200
+                expected_bytes = response.length if response.status == expected_status else None
                 if expected_bytes is not None and expected_bytes > MAX_RESPONSE_BYTES:
                     raise ValueError("OpenList response exceeds the local fixture limit")
                 data = response.read(MAX_RESPONSE_BYTES + 1)
