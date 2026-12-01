@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "pocId": "POC-06",
+  "taskId": "POC-006",
+  "type": "license",
+  "subjectVersion": "{\"openlist_version\":\"v4.2.6\",\"provider_api_or_sdk_version\":\"OpenList v4.2.6 WebDAV and List API\"}",
+  "decision": "approved",
+  "reviewer": "/root/gz022_planning_independent_review",
+  "approvedAt": "2026-12-01T10:06:22Z",
+  "scope": "Version-bound POC-006 local-v1 GENERIC_OPENLIST_SANDBOX license scope only: privately run unchanged official OpenList v4.2.6 Linux amd64 archive SHA256 2f2a5008efe45895292018479cb05556c83e828c3eed68a8b8cd3d35e82f03cb; executable SHA256 64d4f1af1097b8bccf9d6d43f9d05a1b83df50d49e4ccf3d8151a5bea7d53742. Independently verified upstream release metadata and fixed-tag LICENSE Git blob 0ad25db4bd1d86c452db3f9602ccdbe172438f52 (SHA256 8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef), published as AGPL-3.0. Section 2 supports this unmodified private execution. Preserve upstream notices and license. No modified OpenList, redistribution, embedded OpenList code, public deployment, trademark representation, or production licensing conclusion is approved. Current WebDAV and list API calls are limited to the synthetic loopback assessment; no conclusion about downstream derivative-work or distribution obligations is made. Such changes require separate review including applicable source-availability duties. Sources: https://github.com/OpenListTeam/OpenList/releases/tag/v4.2.6 and https://github.com/OpenListTeam/OpenList/blob/v4.2.6/LICENSE . This is a local test-scope record, not execution release, result qualification or Baidu production compliance approval."
+}

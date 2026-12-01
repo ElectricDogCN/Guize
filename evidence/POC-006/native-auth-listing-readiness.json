@@ -1,0 +1,102 @@
+{
+  "startedAt": "2026-12-01T10:47:51.554803+00:00",
+  "scope": "OpenList loopback fixed synthetic fixtures",
+  "auth": [
+    {
+      "case": "authenticated",
+      "status": 200,
+      "size": 32768,
+      "sha256": "a60b8750a30e9a37aab59cccf34ff0aeb601c27ed8deeeb9e07e1613bb643258",
+      "sampleMatches": true,
+      "contractDenialBody": false,
+      "knownDenialBody": null
+    },
+    {
+      "case": "anonymous_denied",
+      "status": 401,
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sampleMatches": false,
+      "contractDenialBody": true,
+      "knownDenialBody": null
+    },
+    {
+      "case": "invalid_auth_denied",
+      "status": 401,
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sampleMatches": false,
+      "contractDenialBody": true,
+      "knownDenialBody": null
+    }
+  ],
+  "listing": [
+    {
+      "run": 1,
+      "page": 1,
+      "status": 200,
+      "apiCode": 200,
+      "total": 2,
+      "entries": [
+        {
+          "name": "listing-a.bin",
+          "size": 32768,
+          "is_dir": false,
+          "modified": "2026-12-01T08:00:00+08:00",
+          "hashinfo": "null"
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "page": 2,
+      "status": 200,
+      "apiCode": 200,
+      "total": 2,
+      "entries": [
+        {
+          "name": "listing-b.bin",
+          "size": 16384,
+          "is_dir": false,
+          "modified": "2026-12-01T08:00:00+08:00",
+          "hashinfo": "null"
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "page": 1,
+      "status": 200,
+      "apiCode": 200,
+      "total": 2,
+      "entries": [
+        {
+          "name": "listing-a.bin",
+          "size": 32768,
+          "is_dir": false,
+          "modified": "2026-12-01T08:00:00+08:00",
+          "hashinfo": "null"
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "page": 2,
+      "status": 200,
+      "apiCode": 200,
+      "total": 2,
+      "entries": [
+        {
+          "name": "listing-b.bin",
+          "size": 16384,
+          "is_dir": false,
+          "modified": "2026-12-01T08:00:00+08:00",
+          "hashinfo": "null"
+        }
+      ]
+    }
+  ],
+  "finishedAt": "2026-12-01T10:47:51.574546+00:00",
+  "standardAuthPass": true,
+  "nativeListingPass": true
+}

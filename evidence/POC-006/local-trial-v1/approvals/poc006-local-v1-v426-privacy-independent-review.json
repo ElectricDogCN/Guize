@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "pocId": "POC-06",
+  "taskId": "POC-006",
+  "type": "privacy",
+  "subjectVersion": "{\"openlist_version\":\"v4.2.6\",\"provider_api_or_sdk_version\":\"OpenList v4.2.6 WebDAV and List API\"}",
+  "decision": "approved",
+  "reviewer": "/root/gz022_planning_independent_review",
+  "approvedAt": "2026-12-01T10:06:22Z",
+  "scope": "Version-bound POC-006 local-v1 GENERIC_OPENLIST_SANDBOX privacy scope only: unchanged official OpenList v4.2.6, WebDAV runtime plus local list API used only for sandbox evidence, loopback service, private PostgreSQL Unix socket, and two synthetic objects only. Fixture manifest SHA256 788d63d4e97b77dcbebcd2e1ecf96af6d0ffc80430ac011064e61799cad3b83b: listing-a.bin 32768 bytes SHA256 a60b8750a30e9a37aab59cccf34ff0aeb601c27ed8deeeb9e07e1613bb643258; listing-b.bin 16384 bytes SHA256 afa8eba79f453aca70b220c39b62c5b2ed1f4c05d7c7414d0b31b01795f588f6. Independently read actual fixed bytes; no real user files, Baidu accounts, cloud credentials or external provider requests are in this approved scope. Sandbox credentials remain outside repository and public evidence; redact credential and private host identifiers before publication. Version, sample, network, account, data or credential-handling changes require another scoped review. This record approves privacy scope only, not workload release, measurements, result qualification or production use. Preflight SHA256 1bc5f87a5373998de2e001bef9ed119bebf1bc3c703d259163ad1f9a2fe1ba8c."
+}

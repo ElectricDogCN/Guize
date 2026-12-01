@@ -1,0 +1,50 @@
+{
+  "taskId": "POC-006",
+  "case": "auth_expired",
+  "scope": "GENERIC_OPENLIST_SANDBOX",
+  "injected": true,
+  "realOriginRecoveryReads": 0,
+  "clientProcessId": 6661,
+  "faultServerProcessId": 6664,
+  "job": "job_poc006_1",
+  "attempt": 1,
+  "operation": "ingest",
+  "outcome": "FAILED",
+  "before": {
+    "links": [],
+    "assets": [],
+    "checkpoint": null,
+    "sourceObjects": []
+  },
+  "after": {
+    "links": [],
+    "assets": [],
+    "checkpoint": null,
+    "sourceObjects": []
+  },
+  "transport": {
+    "listing": [
+      {
+        "number": 1,
+        "started_at": "2026-12-01T10:34:56.022897+00:00",
+        "finished_at": "2026-12-01T10:34:56.027970+00:00",
+        "classification": "success",
+        "status": null,
+        "retry_after": 0.0,
+        "planned_backoff": 0.0
+      }
+    ],
+    "read": [
+      {
+        "number": 1,
+        "started_at": "2026-12-01T10:34:56.028064+00:00",
+        "finished_at": "2026-12-01T10:34:56.029583+00:00",
+        "classification": "http_failure",
+        "status": 403,
+        "retry_after": 0.0,
+        "planned_backoff": 0.0
+      }
+    ]
+  },
+  "validated": true
+}

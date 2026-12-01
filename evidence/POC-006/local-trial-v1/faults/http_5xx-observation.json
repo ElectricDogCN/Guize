@@ -1,0 +1,8 @@
+{
+  "case": "http_5xx",
+  "observedAt": "2026-12-01T10:34:53.682793+00:00",
+  "method": "GET",
+  "path": "/dav/fixture/listing-a.bin",
+  "wireResponseBytes": 74,
+  "forwardedOriginRequests": 0
+}
