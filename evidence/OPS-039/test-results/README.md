@@ -4,6 +4,9 @@
 
 下一阶段以完整官方源和实际主线 CI 核对新增测试及原有测试身份。
 
+
+复验代码 8ab53a71fd6321b51e8f34a4c88c37005c5cf3da 五项皆通过，包括直接改动固定输入、无关同伴变更和中途修改后恢复的区分。[结果和原 JUnit 摘要](../implementation/scope-selection-validation.json)
+
 ## 初始登记
 
 # OPS-039 登记验证

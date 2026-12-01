@@ -4,6 +4,9 @@ Issue [#390](https://github.com/ElectricDogCN/Guize/issues/390) 保持开放。�
 
 代码 9b424b6f0930c4a67cdec6db12527a383c440c76 只修改声明的四条路径。实际登记后的独立实施 PR 完成同头官方 CI 与独立审查，再复验实际主线。后续正常 Review 和 Completion 通过后办理 OPS-040 独立准入。[当前变更](changed-files.md) · [定向结果](implementation/targeted-validation.json)
 
+
+当前复验代码为 8ab53a71fd6321b51e8f34a4c88c37005c5cf3da。按实际影响选择归属审核边，同行的普通差异继续接受各自治理检查。[范围选择复验](implementation/scope-selection-validation.json)
+
 ## 初始登记
 
 # OPS-039 登记交接

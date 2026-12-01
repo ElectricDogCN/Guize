@@ -4,6 +4,9 @@
 
 四项原有定向回归和一项新增范围回归均通过。真实 GitHub 议题生命周期门禁也通过。[实际定向结果](implementation/targeted-validation.json)
 
+
+复验代码 8ab53a71fd6321b51e8f34a4c88c37005c5cf3da 只在 OPS-040 的登记、证据或固定输入有变化时运行归属授权检查。候选保留对相关历史修改后恢复的检查。五项定向测试再次通过。[范围选择复验](implementation/scope-selection-validation.json)
+
 ## 初始登记
 
 # OPS-039 登记

@@ -1,3 +1,11 @@
+OPS-039 影响范围复验
+Source Commit: 8ab53a71fd6321b51e8f34a4c88c37005c5cf3da
+Command: python -m pytest -p no:cacheprovider -q tests/governance/test_poc_contract_repair_admission.py::TestSourceDependencyRepairAdmission --junitxml=<隔离输出目录>/junit.xml
+Exit Code: 0
+Result: PASS
+Original JUnit SHA-256: e6330e296bf40a794dd892bc894ba63390cd10b8ecbca58ca40508033be55242
+Evidence: implementation/scope-selection-validation.json
+
 OPS-039 实施定向验证
 Source Commit: 9b424b6f0930c4a67cdec6db12527a383c440c76
 Command: python -m pytest -p no:cacheprovider -q tests/governance/test_poc_contract_repair_admission.py::TestSourceDependencyRepairAdmission --junitxml=<隔离输出目录>/junit.xml
