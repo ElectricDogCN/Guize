@@ -1,0 +1,35 @@
+{
+  "taskId": "OPS-039",
+  "testedSource": "2276948b9141aa9cc7199cf4acd9657683c777ef",
+  "previousPrivateReviewSource": "b640290f3ec81a5528c03153dab0bbadf6c88bf1",
+  "previousWrapperSkippedProspectiveTask": true,
+  "revisedWrapperRejectedUnregisteredSuccessor": true,
+  "observedRejection": "Bound POC contract authority audit rejected: Source compatibility repair has no original canonical reservation",
+  "passed": 5,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "caseIdentities": [
+    {
+      "classname": "tests.governance.test_poc_contract_repair_admission.TestSourceDependencyRepairAdmission",
+      "name": "test_exact_original_pins_are_distinct_from_the_two_write_claims"
+    },
+    {
+      "classname": "tests.governance.test_poc_contract_repair_admission.TestSourceDependencyRepairAdmission",
+      "name": "test_exact_scope_and_release_obligations_are_required"
+    },
+    {
+      "classname": "tests.governance.test_poc_contract_repair_admission.TestSourceDependencyRepairAdmission",
+      "name": "test_pins_require_unchanged_and_unique_real_git_objects"
+    },
+    {
+      "classname": "tests.governance.test_poc_contract_repair_admission.TestSourceDependencyRepairAdmission",
+      "name": "test_real_registration_protects_intent_without_authorizing_the_successor"
+    },
+    {
+      "classname": "tests.governance.test_poc_contract_repair_admission.TestSourceDependencyRepairAdmission",
+      "name": "test_recorded_qualification_preserves_pins_and_active_scope_intent"
+    }
+  ],
+  "originalJunitSha256": "e3c3fe232a1c113a7937dbded0ae1d6bf3760f82b357c24f9e4bed9edca4635c"
+}

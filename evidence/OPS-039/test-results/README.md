@@ -7,6 +7,8 @@
 
 复验代码 8ab53a71fd6321b51e8f34a4c88c37005c5cf3da 五项皆通过，包括直接改动固定输入、无关同伴变更和中途修改后恢复的区分。[结果和原 JUnit 摘要](../implementation/scope-selection-validation.json)
 
+入口修订 2276948b9141aa9cc7199cf4acd9657683c777ef 再次运行同一组五项定向回归。调用真实生命周期入口能得到未登记后继的预期拒绝。[原 JUnit 摘要与对照](../implementation/lifecycle-entry-validation.json)
+
 ## 初始登记
 
 # OPS-039 登记验证

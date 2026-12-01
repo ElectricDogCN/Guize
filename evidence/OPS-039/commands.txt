@@ -1,3 +1,11 @@
+OPS-039 生命周期实际入口复验
+Source Commit: 2276948b9141aa9cc7199cf4acd9657683c777ef
+Command: python -m pytest -p no:cacheprovider -q tests/governance/test_poc_contract_repair_admission.py::TestSourceDependencyRepairAdmission --junitxml=<隔离输出目录>/junit.xml
+Exit Code: 0
+Result: PASS
+Original JUnit SHA-256: e3c3fe232a1c113a7937dbded0ae1d6bf3760f82b357c24f9e4bed9edca4635c
+Evidence: implementation/lifecycle-entry-validation.json
+
 OPS-039 影响范围复验
 Source Commit: 8ab53a71fd6321b51e8f34a4c88c37005c5cf3da
 Command: python -m pytest -p no:cacheprovider -q tests/governance/test_poc_contract_repair_admission.py::TestSourceDependencyRepairAdmission --junitxml=<隔离输出目录>/junit.xml

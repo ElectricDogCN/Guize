@@ -7,6 +7,8 @@ Issue [#390](https://github.com/ElectricDogCN/Guize/issues/390) 保持开放。�
 
 当前复验代码为 8ab53a71fd6321b51e8f34a4c88c37005c5cf3da。按实际影响选择归属审核边，同行的普通差异继续接受各自治理检查。[范围选择复验](implementation/scope-selection-validation.json)
 
+当前入口修订为 2276948b9141aa9cc7199cf4acd9657683c777ef。正式审查核对同一生命周期入口拒绝未登记后继的回归、固定测试身份及完整源 CI。[入口复验](implementation/lifecycle-entry-validation.json)
+
 ## 初始登记
 
 # OPS-039 登记交接

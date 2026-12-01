@@ -7,6 +7,8 @@
 
 复验代码 8ab53a71fd6321b51e8f34a4c88c37005c5cf3da 只在 OPS-040 的登记、证据或固定输入有变化时运行归属授权检查。候选保留对相关历史修改后恢复的检查。五项定向测试再次通过。[范围选择复验](implementation/scope-selection-validation.json)
 
+独立预发布审查发现早期候选的生命周期入口漏登记 OPS-040。修订 2276948b9141aa9cc7199cf4acd9657683c777ef 接通入口。对照确认早期源未调用审计，当前源码拒绝未登记后继对固定校验器的改动。五项原有定向选择再次通过。[入口复验](implementation/lifecycle-entry-validation.json)
+
 ## 初始登记
 
 # OPS-039 登记
