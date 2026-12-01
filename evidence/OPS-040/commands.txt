@@ -19,3 +19,11 @@ Exit Code: 0
 Result: PASS
 Log SHA-256: 69f72f04986ff511cae89382e2a5112227210623658fdc13e21a722b8b8aa160
 Evidence: implementation/recorded-source-validation.json
+
+OPS-040 实施同头复验
+Source Commit: 3588e8aac1b858a56f8ca9700eae5f3159df542c
+Command: python3 -m unittest discover -s specs/poc -p test_program.py -k RecordedSourceScope -v
+Exit Code: 0
+Result: PASS
+Log SHA-256: 169141cd887eb1017b406b4b288274477353ef8723ba338527b2f2f97948e8dc
+Evidence: implementation/preview-canonical-landing-validation.json
