@@ -1687,6 +1687,38 @@ def recorded_completion_landing(history, root, previous, source, landing, checke
     return False
 
 
+def recorded_reservation_task_matches(history, owner, entry, draft, landed, own_evidence):
+    """Permit the removal of one ownership bullet from an otherwise identical Task Spec."""
+    if not isinstance(draft, str) or not isinstance(landed, str):
+        return False
+    front, body = history.parse_front_matter(draft)
+    lease = entry.get("lease")
+    if not isinstance(lease, dict) or front.get("agentRole") != entry.get("agentRole"):
+        return False
+    expires = history.historical_time(lease.get("expiresAt"))
+    if expires is None or history.historical_time(front.get("leaseExpiresAt")) != expires:
+        return False
+    errors = []
+    history.stable_spec_matches(owner, entry, front, body, errors, reservation=True)
+    if errors:
+        return False
+    if own_evidence not in entry["exclusivePaths"]:
+        return draft == landed
+
+    lines = draft.splitlines(keepends=True)
+    ownership_bullet = re.compile(rf"[-*]\s+`{re.escape(own_evidence)}`")
+    exclusive = False
+    for index, line in enumerate(lines):
+        stripped = line.strip()
+        if stripped.startswith("## "):
+            title = stripped[3:].lower()
+            exclusive = "独占写范围" in title or "exclusive write scope" in title
+        elif exclusive and ownership_bullet.fullmatch(stripped):
+            if "".join(lines[:index] + lines[index + 1:]) == landed:
+                return True
+    return False
+
+
 def recorded_corrected_reservation_drafts(history, root, prior, source, landing, authoritative, git):
     """Recognize a metadata-only correction before its ordinary actual admission."""
     if landing not in authoritative or prior not in authoritative or source in authoritative:
@@ -1712,6 +1744,7 @@ def recorded_corrected_reservation_drafts(history, root, prior, source, landing,
     task_path = history.find_task_path(str(root), owner, landing)
     if task_path != task_paths[0] or new[owner].get("status") != "reserved":
         return ()
+    landed_task = history.read_ref(str(root), landing, task_path)
     expected_plan = copy.deepcopy(landed_plan)
     expected_plan["foundationTasks"] = [row for row in expected_plan["foundationTasks"] if row["taskId"] != owner]
     old_entries = history.mapping(before_active.get("tasks"))
@@ -1746,6 +1779,9 @@ def recorded_corrected_reservation_drafts(history, root, prior, source, landing,
             return ()
         row = history.mapping(candidate.get("tasks")).get(owner)
         if not isinstance(row, dict) or not isinstance(row.get("exclusivePaths"), list):
+            return ()
+        draft_task = history.read_ref(str(root), draft, task_path)
+        if not recorded_reservation_task_matches(history, owner, row, draft_task, landed_task, own_evidence):
             return ()
         if own_evidence in row["exclusivePaths"]:
             if row["exclusivePaths"].count(own_evidence) != 1:
@@ -1790,8 +1826,8 @@ def validate_recorded_scope_history(root, base, context, git):
                     landings[parents[1]] = node
     deferred = {}
     for before, after in qualified_commit_edges(base, context, git):
-        if after not in authoritative:
-            incoming = history.canonical_history_sync_parent(str(root), before, after, context)
+        if canonical and after not in canonical_history and (before in checked or before in original):
+            incoming = history.canonical_history_sync_parent(str(root), before, after, canonical)
             if incoming in checked or incoming in original:
                 # Both raw parents are still audited independently. Use the
                 # approved incoming state to avoid re-attributing its edits.

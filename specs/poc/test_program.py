@@ -10821,6 +10821,18 @@ class TestEvidenceReadScope(unittest.TestCase):
 
 
 class TestRecordedSourceScope(unittest.TestCase):
+    def recorded_history_fixture(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        checkout = Path(temporary.name) / "repo"
+        subprocess.run(["git", "clone", "--shared", "--no-checkout", "--quiet", str(HERE.parents[1]), str(checkout)],
+                       check=True)
+
+        def git(*args):
+            return subprocess.check_output(["git", *args], cwd=checkout, encoding="utf-8").strip()
+
+        return checkout, git
+
     def archive_documents(self, history):
         root = HERE.parents[1]
         anchor = load_yaml(root / CHECK.RECORDED_SCOPE_REF)["archiveMain"]
@@ -10870,33 +10882,55 @@ class TestRecordedSourceScope(unittest.TestCase):
             with self.subTest(evidence=overridden.__name__):
                 self.assertEqual(permitted(history, root, prior, source, actual, canonical, overridden), ())
 
+        owner = "OPS-038"
+        path = "specs/tasks/OPS-038.md"
+        entry = history.mapping(history.load_ref(str(root), first_draft, history.ACTIVE)["tasks"])[owner]
+        draft = history.read_ref(str(root), first_draft, path)
+        landed = history.read_ref(str(root), actual, path)
+        bullet = f"evidence/{owner}/**"
+        self.assertTrue(CHECK.recorded_reservation_task_matches(history, owner, entry, draft, landed, bullet))
+        self.assertFalse(CHECK.recorded_reservation_task_matches(
+            history, owner, entry, draft + "\n普通的额外说明。\n", landed, bullet,
+        ))
+
     def test_recorded_candidate_reuses_only_landings_on_actual_main(self):
-        root = HERE.parents[1]
+        checkout, git = self.recorded_history_fixture()
         history = CHECK.qualified_history_library()
         prior = "4700bf8eaaa6642123eb3e560534430a5a326452"
         landing = "0a1427110ff7d8921d1021be6e3920d7c840a674"
-        with tempfile.TemporaryDirectory() as temporary:
-            checkout = Path(temporary) / "repo"
-            subprocess.run(["git", "clone", "--shared", "--no-checkout", "--quiet", str(root), str(checkout)],
-                           check=True)
+        candidate = git("-c", "user.name=POC fixture", "-c", "user.email=fixture@example.invalid",
+                        "commit-tree", git("rev-parse", f"{landing}^{{tree}}"), "-p", landing,
+                        "-m", "Unmerged source qualification fixture")
+        git("update-ref", "refs/remotes/origin/main", landing)
+        self.assertNotIn(candidate, git("rev-list", "--first-parent", "origin/main").splitlines())
 
-            def git(*args):
-                return subprocess.check_output(["git", *args], cwd=checkout, encoding="utf-8").strip()
-
-            candidate = git("-c", "user.name=POC fixture", "-c", "user.email=fixture@example.invalid",
-                            "commit-tree", git("rev-parse", f"{landing}^{{tree}}"), "-p", landing,
-                            "-m", "Unmerged source qualification fixture")
-            git("update-ref", "refs/remotes/origin/main", landing)
-            self.assertNotIn(candidate, git("rev-list", "--first-parent", "origin/main").splitlines())
-
-            # Keep real Git edges and the normal lifecycle gate. The separate
-            # Foundation Task snapshot suite covers the metadata reconstruction.
-            with mock.patch.object(history, "historical_post_metadata") as validate:
+        # Keep real Git edges and the normal lifecycle gate. The separate
+        # Foundation Task snapshot suite covers the metadata reconstruction.
+        with mock.patch.object(history, "historical_post_metadata") as validate:
+            CHECK.validate_recorded_scope_history(checkout, prior, candidate, git)
+            self.assertTrue(any(call.args[1:3] == (prior, landing) for call in validate.call_args_list))
+            git("update-ref", "refs/remotes/origin/main", prior, landing)
+            with self.assertRaisesRegex(ValueError, r"path claim evidence/OPS-038/\*\*"):
                 CHECK.validate_recorded_scope_history(checkout, prior, candidate, git)
-                self.assertTrue(any(call.args[1:3] == (prior, landing) for call in validate.call_args_list))
-                git("update-ref", "refs/remotes/origin/main", prior, landing)
-                with self.assertRaisesRegex(ValueError, r"path claim evidence/OPS-038/\*\*"):
-                    CHECK.validate_recorded_scope_history(checkout, prior, candidate, git)
+
+    def test_recorded_candidate_imports_an_already_accepted_wait_checkpoint(self):
+        checkout, git = self.recorded_history_fixture()
+        history = CHECK.qualified_history_library()
+        before = "e836f8b492dd5a9432c237f689493e6f2b3561c7"
+        landing = "62dce9869b2147f6d34af00d5d5203939b993986"
+        author = ("-c", "user.name=POC fixture", "-c", "user.email=fixture@example.invalid")
+        topic = git(*author, "commit-tree", git("rev-parse", f"{before}^{{tree}}"), "-p", before,
+                    "-m", "Independent source branch")
+        preview = git(*author, "commit-tree", git("rev-parse", f"{landing}^{{tree}}"),
+                      "-p", topic, "-p", landing, "-m", "Synchronize the admitted wait release")
+        git("update-ref", "refs/remotes/origin/main", landing)
+        self.assertNotIn(preview, git("rev-list", "--first-parent", "origin/main").splitlines())
+        self.assertEqual(history.canonical_history_sync_parent(str(checkout), topic, preview, landing), landing)
+        with mock.patch.object(history, "historical_post_metadata"):
+            CHECK.validate_recorded_scope_history(checkout, before, preview, git)
+            git("update-ref", "refs/remotes/origin/main", before, landing)
+            with self.assertRaisesRegex(ValueError, r"checkpoint.*exact target base"):
+                CHECK.validate_recorded_scope_history(checkout, before, preview, git)
 
     def test_recorded_wait_release_reuses_the_checkpoint_guard(self):
         root = HERE.parents[1]
