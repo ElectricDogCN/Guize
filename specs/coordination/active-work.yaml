@@ -49,48 +49,6 @@ tasks:
   lease:
     acquiredAt: '2026-11-26T14:30:06Z'
     expiresAt: '2026-12-03T14:30:06Z'
-- taskId: POC-008
-  title: Vue 3 与 React 管理端场景对比
-  owner: ElectricDogCN
-  branch: chore/POC-008-frontend-comparison
-  workPackage: WP-M0-POC-08
-  coordinationGroup: poc-results
-  integrationOrder: 2
-  riskLevel: medium
-  issue: 298
-  status: in_progress
-  coordinator: program-coordinator-agent
-  implementer: /root
-  reviewer: /root/gz022_planning_independent_review
-  integrator: integration-agent
-  agentRole: implementer
-  baseBranch: main
-  baseSha: b97135ac94360828e9d29562be593551e231ab30
-  programPlan: specs/coordination/program-plan.yaml
-  programTaskId: POC-008
-  handoffPath: evidence/POC-008/handoff.md
-  integrationStrategy: merge
-  requirementIds:
-  - REQ-V1-0009
-  moduleIds:
-  - MOD-CONFIG
-  - MOD-PLATFORM
-  producesContracts:
-  - POC-08-EVIDENCE
-  consumesContracts:
-  - POC-PROTOCOL-V1
-  dependsOn:
-  - GZ-010
-  programWave: W4
-  exclusivePaths:
-  - poc/POC-08-frontend-framework/**
-  - evidence/POC-008/**
-  sharedPaths:
-  - adr/**
-  - specs/poc/results-index.yaml
-  lease:
-    acquiredAt: '2026-11-26T07:01:36Z'
-    expiresAt: '2026-12-03T07:01:36Z'
 - taskId: OPS-041
   issue: 393
   title: 修复 Schema 测试夹具的等待任务输入
