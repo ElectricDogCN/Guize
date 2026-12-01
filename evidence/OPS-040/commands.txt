@@ -1,3 +1,14 @@
+OPS-040 正常结项依据
+Implementation Merge: 1126b5a96fb4176692577dc1b4e2f97af4ffb3ae
+Executed Revision: 4c2e7e6d56c70d97529bbf6e4fb5a68f0ce8d34f
+Command: python3 scripts/check-evidence.py --task OPS-040
+Exit Code: 0
+Result: PASS
+Log SHA-256: a5bd69fcfbcfcf9c6057aed3f43fc21f482e3264e6f05626504fa72ceebff9c8
+Evidence: completion/normal-review-acceptance.md
+
+原有验证命令
+
 git diff --check 85b0e285213757ff6b20c37ca46a78fbdcf53470...HEAD
 python scripts/check-task-file.py --task OPS-040
 python scripts/check-evidence.py --task OPS-040

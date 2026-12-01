@@ -1,0 +1,81 @@
+{
+  "taskId": "OPS-040",
+  "phase": "actual",
+  "commit": "4c2e7e6d56c70d97529bbf6e4fb5a68f0ce8d34f",
+  "tree": "55f4704e06913d19cd136092f50edde4c27f17ce",
+  "base": "18095ac563f95962299f4b1702b4481f68bfe986",
+  "orderedParents": "18095ac563f95962299f4b1702b4481f68bfe986 85a5d83ae4e1e44653cda2f451e74e69f4596d56",
+  "originalFiles": 27,
+  "sha256sums": "dc93d2ed9e9150016f5ee46d47504aa05da1f918eda15d8ce8834ca7f90686d2",
+  "controls": {
+    "history": {
+      "command": "python3 scripts/check-program-plan-history.py --base-ref 18095ac563f95962299f4b1702b4481f68bfe986 --head-ref HEAD --task OPS-040 --branch-name chore/OPS-040-recorded-poc-qualification-repair",
+      "exitCode": 0,
+      "logSha256": "f5e67094ceeee02d526dc584cf9bda104189bff512c7f0cb16f61a36bbbbe390"
+    },
+    "taskSpec": {
+      "command": "python3 scripts/check-task-file.py --task OPS-040",
+      "exitCode": 0,
+      "logSha256": "6e94b34f8a13e45e1b2f99f2e820da30bfe14828a443dc946463a4f96b9f8751"
+    },
+    "evidence": {
+      "command": "python3 scripts/check-evidence.py --task OPS-040",
+      "exitCode": 0,
+      "logSha256": "a5bd69fcfbcfcf9c6057aed3f43fc21f482e3264e6f05626504fa72ceebff9c8"
+    },
+    "integrity": {
+      "command": "python3 scripts/check-program-plan-integrity.py --base-ref 18095ac563f95962299f4b1702b4481f68bfe986",
+      "exitCode": 0,
+      "logSha256": "178d3578965151b92e33aba941abb98fd3989ce36878d747bf17abaf3d0fddde"
+    },
+    "scope": {
+      "command": "python3 scripts/run-task-scope-gate.py --task OPS-040 --base 18095ac563f95962299f4b1702b4481f68bfe986",
+      "exitCode": 0,
+      "logSha256": "aacf0df26b3c52e9ec5fe64c0bb78e8343a044cc8156cf0b245607f88d20574b"
+    },
+    "diff": {
+      "command": "git diff --check 18095ac563f95962299f4b1702b4481f68bfe986...HEAD",
+      "exitCode": 0,
+      "logSha256": "f591110877d777ca0bac46b1ed04c7239de87284e01694bcbef5935ac876908d"
+    },
+    "schemas": {
+      "command": "python3 scripts/check-schemas.py",
+      "exitCode": 0,
+      "logSha256": "ff2bc67216a707783eb2b3fb3d07471837411fda416988c8b93e70b9b1b8cc1f"
+    },
+    "transitions": {
+      "command": "python3 scripts/check-program-plan-transitions.py --base-ref 18095ac563f95962299f4b1702b4481f68bfe986 --head-ref HEAD --task OPS-040 --branch-name chore/OPS-040-recorded-poc-qualification-repair",
+      "exitCode": 0,
+      "logSha256": "601a8e6d5d09164a9219bf4bac3c133b4601dd13b2e95f77eb10e4a0f9eeaaac"
+    },
+    "lifecycle": {
+      "command": "python3 scripts/run-program-lifecycle-gate.py --base-ref 18095ac563f95962299f4b1702b4481f68bfe986 --head-ref 4c2e7e6d56c70d97529bbf6e4fb5a68f0ce8d34f --task OPS-040 --branch-name chore/OPS-040-recorded-poc-qualification-repair",
+      "exitCode": 0,
+      "logSha256": "d30fdcb4f58a9bcda7a4b131fb4777d480c0dbc67b6e15e6724537a05b8c6dfb"
+    },
+    "coordination": {
+      "command": "python3 scripts/run-agent-coordination-gate.py --base-ref 18095ac563f95962299f4b1702b4481f68bfe986 --head-ref HEAD --task OPS-040 --branch-name chore/OPS-040-recorded-poc-qualification-repair",
+      "exitCode": 0,
+      "logSha256": "b9c86bbf98c52f97f3556aaf895b22583f4626d5cd771cc2663574c6e6e1ba89"
+    },
+    "finalization": {
+      "command": "python3 scripts/check-program-plan-finalization.py --base-ref 18095ac563f95962299f4b1702b4481f68bfe986 --head-ref HEAD --task OPS-040",
+      "exitCode": 0,
+      "logSha256": "5e3bba49ca4a61e213ba3be41cf7559a474b28f18c67f6ff6acabbf188697ba6"
+    },
+    "readiness": {
+      "command": "python3 scripts/check-project-readiness.py",
+      "exitCode": 0,
+      "logSha256": "33364d00d2431d319dec848eacff3dca27ca51355cf5dfe7722aa824bfc06d32"
+    },
+    "markdown": {
+      "command": "python3 scripts/check-markdown.py",
+      "exitCode": 0,
+      "logSha256": "54578e76a5cc6cdc6b7ea10211748119093866f35b6630dba3d131e3c31ef937"
+    }
+  },
+  "liveIssue": {
+    "number": 280,
+    "state": "open"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "verifiedAt": "2026-12-01T20:52:36.280130+00:00",
+  "run": 46737115165,
+  "number": 1328,
+  "attempt": 1,
+  "event": "pull_request",
+  "checkout": "56007432b849bd22fa9d7bd21284c7d23f6539a9",
+  "tree": "55f4704e06913d19cd136092f50edde4c27f17ce",
+  "orderedParents": [
+    "18095ac563f95962299f4b1702b4481f68bfe986",
+    "85a5d83ae4e1e44653cda2f451e74e69f4596d56"
+  ],
+  "caseCounts": [
+    283,
+    432,
+    409
+  ],
+  "uniquePassed": 1124,
+  "originalRetained": 1078,
+  "jobSeconds": {
+    "Governance Tests (shard 0)": 1030,
+    "Governance Tests (shard 2)": 538,
+    "Governance Tests (shard 1)": 1285,
+    "Governance Controls": 1699,
+    "Governance Checks": 8
+  },
+  "maximumJobSeconds": 1699,
+  "artifacts": [
+    {
+      "id": 15538841042,
+      "name": "governance-shard-1-1",
+      "digest": "sha256:6a23b59a76585b66d69dc0255d5adc0c348a7de52e2d1ba0781b48dde0073d52"
+    },
+    {
+      "id": 15538551425,
+      "name": "governance-shard-1-0",
+      "digest": "sha256:57302a859bfcbe5c5cec1cba3e0cdfd4a695d4d87bfbc417e8a5207288475198"
+    },
+    {
+      "id": 15536658587,
+      "name": "governance-shard-1-2",
+      "digest": "sha256:676f8d4ed0eec064ed80d2a3238d25b48136cdc70054a75c9d5d7e2f597e63db"
+    }
+  ],
+  "originals": {
+    "run.json": "707c4644cba1b5f1fd997c2d7b4397cf2af14484f39c6baddf2c3cb59f67689e",
+    "jobs.json": "a8c916095135345e8b22a800a4764f3deea7193a140a6733aaa31937d0ba4f5b",
+    "artifacts.json": "515d81fdc46ab39d96c5032d3be66b43748e1dfc56098f244b3e94a2ae7d20af",
+    "checkout.json": "3876c3e2fc3d3e488ab3a5804b3991ba4a2a74cfbc3e063c5ef8625835f70402",
+    "job-142964118381.log": "c03ae7569733532a19c455dac20490ffe4c6581ecaec68f0c7d3ff3065f44893",
+    "job-142964118945.log": "f7ec9719f46808b635687ab92e6da014f342c6b5c650489c5f5448a49318324c",
+    "job-142964119151.log": "54321a73542d399fe0b2bd98d30f482b4ad419dc27bcb7c970a7f0fa2c29e43e",
+    "job-142964119207.log": "c1b47d9b9fd62ce4142bb5c1854ac4a5afa48cd39e0ee626b3f33e26cda6d8bb",
+    "job-142983068416.log": "b0e9e1fa7038df6755e7a28efb1d095c2bea8fef945164fb28264a254e6ca7a6"
+  },
+  "additionalCaseIds": [
+    "tests/governance/test_poc_contract_repair_admission.py::TestSourceDependencyRepairAdmission::test_recorded_qualification_preserves_pins_and_active_scope_intent"
+  ]
+}

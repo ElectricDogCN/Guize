@@ -1,0 +1,103 @@
+{
+  "taskId": "OPS-040",
+  "reviewer": "/root/gz022_planning_independent_review",
+  "approvedAt": "2026-12-01T21:13:31Z",
+  "actualMain": "4c2e7e6d56c70d97529bbf6e4fb5a68f0ce8d34f",
+  "base": "18095ac563f95962299f4b1702b4481f68bfe986",
+  "source": "85a5d83ae4e1e44653cda2f451e74e69f4596d56",
+  "tree": "55f4704e06913d19cd136092f50edde4c27f17ce",
+  "orderedParents": [
+    "18095ac563f95962299f4b1702b4481f68bfe986",
+    "85a5d83ae4e1e44653cda2f451e74e69f4596d56"
+  ],
+  "actualReviewMainAccepted": true,
+  "fullMainCiAccepted": true,
+  "actualMainControlsAccepted": true,
+  "normalCompletionMayStart": true,
+  "issueClosureApproved": true,
+  "mustFix": [],
+  "sourceAcceptance": {
+    "prNumber": 408,
+    "sourceReviewSha256": "98c3dab0c5fcaa3053877c3662a60e342448f0e5c8f0b0646d00a8b8b828e4d8",
+    "sameHeadTechnicalCommentId": 6139987577,
+    "actualAndReviewedSourceTreesIdentical": true
+  },
+  "official": {
+    "run": 46743119236,
+    "runNumber": 1329,
+    "attempt": 1,
+    "event": "push",
+    "receiptRef": ".takeover-tools/ops040-review-408-records-actual-official/receipt.json",
+    "receiptSha256": "f8047a77d7fc476447abe43dab00bae51adb27888233c5216e9ebaab79d07bfd",
+    "fiveJobsAndAllApplicableStepsSuccess": true,
+    "pushOnlyConditionalSkipsAudited": true,
+    "allNineOriginalHashesVerified": true,
+    "allFiveRawCheckoutsExactActual": true,
+    "caseCounts": [
+      283,
+      432,
+      409
+    ],
+    "uniquePassed": 1124,
+    "originalRetained": 1078,
+    "sourceAndActualCaseIdsExactlyEqual": true,
+    "caseSetSha256": "39eeaefe0da3cf76e08f0d626f919ee810138d43eaae8b3e14a7eb02e0e7ff9f",
+    "failedErrorSkippedXfailXpass": 0,
+    "maximumJobSeconds": 945,
+    "jobCapSeconds": 1800,
+    "sameAttemptArtifactsMatchedAggregate": [
+      {
+        "id": 15540660643,
+        "name": "governance-shard-1-0",
+        "digest": "sha256:d0bda03dc2d7a2a618c8afc53f68819f561ff6ec2c8c7a5fb5695f9c95ba3516"
+      },
+      {
+        "id": 15540216274,
+        "name": "governance-shard-1-1",
+        "digest": "sha256:8fe4236d73c83dada629c7438c26060066ddba1148c0f2393102a2115d395e70"
+      },
+      {
+        "id": 15539930591,
+        "name": "governance-shard-1-2",
+        "digest": "sha256:1192935f0e68b43b0ee246dcebcdb3636c4be5a391480ab7b0a4c8d9fec99842"
+      }
+    ]
+  },
+  "native": {
+    "receiptRef": ".takeover-tools/ops040-review-main-4c2e7e6d/receipt.json",
+    "receiptSha256": "677d650503b55bb883ac26af1c245e75f02f3def3121d5976099299b4290042e",
+    "manifestSha256": "dc93d2ed9e9150016f5ee46d47504aa05da1f918eda15d8ce8834ca7f90686d2",
+    "actualCommands": 13,
+    "originalFiles": 27,
+    "allOriginalHashesCommandsHeadersFootersAndExitsZeroIndependentlyMatched": true,
+    "unmodifiedWslLifecycleWithActualWindowsIssueBeforeAndAfter": true
+  },
+  "scope": {
+    "netPaths": 14,
+    "onlyOwnThreeLifecycleAndElevenReviewEvidencePaths": true,
+    "ownTaskRegistryProgramReviewRoleStatusExact": true,
+    "programActive": true,
+    "peerRowsPolicyClaimsLeaseFiveInputsAndCodePreserved": true,
+    "nineDurablePublicArchiveBytesAndLinksMatchReviewedSource": true,
+    "qualificationStillOneCombinedProcessTwoOriginalSlots": true,
+    "fixedOriginalSamplesPhysicalEvidenceAndTimingDisclosuresPreserved": true
+  },
+  "freshState": {
+    "githubMainExact": true,
+    "canonicalCheckoutCleanExact": true,
+    "pr408NormallyMergedExact": true,
+    "issue280OpenAtApproval": true,
+    "registeredWorkingBranchRetainedExact": "85a5d83ae4e1e44653cda2f451e74e69f4596d56"
+  },
+  "nextActions": {
+    "issue280MayBeClosedCompletedByIntegrator": true,
+    "normalOwnCompletionMayBePreparedFromFreshAcceptedMain": true,
+    "completionMustReferenceImplementationPr405Actual1126": true,
+    "completionRequiresOwnFullNativeOfficialSourceAndActualIndependentGates": true
+  },
+  "limits": {
+    "completionMergeApproved": false,
+    "cleanupApproved": false,
+    "newPhysicalWorkloadsOrProductionReleaseApproved": false
+  }
+}
