@@ -10836,6 +10836,63 @@ class TestRecordedSourceScope(unittest.TestCase):
         self.assertEqual(CHECK.qualified_commit_edges("tested", "current", git),
                          [("older", "other"), ("tested", "merged"), ("merged", "current")])
 
+    def test_corrected_foundation_reservation_uses_real_approved_landing(self):
+        root = HERE.parents[1]
+        prior = "4700bf8eaaa6642123eb3e560534430a5a326452"
+        source = "9e96d337eefec4573ce7dc73089ceceaaa280d0f"
+        actual = "0a1427110ff7d8921d1021be6e3920d7c840a674"
+        first_draft = "35ced3a00941bed6fce6cd724a3500fc0458548c"
+
+        def git(*arguments):
+            return subprocess.check_output(["git", *arguments], cwd=root, encoding="utf-8").strip()
+
+        canonical = set(git("rev-list", "--first-parent", actual).splitlines())
+        history = CHECK.qualified_history_library()
+        permitted = CHECK.recorded_corrected_reservation_drafts
+        self.assertEqual(permitted(history, root, prior, source, actual, canonical, git), (
+            first_draft, "e1d849a6f29934f348e1800966cf0dfb65a30fd8",
+            "7b2efbe23582d6321a27d91066eb9f3baf5f95e8", source,
+        ))
+        self.assertEqual(permitted(history, root, prior, source, actual, canonical - {actual}, git), ())
+
+        def extra_write(*arguments):
+            result = git(*arguments)
+            if arguments == ("diff", "--name-only", "--no-renames", "-z", prior, first_draft):
+                return result + "\0specs/poc/test_program.py\0"
+            return result
+
+        def other_tree(*arguments):
+            if arguments == ("show", "-s", "--format=%T", source):
+                return "0" * 40
+            return git(*arguments)
+
+        for overridden in (extra_write, other_tree):
+            with self.subTest(evidence=overridden.__name__):
+                self.assertEqual(permitted(history, root, prior, source, actual, canonical, overridden), ())
+
+    def test_recorded_wait_release_reuses_the_checkpoint_guard(self):
+        root = HERE.parents[1]
+        history = CHECK.qualified_history_library()
+        before = "e836f8b492dd5a9432c237f689493e6f2b3561c7"
+        source = "6e94376baeb5e7b1af019852084a4b4240e1bf7a"
+        actual = "62dce9869b2147f6d34af00d5d5203939b993986"
+
+        def validate(ref):
+            files = subprocess.check_output(
+                ["git", "diff", "--name-only", "--no-renames", "-z", before, ref], cwd=root, encoding="utf-8")
+            errors = []
+            CHECK.validate_recorded_lifecycle_edge(history, str(root), before, ref,
+                                                   set(filter(None, files.split("\0"))), errors)
+            return errors
+
+        self.assertEqual(validate(source), [])
+        self.assertEqual(validate(actual), [])
+        missing = ValueError("missing checkpoint fixture")
+        with (mock.patch.object(history.RECOVERY, "recovery_log", side_effect=missing),
+              mock.patch.object(history.TRANSITIONS.RECOVERY, "recovery_log", side_effect=missing)):
+            self.assertTrue(any("has invalid checkpoint: missing checkpoint fixture" in item
+                                for item in validate(actual)))
+
     def test_recorded_scope_audits_side_history_when_merge_has_no_metadata_delta(self):
         history = CHECK.qualified_history_library()
         graph = "edited archive\nrestored edited\nmerged archive restored\n"
@@ -10866,6 +10923,8 @@ class TestRecordedSourceScope(unittest.TestCase):
 
         def git(command, *args):
             if command == "rev-list":
+                if args[:1] == ("--first-parent",):
+                    return args[-1] + "\narchive\n"
                 return graphs[args[-1]]
             if command == "diff":
                 self.assertEqual(args[:3], ("--name-only", "--no-renames", "-z"))

@@ -1368,7 +1368,7 @@ def validate_recorded_task_admission(history, root, before, after, task, definit
             errors.append(f"{label} is subject to unresolved blocker {blocker.get('id')}")
 
 
-def validate_recorded_lifecycle_edge(history, root, before, after, paths, errors):
+def validate_recorded_lifecycle_edge(history, root, before, after, paths, errors, *, imported_actors=None):
     transitions = history.TRANSITIONS
     prior, current, prior_active, current_active, prior_ledger, current_ledger = (
         history.load_ref(root, ref, path)
@@ -1399,6 +1399,12 @@ def validate_recorded_lifecycle_edge(history, root, before, after, paths, errors
     transitions.validate_wave_activation(current, errors)
     if errors:
         return
+    releases = history.RECOVERY.wait_release_targets(prior, current, prior_active, current_active)
+    if releases or any(history.RECOVERY.WAIT_CHECKPOINT_PATH.fullmatch(path) for path in paths):
+        history.validate_wait_history_edge(root, before, after, before, prior, current,
+                                           prior_active, current_active, errors)
+        if errors:
+            return
     affected = history.RECOVERY.task_ids_from_diff(*documents, paths)
     old_mirrors, mirrors = (history.mapping(plan.get("pocs")) for plan in (prior, current))
     affected.update(task for task in old_mirrors.keys() | mirrors.keys() if old_mirrors.get(task) != mirrors.get(task))
@@ -1406,7 +1412,8 @@ def validate_recorded_lifecycle_edge(history, root, before, after, paths, errors
         affected.difference_update(planning["targetTaskIds"])
         affected.add(planning["owner"])
     history.PLANNING.enforce_consumers(root, before, after, prior, current, affected, paths, errors)
-    actors = transitions.check_actor_range(root, before, after, errors)
+    actors = (transitions.check_actor_range(root, before, after, errors)
+              if imported_actors is None else imported_actors)
     branches = transitions.check_work_branch_range(root, before, after, errors)
     entries = history.mapping(current_active.get("tasks"))
     for task in sorted(affected):
@@ -1418,6 +1425,8 @@ def validate_recorded_lifecycle_edge(history, root, before, after, paths, errors
             errors.append(f"recorded lifecycle changes a completed Task Spec for {task}")
         if task in mirrors and mirrors[task].get("status") != state:
             errors.append(f"recorded lifecycle POC mirror differs for {task}")
+        if task in releases:
+            continue
         if state in history.ACTIVE_STATES or (state == "completed" and origin.get("status") != state):
             validate_recorded_task_admission(history, root, before, after, task, destination, entries.get(task, {}),
                                              current_active, current, prior, prior_ledger, errors)
@@ -1438,8 +1447,18 @@ def validate_recorded_lifecycle_edge(history, root, before, after, paths, errors
                 continue
             effective = planning["projectedPlan"] if planning and task == planning["owner"] else current
             fields = actors.get(task, frozenset()) | branches.get(task, frozenset())
+            transition_prior = prior_active
+            if imported_actors:
+                # The import proof authenticated these peer actor fields as
+                # one exact transaction. Keep the single-task checks on the
+                # target and compare it with the already-proved peer view.
+                transition_prior = copy.deepcopy(prior_active)
+                for peer in transition_prior["tasks"]:
+                    peer_id = peer["taskId"]
+                    if peer_id != task and peer_id in imported_actors:
+                        peer.update({name: entries[peer_id][name] for name in imported_actors[peer_id]})
             transitions.validate_active_transition(root, before, after, task, prior, effective,
-                                                   prior_active, current_active, errors, fields)
+                                                   transition_prior, current_active, errors, fields)
             if len(affected) == 1 and task_file:
                 exact, prefixes = history.RECOVERY.allowed_metadata_paths(task, task_file, False)
                 claims = (entry.get("exclusivePaths") or []) + (entry.get("sharedPaths") or [])
@@ -1592,6 +1611,153 @@ def validate_recorded_frozen_writes(history, root, before, after, prior, current
         errors.append("Frozen Program rejects writes outside historical recovery scope: " + ", ".join(sorted(remaining)))
 
 
+def authenticated_recorded_actor_import(history, root, before, after, paths, checked, git, *, archive_base=None):
+    """Reuse the accepted actor audit only for an already audited main import."""
+    actor_rules = history.ACTORS
+    parents = git("show", "-s", "--format=%P", after).split()
+    if actor_rules is None or len(parents) != 2 or parents[0] != before:
+        return None
+    incoming = parents[1]
+    if incoming not in checked and (not archive_base or incoming not in git("rev-list", "--first-parent", archive_base).splitlines()):
+        return None
+    canonical = history.resolve_ref(str(root), "origin/main") or history.resolve_ref(str(root), "main")
+    if not canonical or incoming not in git("rev-list", "--first-parent", canonical).splitlines():
+        return None
+
+    prior, current = [history.load_ref(str(root), ref, history.ACTIVE) for ref in (before, after)]
+    if not isinstance(prior, dict) or not isinstance(current, dict):
+        return None
+    old_entries = history.mapping(prior.get("tasks"))
+    new_entries = history.mapping(current.get("tasks"))
+    changed = {task for task in old_entries.keys() & new_entries.keys()
+               if actor_rules.actors(old_entries[task]) != actor_rules.actors(new_entries[task])}
+    if not changed or not changed.issubset(actor_rules.OLD_TARGETS + actor_rules.NEW_TARGETS):
+        return None
+
+    expected_paths = {history.ACTIVE}
+    projected = copy.deepcopy(prior)
+    projected_entries = history.mapping(projected["tasks"])
+    authorized = {}
+    for task in sorted(changed):
+        errors = []
+        fields = actor_rules.checked_edge(str(root), before, after, task, errors, admitted=incoming)
+        if errors or fields != actor_rules.FIELDS:
+            return None
+        authorized[task] = fields
+        projected_entries[task].update({name: new_entries[task][name] for name in fields})
+        expected_paths.update({f"specs/tasks/{task}.md", f"evidence/{task}/actor-amendment-v1/approval.json"})
+
+    if paths != expected_paths or not same_recorded_value(projected, current):
+        return None
+    return incoming, authorized
+
+
+def recorded_completion_landing(history, root, previous, source, landing, checked, git):
+    """Prove that a stale Completion branch landed unchanged on its actual parent."""
+    if previous not in checked:
+        return False
+    source_parents = git("show", "-s", "--format=%P", source).split()
+    landing_parents = git("show", "-s", "--format=%P", landing).split()
+    if len(source_parents) != 2 or landing_parents != [source_parents[1], source]:
+        return False
+    prior = landing_parents[0]
+    if source_parents[0] != previous or prior not in checked:
+        return False
+    if git("show", "-s", "--format=%T", source) != git("show", "-s", "--format=%T", landing):
+        return False
+    paths = set(filter(None, git("diff", "--name-only", "--no-renames", "-z", prior, landing).split("\0")))
+    task_paths = [path for path in paths if path.startswith("specs/tasks/")]
+    if len(task_paths) != 1 or not {history.PLAN, history.ACTIVE}.issubset(paths):
+        return False
+    task_path = task_paths[0]
+    projections = [history.load_ref(str(root), ref, history.PLAN) for ref in (previous, prior, landing)]
+    if not all(isinstance(plan, dict) for plan in projections):
+        return False
+    for collection in ("foundationTasks", "tasks"):
+        old, active, current = (history.mapping(plan.get(collection)) for plan in projections)
+        for owner, destination in current.items():
+            if destination.get("status") != "completed" or old.get(owner, {}).get("status") != "completed":
+                continue
+            if active.get(owner, {}).get("status") not in history.ACTIVE_STATES:
+                continue
+            if history.find_task_path(str(root), owner, landing) != task_path:
+                continue
+            metadata = {history.PLAN, history.ACTIVE, history.LEDGER, task_path}
+            return all(path in metadata or history.RECOVERY.safe_evidence_path(path, owner) for path in paths)
+    return False
+
+
+def recorded_corrected_reservation_drafts(history, root, prior, source, landing, authoritative, git):
+    """Recognize a metadata-only correction before its ordinary actual admission."""
+    if landing not in authoritative or prior not in authoritative or source in authoritative:
+        return ()
+    if git("show", "-s", "--format=%P", landing).split() != [prior, source]:
+        return ()
+    if git("show", "-s", "--format=%T", landing) != git("show", "-s", "--format=%T", source):
+        return ()
+    paths = set(filter(None, git("diff", "--name-only", "--no-renames", "-z", prior, landing).split("\0")))
+    task_paths = [path for path in paths if path.startswith("specs/tasks/")]
+    if len(task_paths) != 1 or not {history.PLAN, history.ACTIVE}.issubset(paths):
+        return ()
+    before_plan, landed_plan = [history.load_ref(str(root), ref, history.PLAN) for ref in (prior, landing)]
+    before_active, landed_active = [history.load_ref(str(root), ref, history.ACTIVE) for ref in (prior, landing)]
+    if not all(isinstance(doc, dict) for doc in (before_plan, landed_plan, before_active, landed_active)):
+        return ()
+    old = history.mapping(before_plan.get("foundationTasks"))
+    new = history.mapping(landed_plan.get("foundationTasks"))
+    added = new.keys() - old.keys()
+    if len(added) != 1:
+        return ()
+    owner, = added
+    task_path = history.find_task_path(str(root), owner, landing)
+    if task_path != task_paths[0] or new[owner].get("status") != "reserved":
+        return ()
+    expected_plan = copy.deepcopy(landed_plan)
+    expected_plan["foundationTasks"] = [row for row in expected_plan["foundationTasks"] if row["taskId"] != owner]
+    old_entries = history.mapping(before_active.get("tasks"))
+    landed_entries = history.mapping(landed_active.get("tasks"))
+    entry = landed_entries.get(owner)
+    own_evidence = f"evidence/{owner}/**"
+    if (expected_plan != before_plan or owner in old_entries or not entry
+            or entry.get("status") != "reserved" or entry.get("agentRole") != "coordinator"
+            or entry.get("baseSha") != prior or entry.get("sharedPaths") != []
+            or not isinstance(entry.get("exclusivePaths"), list) or own_evidence in entry["exclusivePaths"]):
+        return ()
+    expected_active = copy.deepcopy(landed_active)
+    expected_active["tasks"] = [row for row in expected_active["tasks"] if row["taskId"] != owner]
+    if expected_active != before_active:
+        return ()
+    chain = git("rev-list", "--reverse", "--first-parent", f"{prior}..{source}").splitlines()
+    if len(chain) < 2:
+        return ()
+    allowed = {history.PLAN, history.ACTIVE, task_path}
+    previous = prior
+    corrected_evidence = False
+    for draft in chain:
+        if draft in authoritative or git("show", "-s", "--format=%P", draft).split() != [previous]:
+            return ()
+        local = set(filter(None, git("diff", "--name-only", "--no-renames", "-z", previous, draft).split("\0")))
+        if any(path not in allowed and not history.RECOVERY.safe_evidence_path(path, owner) for path in local):
+            return ()
+        if history.load_ref(str(root), draft, history.PLAN) != landed_plan:
+            return ()
+        candidate = copy.deepcopy(history.load_ref(str(root), draft, history.ACTIVE))
+        if not isinstance(candidate, dict):
+            return ()
+        row = history.mapping(candidate.get("tasks")).get(owner)
+        if not isinstance(row, dict) or not isinstance(row.get("exclusivePaths"), list):
+            return ()
+        if own_evidence in row["exclusivePaths"]:
+            if row["exclusivePaths"].count(own_evidence) != 1:
+                return ()
+            row["exclusivePaths"].remove(own_evidence)
+            corrected_evidence = True
+        if candidate != landed_active:
+            return ()
+        previous = draft
+    return tuple(chain) if corrected_evidence else ()
+
+
 def validate_recorded_scope_history(root, base, context, git):
     """Apply the historical and ordinary governance checks at each subsequent actual edge."""
     accepted = RECORDED_SCOPE_HISTORY.get()
@@ -1602,7 +1768,31 @@ def validate_recorded_scope_history(root, base, context, git):
     governance_paths = {history.PLAN, history.ACTIVE, history.LEDGER}
     plans = {}
     checked = {base}
+    authoritative = set(git("rev-list", "--first-parent", context).splitlines())
+    original = set(git("rev-list", "--first-parent", base).splitlines())
+    canonical = history.resolve_ref(str(root), "origin/main") or history.resolve_ref(str(root), "main")
+    canonical_history = set(git("rev-list", "--first-parent", canonical).splitlines()) if canonical else set()
+    landings = {}
+    reservation_landings = {}
+    reservation_drafts = {}
+    if context in canonical_history and base in authoritative:
+        actual_edges = git("log", "--first-parent", "--format=%H %P", f"{base}..{context}")
+        for line in actual_edges.splitlines():
+            node, *parents = line.split()
+            if len(parents) == 2 and parents[1] not in authoritative:
+                reservation_landings.setdefault(parents[0], []).append((node, parents[1]))
+                if parents[1] in landings:
+                    landings[parents[1]] = None
+                else:
+                    landings[parents[1]] = node
+    deferred = {}
     for before, after in qualified_commit_edges(base, context, git):
+        if after not in authoritative:
+            incoming = history.canonical_history_sync_parent(str(root), before, after, context)
+            if incoming in checked or incoming in original:
+                # Both raw parents are still audited independently. Use the
+                # approved incoming state to avoid re-attributing its edits.
+                before = incoming
         paths = set(filter(None, git("diff", "--name-only", "--no-renames", "-z", before, after).split("\0")))
         if before not in plans:
             plans[before] = history.load_ref(str(root), before, history.PLAN)
@@ -1616,13 +1806,61 @@ def validate_recorded_scope_history(root, base, context, git):
         if errors:
             raise ValueError("recorded source scope governance history rejected: " + errors[0])
         metadata = {path for path in paths if path in governance_paths or path.startswith("specs/tasks/")}
-        if metadata:
+        if after in reservation_drafts:
+            landing, accepted_source = reservation_drafts[after]
+            if after == accepted_source:
+                deferred[landing] = after
+            # A draft cannot authorize later imports. Only the approved source
+            # enters checked after its real first-parent admission passes.
+            continue
+        landing = landings.get(after)
+        if landing and recorded_completion_landing(history, root, before, after, landing, checked, git):
+            # Both source parents are audited. Keep this pending until the
+            # actual first-parent edge passes ordinary and historical checks.
+            deferred[landing] = after
+            continue
+        checkpoint_edge = any(history.RECOVERY.WAIT_CHECKPOINT_PATH.fullmatch(path) for path in paths)
+        if metadata or checkpoint_edge:
             validate_recorded_lifecycle_edge(history, str(root), before, after, paths, errors)
-            if not errors:
+            import_proof = None
+            if any(item.startswith("Prospective actor amendment rejected:") for item in errors):
+                import_proof = authenticated_recorded_actor_import(history, root, before, after, paths, checked, git, archive_base=base)
+            if import_proof is not None:
+                incoming, actor_fields = import_proof
+                errors = []
+                validate_recorded_lifecycle_edge(history, str(root), before, after, paths, errors,
+                                                 imported_actors=actor_fields)
+                if not errors:
+                    history.historical_post_metadata(str(root), before, after, "OPS-036", metadata,
+                                                     errors, base, checked, admitted_base=incoming)
+            elif not errors:
                 history.historical_post_metadata(str(root), before, after, "OPS-036", metadata, errors, base, checked)
-            if errors and not authenticated_recorded_import(history, root, base, before, after, metadata, git):
+            if errors and after not in authoritative and not checkpoint_edge:
+                failure = re.fullmatch(
+                    r"Active Foundation ([A-Z]+-[0-9]+) path claim evidence/\1/\*\* is outside governance ownership subsets",
+                    errors[0],
+                )
+                if failure and before in checked:
+                    matches = []
+                    for landing, source in reservation_landings.get(before, ()):
+                        drafts = recorded_corrected_reservation_drafts(
+                            history, root, before, source, landing, authoritative, git)
+                        if drafts and drafts[0] == after:
+                            matches.append((landing, source, drafts))
+                    if len(matches) == 1:
+                        landing, source, drafts = matches[0]
+                        if reservation_drafts.keys() & set(drafts):
+                            raise ValueError("a reservation draft cannot stand in for multiple actual admissions")
+                        reservation_drafts.update((draft, (landing, source)) for draft in drafts)
+                        continue
+            if errors and (checkpoint_edge or after in deferred or
+                           not authenticated_recorded_import(history, root, base, before, after, metadata, git)):
                 raise ValueError("recorded source scope governance history rejected: " + errors[0])
         checked.add(after)
+        if after in deferred:
+            checked.add(deferred.pop(after))
+    if deferred:
+        raise ValueError("a recorded Completion still requires validation on its actual landing parent")
     if accepted is not None:
         accepted.add(key)
 
