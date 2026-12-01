@@ -4,6 +4,8 @@ OpenList v4.2.6 的回环 WebDAV 与 PostgreSQL 16.15 的现有迁移可联合�
 
 真实 OpenList 对授权请求返回原样本，匿名与无效测试凭据各返回 401 空体。两次 List API 分页返回同一组固定对象。正式资格还需绑定原始 HTTP、服务端读取、维护性评分和执行窗口。[认证与分页预检](native-auth-listing-readiness.json)
 
+新增维护性评价记录工具。它从独立审查人的书面结论生成协议记录，核对已固定的政策、文档内容和对应评价项。Windows 与 Linux 均通过本模块七项测试，覆盖原有 WebDAV 行为、文档变更拒绝、审查人不匹配及输出文件保留。测试使用合成材料，真实 OpenList 的评分仍由预先指定的审查人另行完成。[工具和输入说明](../../poc/POC-06-baidu-cloud/README.md#维护性评价) · [Windows 日志](assessment-recorder-v1/windows.txt) · [Linux 日志](assessment-recorder-v1/linux.txt) · [测试回执](assessment-recorder-v1/receipt.json)
+
 ## 初始登记
 
 # POC-006 核验登记

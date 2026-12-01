@@ -1,0 +1,12 @@
+test_original_manifest_and_recipe_recreate_the_approved_input (test_openlist_webdav.TestFixedFixture.test_original_manifest_and_recipe_recreate_the_approved_input) ... ok
+test_oversize_declared_body_is_rejected_before_reading (test_openlist_webdav.TestWebDavRead.test_oversize_declared_body_is_rejected_before_reading) ... ok
+test_short_denial_remains_a_single_permanent_failure (test_openlist_webdav.TestWebDavRead.test_short_denial_remains_a_single_permanent_failure) ... ok
+test_short_rate_limit_uses_retry_after (test_openlist_webdav.TestWebDavRead.test_short_rate_limit_uses_retry_after) ... ok
+test_truncated_body_uses_bounded_retry (test_openlist_webdav.TestWebDavRead.test_truncated_body_uses_bounded_retry) ... ok
+test_unknown_length_keeps_the_read_bound (test_openlist_webdav.TestWebDavRead.test_unknown_length_keeps_the_read_bound) ... ok
+test_assigned_reviewer_and_unchanged_sources (test_record_openlist_assessment.OpenListAssessmentRecorderTest.test_assigned_reviewer_and_unchanged_sources) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.512s
+
+OK
