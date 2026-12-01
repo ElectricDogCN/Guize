@@ -1,0 +1,5 @@
+Source Commit: 473e7d1b74e72828ccc187738e0af9e7f7c45a3d
+Command: python3 scripts/check-task-file.py --task OPS-038
+{"status": "PASS", "message": "Task file valid: /tmp/guize-ops038-main.BJiAOph8/repo/specs/tasks/OPS-038.md"}
+
+Exit Code: 0

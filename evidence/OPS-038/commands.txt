@@ -1,4 +1,73 @@
 Task: OPS-038
+Stage: Actual main implementation review evidence
+Source Commit: 473e7d1b74e72828ccc187738e0af9e7f7c45a3d
+
+Command: python3 scripts/check-program-plan-history.py --base-ref 9816953253c86eed657f3817d774871c006ce6fd --head-ref HEAD --task OPS-038 --branch-name chore/OPS-038-wait-lease-release
+Exit Code: 0
+Log SHA-256: 8affe582323506d87d9e14ebbf05e7aeeda3bae357fa73f660ce742a5fb5dde5
+Original: implementation-main-473e7d1b/native/history.txt
+
+Command: python3 scripts/check-task-file.py --task OPS-038
+Exit Code: 0
+Log SHA-256: 1ab644cf795c4ea6b7169384914e81025d9da5a6ebb9672d94e0ada9aac932a6
+Original: implementation-main-473e7d1b/native/taskSpec.txt
+
+Command: python3 scripts/check-evidence.py --task OPS-038
+Exit Code: 0
+Log SHA-256: 3ebbbd8dd51363b6e1562fda864e67b02bd9a3f68238c15b30486457513d2995
+Original: implementation-main-473e7d1b/native/evidence.txt
+
+Command: python3 scripts/check-program-plan-integrity.py --base-ref 9816953253c86eed657f3817d774871c006ce6fd
+Exit Code: 0
+Log SHA-256: 687ba3fdb98584dc2646874e91e90ae7f46fb719842e7dbb9273adf35b5ca4f5
+Original: implementation-main-473e7d1b/native/integrity.txt
+
+Command: python3 scripts/run-task-scope-gate.py --task OPS-038 --base 9816953253c86eed657f3817d774871c006ce6fd
+Exit Code: 0
+Log SHA-256: 89cd825cbc3d01c32c8a40b1ce3b109c9df225e83a44f3e1352522d147458aa9
+Original: implementation-main-473e7d1b/native/scope.txt
+
+Command: git diff --check 9816953253c86eed657f3817d774871c006ce6fd...HEAD
+Exit Code: 0
+Log SHA-256: f7f2caf538afc3bf415515439789fea52809aa4e192947d62d2093b6f1392e9b
+Original: implementation-main-473e7d1b/native/diff.txt
+
+Command: python3 scripts/check-schemas.py
+Exit Code: 0
+Log SHA-256: 3a395c618337966777a4914e60989142a1725f760bb80fe5fccaa06230018b3b
+Original: implementation-main-473e7d1b/native/schemas.txt
+
+Command: python3 scripts/check-program-plan-transitions.py --base-ref 9816953253c86eed657f3817d774871c006ce6fd --head-ref HEAD --task OPS-038 --branch-name chore/OPS-038-wait-lease-release
+Exit Code: 0
+Log SHA-256: b16fd2fdad6f54e71ac1b9a1ca6098fe7b6a97f9f8c13be473a89f2b2f7742d7
+Original: implementation-main-473e7d1b/native/transitions.txt
+
+Command: python3 scripts/run-program-lifecycle-gate.py --base-ref 9816953253c86eed657f3817d774871c006ce6fd --head-ref HEAD --task OPS-038 --branch-name chore/OPS-038-wait-lease-release
+Exit Code: 0
+Log SHA-256: 6e5c63f40247d884699eccc6df04bff3bb5220531779e04e4dc60eb2506ce7cf
+Original: implementation-main-473e7d1b/native/lifecycle.txt
+
+Command: python3 scripts/run-agent-coordination-gate.py --base-ref 9816953253c86eed657f3817d774871c006ce6fd --head-ref HEAD --task OPS-038 --branch-name chore/OPS-038-wait-lease-release
+Exit Code: 0
+Log SHA-256: 716570ebdc0af3531dbba944f35d276892fd65d6c7c294c5437a6688073cf43e
+Original: implementation-main-473e7d1b/native/coordination.txt
+
+Command: python3 scripts/check-program-plan-finalization.py --base-ref 9816953253c86eed657f3817d774871c006ce6fd --head-ref HEAD --task OPS-038
+Exit Code: 0
+Log SHA-256: 545a998b1d44333d00f066c698d91aaaa0f74ce4d45cfaa219e2ba3741f55e94
+Original: implementation-main-473e7d1b/native/finalization.txt
+
+Command: python3 scripts/check-project-readiness.py
+Exit Code: 0
+Log SHA-256: 3943b6741c12362d3cd019f497c75468acf8fce3e1463218b0a591aaa0bb3293
+Original: implementation-main-473e7d1b/native/readiness.txt
+
+Command: python3 scripts/check-markdown.py
+Exit Code: 0
+Log SHA-256: d2b1b6dba4d3dd1aef35ce37bac58bdb0bf6998360e01ee05b8a09b675890ce5
+Original: implementation-main-473e7d1b/native/markdown.txt
+
+Task: OPS-038
 Base Commit: 4700bf8eaaa6642123eb3e560534430a5a326452
 Source Commit: e1d849a6f29934f348e1800966cf0dfb65a30fd8
 Original Results: native-reservation-e1d849a6/SHA256SUMS

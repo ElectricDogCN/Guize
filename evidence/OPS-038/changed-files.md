@@ -1,5 +1,55 @@
 # OPS-038 变更路径
 
+## 当前正式审查
+
+实际实施基线 473e7d1b74e72828ccc187738e0af9e7f7c45a3d。本次记录 41 条路径。
+
+- `M` `evidence/OPS-038/changed-files.md`
+- `M` `evidence/OPS-038/commands.txt`
+- `M` `evidence/OPS-038/handoff.md`
+- `A` `evidence/OPS-038/implementation-main-473e7d1b/.gitattributes`
+- `A` `evidence/OPS-038/implementation-main-473e7d1b/README.md`
+- `A` `evidence/OPS-038/implementation-main-473e7d1b/SHA256SUMS`
+- `A` `evidence/OPS-038/implementation-main-473e7d1b/acceptance.json`
+- `A` `evidence/OPS-038/implementation-main-473e7d1b/native-receipt.json`
+- `A` `evidence/OPS-038/implementation-main-473e7d1b/native/SHA256SUMS`
+- `A` `evidence/OPS-038/implementation-main-473e7d1b/native/coordination.exit`
+- `A` `evidence/OPS-038/implementation-main-473e7d1b/native/coordination.txt`
+- `A` `evidence/OPS-038/implementation-main-473e7d1b/native/diff.exit`
+- `A` `evidence/OPS-038/implementation-main-473e7d1b/native/diff.txt`
+- `A` `evidence/OPS-038/implementation-main-473e7d1b/native/evidence.exit`
+- `A` `evidence/OPS-038/implementation-main-473e7d1b/native/evidence.txt`
+- `A` `evidence/OPS-038/implementation-main-473e7d1b/native/finalization.exit`
+- `A` `evidence/OPS-038/implementation-main-473e7d1b/native/finalization.txt`
+- `A` `evidence/OPS-038/implementation-main-473e7d1b/native/history.exit`
+- `A` `evidence/OPS-038/implementation-main-473e7d1b/native/history.txt`
+- `A` `evidence/OPS-038/implementation-main-473e7d1b/native/identity.txt`
+- `A` `evidence/OPS-038/implementation-main-473e7d1b/native/integrity.exit`
+- `A` `evidence/OPS-038/implementation-main-473e7d1b/native/integrity.txt`
+- `A` `evidence/OPS-038/implementation-main-473e7d1b/native/lifecycle.exit`
+- `A` `evidence/OPS-038/implementation-main-473e7d1b/native/lifecycle.txt`
+- `A` `evidence/OPS-038/implementation-main-473e7d1b/native/markdown.exit`
+- `A` `evidence/OPS-038/implementation-main-473e7d1b/native/markdown.txt`
+- `A` `evidence/OPS-038/implementation-main-473e7d1b/native/readiness.exit`
+- `A` `evidence/OPS-038/implementation-main-473e7d1b/native/readiness.txt`
+- `A` `evidence/OPS-038/implementation-main-473e7d1b/native/schemas.exit`
+- `A` `evidence/OPS-038/implementation-main-473e7d1b/native/schemas.txt`
+- `A` `evidence/OPS-038/implementation-main-473e7d1b/native/scope.exit`
+- `A` `evidence/OPS-038/implementation-main-473e7d1b/native/scope.txt`
+- `A` `evidence/OPS-038/implementation-main-473e7d1b/native/taskSpec.exit`
+- `A` `evidence/OPS-038/implementation-main-473e7d1b/native/taskSpec.txt`
+- `A` `evidence/OPS-038/implementation-main-473e7d1b/native/transitions.exit`
+- `A` `evidence/OPS-038/implementation-main-473e7d1b/native/transitions.txt`
+- `M` `evidence/OPS-038/summary.md`
+- `M` `evidence/OPS-038/test-results/README.md`
+- `M` `specs/coordination/active-work.yaml`
+- `M` `specs/coordination/program-plan.yaml`
+- `M` `specs/tasks/OPS-038.md`
+
+## 以前阶段的路径记录
+
+# OPS-038 变更路径
+
 ## 当前实施
 
 实际目标基线 `9816953253c86eed657f3817d774871c006ce6fd`，修订受测实现 `a28ca623619909fd7cf39389c6b9872e6f8baa2f`。

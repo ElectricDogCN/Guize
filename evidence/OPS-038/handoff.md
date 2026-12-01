@@ -1,3 +1,11 @@
+# OPS-038 正常审查交接
+
+当前 Program 和 Task 为 review，活动角色 reviewer。实施与集成为 /root，独立审查为 /root/independent_review。实际基线 473e7d1b74e72828ccc187738e0af9e7f7c45a3d，工作分支 chore/OPS-038-wait-lease-release。当前阶段更新自身三份生命周期元数据和已有实施的复验证据。
+
+[#387 实施](https://github.com/ElectricDogCN/Guize/pull/387) 的完整源和实际主线检查通过。等候检查点、租约释放和恢复、冻结中的取消均有可追溯原件。当前 Review 按固定头执行完整官方 CI 和独立审查，普通合入后复验实际主线。Issue #383 和租约在后续结项一并处理。[实际实施验收](implementation-main-473e7d1b/acceptance.json) · [当前逐路径台账](changed-files.md#当前正式审查)
+
+## 以前阶段的交接记录
+
 # OPS-038 登记交接
 
 ## 当前实施

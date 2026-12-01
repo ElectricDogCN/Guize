@@ -1,0 +1,7 @@
+Source Commit: 473e7d1b74e72828ccc187738e0af9e7f7c45a3d
+Command: python3 scripts/check-markdown.py
+Checking 956 Markdown files...
+
+OK: No issues found
+
+Exit Code: 0

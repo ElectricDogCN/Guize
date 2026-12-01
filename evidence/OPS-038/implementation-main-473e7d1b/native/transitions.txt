@@ -1,0 +1,5 @@
+Source Commit: 473e7d1b74e72828ccc187738e0af9e7f7c45a3d
+Command: python3 scripts/check-program-plan-transitions.py --base-ref 9816953253c86eed657f3817d774871c006ce6fd --head-ref HEAD --task OPS-038 --branch-name chore/OPS-038-wait-lease-release
+{"status": "PASS", "message": "Program reservation scope, wave and lifecycle transitions passed", "details": {"task": "OPS-038", "activeTasks": 3, "completionRecords": 13}}
+
+Exit Code: 0

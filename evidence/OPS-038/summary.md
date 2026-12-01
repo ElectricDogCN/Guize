@@ -1,3 +1,9 @@
+# OPS-038 实施已验证
+
+实际主线 473e7d1b74e72828ccc187738e0af9e7f7c45a3d 接受 #387 的 103 路径实现，完整官方验证覆盖 1,123 项，13 项实际原生检查通过。本次 Review 保留实施、等待及取消的固定证据。[实际实施验收](implementation-main-473e7d1b/acceptance.json)
+
+## 初始登记摘要
+
 # OPS-038 预留摘要
 
 登记等待任务释放本任务写入租约与重新预留的独立治理范围。[Issue #383](https://github.com/ElectricDogCN/Guize/issues/383) · [前一任务实际终验](https://github.com/ElectricDogCN/Guize/actions/runs/46524231117)
