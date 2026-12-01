@@ -1,0 +1,26 @@
+{
+  "taskId": "OPS-038",
+  "actualBase": "0a1427110ff7d8921d1021be6e3920d7c840a674",
+  "fixture": {
+    "taskId": "GZ-004",
+    "programStatus": "blocked",
+    "activeRegistryRows": 0,
+    "synthetic": true
+  },
+  "baseline": {
+    "command": "scripts/check-schemas.py validate_program_activation",
+    "result": "Program Plan marks tasks active but Active Work Registry has no lease: GZ-004",
+    "scriptGitBlob": "9420c8c14cc053d2420fbb02c9a781868a3d6442",
+    "existingTestsGitBlob": "9e5be3c034d17e55824b6c5319f842489b1c8e74"
+  },
+  "additionalExclusivePaths": [
+    "scripts/check-schemas.py",
+    "tests/governance/test_check_schemas.py"
+  ],
+  "implementationWrittenUnderAdditionalPaths": false,
+  "fullGovernanceCI": {
+    "minimumRetainedTestIds": 1110,
+    "originalTestIds": 1078,
+    "jobTimeoutMinutes": 30
+  }
+}
