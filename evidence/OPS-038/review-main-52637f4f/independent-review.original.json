@@ -1,0 +1,59 @@
+{
+  "taskId": "OPS-038",
+  "reviewer": "/root/independent_review",
+  "approvedAt": "2026-12-01T04:21:20.561771+00:00",
+  "pullRequest": 388,
+  "actualMain": "52637f4f3b244e50e500e853862304452452a55c",
+  "source": "78f4e2db26e2b4a20297e0914128ad1ac6dcdad5",
+  "base": "473e7d1b74e72828ccc187738e0af9e7f7c45a3d",
+  "tree": "8f3127ba867403c3a01fcfa75cf0651fbff9f55a",
+  "orderedParents": [
+    "473e7d1b74e72828ccc187738e0af9e7f7c45a3d",
+    "78f4e2db26e2b4a20297e0914128ad1ac6dcdad5"
+  ],
+  "actualReviewMainAccepted": true,
+  "fullMainCiAccepted": true,
+  "actualMainControlsAccepted": true,
+  "issueClosureApproved": true,
+  "normalCompletionMayStart": true,
+  "mustFix": [],
+  "official": {
+    "runId": 46571789039,
+    "runNumber": 1292,
+    "attempt": 1,
+    "event": "push",
+    "allFiveJobsSuccess": true,
+    "allApplicableStepsSuccess": true,
+    "sameAttemptArtifacts": 3,
+    "coverage": {
+      "unique": 1123,
+      "sameExactSourceIds": true,
+      "original1110Retained": true,
+      "original1078Retained": true,
+      "zeroFESX": true
+    },
+    "maximumJobSeconds": 916
+  },
+  "verificationSummary": {
+    "path": ".takeover-tools/ops038-review-main-52637f4f-independent-actual-ci/verification-summary.json",
+    "sha256": "54876a846685500f1fbc0d1b95e99c11a033be50ff3248194693360991ebe2ed"
+  },
+  "native": {
+    "receiptPath": ".takeover-tools/gz032-product-reservation/ops038-normal-review-actual-native-52637f4f/receipt.json",
+    "receiptSha256": "cd7e19ba134a3162da3c071f70ee024d9725d2c4b677d07cffa7dd7a4443073c",
+    "manifestSha256": "10ff86d7a36c500c37e9ea18cf429f76c8f83251caa44f9e7b88b19311653f1b",
+    "controlsPassed": 13,
+    "originalsVerified": 27
+  },
+  "freshState": {
+    "mainAndOrderedParentsTreeVerified": true,
+    "issue383": "open",
+    "workRef": "78f4e2db26e2b4a20297e0914128ad1ac6dcdad5",
+    "ownLifecycle": "review/reviewer/base473",
+    "peerRegistryProgramAndLedgerUnchanged": true,
+    "sameHeadReviewId": 6124828514
+  },
+  "authorization": "Close Issue383 as completed and prepare separate normal Completion. Completion source/fullCI/actual acceptance remain required. No capacity release,branch cleanup or POC qualification granted.",
+  "effectiveCapacityReleaseAccepted": false,
+  "guardedBranchCleanupAllowed": false
+}

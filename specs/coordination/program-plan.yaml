@@ -187,9 +187,9 @@ foundationTasks:
     mergeCommit: b737f9b7052a6ff8931933981a4264623f0d5207
   - taskId: OPS-038
     title: 等待任务释放写入租约并从实际主线恢复登记
-    status: review
-    completionRef: ISSUE-383
-    mergeCommit: null
+    status: completed
+    completionRef: PR-387
+    mergeCommit: 473e7d1b74e72828ccc187738e0af9e7f7c45a3d
 waves:
   - {id: W1, order: 1, name: "需求与 POC 计划", maxConcurrent: 2, maxHighRisk: 1}
   - {id: W2, order: 2, name: "OpenAPI + 独立 POC", maxConcurrent: 3, maxHighRisk: 1}
