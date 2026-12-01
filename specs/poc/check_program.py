@@ -1775,11 +1775,14 @@ def validate_recorded_scope_history(root, base, context, git):
     landings = {}
     reservation_landings = {}
     reservation_drafts = {}
-    if context in canonical_history and base in authoritative:
+    # Source previews can reuse each landing already admitted by main.
+    accepted_landings = (authoritative & canonical_history) - original
+    if base in authoritative and accepted_landings:
         actual_edges = git("log", "--first-parent", "--format=%H %P", f"{base}..{context}")
         for line in actual_edges.splitlines():
             node, *parents = line.split()
-            if len(parents) == 2 and parents[1] not in authoritative:
+            if (node in accepted_landings and len(parents) == 2
+                    and parents[0] in canonical_history and parents[1] not in authoritative):
                 reservation_landings.setdefault(parents[0], []).append((node, parents[1]))
                 if parents[1] in landings:
                     landings[parents[1]] = None

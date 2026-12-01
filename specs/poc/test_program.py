@@ -10870,6 +10870,34 @@ class TestRecordedSourceScope(unittest.TestCase):
             with self.subTest(evidence=overridden.__name__):
                 self.assertEqual(permitted(history, root, prior, source, actual, canonical, overridden), ())
 
+    def test_recorded_candidate_reuses_only_landings_on_actual_main(self):
+        root = HERE.parents[1]
+        history = CHECK.qualified_history_library()
+        prior = "4700bf8eaaa6642123eb3e560534430a5a326452"
+        landing = "0a1427110ff7d8921d1021be6e3920d7c840a674"
+        with tempfile.TemporaryDirectory() as temporary:
+            checkout = Path(temporary) / "repo"
+            subprocess.run(["git", "clone", "--shared", "--no-checkout", "--quiet", str(root), str(checkout)],
+                           check=True)
+
+            def git(*args):
+                return subprocess.check_output(["git", *args], cwd=checkout, encoding="utf-8").strip()
+
+            candidate = git("-c", "user.name=POC fixture", "-c", "user.email=fixture@example.invalid",
+                            "commit-tree", git("rev-parse", f"{landing}^{{tree}}"), "-p", landing,
+                            "-m", "Unmerged source qualification fixture")
+            git("update-ref", "refs/remotes/origin/main", landing)
+            self.assertNotIn(candidate, git("rev-list", "--first-parent", "origin/main").splitlines())
+
+            # Keep real Git edges and the normal lifecycle gate. The separate
+            # Foundation Task snapshot suite covers the metadata reconstruction.
+            with mock.patch.object(history, "historical_post_metadata") as validate:
+                CHECK.validate_recorded_scope_history(checkout, prior, candidate, git)
+                self.assertTrue(any(call.args[1:3] == (prior, landing) for call in validate.call_args_list))
+                git("update-ref", "refs/remotes/origin/main", prior, landing)
+                with self.assertRaisesRegex(ValueError, r"path claim evidence/OPS-038/\*\*"):
+                    CHECK.validate_recorded_scope_history(checkout, prior, candidate, git)
+
     def test_recorded_wait_release_reuses_the_checkpoint_guard(self):
         root = HERE.parents[1]
         history = CHECK.qualified_history_library()
