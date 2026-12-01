@@ -27,5 +27,6 @@
   "nativeManifest": "native/SHA256SUMS",
   "nativeManifestSha256": "b38d3d0b0565c04db558bff5cd1b10f52fbfae28cd66dea873bd96ff0b0307cc",
   "nativeReceipt": "native-receipt.json",
-  "nativeReceiptSha256": "36b510c4fe99758b34a4f4ba728f2a6ce4f35062ab7afa7362f691ccfba30069"
+  "nativeReceiptSha256": "36b510c4fe99758b34a4f4ba728f2a6ce4f35062ab7afa7362f691ccfba30069",
+  "independentOriginalRef": "independent-review.original.json"
 }

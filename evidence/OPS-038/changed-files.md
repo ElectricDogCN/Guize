@@ -2,7 +2,7 @@
 
 ## 当前正式审查
 
-实际实施基线 473e7d1b74e72828ccc187738e0af9e7f7c45a3d。本次记录 41 条路径。
+实际实施基线 473e7d1b74e72828ccc187738e0af9e7f7c45a3d。本次记录 42 条路径。
 
 - `M` `evidence/OPS-038/changed-files.md`
 - `M` `evidence/OPS-038/commands.txt`
@@ -11,6 +11,7 @@
 - `A` `evidence/OPS-038/implementation-main-473e7d1b/README.md`
 - `A` `evidence/OPS-038/implementation-main-473e7d1b/SHA256SUMS`
 - `A` `evidence/OPS-038/implementation-main-473e7d1b/acceptance.json`
+- `A` `evidence/OPS-038/implementation-main-473e7d1b/independent-review.original.json`
 - `A` `evidence/OPS-038/implementation-main-473e7d1b/native-receipt.json`
 - `A` `evidence/OPS-038/implementation-main-473e7d1b/native/SHA256SUMS`
 - `A` `evidence/OPS-038/implementation-main-473e7d1b/native/coordination.exit`
