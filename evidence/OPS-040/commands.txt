@@ -11,3 +11,11 @@ python scripts/check-program-plan-history.py --base-ref 85b0e285213757ff6b20c37c
 python scripts/run-program-lifecycle-gate.py --base-ref 85b0e285213757ff6b20c37ca46a78fbdcf53470 --head-ref HEAD --task OPS-040 --branch-name chore/OPS-040-recorded-poc-qualification-repair
 python scripts/run-agent-coordination-gate.py --base-ref 85b0e285213757ff6b20c37ca46a78fbdcf53470 --head-ref HEAD --task OPS-040 --branch-name chore/OPS-040-recorded-poc-qualification-repair
 python scripts/check-program-plan-finalization.py --base-ref 85b0e285213757ff6b20c37ca46a78fbdcf53470 --head-ref HEAD --task OPS-040
+
+OPS-040 实施定向回归
+Source Commit: 1509e25a3f5f82123f13de0bddf740dd0d6e31c5
+Command: python3 -m unittest discover -s specs/poc -p test_program.py -k RecordedSourceScope -v
+Exit Code: 0
+Result: PASS
+Log SHA-256: 69f72f04986ff511cae89382e2a5112227210623658fdc13e21a722b8b8aa160
+Evidence: implementation/recorded-source-validation.json

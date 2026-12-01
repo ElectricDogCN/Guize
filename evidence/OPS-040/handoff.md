@@ -5,3 +5,7 @@
 当前 reserved，协调、实施和集成由 /root 负责，独立审查人为 /root/gz022_planning_independent_review。租约从 2026-12-01T14:28:14Z 至 2026-12-08T14:28:14Z。Foundation 集成顺序 32，共享路径为空。消费 Program、Task Spec 与 Active Work 契约。
 
 登记与实际主线验收通过后再实施。若登记范围不符，仅撤回本候选或依法收口自身登记。见 [命令](commands.txt) · [范围](scope.json)。
+
+## 实施交接
+
+实际登记 `815548cb41e2ec8a73aef694d8a20955bfad5471` 通过完整官方源与实际主线 CI。先按 `e62f3e81ff08556b736ddb3880c60c355484d807` 激活登记，再在 `1509e25a3f5f82123f13de0bddf740dd0d6e31c5` 修订两条校验器路径。固定 POC 实测归属、三条配套保护路径及其他任务保持原对象。后续正常合并以完整官方与独立审查为准，实际实施验收后复用专用容器核对一次 POC-003 与 POC-005 的固定原件。[登记 #404](https://github.com/ElectricDogCN/Guize/pull/404) · [实际登记 #1317](https://github.com/ElectricDogCN/Guize/actions/runs/46680502924) · [定向回执](implementation/recorded-source-validation.json)
