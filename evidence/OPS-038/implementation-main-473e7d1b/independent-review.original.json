@@ -1,0 +1,311 @@
+{
+  "taskId": "OPS-038",
+  "reviewer": "/root/independent_review",
+  "approvedAt": "2026-12-01T03:11:09.900641+00:00",
+  "pullRequest": 387,
+  "phase": "actual implementation main acceptance only",
+  "actualMain": "473e7d1b74e72828ccc187738e0af9e7f7c45a3d",
+  "source": "b04665881095569cba2ea8de95b7020f48c3251e",
+  "base": "9816953253c86eed657f3817d774871c006ce6fd",
+  "tree": "53608bed8f02d9428c416d062b81f135b70bfe10",
+  "orderedParents": [
+    "9816953253c86eed657f3817d774871c006ce6fd",
+    "b04665881095569cba2ea8de95b7020f48c3251e"
+  ],
+  "acceptedPreview": "92903f86cfb9354165e7d5e5c59e98420337095f",
+  "actualImplementationMainAccepted": true,
+  "fullMainCiAccepted": true,
+  "actualMainControlsAccepted": true,
+  "normalReviewMayStart": true,
+  "mustFix": [],
+  "issueClosureApproved": false,
+  "normalCompletionMayStart": false,
+  "effectiveCapacityReleaseAccepted": false,
+  "guardedBranchCleanupAllowed": false,
+  "official": {
+    "runId": 46564257182,
+    "runNumber": 1290,
+    "attempt": 1,
+    "event": "push",
+    "headSha": "473e7d1b74e72828ccc187738e0af9e7f7c45a3d",
+    "allFiveJobsSuccess": true,
+    "allApplicableStepsSuccess": true,
+    "expectedNonTaskSpecificPushSkips": [
+      "Task file validation",
+      "Evidence check",
+      "Evidence integrity check",
+      "Task-branch linkage check",
+      "Scope check"
+    ],
+    "skipConditionsVerifiedAtActualWorkflow": ".github/workflows/governance-gate.yml task_specific dispatch;only task-scoped PR checks skipped;no skipped testcases",
+    "jobDurations": [
+      {
+        "id": 142359125970,
+        "name": "Governance Tests (shard 1)",
+        "seconds": 606.0
+      },
+      {
+        "id": 142359126301,
+        "name": "Governance Controls",
+        "seconds": 150.0
+      },
+      {
+        "id": 142359126345,
+        "name": "Governance Tests (shard 0)",
+        "seconds": 969.0
+      },
+      {
+        "id": 142359126423,
+        "name": "Governance Tests (shard 2)",
+        "seconds": 469.0
+      },
+      {
+        "id": 142365828455,
+        "name": "Governance Checks",
+        "seconds": 6.0
+      }
+    ],
+    "maximumJobSeconds": 969.0,
+    "ceilingSeconds": 1800,
+    "allFiveCheckoutLogsExactActualMain": true,
+    "coverage": {
+      "unique": 1123,
+      "partitions": [
+        {
+          "shard": 0,
+          "count": 282,
+          "sameIdsAsSource": true,
+          "pytestSummary": [
+            "282 passed in 920.88s (0:15:20) ========================"
+          ]
+        },
+        {
+          "shard": 1,
+          "count": 432,
+          "sameIdsAsSource": true,
+          "pytestSummary": [
+            "432 passed in 566.45s (0:09:26) ========================"
+          ]
+        },
+        {
+          "shard": 2,
+          "count": 409,
+          "sameIdsAsSource": true,
+          "pytestSummary": [
+            "409 passed in 418.98s (0:06:58) ========================"
+          ]
+        }
+      ],
+      "sameExactIdsAsSource1289PerShard": true,
+      "prior1120And1110RetainedViaExactSourceComparison": true,
+      "original1078DirectlyCompared": true,
+      "zeroFailureErrorSkipXfailXpass": true,
+      "allShardsNoSkippedAssertion": true,
+      "sortedIdsSha256NoFinalLf": "51ad57246cb991695ff6055a7164652fa18672fa61b3f264315377c5d80b6397",
+      "aggregate": "All 1123 cases covered exactly once"
+    },
+    "sameAttemptArtifacts": [
+      {
+        "id": 15448220059,
+        "name": "governance-shard-1-1",
+        "digest": "sha256:4cebcdae39e456b05cd61e147899eabf93efeb5313431430310fd6b89957f404",
+        "runId": 46564257182,
+        "headSha": "473e7d1b74e72828ccc187738e0af9e7f7c45a3d",
+        "notExpired": true,
+        "actualAggregateDownloadIdsAndDigestsMatched": true
+      },
+      {
+        "id": 15447723249,
+        "name": "governance-shard-1-0",
+        "digest": "sha256:8c7ec52e13a3372334c6ad6d4f01c76552105b1d1920aaa2ce74f3b38e740e8e",
+        "runId": 46564257182,
+        "headSha": "473e7d1b74e72828ccc187738e0af9e7f7c45a3d",
+        "notExpired": true,
+        "actualAggregateDownloadIdsAndDigestsMatched": true
+      },
+      {
+        "id": 15447324044,
+        "name": "governance-shard-1-2",
+        "digest": "sha256:b38bbef90c07c3f5a355bccfb0852414a72ae81de12b9f7f4ffa21c387f57258",
+        "runId": 46564257182,
+        "headSha": "473e7d1b74e72828ccc187738e0af9e7f7c45a3d",
+        "notExpired": true,
+        "actualAggregateDownloadIdsAndDigestsMatched": true
+      }
+    ],
+    "artifactVerification": "API identities/digests compared to actual same-attempt aggregate download and full coverage logs;no independent ZIP extraction claimed"
+  },
+  "actualNative": {
+    "source": "473e7d1b74e72828ccc187738e0af9e7f7c45a3d",
+    "base": "9816953253c86eed657f3817d774871c006ce6fd",
+    "tree": "53608bed8f02d9428c416d062b81f135b70bfe10",
+    "orderedParents": [
+      "9816953253c86eed657f3817d774871c006ce6fd",
+      "b04665881095569cba2ea8de95b7020f48c3251e"
+    ],
+    "platform": "Ubuntu WSL2 project governance venv,Python3.12.3,PyYAML6.0.3,jsonschema4.26.0,referencing0.37.0,GitLFS3.8.1",
+    "controlCount": 13,
+    "allExit0": true,
+    "originalManifestFiles": 27,
+    "allFileHashesAndExitLogsIndependentlyVerified": true,
+    "receipt": ".takeover-tools/gz032-product-reservation/ops038-wait-implementation-actual-native-473e7d1b-governance/receipt.json",
+    "receiptSha256": "36b510c4fe99758b34a4f4ba728f2a6ce4f35062ab7afa7362f691ccfba30069",
+    "manifestSha256": "b38d3d0b0565c04db558bff5cd1b10f52fbfae28cd66dea873bd96ff0b0307cc",
+    "initialSetupFailure": "Primary reported initialWSLsystem environment lacked referencing and Integrity/Readiness failed;those originals retained separately.Only full exact governance-venv13pass accepted here;no source/checker relaxation."
+  },
+  "actualScopeAndState": {
+    "localGitAndGitHubCommitVerified": true,
+    "sameTreeAsAcceptedSourceAndPreview": true,
+    "baseToActualPaths": 103,
+    "authorizedCodeTestPaths": 10,
+    "ownActivationMetadata": 3,
+    "postTechnicalSourceEvidenceOnly": true,
+    "planStatus": "active",
+    "ownFoundationStatus": "in_progress",
+    "ownRegistryAndTaskStatus": "in_progress",
+    "ownActiveRole": "implementer",
+    "ownRegistryBase": "9816953253c86eed657f3817d774871c006ce6fd",
+    "retainedWorkBranch": "chore/OPS-038-wait-lease-release",
+    "issue": 383,
+    "issueState": "open",
+    "activeCount": 3,
+    "highCount": 1,
+    "ownClaimsAndLeaseRetained": true,
+    "peerPocRegistryProgramRowsAndRootPoliciesUnchanged": true,
+    "completionLedgerUnchanged": true,
+    "originalWaitAndCancellationArchivesPreserved": true,
+    "publicArchiveReadback": "Source1289 exact36files31427B verified;identical actual Git tree retains these bytes"
+  },
+  "sourceAndReview": {
+    "sourceFinalReceiptSha256": "58260db16142b26e2b428c9d9b4fefaf4c5cba6fcb86b809f5edaf50b1572fcc",
+    "sameHeadGitHubCommentReviewId": 6124299067,
+    "sourceBotCompletedNoFindings": true,
+    "originalCancellationP1Resolved": true,
+    "actualFreshUnresolvedThreads": 0,
+    "old1288NegativeReceiptPreserved": true
+  },
+  "freshRemote": {
+    "main": "473e7d1b74e72828ccc187738e0af9e7f7c45a3d",
+    "workRef": "b04665881095569cba2ea8de95b7020f48c3251e",
+    "pullRequest387": "closed/merged at exact actual",
+    "issue383": "open",
+    "actualCheckRuns": "5 completed/success"
+  },
+  "authorization": [
+    "Prepare normal OPS038 Review evidence/status candidate from exact accepted actual473 within existing authorized lifecycle and ownEvidence scope;new exact Review source needs separate prepublication/fullofficial/source/actual acceptance.",
+    "Keep Issue383open,active work branch,lease/capacity and allpeerrefs. No issueclosure,Completion,capacityrelease,cleanup,additionalclaimorPOCqualification granted."
+  ],
+  "evidence": [
+    {
+      "path": ".takeover-tools/ops038-implementation-main-473e7d1b-independent-actual-ci/artifacts.terminal.json",
+      "sha256": "29dd8ea62c72510d7d1a20d28b56fb36061a44dd55fa1e91e7b995866216bd71",
+      "bytes": 2588
+    },
+    {
+      "path": ".takeover-tools/ops038-implementation-main-473e7d1b-independent-actual-ci/checks.terminal.json",
+      "sha256": "ebe2a6f93f6d0e552ec5b4fc2a6269c3d2c9914a27d72d58ff9d848ff49b5275",
+      "bytes": 21444
+    },
+    {
+      "path": ".takeover-tools/ops038-implementation-main-473e7d1b-independent-actual-ci/commit.initial.json",
+      "sha256": "6634a6326657909d00936ca3bfa4b28d8fc68dd8e674b9c8f4a0af16ddbac8b3",
+      "bytes": 2913
+    },
+    {
+      "path": ".takeover-tools/ops038-implementation-main-473e7d1b-independent-actual-ci/commit.terminal.json",
+      "sha256": "6634a6326657909d00936ca3bfa4b28d8fc68dd8e674b9c8f4a0af16ddbac8b3",
+      "bytes": 2913
+    },
+    {
+      "path": ".takeover-tools/ops038-implementation-main-473e7d1b-independent-actual-ci/issue.terminal.json",
+      "sha256": "090109576e7d91adc95c6690c3b680047fff4b5c1c1fe73a8716636f60472b39",
+      "bytes": 6772
+    },
+    {
+      "path": ".takeover-tools/ops038-implementation-main-473e7d1b-independent-actual-ci/job-142359125970.log",
+      "sha256": "b05b73fa61ee1e3809ecb07fa69987a901be31fc3f13d8a1b44bc919d4e79244",
+      "bytes": 177895
+    },
+    {
+      "path": ".takeover-tools/ops038-implementation-main-473e7d1b-independent-actual-ci/job-142359126301.log",
+      "sha256": "61953027ac07fa6f4f07e322111357d4928ab1cc4a85fbc4bed8d752d04ffe7d",
+      "bytes": 63002
+    },
+    {
+      "path": ".takeover-tools/ops038-implementation-main-473e7d1b-independent-actual-ci/job-142359126345.log",
+      "sha256": "2d93ac5538a8a1a1a7e1178bd5536cf631f8bd28781098097ca768306795407a",
+      "bytes": 133717
+    },
+    {
+      "path": ".takeover-tools/ops038-implementation-main-473e7d1b-independent-actual-ci/job-142359126423.log",
+      "sha256": "980750552c21fb42a54fc4dc3e99fdc7c5ee630ea2d0c076a6fc00657f34bc88",
+      "bytes": 166488
+    },
+    {
+      "path": ".takeover-tools/ops038-implementation-main-473e7d1b-independent-actual-ci/job-142365828455.log",
+      "sha256": "e8d8ef6499cd41c732f153d531d27371556cccd66d64155f4bfb730e4b4c451b",
+      "bytes": 16175
+    },
+    {
+      "path": ".takeover-tools/ops038-implementation-main-473e7d1b-independent-actual-ci/jobs.initial.json",
+      "sha256": "40df8dfb530e382334269f0aec995adbfa6dfe164fc8411ac1da90dbfeae0a70",
+      "bytes": 15873
+    },
+    {
+      "path": ".takeover-tools/ops038-implementation-main-473e7d1b-independent-actual-ci/jobs.terminal.json",
+      "sha256": "19ccc54e535258fc11aff6af5fe5899b86675b22226eb800cf0fdc911e88008d",
+      "bytes": 21345
+    },
+    {
+      "path": ".takeover-tools/ops038-implementation-main-473e7d1b-independent-actual-ci/main.initial.json",
+      "sha256": "39677b494bfb7131c1f29c9b0111d6da0e5e675385d70640395323971a239b6b",
+      "bytes": 375
+    },
+    {
+      "path": ".takeover-tools/ops038-implementation-main-473e7d1b-independent-actual-ci/main.terminal.json",
+      "sha256": "39677b494bfb7131c1f29c9b0111d6da0e5e675385d70640395323971a239b6b",
+      "bytes": 375
+    },
+    {
+      "path": ".takeover-tools/ops038-implementation-main-473e7d1b-independent-actual-ci/pr.initial.json",
+      "sha256": "2da0d9cf72c4eec248bcc577f10ff8c759126c207d1afdb223205ade95201345",
+      "bytes": 21034
+    },
+    {
+      "path": ".takeover-tools/ops038-implementation-main-473e7d1b-independent-actual-ci/pr.terminal.json",
+      "sha256": "5d3b6657663006fb32253578e4acc3f8af18a38163bb9985846121711a57c010",
+      "bytes": 21034
+    },
+    {
+      "path": ".takeover-tools/ops038-implementation-main-473e7d1b-independent-actual-ci/reviews.terminal.json",
+      "sha256": "31f0287abd26acb356c5853f2df3d704b8b290418fcf4b8b641e539badc1a10e",
+      "bytes": 7449
+    },
+    {
+      "path": ".takeover-tools/ops038-implementation-main-473e7d1b-independent-actual-ci/run.initial.json",
+      "sha256": "68ac14cbf659de9975907eec4f494cd2a3349d9a0e2a7852faa840610f934c67",
+      "bytes": 13695
+    },
+    {
+      "path": ".takeover-tools/ops038-implementation-main-473e7d1b-independent-actual-ci/run.terminal.json",
+      "sha256": "bf8bf60f2cc71f3d86f40c00662eb0215f9be3d38973ebbe62e5a98456d10424",
+      "bytes": 13698
+    },
+    {
+      "path": ".takeover-tools/ops038-implementation-main-473e7d1b-independent-actual-ci/threads.terminal.json",
+      "sha256": "3ab9ad4cb36ba639d4d6f5cfa2bfc900c305fb2b1d96007773c71ba89a8715e4",
+      "bytes": 3706
+    },
+    {
+      "path": ".takeover-tools/ops038-implementation-main-473e7d1b-independent-actual-ci/verification-summary.json",
+      "sha256": "06c54859355fd120e8cc80835cfc8d6da2aaff013cc33ecfa72997ece5dd5b5a",
+      "bytes": 2272
+    },
+    {
+      "path": ".takeover-tools/ops038-implementation-main-473e7d1b-independent-actual-ci/workref.terminal.json",
+      "sha256": "2be5311060f56ff170e2508f786a9f3ccc0d911bcaf87f3a101b4c478d351d92",
+      "bytes": 471
+    }
+  ],
+  "reviewerRepositoryOrRemoteWrites": "none;private evidence only"
+}

@@ -1,0 +1,5 @@
+Source Commit: 473e7d1b74e72828ccc187738e0af9e7f7c45a3d
+Command: python3 scripts/check-evidence.py --task OPS-038
+{"status": "PASS", "message": "Evidence contract passed for OPS-038."}
+
+Exit Code: 0

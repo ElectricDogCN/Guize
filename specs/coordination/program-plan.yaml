@@ -187,7 +187,7 @@ foundationTasks:
     mergeCommit: b737f9b7052a6ff8931933981a4264623f0d5207
   - taskId: OPS-038
     title: 等待任务释放写入租约并从实际主线恢复登记
-    status: in_progress
+    status: review
     completionRef: ISSUE-383
     mergeCommit: null
 waves:

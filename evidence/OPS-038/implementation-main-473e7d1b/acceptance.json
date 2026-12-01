@@ -1,0 +1,32 @@
+{
+  "taskId": "OPS-038",
+  "actualMain": "473e7d1b74e72828ccc187738e0af9e7f7c45a3d",
+  "tree": "53608bed8f02d9428c416d062b81f135b70bfe10",
+  "parents": [
+    "9816953253c86eed657f3817d774871c006ce6fd",
+    "b04665881095569cba2ea8de95b7020f48c3251e"
+  ],
+  "implementationPullRequest": 387,
+  "sourceGitHubReviewId": 6124299067,
+  "sourceCi": "https://github.com/ElectricDogCN/Guize/actions/runs/46561624057",
+  "actualCi": "https://github.com/ElectricDogCN/Guize/actions/runs/46564257182",
+  "coverage": {
+    "caseCount": 1123,
+    "previousCaseCount": 1120,
+    "originalCaseCount": 1078,
+    "runId": 46564257182,
+    "event": "push",
+    "attempt": 1,
+    "maxJobSeconds": 969.0,
+    "sortedIdsSha256NoFinalLf": "51ad57246cb991695ff6055a7164652fa18672fa61b3f264315377c5d80b6397"
+  },
+  "sourceAcceptanceSha256": "58260db16142b26e2b428c9d9b4fefaf4c5cba6fcb86b809f5edaf50b1572fcc",
+  "actualAcceptanceSha256": "aebeb7288e7a95379e984ea3fde26636170fc948182341e38a9531da457cfa5f",
+  "reviewer": "/root/independent_review",
+  "nativeOriginalCount": 27,
+  "nativeManifest": "native/SHA256SUMS",
+  "nativeManifestSha256": "b38d3d0b0565c04db558bff5cd1b10f52fbfae28cd66dea873bd96ff0b0307cc",
+  "nativeReceipt": "native-receipt.json",
+  "nativeReceiptSha256": "36b510c4fe99758b34a4f4ba728f2a6ce4f35062ab7afa7362f691ccfba30069",
+  "independentOriginalRef": "independent-review.original.json"
+}

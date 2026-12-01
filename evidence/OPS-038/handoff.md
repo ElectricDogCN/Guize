@@ -1,3 +1,15 @@
+# OPS-038 正常审查交接
+
+当前 Program 和 Task 为 review，活动角色 reviewer。Owner 为 ElectricDogCN，协调、实施、集成为 /root，独立审查为 /root/independent_review。登记租约自 2026-11-30T22:31:30Z 至 2026-12-07T22:31:30Z。Foundation 集成顺序为 30，协调组 `wait-lease-release`，共享范围为空。采用 Task Spec v2、Program Plan v1 和 Active Work v1，消费三个对应登记契约。
+
+工作分支 `chore/OPS-038-wait-lease-release`，实际 Review 基线 `473e7d1b74e72828ccc187738e0af9e7f7c45a3d`。发起审查时以 `git rev-parse HEAD` 固定当前 Review 候选。本次仅含自身三份生命周期元数据和实施复验证据。[本次逐路径台账](changed-files.md#当前正式审查)
+
+[#387 实施](https://github.com/ElectricDogCN/Guize/pull/387) 的完整源和实际主线检查通过。等待检查点、租约释放与恢复以及冻结中的取消已逐项验收。[实际实施验收](implementation-main-473e7d1b/acceptance.json) · [独立验收原件](implementation-main-473e7d1b/independent-review.original.json)
+
+当前 Review 按固定源头运行完整官方 CI 和独立审查，普通合入后复验实际 Review。通过后关闭 Issue #383，提交独立 Completion 记录并释放 OPS-038 自身登记。实际 Completion 通过完整官方 CI 和独立终验后，按固定远端头清理结束分支。若 Review 源验收受阻，保留原记录并从实际目标基线修订。已合入后需要暂停时走正式 review 到 blocked 转换，保持 Foundation 租约及已验原件。
+
+## 以前阶段的交接记录
+
 # OPS-038 登记交接
 
 ## 当前实施
