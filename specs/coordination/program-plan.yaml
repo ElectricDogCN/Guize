@@ -197,7 +197,7 @@ foundationTasks:
     mergeCommit: e836f8b492dd5a9432c237f689493e6f2b3561c7
   - taskId: OPS-039
     title: 限定固定 POC 证据资格修订的治理准入范围
-    status: in_progress
+    status: review
     completionRef: ISSUE-390
     mergeCommit: null
 waves:
