@@ -1,0 +1,7 @@
+{
+  "taskId": "POC-008",
+  "sourceCommit": "6ffb51f075e1329b27661f4451bb8f1410f5fb4a",
+  "priorStatus": "in_progress",
+  "reason": "The fixed Vue and React comparison originals are retained privately. Formal qualification awaits issue #311 and recorded actor linkage.",
+  "resumeWhen": "After evidence qualification and concrete actor review, reserve from current main with a fresh lease and verify the fixed comparison inputs."
+}
