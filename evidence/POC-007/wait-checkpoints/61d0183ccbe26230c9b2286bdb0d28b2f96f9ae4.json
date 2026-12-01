@@ -1,0 +1,7 @@
+{
+  "taskId": "POC-007",
+  "sourceCommit": "61d0183ccbe26230c9b2286bdb0d28b2f96f9ae4",
+  "priorStatus": "in_progress",
+  "reason": "The fixed local TLS, OpenList and Range observations remain available. Qualification awaits independent validation of the recorded evidence ancestry tracked in issue #280, whose checker implementation is integrated.",
+  "resumeWhen": "When the evidence scope and ancestry are accepted, reserve from current main with a fresh lease, review the fixed observations and repeat only affected inputs."
+}
