@@ -1371,7 +1371,10 @@ def _pinned_snapshot_validators_match(scripts: str) -> bool:
     pins = {
         "check-task-file.py": {_TASK_FILE_CODE_SHA256},
         "program-planning-revision.py": _TASK_FILE_PLANNING_SHA256,
-        "check-schemas.py": {"a8009c1ddd7f0b4e0a34d62615665ec0df8b3118ff903487910701ca04255d94"},
+        "check-schemas.py": {
+            "a8009c1ddd7f0b4e0a34d62615665ec0df8b3118ff903487910701ca04255d94",
+            "623cd20165bd83c4fba0b8f20b598ba2093c9a5b0580b28560826591e28014a1",
+        },
     }
     for name, expected in pins.items():
         path = os.path.join(scripts, name)
