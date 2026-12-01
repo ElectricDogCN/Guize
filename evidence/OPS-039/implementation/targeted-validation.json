@@ -1,0 +1,44 @@
+{
+  "taskId": "OPS-039",
+  "actualAcceptedReservation": "d5619fc661991ccc8431d9841f3126962c914d32",
+  "activation": "828469f327e9716e149487a264fe1bc314487c66",
+  "testedCode": "9b424b6f0930c4a67cdec6db12527a383c440c76",
+  "testedTree": "e6b4d0aac56a115633493708d0d662cd63f847a8",
+  "actualReservationActualReviewSha256": "6ec3704d76bccc440922230c1e7798fc00f8703d60e760c714e01f02fb66d990",
+  "targetedPytest": {
+    "passed": 5,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      {
+        "classname": "tests.governance.test_poc_contract_repair_admission.TestSourceDependencyRepairAdmission",
+        "name": "test_exact_original_pins_are_distinct_from_the_two_write_claims"
+      },
+      {
+        "classname": "tests.governance.test_poc_contract_repair_admission.TestSourceDependencyRepairAdmission",
+        "name": "test_exact_scope_and_release_obligations_are_required"
+      },
+      {
+        "classname": "tests.governance.test_poc_contract_repair_admission.TestSourceDependencyRepairAdmission",
+        "name": "test_pins_require_unchanged_and_unique_real_git_objects"
+      },
+      {
+        "classname": "tests.governance.test_poc_contract_repair_admission.TestSourceDependencyRepairAdmission",
+        "name": "test_real_registration_protects_intent_without_authorizing_the_successor"
+      },
+      {
+        "classname": "tests.governance.test_poc_contract_repair_admission.TestSourceDependencyRepairAdmission",
+        "name": "test_recorded_qualification_preserves_pins_and_active_scope_intent"
+      }
+    ],
+    "seconds": 7.759,
+    "originalJunitSha256": "c26e26b64bcd2b4fb92ff876d700451257251f7bb4f9b98e8b890a0106237d28"
+  },
+  "liveLifecycle": {
+    "issue": 390,
+    "state": "open",
+    "exitCode": 0,
+    "originalLogSha256": "08b54811648a1a44d2fc332c2b843d53a8f29c4be94df6a818e43c898031bec1"
+  }
+}
