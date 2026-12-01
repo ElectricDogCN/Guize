@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "kind": "recorded_poc_qualification_scope_authorization",
+  "authorityTaskId": "OPS-039",
+  "successorTaskId": "OPS-040",
+  "reservationParent": "1cd235dfa9a9056da09baa65f503855693039b10",
+  "issue": 390,
+  "defect": 280,
+  "authorityClaims": [
+    "AGENTS.md",
+    "scripts/poc-contract-repair-admission.py",
+    "scripts/check-program-lifecycle-guards.py",
+    "tests/governance/test_poc_contract_repair_admission.py"
+  ],
+  "repairPaths": [
+    "specs/poc/check_program.py",
+    "specs/poc/test_program.py"
+  ],
+  "targetParentBindings": [
+    {
+      "path": "specs/poc/check_program.py",
+      "gitBlob": "0620636e4e1607dcfc4f1c2c18e14547df0b339b",
+      "sha256": "b1084eeb457ca1c4c217cd947db7586b0745d80fa8f0f47feb9fdaa37feb1959"
+    },
+    {
+      "path": "specs/poc/test_program.py",
+      "gitBlob": "90908d65accdf73ef9b234a24109eba64a5cdebc",
+      "sha256": "e02ce163dd4cb9730305859a70fb48f47f86725bfdd6e6136b076eaeed75540e"
+    },
+    {
+      "path": "specs/poc/program.schema.yaml",
+      "gitBlob": "81071def6615928ef484cd94949341696c4922aa",
+      "sha256": "74b5218c3e8b126727ddb15b9830240e9ee0b5a1eb73558c2f6ae138e70934d7"
+    },
+    {
+      "path": "specs/poc/program.yaml",
+      "gitBlob": "039a6b06a800726bebc1c1822a8988243c11bdcb",
+      "sha256": "4b155984d793fd0b990003826af2ef94ffc2f14e3dc31fb07a6fe437863e02e2"
+    },
+    {
+      "path": "docs/18-testing-and-acceptance.md",
+      "gitBlob": "e4a9a2f446c67bfecc092951348891b4ebf80cd3",
+      "sha256": "5e74b1955ded3377a8f4947382a3987dab15de6c8390bd2b514ba43b6c5804ad"
+    }
+  ],
+  "repairRequiresIndependentReservation": true,
+  "repairRequiresActualValidatedAuthorityCompletion": true,
+  "unrelatedWorkMayContinueUnderExistingCoordination": true,
+  "historicalExecutionRebindingAllowed": false,
+  "thresholdsProductionPlatformAndFullCiUnchanged": true
+}

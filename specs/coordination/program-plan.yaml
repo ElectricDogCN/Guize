@@ -195,6 +195,11 @@ foundationTasks:
     status: completed
     completionRef: PR-395
     mergeCommit: e836f8b492dd5a9432c237f689493e6f2b3561c7
+  - taskId: OPS-039
+    title: 限定固定 POC 证据资格修订的治理准入范围
+    status: reserved
+    completionRef: ISSUE-390
+    mergeCommit: null
 waves:
   - {id: W1, order: 1, name: "需求与 POC 计划", maxConcurrent: 2, maxHighRisk: 1}
   - {id: W2, order: 2, name: "OpenAPI + 独立 POC", maxConcurrent: 3, maxHighRisk: 1}
