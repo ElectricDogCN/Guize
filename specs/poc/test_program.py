@@ -10929,7 +10929,7 @@ class TestRecordedSourceScope(unittest.TestCase):
         with mock.patch.object(history, "historical_post_metadata"):
             CHECK.validate_recorded_scope_history(checkout, before, preview, git)
             git("update-ref", "refs/remotes/origin/main", before, landing)
-            with self.assertRaisesRegex(ValueError, r"checkpoint.*exact target base"):
+            with self.assertRaisesRegex(ValueError, r"Wait checkpoint can only be added by its own lease release"):
                 CHECK.validate_recorded_scope_history(checkout, before, preview, git)
 
     def test_recorded_wait_release_reuses_the_checkpoint_guard(self):

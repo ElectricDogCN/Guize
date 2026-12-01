@@ -1400,7 +1400,7 @@ def validate_recorded_lifecycle_edge(history, root, before, after, paths, errors
     if errors:
         return
     releases = history.RECOVERY.wait_release_targets(prior, current, prior_active, current_active)
-    if releases or any(history.RECOVERY.WAIT_CHECKPOINT_PATH.fullmatch(path) for path in paths):
+    if releases or any(history.RECOVERY.WAIT_CHECKPOINT_PATH.match(path) for path in paths):
         history.validate_wait_history_edge(root, before, after, before, prior, current,
                                            prior_active, current_active, errors)
         if errors:
@@ -1858,7 +1858,7 @@ def validate_recorded_scope_history(root, base, context, git):
             # actual first-parent edge passes ordinary and historical checks.
             deferred[landing] = after
             continue
-        checkpoint_edge = any(history.RECOVERY.WAIT_CHECKPOINT_PATH.fullmatch(path) for path in paths)
+        checkpoint_edge = any(history.RECOVERY.WAIT_CHECKPOINT_PATH.match(path) for path in paths)
         if metadata or checkpoint_edge:
             validate_recorded_lifecycle_edge(history, str(root), before, after, paths, errors)
             import_proof = None
