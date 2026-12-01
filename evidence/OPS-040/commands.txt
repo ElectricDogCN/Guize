@@ -11,3 +11,35 @@ python scripts/check-program-plan-history.py --base-ref 85b0e285213757ff6b20c37c
 python scripts/run-program-lifecycle-gate.py --base-ref 85b0e285213757ff6b20c37ca46a78fbdcf53470 --head-ref HEAD --task OPS-040 --branch-name chore/OPS-040-recorded-poc-qualification-repair
 python scripts/run-agent-coordination-gate.py --base-ref 85b0e285213757ff6b20c37ca46a78fbdcf53470 --head-ref HEAD --task OPS-040 --branch-name chore/OPS-040-recorded-poc-qualification-repair
 python scripts/check-program-plan-finalization.py --base-ref 85b0e285213757ff6b20c37ca46a78fbdcf53470 --head-ref HEAD --task OPS-040
+
+OPS-040 实施定向回归
+Source Commit: 1509e25a3f5f82123f13de0bddf740dd0d6e31c5
+Command: python3 -m unittest discover -s specs/poc -p test_program.py -k RecordedSourceScope -v
+Exit Code: 0
+Result: PASS
+Log SHA-256: 69f72f04986ff511cae89382e2a5112227210623658fdc13e21a722b8b8aa160
+Evidence: implementation/recorded-source-validation.json
+
+OPS-040 实施同头复验
+Source Commit: 3588e8aac1b858a56f8ca9700eae5f3159df542c
+Command: python3 -m unittest discover -s specs/poc -p test_program.py -k RecordedSourceScope -v
+Exit Code: 0
+Result: PASS
+Log SHA-256: 169141cd887eb1017b406b4b288274477353ef8723ba338527b2f2f97948e8dc
+Evidence: implementation/preview-canonical-landing-validation.json
+
+OPS-040 实施审查修订定向验证
+Source Commit: be8a1a2966d5010105126bb951b8444559902669
+Command: python3 -m unittest discover -s specs/poc -p test_program.py -k RecordedSourceScope -v
+Exit Code: 0
+Result: PASS (15 cases, 51.055 seconds)
+Log SHA-256: a0f4c9b4cdafe5e01d2263558d92c71590ec489f5c9ca983bf047de348dba4e5
+Evidence: implementation/review-boundary-validation.json
+
+OPS-040 等待检查点范围定向验证
+Source Commit: 0296a2897086c5b126fe792239bc8f92aa2c23b6
+Command: python3 -m unittest discover -s specs/poc -p test_program.py -k RecordedSourceScope -v
+Exit Code: 0
+Result: PASS (15 cases, 51.864 seconds)
+Log SHA-256: 83a3cea479811f44a6c4a1c920cd149974f038bf31a6a2467eae164a0f7fb945
+Evidence: implementation/wait-checkpoint-boundary-validation.json

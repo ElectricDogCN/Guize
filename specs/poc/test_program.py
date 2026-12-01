@@ -10821,6 +10821,18 @@ class TestEvidenceReadScope(unittest.TestCase):
 
 
 class TestRecordedSourceScope(unittest.TestCase):
+    def recorded_history_fixture(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        checkout = Path(temporary.name) / "repo"
+        subprocess.run(["git", "clone", "--shared", "--no-checkout", "--quiet", str(HERE.parents[1]), str(checkout)],
+                       check=True)
+
+        def git(*args):
+            return subprocess.check_output(["git", *args], cwd=checkout, encoding="utf-8").strip()
+
+        return checkout, git
+
     def archive_documents(self, history):
         root = HERE.parents[1]
         anchor = load_yaml(root / CHECK.RECORDED_SCOPE_REF)["archiveMain"]
@@ -10835,6 +10847,119 @@ class TestRecordedSourceScope(unittest.TestCase):
 
         self.assertEqual(CHECK.qualified_commit_edges("tested", "current", git),
                          [("older", "other"), ("tested", "merged"), ("merged", "current")])
+
+    def test_corrected_foundation_reservation_uses_real_approved_landing(self):
+        root = HERE.parents[1]
+        prior = "4700bf8eaaa6642123eb3e560534430a5a326452"
+        source = "9e96d337eefec4573ce7dc73089ceceaaa280d0f"
+        actual = "0a1427110ff7d8921d1021be6e3920d7c840a674"
+        first_draft = "35ced3a00941bed6fce6cd724a3500fc0458548c"
+
+        def git(*arguments):
+            return subprocess.check_output(["git", *arguments], cwd=root, encoding="utf-8").strip()
+
+        canonical = set(git("rev-list", "--first-parent", actual).splitlines())
+        history = CHECK.qualified_history_library()
+        permitted = CHECK.recorded_corrected_reservation_drafts
+        self.assertEqual(permitted(history, root, prior, source, actual, canonical, git), (
+            first_draft, "e1d849a6f29934f348e1800966cf0dfb65a30fd8",
+            "7b2efbe23582d6321a27d91066eb9f3baf5f95e8", source,
+        ))
+        self.assertEqual(permitted(history, root, prior, source, actual, canonical - {actual}, git), ())
+        for checkpoint in ("evidence/OPS-038/wait-checkpoints",
+                           "evidence/OPS-038/wait-checkpoints/example.yaml"):
+            self.assertTrue(CHECK.recorded_wait_checkpoint_changed(history, {checkpoint}))
+        self.assertFalse(CHECK.recorded_wait_checkpoint_changed(
+            history, {"evidence/OPS-038/test-results/example.yaml"},
+        ))
+
+        def extra_write(*arguments):
+            result = git(*arguments)
+            if arguments == ("diff", "--name-only", "--no-renames", "-z", prior, first_draft):
+                return result + "\0specs/poc/test_program.py\0"
+            return result
+
+        def other_tree(*arguments):
+            if arguments == ("show", "-s", "--format=%T", source):
+                return "0" * 40
+            return git(*arguments)
+
+        for overridden in (extra_write, other_tree):
+            with self.subTest(evidence=overridden.__name__):
+                self.assertEqual(permitted(history, root, prior, source, actual, canonical, overridden), ())
+
+        owner = "OPS-038"
+        path = "specs/tasks/OPS-038.md"
+        entry = history.mapping(history.load_ref(str(root), first_draft, history.ACTIVE)["tasks"])[owner]
+        draft = history.read_ref(str(root), first_draft, path)
+        landed = history.read_ref(str(root), actual, path)
+        bullet = f"evidence/{owner}/**"
+        self.assertTrue(CHECK.recorded_reservation_task_matches(history, owner, entry, draft, landed, bullet))
+        self.assertFalse(CHECK.recorded_reservation_task_matches(
+            history, owner, entry, draft + "\n普通的额外说明。\n", landed, bullet,
+        ))
+
+    def test_recorded_candidate_reuses_only_landings_on_actual_main(self):
+        checkout, git = self.recorded_history_fixture()
+        history = CHECK.qualified_history_library()
+        prior = "4700bf8eaaa6642123eb3e560534430a5a326452"
+        landing = "0a1427110ff7d8921d1021be6e3920d7c840a674"
+        candidate = git("-c", "user.name=POC fixture", "-c", "user.email=fixture@example.invalid",
+                        "commit-tree", git("rev-parse", f"{landing}^{{tree}}"), "-p", landing,
+                        "-m", "Unmerged source qualification fixture")
+        git("update-ref", "refs/remotes/origin/main", landing)
+        self.assertNotIn(candidate, git("rev-list", "--first-parent", "origin/main").splitlines())
+
+        # Keep real Git edges and the normal lifecycle gate. The separate
+        # Foundation Task snapshot suite covers the metadata reconstruction.
+        with mock.patch.object(history, "historical_post_metadata") as validate:
+            CHECK.validate_recorded_scope_history(checkout, prior, candidate, git)
+            self.assertTrue(any(call.args[1:3] == (prior, landing) for call in validate.call_args_list))
+            git("update-ref", "refs/remotes/origin/main", prior, landing)
+            with self.assertRaisesRegex(ValueError, r"path claim evidence/OPS-038/\*\*"):
+                CHECK.validate_recorded_scope_history(checkout, prior, candidate, git)
+
+    def test_recorded_candidate_imports_an_already_accepted_wait_checkpoint(self):
+        checkout, git = self.recorded_history_fixture()
+        history = CHECK.qualified_history_library()
+        before = "e836f8b492dd5a9432c237f689493e6f2b3561c7"
+        landing = "62dce9869b2147f6d34af00d5d5203939b993986"
+        author = ("-c", "user.name=POC fixture", "-c", "user.email=fixture@example.invalid")
+        topic = git(*author, "commit-tree", git("rev-parse", f"{before}^{{tree}}"), "-p", before,
+                    "-m", "Independent source branch")
+        preview = git(*author, "commit-tree", git("rev-parse", f"{landing}^{{tree}}"),
+                      "-p", topic, "-p", landing, "-m", "Synchronize the admitted wait release")
+        git("update-ref", "refs/remotes/origin/main", landing)
+        self.assertNotIn(preview, git("rev-list", "--first-parent", "origin/main").splitlines())
+        self.assertEqual(history.canonical_history_sync_parent(str(checkout), topic, preview, landing), landing)
+        with mock.patch.object(history, "historical_post_metadata"):
+            CHECK.validate_recorded_scope_history(checkout, before, preview, git)
+            git("update-ref", "refs/remotes/origin/main", before, landing)
+            with self.assertRaisesRegex(ValueError, r"Wait checkpoint can only be added by its own lease release"):
+                CHECK.validate_recorded_scope_history(checkout, before, preview, git)
+
+    def test_recorded_wait_release_reuses_the_checkpoint_guard(self):
+        root = HERE.parents[1]
+        history = CHECK.qualified_history_library()
+        before = "e836f8b492dd5a9432c237f689493e6f2b3561c7"
+        source = "6e94376baeb5e7b1af019852084a4b4240e1bf7a"
+        actual = "62dce9869b2147f6d34af00d5d5203939b993986"
+
+        def validate(ref):
+            files = subprocess.check_output(
+                ["git", "diff", "--name-only", "--no-renames", "-z", before, ref], cwd=root, encoding="utf-8")
+            errors = []
+            CHECK.validate_recorded_lifecycle_edge(history, str(root), before, ref,
+                                                   set(filter(None, files.split("\0"))), errors)
+            return errors
+
+        self.assertEqual(validate(source), [])
+        self.assertEqual(validate(actual), [])
+        missing = ValueError("missing checkpoint fixture")
+        with (mock.patch.object(history.RECOVERY, "recovery_log", side_effect=missing),
+              mock.patch.object(history.TRANSITIONS.RECOVERY, "recovery_log", side_effect=missing)):
+            self.assertTrue(any("has invalid checkpoint: missing checkpoint fixture" in item
+                                for item in validate(actual)))
 
     def test_recorded_scope_audits_side_history_when_merge_has_no_metadata_delta(self):
         history = CHECK.qualified_history_library()
@@ -10866,6 +10991,8 @@ class TestRecordedSourceScope(unittest.TestCase):
 
         def git(command, *args):
             if command == "rev-list":
+                if args[:1] == ("--first-parent",):
+                    return args[-1] + "\narchive\n"
                 return graphs[args[-1]]
             if command == "diff":
                 self.assertEqual(args[:3], ("--name-only", "--no-renames", "-z"))

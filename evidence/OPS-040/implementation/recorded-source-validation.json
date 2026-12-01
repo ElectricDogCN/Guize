@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "taskId": "OPS-040",
+  "acceptedActualReservation": "815548cb41e2ec8a73aef694d8a20955bfad5471",
+  "reservationAcceptanceSha256": "79b331ef3b70336f85b626c77cf94bb4d274b754624b6855c5986615a47a205c",
+  "metadataActivation": "e62f3e81ff08556b736ddb3880c60c355484d807",
+  "testedCodeCommit": "1509e25a3f5f82123f13de0bddf740dd0d6e31c5",
+  "testedCodeTree": "857e8d2c3c330515a41c22bb02739167e9bc24bb",
+  "changedCheckerPaths": [
+    "specs/poc/check_program.py",
+    "specs/poc/test_program.py"
+  ],
+  "preservedSupportingPaths": [
+    "specs/poc/program.schema.yaml",
+    "specs/poc/program.yaml",
+    "docs/18-testing-and-acceptance.md"
+  ],
+  "platform": "WSL Linux",
+  "command": "python3 -m unittest discover -s specs/poc -p test_program.py -k RecordedSourceScope -v",
+  "caseIds": [
+    "test_program.TestRecordedSourceScope.test_clean_import_preserves_types_in_nested_registry_policy",
+    "test_program.TestRecordedSourceScope.test_clean_import_proves_each_lifecycle_row_without_ignoring_conflicts",
+    "test_program.TestRecordedSourceScope.test_corrected_foundation_reservation_uses_real_approved_landing",
+    "test_program.TestRecordedSourceScope.test_expired_lease_and_incomplete_dependency_are_rejected_at_registration",
+    "test_program.TestRecordedSourceScope.test_recorded_frozen_history_checks_code_without_metadata",
+    "test_program.TestRecordedSourceScope.test_recorded_frozen_writes_require_current_working_claims_and_exact_repair",
+    "test_program.TestRecordedSourceScope.test_recorded_scope_audits_side_history_when_merge_has_no_metadata_delta",
+    "test_program.TestRecordedSourceScope.test_recorded_wait_release_reuses_the_checkpoint_guard",
+    "test_program.TestRecordedSourceScope.test_registered_base_must_precede_the_observed_lifecycle_edge",
+    "test_program.TestRecordedSourceScope.test_scope_binds_archive_records_and_runtime_without_rebinding_source",
+    "test_program.TestRecordedSourceScope.test_shared_input_digest_binds_modes_and_own_plan",
+    "test_program.TestRecordedSourceScope.test_source_on_merge_side_uses_real_parent_edges",
+    "test_program.TestRecordedSourceScope.test_unregistered_lifecycle_status_edit_is_rejected"
+  ],
+  "elapsedSeconds": 1.828,
+  "exitCode": 0,
+  "originalLogSha256": "69f72f04986ff511cae89382e2a5112227210623658fdc13e21a722b8b8aa160",
+  "actualProfileQualificationExecuted": false
+}
