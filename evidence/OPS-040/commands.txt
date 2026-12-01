@@ -1,0 +1,13 @@
+git diff --check 85b0e285213757ff6b20c37ca46a78fbdcf53470...HEAD
+python scripts/check-task-file.py --task OPS-040
+python scripts/check-evidence.py --task OPS-040
+python scripts/check-schemas.py
+python scripts/check-project-readiness.py
+python scripts/check-markdown.py
+python scripts/check-program-plan-integrity.py --base-ref 85b0e285213757ff6b20c37ca46a78fbdcf53470
+python scripts/run-task-scope-gate.py --task OPS-040 --base 85b0e285213757ff6b20c37ca46a78fbdcf53470
+python scripts/check-program-plan-transitions.py --base-ref 85b0e285213757ff6b20c37ca46a78fbdcf53470 --head-ref HEAD --task OPS-040 --branch-name chore/OPS-040-recorded-poc-qualification-repair
+python scripts/check-program-plan-history.py --base-ref 85b0e285213757ff6b20c37ca46a78fbdcf53470 --head-ref HEAD --task OPS-040 --branch-name chore/OPS-040-recorded-poc-qualification-repair
+python scripts/run-program-lifecycle-gate.py --base-ref 85b0e285213757ff6b20c37ca46a78fbdcf53470 --head-ref HEAD --task OPS-040 --branch-name chore/OPS-040-recorded-poc-qualification-repair
+python scripts/run-agent-coordination-gate.py --base-ref 85b0e285213757ff6b20c37ca46a78fbdcf53470 --head-ref HEAD --task OPS-040 --branch-name chore/OPS-040-recorded-poc-qualification-repair
+python scripts/check-program-plan-finalization.py --base-ref 85b0e285213757ff6b20c37ca46a78fbdcf53470 --head-ref HEAD --task OPS-040
