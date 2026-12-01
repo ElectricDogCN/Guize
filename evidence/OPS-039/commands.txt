@@ -1,0 +1,13 @@
+git diff --check 1cd235dfa9a9056da09baa65f503855693039b10...HEAD
+python scripts/check-task-file.py --task OPS-039
+python scripts/check-evidence.py --task OPS-039
+python scripts/check-schemas.py
+python scripts/check-project-readiness.py
+python scripts/check-markdown.py
+python scripts/check-program-plan-integrity.py --base-ref 1cd235dfa9a9056da09baa65f503855693039b10
+python scripts/run-task-scope-gate.py --task OPS-039 --base 1cd235dfa9a9056da09baa65f503855693039b10
+python scripts/check-program-plan-transitions.py --base-ref 1cd235dfa9a9056da09baa65f503855693039b10 --head-ref HEAD --task OPS-039 --branch-name chore/OPS-039-scoped-poc-qualification
+python scripts/check-program-plan-history.py --base-ref 1cd235dfa9a9056da09baa65f503855693039b10 --head-ref HEAD --task OPS-039 --branch-name chore/OPS-039-scoped-poc-qualification
+python scripts/run-program-lifecycle-gate.py --base-ref 1cd235dfa9a9056da09baa65f503855693039b10 --head-ref HEAD --task OPS-039 --branch-name chore/OPS-039-scoped-poc-qualification
+python scripts/run-agent-coordination-gate.py --base-ref 1cd235dfa9a9056da09baa65f503855693039b10 --head-ref HEAD --task OPS-039 --branch-name chore/OPS-039-scoped-poc-qualification
+python scripts/check-program-plan-finalization.py --base-ref 1cd235dfa9a9056da09baa65f503855693039b10 --head-ref HEAD --task OPS-039

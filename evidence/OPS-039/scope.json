@@ -1,0 +1,32 @@
+{
+  "taskId": "OPS-039",
+  "issue": 390,
+  "reservationParent": "1cd235dfa9a9056da09baa65f503855693039b10",
+  "proposedRegistryRisk": "high",
+  "currentRegistryPeerIds": [
+    "POC-006",
+    "POC-007"
+  ],
+  "governanceClaims": [
+    "AGENTS.md",
+    "scripts/poc-contract-repair-admission.py",
+    "scripts/check-program-lifecycle-guards.py",
+    "tests/governance/test_poc_contract_repair_admission.py"
+  ],
+  "laterProtectedCheckerBaselines": {
+    "specs/poc/check_program.py": {
+      "gitOid": "0620636e4e1607dcfc4f1c2c18e14547df0b339b",
+      "sha256": "b1084eeb457ca1c4c217cd947db7586b0745d80fa8f0f47feb9fdaa37feb1959",
+      "bytes": 796772
+    },
+    "specs/poc/test_program.py": {
+      "gitOid": "90908d65accdf73ef9b234a24109eba64a5cdebc",
+      "sha256": "e02ce163dd4cb9730305859a70fb48f47f86725bfdd6e6136b076eaeed75540e",
+      "bytes": 1161028
+    }
+  },
+  "originalArchiveVerificationSha256": "a4a8f8f3b89251d0a2ea8bc23d030312d3758ae56bba01c4405bf13e56df46ae",
+  "originalPhysicalRunsRepeated": false,
+  "recordedRepairScopeActivated": false,
+  "originalPocEvidenceQualificationChanged": false
+}
