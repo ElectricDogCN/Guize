@@ -1608,6 +1608,12 @@ class TestSourceDependencyRepairAdmission(unittest.TestCase):
         with self.assertRaisesRegex(PROOF.AdmissionError, 'not normally completed and released capacity'):
             PROOF.authority(self.root, actual, successor=selected.successor)
 
+        guard = PROOF.history_module().RECOVERY
+        errors = []
+        guard.validate_bound_repair_changes(self.root, preceding, actual, selected.successor, selected.paths, errors)
+        self.assertEqual(len(errors), 1)
+        self.assertIn('no original canonical reservation', errors[0])
+
         active = {'status': 'active', 'tasks': [{'taskId': 'GZ-021', 'status': 'completed'}]}
         with self.assertRaisesRegex(PROOF.AdmissionError, 'stable active Program'):
             PROOF.validate_active_recorded_qualification_write(

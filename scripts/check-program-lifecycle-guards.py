@@ -75,7 +75,7 @@ def authenticated_repair_claims(root, task_id, entry, base_ref, *, observed_ref=
 
 
 def validate_bound_repair_changes(root, before, after, task_id, paths, errors):
-    if task_id not in {"OPS-014", "OPS-017", "OPS-018", "OPS-026", "OPS-027", "OPS-035", "OPS-036"}:
+    if task_id not in {"OPS-014", "OPS-017", "OPS-018", "OPS-026", "OPS-027", "OPS-035", "OPS-036", "OPS-040"}:
         return
     try:
         repair_module().validate_repair_changes(root, before, after, task_id, paths, errors)
