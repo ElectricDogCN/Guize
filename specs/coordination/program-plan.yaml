@@ -200,6 +200,11 @@ foundationTasks:
     status: completed
     completionRef: PR-401
     mergeCommit: eed6d9c8049cbc454c0fc158a06f89caa6fb9edd
+  - taskId: OPS-040
+    title: 修复固定 POC 证据的现行源码归属校验
+    status: reserved
+    completionRef: ISSUE-280
+    mergeCommit: null
 waves:
   - {id: W1, order: 1, name: "需求与 POC 计划", maxConcurrent: 2, maxHighRisk: 1}
   - {id: W2, order: 2, name: "OpenAPI + 独立 POC", maxConcurrent: 3, maxHighRisk: 1}
