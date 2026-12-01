@@ -1,3 +1,11 @@
+# OPS-041 结项验证
+
+Status: PASS
+
+实施合入 e836f8b492dd5a9432c237f689493e6f2b3561c7，正常 Review 实际主线 ba8d0d330fb03975a74f5ba397f213979b76f105。Review 源与实际均通过 1,123 项官方测试，原 1,078 项逐项保留。实际 13 项原生检查全部退出 0。结项候选自己的官方运行和实际合入结果沿用正常审查及复验流程。[验收记录](../completion/normal-review-acceptance.md)
+
+## 历史结果
+
 # OPS-041 结果
 
 本轮仅登记。原失败是 [分片 2](https://github.com/ElectricDogCN/Guize/actions/runs/46590677430/job/142447474556) 的 3 失败与 406 通过。

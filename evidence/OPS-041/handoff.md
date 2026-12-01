@@ -1,3 +1,11 @@
+# OPS-041 正常结项交接
+
+Status: COMPLETED
+
+实施合入 e836f8b492dd5a9432c237f689493e6f2b3561c7，Review 实际主线 ba8d0d330fb03975a74f5ba397f213979b76f105。Issue #393 已按 completed 关闭。协调与集成为 /root，审查为 /root/gz022_planning_independent_review。正式结项分支为 chore/OPS-041-normal-completion，使用 Task Spec v2、Program Plan v1 和 Active Work v1。结项候选的检查通过后合入并复验实际主线，通过后按远端固定头清理两条结束分支。原测试夹具和等待检查点可从链接回查。[验收与回读](completion/normal-review-acceptance.md)
+
+## 以前阶段的交接记录
+
 # OPS-041 实施交接
 
 当前状态 in_progress，活动角色 implementer。实际预留基线 `c2dace852d87ebad2ca3d421dba809e4e14e15a4`，元数据激活 `b3b0b0e9e72d9b05e2d0e874148b9fca72389a40`，本次唯一测试文件变更固定于 `a78d6c6f571da960cfe4dd4dfed74b3046cb7368`。Issue [#393](https://github.com/ElectricDogCN/Guize/issues/393) 保持开放。协调、实施和集成为 /root，独立审查为 /root/gz022_planning_independent_review，范围只包含 `tests/governance/test_check_schemas.py` 和任务自有证据。保持原租约及 Foundation 顺序 32，无共享路径。使用 Task Spec v2、Program Plan v1 和 Active Work v1。
