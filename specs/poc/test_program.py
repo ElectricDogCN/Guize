@@ -10866,6 +10866,12 @@ class TestRecordedSourceScope(unittest.TestCase):
             "7b2efbe23582d6321a27d91066eb9f3baf5f95e8", source,
         ))
         self.assertEqual(permitted(history, root, prior, source, actual, canonical - {actual}, git), ())
+        for checkpoint in ("evidence/OPS-038/wait-checkpoints",
+                           "evidence/OPS-038/wait-checkpoints/example.yaml"):
+            self.assertTrue(CHECK.recorded_wait_checkpoint_changed(history, {checkpoint}))
+        self.assertFalse(CHECK.recorded_wait_checkpoint_changed(
+            history, {"evidence/OPS-038/test-results/example.yaml"},
+        ))
 
         def extra_write(*arguments):
             result = git(*arguments)

@@ -1368,6 +1368,10 @@ def validate_recorded_task_admission(history, root, before, after, task, definit
             errors.append(f"{label} is subject to unresolved blocker {blocker.get('id')}")
 
 
+def recorded_wait_checkpoint_changed(history, paths):
+    return any(history.RECOVERY.WAIT_CHECKPOINT_PATH.match(path) for path in paths)
+
+
 def validate_recorded_lifecycle_edge(history, root, before, after, paths, errors, *, imported_actors=None):
     transitions = history.TRANSITIONS
     prior, current, prior_active, current_active, prior_ledger, current_ledger = (
@@ -1400,7 +1404,7 @@ def validate_recorded_lifecycle_edge(history, root, before, after, paths, errors
     if errors:
         return
     releases = history.RECOVERY.wait_release_targets(prior, current, prior_active, current_active)
-    if releases or any(history.RECOVERY.WAIT_CHECKPOINT_PATH.match(path) for path in paths):
+    if releases or recorded_wait_checkpoint_changed(history, paths):
         history.validate_wait_history_edge(root, before, after, before, prior, current,
                                            prior_active, current_active, errors)
         if errors:
@@ -1729,7 +1733,8 @@ def recorded_corrected_reservation_drafts(history, root, prior, source, landing,
         return ()
     paths = set(filter(None, git("diff", "--name-only", "--no-renames", "-z", prior, landing).split("\0")))
     task_paths = [path for path in paths if path.startswith("specs/tasks/")]
-    if len(task_paths) != 1 or not {history.PLAN, history.ACTIVE}.issubset(paths):
+    if (recorded_wait_checkpoint_changed(history, paths) or len(task_paths) != 1
+            or not {history.PLAN, history.ACTIVE}.issubset(paths)):
         return ()
     before_plan, landed_plan = [history.load_ref(str(root), ref, history.PLAN) for ref in (prior, landing)]
     before_active, landed_active = [history.load_ref(str(root), ref, history.ACTIVE) for ref in (prior, landing)]
@@ -1770,7 +1775,8 @@ def recorded_corrected_reservation_drafts(history, root, prior, source, landing,
         if draft in authoritative or git("show", "-s", "--format=%P", draft).split() != [previous]:
             return ()
         local = set(filter(None, git("diff", "--name-only", "--no-renames", "-z", previous, draft).split("\0")))
-        if any(path not in allowed and not history.RECOVERY.safe_evidence_path(path, owner) for path in local):
+        if recorded_wait_checkpoint_changed(history, local) or any(
+                path not in allowed and not history.RECOVERY.safe_evidence_path(path, owner) for path in local):
             return ()
         if history.load_ref(str(root), draft, history.PLAN) != landed_plan:
             return ()
@@ -1845,7 +1851,8 @@ def validate_recorded_scope_history(root, base, context, git):
         if errors:
             raise ValueError("recorded source scope governance history rejected: " + errors[0])
         metadata = {path for path in paths if path in governance_paths or path.startswith("specs/tasks/")}
-        if after in reservation_drafts:
+        checkpoint_edge = recorded_wait_checkpoint_changed(history, paths)
+        if not checkpoint_edge and after in reservation_drafts:
             landing, accepted_source = reservation_drafts[after]
             if after == accepted_source:
                 deferred[landing] = after
@@ -1853,12 +1860,12 @@ def validate_recorded_scope_history(root, base, context, git):
             # enters checked after its real first-parent admission passes.
             continue
         landing = landings.get(after)
-        if landing and recorded_completion_landing(history, root, before, after, landing, checked, git):
+        if not checkpoint_edge and landing and recorded_completion_landing(
+                history, root, before, after, landing, checked, git):
             # Both source parents are audited. Keep this pending until the
             # actual first-parent edge passes ordinary and historical checks.
             deferred[landing] = after
             continue
-        checkpoint_edge = any(history.RECOVERY.WAIT_CHECKPOINT_PATH.match(path) for path in paths)
         if metadata or checkpoint_edge:
             validate_recorded_lifecycle_edge(history, str(root), before, after, paths, errors)
             import_proof = None
