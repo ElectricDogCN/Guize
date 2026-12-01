@@ -1,0 +1,17 @@
+{
+  "taskId": "POC-006",
+  "source": "2dc220b8009d35a05acca4269830d50c20378d19",
+  "scope": "GENERIC_OPENLIST_SANDBOX",
+  "actualOpenListAndPostgreSQL": true,
+  "stateTransitionsVerified": 5,
+  "responseSha256": "a60b8750a30e9a37aab59cccf34ff0aeb601c27ed8deeeb9e07e1613bb643258",
+  "sourceCopyRestored": true,
+  "formalQualificationAwarded": false,
+  "originals": {
+    "01-discovery": "5364b0c372f2092c0b532991010a5e2c1b92957b519e62e748c74192e80adf2f",
+    "02-resumed-read": "2009b5082d666d32dc17d190f2c4b32085cd16f5e35efafa7807fd5de6f283a5",
+    "03-repeated-read": "292324e77c1a11582ff9d1ae430f79461a85415bea653ec8ef6631374a701b6b",
+    "04-removal-before": "b073d9bc925fbe202e432c41744bdfc60f43c11860aa6153beb4979f9c263233",
+    "05-removal-after": "670c708af78e61538bb94c442bd64b9d267e3ad4f00b860d3254059acaee3702"
+  }
+}

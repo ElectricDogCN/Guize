@@ -1,0 +1,28 @@
+{
+  "taskId": "POC-006",
+  "scope": "GENERIC_OPENLIST_SANDBOX",
+  "fixtureVersion": "v1",
+  "fixtures": [
+    {
+      "id": "poc006-local-sample-a",
+      "path": "listing-a.bin",
+      "byteCount": 32768,
+      "sha256": "a60b8750a30e9a37aab59cccf34ff0aeb601c27ed8deeeb9e07e1613bb643258",
+      "immutableId": "sha256:a60b8750a30e9a37aab59cccf34ff0aeb601c27ed8deeeb9e07e1613bb643258",
+      "mtimeUtc": "2026-12-01T00:00:00+00:00",
+      "classification": "synthetic"
+    },
+    {
+      "id": "poc006-local-sample-b",
+      "path": "listing-b.bin",
+      "byteCount": 16384,
+      "sha256": "afa8eba79f453aca70b220c39b62c5b2ed1f4c05d7c7414d0b31b01795f588f6",
+      "immutableId": "sha256:afa8eba79f453aca70b220c39b62c5b2ed1f4c05d7c7414d0b31b01795f588f6",
+      "mtimeUtc": "2026-12-01T00:00:00+00:00",
+      "classification": "synthetic"
+    }
+  ],
+  "serviceMounted": false,
+  "approvalIssued": false,
+  "executionStarted": false
+}

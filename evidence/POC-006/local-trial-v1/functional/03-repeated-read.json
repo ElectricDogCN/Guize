@@ -1,0 +1,96 @@
+{
+  "taskId": "POC-006",
+  "scope": "GENERIC_OPENLIST_SANDBOX",
+  "inputManifestSha256": "788d63d4e97b77dcbebcd2e1ecf96af6d0ffc80430ac011064e61799cad3b83b",
+  "sampleId": "poc006-local-sample-a",
+  "job": "job_poc006_3",
+  "attempt": 3,
+  "operation": "ingest",
+  "outcome": "SUCCEEDED",
+  "before": {
+    "links": [
+      {
+        "assetId": "ast_poc006",
+        "objectId": "obj_poc006",
+        "sourceId": "src_poc006"
+      }
+    ],
+    "assets": [
+      {
+        "assetId": "ast_poc006",
+        "versionId": "ver_poc006"
+      }
+    ],
+    "checkpoint": {
+      "job": "job_poc006_2",
+      "cursor": "fixture-accepted",
+      "revision": 2
+    },
+    "sourceObjects": [
+      {
+        "objectId": "obj_poc006",
+        "sourceId": "src_poc006",
+        "versionId": "a60b8750a30e9a37aab59cccf34ff0aeb601c27ed8deeeb9e07e1613bb643258",
+        "availability": "available"
+      }
+    ]
+  },
+  "after": {
+    "links": [
+      {
+        "assetId": "ast_poc006",
+        "objectId": "obj_poc006",
+        "sourceId": "src_poc006"
+      }
+    ],
+    "assets": [
+      {
+        "assetId": "ast_poc006",
+        "versionId": "ver_poc006"
+      }
+    ],
+    "checkpoint": {
+      "job": "job_poc006_3",
+      "cursor": "fixture-accepted",
+      "revision": 3
+    },
+    "sourceObjects": [
+      {
+        "objectId": "obj_poc006",
+        "sourceId": "src_poc006",
+        "versionId": "a60b8750a30e9a37aab59cccf34ff0aeb601c27ed8deeeb9e07e1613bb643258",
+        "availability": "available"
+      }
+    ]
+  },
+  "transport": {
+    "listing": [
+      {
+        "number": 1,
+        "started_at": "2026-12-01T10:26:43.743265+00:00",
+        "finished_at": "2026-12-01T10:26:43.747778+00:00",
+        "classification": "success",
+        "status": null,
+        "retry_after": 0.0,
+        "planned_backoff": 0.0
+      }
+    ],
+    "read": [
+      {
+        "number": 1,
+        "started_at": "2026-12-01T10:26:43.747858+00:00",
+        "finished_at": "2026-12-01T10:26:43.748837+00:00",
+        "classification": "success",
+        "status": null,
+        "retry_after": 0.0,
+        "planned_backoff": 0.0
+      }
+    ],
+    "received": {
+      "byteCount": 32768,
+      "sha256": "a60b8750a30e9a37aab59cccf34ff0aeb601c27ed8deeeb9e07e1613bb643258",
+      "httpStatus": 200,
+      "etag": "\"6b0e0e00-8000\""
+    }
+  }
+}

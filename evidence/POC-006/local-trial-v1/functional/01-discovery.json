@@ -1,0 +1,39 @@
+{
+  "taskId": "POC-006",
+  "scope": "GENERIC_OPENLIST_SANDBOX",
+  "inputManifestSha256": "788d63d4e97b77dcbebcd2e1ecf96af6d0ffc80430ac011064e61799cad3b83b",
+  "sampleId": "poc006-local-sample-a",
+  "job": "job_poc006_1",
+  "attempt": 1,
+  "operation": "checkpoint",
+  "outcome": "PARTIAL_SUCCESS",
+  "before": {
+    "links": [],
+    "assets": [],
+    "checkpoint": null,
+    "sourceObjects": []
+  },
+  "after": {
+    "links": [],
+    "assets": [],
+    "checkpoint": {
+      "job": "job_poc006_1",
+      "cursor": "fixture-discovered",
+      "revision": 1
+    },
+    "sourceObjects": []
+  },
+  "transport": {
+    "listing": [
+      {
+        "number": 1,
+        "started_at": "2026-12-01T10:26:43.029020+00:00",
+        "finished_at": "2026-12-01T10:26:43.044608+00:00",
+        "classification": "success",
+        "status": null,
+        "retry_after": 0.0,
+        "planned_backoff": 0.0
+      }
+    ]
+  }
+}
