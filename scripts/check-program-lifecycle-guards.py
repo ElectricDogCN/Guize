@@ -91,6 +91,10 @@ IMPLEMENTATION_STATES = {"in_progress", "review", "integration"}
 METADATA_STATES = {"reserved", "blocked", "cancelled", "completed"}
 WAIT_SOURCE_STATES = {"in_progress", "review", "integration", "blocked"}
 WAIT_CHECKPOINT_PATH = re.compile(r"^evidence/([A-Z]+-[0-9]+)/wait-checkpoints(?:/|$)")
+WAIT_CHECKPOINT_PATHSPECS = (
+    ":(glob)evidence/*/wait-checkpoints",
+    ":(glob)evidence/*/wait-checkpoints/**",
+)
 COMPLETION_BASE_STATES = {"review", "integration"}
 GLOB_CHARS = "*?["
 TASK_PATH_RE = re.compile(r"^specs/tasks/([A-Z]+-[0-9]+)(?:-[^/]+)?\.md$")

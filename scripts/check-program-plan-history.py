@@ -1023,6 +1023,38 @@ def canonical_history_sync_parent(root: str, previous: str, node: str, admitted_
     return incoming if replay.returncode == 0 and not replay.stdout and not replay.stderr else None
 
 
+def validate_wait_history_edge(
+    root: str, previous: str, node: str, admitted_base: str,
+    before_plan: dict[str, Any], after_plan: dict[str, Any],
+    before_registry: dict[str, Any], after_registry: dict[str, Any],
+    errors: list[str],
+) -> None:
+    incoming = canonical_history_sync_parent(root, previous, node, admitted_base)
+    if incoming:
+        previous = incoming
+        before_plan = load_ref(root, previous, PLAN)
+        before_registry = load_ref(root, previous, ACTIVE)
+        if not isinstance(before_plan, dict) or not isinstance(before_registry, dict):
+            errors.append(f"Cannot read admitted wait lifecycle state at {previous}")
+            return
+    result = git(
+        root, "diff", "--no-renames", "--name-only", "-z", previous, node,
+        "--", *RECOVERY.WAIT_CHECKPOINT_PATHSPECS,
+    )
+    if result.returncode:
+        errors.append(f"Cannot inspect wait checkpoints at {node}")
+        return
+    checkpoint_changes = {
+        path for path in result.stdout.split("\0") if RECOVERY.WAIT_CHECKPOINT_PATH.match(path)
+    }
+    releases = RECOVERY.wait_release_targets(before_plan, after_plan, before_registry, after_registry)
+    RECOVERY.validate_wait_checkpoint_changes(checkpoint_changes, releases, previous, errors)
+    for task_id in sorted(releases):
+        TRANSITIONS.validate_active_transition(
+            root, previous, node, task_id, before_plan, after_plan, before_registry, after_registry, errors,
+        )
+
+
 def historical_foreign_metadata(root: str, previous: str, node: str, incoming: list[str], task_id: str, errors: list[str], clean_imports: set[str], *, admitted_base: str = "") -> None:
     planning = None
     before, after = load_ref(root, previous, PLAN), load_ref(root, node, PLAN)
@@ -2564,6 +2596,13 @@ def main() -> int:
     introduced = git(root, "rev-list", "--reverse", f"{args.base_ref}..{args.head_ref}")
     if introduced.returncode:
         errors.append("Cannot inspect introduced planning/baseline history")
+    wait_history = git(
+        root, "rev-list", "--full-history", f"{args.base_ref}..{args.head_ref}", "--",
+        *RECOVERY.WAIT_CHECKPOINT_PATHSPECS,
+    )
+    if wait_history.returncode:
+        errors.append("Cannot inspect introduced wait checkpoint history")
+    wait_nodes = set(wait_history.stdout.split())
     for node in introduced.stdout.split():
         previous = resolve_ref(root, f"{node}^1")
         if not previous:
@@ -2571,12 +2610,14 @@ def main() -> int:
         before_node, after_node = load_ref(root, previous, PLAN), load_ref(root, node, PLAN)
         before_registry, after_registry = load_ref(root, previous, ACTIVE), load_ref(root, node, ACTIVE)
         if not all(isinstance(item, dict) for item in (before_node, after_node, before_registry, after_registry)):
+            if node in wait_nodes:
+                errors.append(f"Wait checkpoint history at {node} has no readable Program or Registry state")
             continue
-        for waiting in sorted(RECOVERY.wait_release_targets(
+        if node in wait_nodes or RECOVERY.wait_release_targets(
             before_node, after_node, before_registry, after_registry
-        )):
-            TRANSITIONS.validate_active_transition(
-                root, previous, node, waiting, before_node, after_node,
+        ):
+            validate_wait_history_edge(
+                root, previous, node, args.base_ref, before_node, after_node,
                 before_registry, after_registry, errors,
             )
         activation_changed = PLANNING.activation_order(before_node) != PLANNING.activation_order(after_node)
