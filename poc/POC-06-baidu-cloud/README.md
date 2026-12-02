@@ -4,7 +4,7 @@
 
 ## 执行顺序
 
-1. 核对固定发布包、两个合成样本及独立的隐私、许可证、样本和执行批准。
+1. 核对固定发布包、两个合成样本及独立的隐私、许可证、样本和执行批准。启动正式本地试验前，按下文运行资格输入预检。
 2. 创建独立 OpenList 数据目录和 PostgreSQL Unix socket 实例，用既有迁移建库。
 3. 对照 WebDAV 鉴权、目录列表、真实读取和原始摘要。采集同一批样本的 OpenList API 列表及分页证据。
 4. 在回环试验中验证限流、上游错误、断连、测试授权到期、中断后从检查点恢复、重复重放和来源删除。核对每次尝试的时间、响应、逻辑对象、提交的检查点与最终资产状态。
@@ -39,3 +39,13 @@
 先固定审查人、评分判据、版本和各项来源文档的 Git 身份与摘要。`record_openlist_assessment.py` 将审查人对 API、SDK、版本和支持四项中任一项的书面结论，转成 POC 协议的结构化输出。工具核对已批准的政策摘要和文档字节，再写入当次评价时间。评分由审查人作出。
 
 记录工具读取已批准的本地范围和执行上下文，并复用 `assessmentExecution` 中的评价器、审查人和版本，以及 `criteria` 中各项的文档顺序与摘要。审查记录固定 `reviewerId` 和 `policySha256`，四项结论共用其 `judgments` 列表，每项记录 `criterionId`、`disposition` 和 `rationale`。文档、政策、审查记录和输出均使用 POC-006 证据目录内的仓库相对路径。正式执行还需绑定实际批准窗口和所选结果目录。[维护性输出定义](../../specs/poc/program.schema.yaml)
+
+## 正式本地试验的启动前预检
+
+`check_local_qualification_inputs.py` 在启动服务前检查已批准的本地 profile、维护性评分范围、14 项计划环境值和四项固定文档。它复用现行证据扫描器。有文件缺失、摘要不符或扫描标记时，保留原件并按原流程处理。预检只读输入，不启动服务、不生成批准或实测结论。执行后仍按现行流程核验原始结果、实际环境、执行窗口和正式资格。
+
+运行时传入所选 attempt 目录、该目录内的 profile 与资源配置、计划环境 JSON 和 UTC 计划开始时间。计划环境 JSON 只包含 [POC-006 本地计划](../../specs/poc/plans/POC-006.yaml)的 `captureBeforeExecution` 字段。
+
+```text
+python -B poc/POC-06-baidu-cloud/check_local_qualification_inputs.py --slot SLOT --profile-configuration PROFILE_REF --resource RESOURCE_REF --environment ENVIRONMENT_JSON --start-at UTC_START
+```
