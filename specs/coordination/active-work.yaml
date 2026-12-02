@@ -9,17 +9,17 @@ tasks:
 - taskId: OPS-040
   issue: 280
   title: 修复固定 POC 证据的现行源码归属校验
-  status: in_progress
+  status: review
   riskLevel: high
   owner: ElectricDogCN
   coordinator: /root
   implementer: /root
   reviewer: /root/gz022_planning_independent_review
   integrator: /root
-  agentRole: implementer
+  agentRole: reviewer
   branch: chore/OPS-040-ci-maintenance-close
   baseBranch: main
-  baseSha: b979e78ed7185d04c55e052f80bafeb05a5a9921
+  baseSha: d7bf95d424ba73b12cd68c531ac79434cff798e9
   workPackage: WP-M0-01
   programPlan: specs/coordination/program-plan.yaml
   programTaskId: OPS-040

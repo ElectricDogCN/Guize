@@ -1,0 +1,214 @@
+{
+  "taskId": "OPS-040",
+  "actualMain": "d7bf95d424ba73b12cd68c531ac79434cff798e9",
+  "source": "8d9f1285a76276c70b348f0dc080a7139451fe1b",
+  "tree": "ecacb41438c1407d96e6e08116431508bdcf840a",
+  "sourceReviewId": 6157586077,
+  "sourceOfficial": {
+    "runId": 46949737952,
+    "runUrl": "https://github.com/ElectricDogCN/Guize/actions/runs/46949737952",
+    "receiptSha256": "942bd0cb6208ee9cacc88d272259825248ba88dc4297ce3c45641d414a77c8ce",
+    "checkout": "d95f8c412592d6041d967cc9a33d7d8d8299d626",
+    "caseCount": 1126,
+    "collectionSha256": "b74177b3f6e26d63f7d8f5029ab57272e57297270bfb9968096e8bbed6d326cb",
+    "maximumJobSeconds": 1028,
+    "jobs": {
+      "Governance Controls": 531,
+      "Governance Tests (shard 2)": 578,
+      "Governance Tests (shard 1)": 489,
+      "Governance Tests (shard 0)": 1028,
+      "Governance Checks": 6
+    },
+    "verificationReceipt": {
+      "encoding": "UTF-8",
+      "sha256": "942bd0cb6208ee9cacc88d272259825248ba88dc4297ce3c45641d414a77c8ce",
+      "data": "{\r\n  \"runId\": 46949737952,\r\n  \"runNumber\": 1363,\r\n  \"event\": \"pull_request\",\r\n  \"attempt\": 1,\r\n  \"source\": \"8d9f1285a76276c70b348f0dc080a7139451fe1b\",\r\n  \"checkout\": \"d95f8c412592d6041d967cc9a33d7d8d8299d626\",\r\n  \"tree\": \"ecacb41438c1407d96e6e08116431508bdcf840a\",\r\n  \"orderedParents\": [\r\n    \"b979e78ed7185d04c55e052f80bafeb05a5a9921\",\r\n    \"8d9f1285a76276c70b348f0dc080a7139451fe1b\"\r\n  ],\r\n  \"caseCount\": 1126,\r\n  \"collectionSha256\": \"b74177b3f6e26d63f7d8f5029ab57272e57297270bfb9968096e8bbed6d326cb\",\r\n  \"officialJobDurationsSeconds\": {\r\n    \"Governance Controls\": 531,\r\n    \"Governance Tests (shard 2)\": 578,\r\n    \"Governance Tests (shard 1)\": 489,\r\n    \"Governance Tests (shard 0)\": 1028,\r\n    \"Governance Checks\": 6\r\n  }\r\n}\r\n"
+    }
+  },
+  "actualOfficial": {
+    "runId": 46954041532,
+    "runUrl": "https://github.com/ElectricDogCN/Guize/actions/runs/46954041532",
+    "receiptSha256": "a11f4f4dad8bf3193062919da4b547df580894b380e40028e79dc5aa1aae7eab",
+    "checkout": "d7bf95d424ba73b12cd68c531ac79434cff798e9",
+    "caseCount": 1126,
+    "collectionSha256": "b74177b3f6e26d63f7d8f5029ab57272e57297270bfb9968096e8bbed6d326cb",
+    "maximumJobSeconds": 1047,
+    "jobs": {
+      "Governance Controls": 302,
+      "Governance Tests (shard 0)": 1047,
+      "Governance Tests (shard 2)": 487,
+      "Governance Tests (shard 1)": 501,
+      "Governance Checks": 16
+    },
+    "verificationReceipt": {
+      "encoding": "UTF-8",
+      "sha256": "a11f4f4dad8bf3193062919da4b547df580894b380e40028e79dc5aa1aae7eab",
+      "data": "{\r\n  \"runId\": 46954041532,\r\n  \"runNumber\": 1364,\r\n  \"event\": \"push\",\r\n  \"attempt\": 1,\r\n  \"source\": \"d7bf95d424ba73b12cd68c531ac79434cff798e9\",\r\n  \"checkout\": \"d7bf95d424ba73b12cd68c531ac79434cff798e9\",\r\n  \"tree\": \"ecacb41438c1407d96e6e08116431508bdcf840a\",\r\n  \"orderedParents\": [\r\n    \"b979e78ed7185d04c55e052f80bafeb05a5a9921\",\r\n    \"8d9f1285a76276c70b348f0dc080a7139451fe1b\"\r\n  ],\r\n  \"caseCount\": 1126,\r\n  \"collectionSha256\": \"b74177b3f6e26d63f7d8f5029ab57272e57297270bfb9968096e8bbed6d326cb\",\r\n  \"officialJobDurationsSeconds\": {\r\n    \"Governance Controls\": 302,\r\n    \"Governance Tests (shard 0)\": 1047,\r\n    \"Governance Tests (shard 2)\": 487,\r\n    \"Governance Tests (shard 1)\": 501,\r\n    \"Governance Checks\": 16\r\n  }\r\n}\r\n"
+    }
+  },
+  "actualIndependentAcceptanceSha256": "b2f4603dd177ce71a6a5d56bcf8b2becf0f3ee6db5b440c9c94accba72a44565",
+  "actualNativeControlsSha256": "57beb5d0cc4c7990011c1454de2526c11b0dea30ade2adab4fbcd3247b132bc7",
+  "poc003And005ActualContinuitySha256": "ab0ddb8538f25245639fcaa5c388e1fab0229a214c3ff258b6cceeabc770de37",
+  "poc003And005AcceptedArchivedEvidence": {
+    "POC-03": {
+      "testedSource": {
+        "commit": "2a6a6a9e62dc0fe7ef3144934d77c010811584ad",
+        "tree": "a379722549aa616426a0318e261840858b66ceb6"
+      },
+      "records": {
+        "evidence/POC-003/profiles/local-v1/v1/index.yaml": "94c9a8bdb5850eb65d7d80a373f2feb00c932116e9cb62219eec2442ddca43bd",
+        "evidence/POC-003/profiles/local-v1/v1/attempt-010/result.yaml": "68c6920a6dc0b6c4cd9c23dbc7fad539f61e67e037ed93a80fb1d34aa67a938c",
+        "evidence/POC-003/profiles/local-v1/v1/attempt-010/execution.json": "82acc6c9db011c156b5e18b08466186686a3f0d5a437c912707cf990e6868e30",
+        "evidence/POC-003/profiles/local-v1/v1/attempt-010/profile-configuration.json": "e241e1078f6022c8ba4502b74599b7c7b356ca9d34f72921c13e0353cb837966"
+      }
+    },
+    "POC-05": {
+      "testedSource": {
+        "commit": "be8a16ad0fcaeb64e5b169e6137fedfb91fe5ae6",
+        "tree": "bea546f8b331ffaaf09f422294afedf9305f87ff"
+      },
+      "records": {
+        "evidence/POC-005/profiles/local-v1/v1/index.yaml": "3ef219a99566d1f2e7c809187493eb1d0dff32994e5f07b1803457e43fc9b77e",
+        "evidence/POC-005/profiles/local-v1/v1/attempt-023/result.json": "b12e7a26ebf7ddcf63c9481a4da3cd267c3cfda8119f2bfac62b831546607180",
+        "evidence/POC-005/profiles/local-v1/v1/attempt-023/execution-candidate.json": "693cf2dab313866363ad32beb632fc16f631be899e1a6aff62254960b806d4ba",
+        "evidence/POC-005/profiles/local-v1/v1/attempt-023/profile-configuration.json": "0c7322ecdee2ac4c315bb106e2067d1afaabacbdf21f0fc80cbb17d8dd01c6ae"
+      }
+    }
+  },
+  "poc006ActualLocalProfileLogSha256": "410a8d255b6d5b7a78a27565b789a147a268767751f1b2373775641292f3d1fc",
+  "physicalWorkloadsRepeated": false,
+  "retrievableCurrentRecords": {
+    "independentActualAcceptance": {
+      "encoding": "UTF-8",
+      "sha256": "b2f4603dd177ce71a6a5d56bcf8b2becf0f3ee6db5b440c9c94accba72a44565",
+      "data": "{\r\n  \"taskId\": \"OPS-040\",\r\n  \"actualMain\": \"d7bf95d424ba73b12cd68c531ac79434cff798e9\",\r\n  \"reviewer\": \"/root/gz022_planning_independent_review\",\r\n  \"mustFix\": [],\r\n  \"actualImplementationAccepted\": true,\r\n  \"normalReviewMayStart\": true,\r\n  \"officialReceiptSha256\": \"a11f4f4dad8bf3193062919da4b547df580894b380e40028e79dc5aa1aae7eab\",\r\n  \"nativeResultsSha256\": \"57beb5d0cc4c7990011c1454de2526c11b0dea30ade2adab4fbcd3247b132bc7\",\r\n  \"poc003005ActualContinuitySha256\": \"ab0ddb8538f25245639fcaa5c388e1fab0229a214c3ff258b6cceeabc770de37\",\r\n  \"poc006LocalProfileLogSha256\": \"410a8d255b6d5b7a78a27565b789a147a268767751f1b2373775641292f3d1fc\",\r\n  \"priorArchiveWorkloadsRepeated\": false,\r\n  \"cleanupApprovedAfterProof\": {\r\n    \"pullRequest\": 421,\r\n    \"expectedHead\": \"4d34c266f26da184fc281662001e9fc892a6cfe6\",\r\n    \"remoteRef\": \"refs/heads/chore/OPS-040-recorded-poc-qualification-repair\"\r\n  }\r\n}\r\n"
+    },
+    "nativeControls": {
+      "runtime": "Python 3.11.17 on Ubuntu WSL with an independent Git object database",
+      "identity": {
+        "encoding": "UTF-8",
+        "sha256": "1b49766ec7a8daa0b4ac37e74bba705b3203c85f49eca32dcf752c374daabc88",
+        "data": "d7bf95d424ba73b12cd68c531ac79434cff798e9\necacb41438c1407d96e6e08116431508bdcf840a\nb979e78ed7185d04c55e052f80bafeb05a5a9921 8d9f1285a76276c70b348f0dc080a7139451fe1b\n"
+      },
+      "resultColumns": [
+        "check",
+        "exitCode",
+        "seconds"
+      ],
+      "results": {
+        "encoding": "UTF-8",
+        "sha256": "57beb5d0cc4c7990011c1454de2526c11b0dea30ade2adab4fbcd3247b132bc7",
+        "data": "task-spec\t0\t0\nevidence\t0\t0\nplan-integrity\t0\t3\ntransitions\t0\t3\nfinalization\t0\t0\ncoordination\t0\t0\nlifecycle\t0\t146\nschemas\t0\t4\nhistory\t0\t2\n"
+      },
+      "commands": {
+        "task-spec": [
+          "python3.11",
+          "-B",
+          "scripts/check-task-file.py",
+          "--task",
+          "OPS-040"
+        ],
+        "evidence": [
+          "python3.11",
+          "-B",
+          "scripts/check-evidence.py",
+          "--task",
+          "OPS-040"
+        ],
+        "plan-integrity": [
+          "python3.11",
+          "-B",
+          "scripts/check-program-plan-integrity.py",
+          "--base-ref",
+          "b979e78ed7185d04c55e052f80bafeb05a5a9921"
+        ],
+        "transitions": [
+          "python3.11",
+          "-B",
+          "scripts/check-program-plan-transitions.py",
+          "--base-ref",
+          "b979e78ed7185d04c55e052f80bafeb05a5a9921",
+          "--head-ref",
+          "HEAD"
+        ],
+        "finalization": [
+          "python3.11",
+          "-B",
+          "scripts/check-program-plan-finalization.py",
+          "--base-ref",
+          "b979e78ed7185d04c55e052f80bafeb05a5a9921",
+          "--head-ref",
+          "HEAD",
+          "--task",
+          "OPS-040"
+        ],
+        "coordination": [
+          "python3.11",
+          "-B",
+          "scripts/run-agent-coordination-gate.py",
+          "--base-ref",
+          "b979e78ed7185d04c55e052f80bafeb05a5a9921",
+          "--head-ref",
+          "HEAD"
+        ],
+        "lifecycle": [
+          "python3.11",
+          "-B",
+          "scripts/check-program-lifecycle-guards.py",
+          "--base-ref",
+          "b979e78ed7185d04c55e052f80bafeb05a5a9921",
+          "--head-ref",
+          "HEAD"
+        ],
+        "schemas": [
+          "python3.11",
+          "-B",
+          "scripts/check-schemas.py"
+        ],
+        "history": [
+          "python3.11",
+          "-B",
+          "scripts/check-program-plan-history.py",
+          "--base-ref",
+          "b979e78ed7185d04c55e052f80bafeb05a5a9921",
+          "--head-ref",
+          "HEAD"
+        ]
+      }
+    },
+    "poc003And005IncrementalScope": {
+      "historicalReviewPath": "evidence/OPS-040/review/qualification-records/independent-qualification-review.json",
+      "method": "From the actual checkout, validate the two new edges with the repository's qualified_commit_edges and validate_recorded_scope_history. Read the eight unchanged objects listed in the record from this commit.",
+      "result": {
+        "encoding": "UTF-8",
+        "sha256": "ab0ddb8538f25245639fcaa5c388e1fab0229a214c3ff258b6cceeabc770de37",
+        "data": "{\n  \"actualMain\": \"d7bf95d424ba73b12cd68c531ac79434cff798e9\",\n  \"source\": \"8d9f1285a76276c70b348f0dc080a7139451fe1b\",\n  \"base\": \"b979e78ed7185d04c55e052f80bafeb05a5a9921\",\n  \"tree\": \"ecacb41438c1407d96e6e08116431508bdcf840a\",\n  \"baseContinuitySha256\": \"7eb986363d0e4ea9d0af6859604080288b2a911c8ef34c7f7b08f624af700e67\",\n  \"baseIndependentAcceptanceSha256\": \"3784f712563161272e979fc529d59fd87dc846b12141f767d6e6f1502fa90e16\",\n  \"sourceIncrementalReviewSha256\": \"4b4ce694f6888bb893bc94982089b847d8269d56c6ba6b8374adf6f262442709\",\n  \"actualNativeHistoryEdges\": [\n    [\n      \"b979e78ed7185d04c55e052f80bafeb05a5a9921\",\n      \"8d9f1285a76276c70b348f0dc080a7139451fe1b\"\n    ],\n    [\n      \"b979e78ed7185d04c55e052f80bafeb05a5a9921\",\n      \"d7bf95d424ba73b12cd68c531ac79434cff798e9\"\n    ]\n  ],\n  \"fixedRecords\": {\n    \"POC-03\": {\n      \"testedSource\": {\n        \"commit\": \"2a6a6a9e62dc0fe7ef3144934d77c010811584ad\",\n        \"tree\": \"a379722549aa616426a0318e261840858b66ceb6\"\n      },\n      \"records\": {\n        \"evidence/POC-003/profiles/local-v1/v1/index.yaml\": \"94c9a8bdb5850eb65d7d80a373f2feb00c932116e9cb62219eec2442ddca43bd\",\n        \"evidence/POC-003/profiles/local-v1/v1/attempt-010/result.yaml\": \"68c6920a6dc0b6c4cd9c23dbc7fad539f61e67e037ed93a80fb1d34aa67a938c\",\n        \"evidence/POC-003/profiles/local-v1/v1/attempt-010/execution.json\": \"82acc6c9db011c156b5e18b08466186686a3f0d5a437c912707cf990e6868e30\",\n        \"evidence/POC-003/profiles/local-v1/v1/attempt-010/profile-configuration.json\": \"e241e1078f6022c8ba4502b74599b7c7b356ca9d34f72921c13e0353cb837966\"\n      }\n    },\n    \"POC-05\": {\n      \"testedSource\": {\n        \"commit\": \"be8a16ad0fcaeb64e5b169e6137fedfb91fe5ae6\",\n        \"tree\": \"bea546f8b331ffaaf09f422294afedf9305f87ff\"\n      },\n      \"records\": {\n        \"evidence/POC-005/profiles/local-v1/v1/index.yaml\": \"3ef219a99566d1f2e7c809187493eb1d0dff32994e5f07b1803457e43fc9b77e\",\n        \"evidence/POC-005/profiles/local-v1/v1/attempt-023/result.json\": \"b12e7a26ebf7ddcf63c9481a4da3cd267c3cfda8119f2bfac62b831546607180\",\n        \"evidence/POC-005/profiles/local-v1/v1/attempt-023/execution-candidate.json\": \"693cf2dab313866363ad32beb632fc16f631be899e1a6aff62254960b806d4ba\",\n        \"evidence/POC-005/profiles/local-v1/v1/attempt-023/profile-configuration.json\": \"0c7322ecdee2ac4c315bb106e2067d1afaabacbdf21f0fc80cbb17d8dd01c6ae\"\n      }\n    }\n  },\n  \"preservedExistingApplicability\": true,\n  \"physicalWorkloadReexecuted\": false,\n  \"fullArchiveReplayPerformed\": false,\n  \"actualCiAcceptanceRequired\": true\n}\n"
+      },
+      "fullArchiveReplayPerformed": false
+    },
+    "poc006LocalScope": {
+      "command": [
+        "python3.11",
+        "-B",
+        "specs/poc/check_program.py",
+        "--profile",
+        "local-v1",
+        "--require-results",
+        "--poc",
+        "POC-06"
+      ],
+      "exit": {
+        "encoding": "UTF-8",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+        "data": "0\r\n"
+      },
+      "stdout": {
+        "encoding": "UTF-8",
+        "sha256": "410a8d255b6d5b7a78a27565b789a147a268767751f1b2373775641292f3d1fc",
+        "data": "PASS: POC-PROTOCOL-V1 immutable planning baseline and task-owned Evidence contracts are consistent with Program Plan\nPASS: qualified POC prerequisites for local-v1; milestone=scoped contract; no platform/runtime/production release granted\n"
+      },
+      "scope": "Recorded archive qualification for the local-v1 scoped contract at the actual merge."
+    }
+  },
+  "scope": "local-v1 qualification evidence; release and production validation remain separately governed"
+}
