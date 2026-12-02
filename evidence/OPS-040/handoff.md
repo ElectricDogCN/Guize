@@ -35,3 +35,20 @@ PR #405 等待检查点范围修订在 `0296a2897086c5b126fe792239bc8f92aa2c23b6
 ## 接续固定 POC 归档的源码资格
 
 实际范围恢复 `b979e78ed7185d04c55e052f80bafeb05a5a9921` 已通过完整官方 CI #1362、九项本地检查与独立审查。接续 #420 的本地 OpenList 归档资格修复，固定原模块、计划、共享输入和批准记录。沿逐边历史校验验证 #418 的结项命令校正。ATS 热缓存撤权及百万文件实验使用各自已经验收的原件，按受测输入和当前校验器复验适用性。[实际 CI #1362](https://github.com/ElectricDogCN/Guize/actions/runs/46927408537)
+
+## CI history audit maintenance scope
+
+Metadata-only scope registration on accepted main for the #343 workflow issue. The original role assignments, lease, source repair receipts and implementation stay pinned. A subsequent source and actual-main acceptance is required for any scope change.
+
+## #343 范围登记与交接
+
+OPS-040，Issue #280、#343，现行基线 d7bf95d424ba73b12cd68c531ac79434cff798e9，登记分支 chore/OPS-040-ci-history-dedup-admission。在固定源完成原生与完整官方门禁并独立审查，再在实际登记主线复验。实际登记终验后单独激活。性能实现验收后保持原生治理范围，继续正常 Review 和 Completion。原 POC 写入已完成。保护现有两 Git 对象及固定历史资格，范围保持到结项。
+
+独立 Reviewer 复核固定头、实际差异、完整官方结果、失败传播、全部现行测试和 30 分钟上限。
+
+```bash
+python scripts/check-program-plan-history.py --base-ref d7bf95d424ba73b12cd68c531ac79434cff798e9 --head-ref HEAD --task OPS-040 --branch-name chore/OPS-040-ci-history-dedup-admission
+python scripts/run-program-lifecycle-gate.py --base-ref d7bf95d424ba73b12cd68c531ac79434cff798e9 --head-ref HEAD --task OPS-040 --branch-name chore/OPS-040-ci-history-dedup-admission
+python scripts/run-agent-coordination-gate.py --base-ref d7bf95d424ba73b12cd68c531ac79434cff798e9 --head-ref HEAD --task OPS-040 --branch-name chore/OPS-040-ci-history-dedup-admission
+python scripts/run-task-scope-gate.py --task OPS-040 --base d7bf95d424ba73b12cd68c531ac79434cff798e9
+```

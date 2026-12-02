@@ -9,17 +9,17 @@ tasks:
 - taskId: OPS-040
   issue: 280
   title: 修复固定 POC 证据的现行源码归属校验
-  status: in_progress
+  status: blocked
   riskLevel: high
   owner: ElectricDogCN
   coordinator: /root
   implementer: /root
   reviewer: /root/gz022_planning_independent_review
   integrator: /root
-  agentRole: implementer
-  branch: chore/OPS-040-ci-maintenance-close
+  agentRole: integrator
+  branch: chore/OPS-040-ci-history-dedup-admission
   baseBranch: main
-  baseSha: b979e78ed7185d04c55e052f80bafeb05a5a9921
+  baseSha: d7bf95d424ba73b12cd68c531ac79434cff798e9
   workPackage: WP-M0-01
   programPlan: specs/coordination/program-plan.yaml
   programTaskId: OPS-040
@@ -37,8 +37,12 @@ tasks:
   dependsOn:
   - OPS-039
   exclusivePaths:
-  - specs/poc/check_program.py
-  - specs/poc/test_program.py
+  - .github/workflows/governance-gate.yml
+  - scripts/check-agent-coordination.py
+  - scripts/check-task-scope.py
+  - scripts/run-agent-coordination-gate.py
+  - scripts/run-task-scope-gate.py
+  - tests/governance/test_active_metadata_scope.py
   sharedPaths: []
   handoffPath: evidence/OPS-040/handoff.md
   integrationStrategy: merge
