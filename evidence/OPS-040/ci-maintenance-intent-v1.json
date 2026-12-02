@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "kind": "ops040_bounded_ci_maintenance_scope_intent",
+  "taskId": "OPS-040",
+  "authorityTaskId": "OPS-039",
+  "taskIssue": 280,
+  "performanceIssue": 343,
+  "observedOfficialFailure": {
+    "pr": 421,
+    "run": 46872452440,
+    "attempt": 1,
+    "actualConclusion": "cancelled"
+  },
+  "admissionParent": "31bb72f2fcd2f0bef72fe5fad33b6446a6fa5a65",
+  "admissionBranch": "chore/OPS-040-ci-maintenance-admission",
+  "historicPrecedentSource": "b310b8beeed768d30e87b9bb719ef0c4cf9a1986",
+  "authority": {
+    "path": "evidence/OPS-039/recorded-poc-qualification-intent-v1.json",
+    "gitBlob": "8cb0f12d8063d5cfb9f2b65014f3eb447b82bdb4",
+    "sha256": "a9e7ae62b95f8095362979f454e2b8f87f3d70407895b66f4911a3d4e0b15927"
+  },
+  "maintenanceClaims": [
+    "scripts/check-program-plan-history.py",
+    "scripts/poc-contract-repair-admission.py",
+    "tests/governance/test_poc_contract_repair_admission.py",
+    "tests/governance/test_program_plan_history.py"
+  ],
+  "suspendedClaims": [
+    {
+      "path": "specs/poc/check_program.py",
+      "gitBlob": "6ce2cc0ee3078d7761381d1a879e12557f617074",
+      "sha256": "85bbf94697e63a1d80ed02e00fe154712620e6cf8bd177cd8f14bae61502e342"
+    },
+    {
+      "path": "specs/poc/test_program.py",
+      "gitBlob": "0725871a9dc8fb4ad347e225b3bf8cd79109b204",
+      "sha256": "0f4238cfb68348df858c179750c9befffed606f42abd2f593ad66d542cba7162"
+    }
+  ],
+  "protectedSharedInputs": [
+    {
+      "path": "specs/poc/program.schema.yaml",
+      "gitBlob": "81071def6615928ef484cd94949341696c4922aa",
+      "sha256": "74b5218c3e8b126727ddb15b9830240e9ee0b5a1eb73558c2f6ae138e70934d7"
+    },
+    {
+      "path": "specs/poc/program.yaml",
+      "gitBlob": "039a6b06a800726bebc1c1822a8988243c11bdcb",
+      "sha256": "4b155984d793fd0b990003826af2ef94ffc2f14e3dc31fb07a6fe437863e02e2"
+    },
+    {
+      "path": "docs/18-testing-and-acceptance.md",
+      "gitBlob": "e4a9a2f446c67bfecc092951348891b4ebf80cd3",
+      "sha256": "5e74b1955ded3377a8f4947382a3987dab15de6c8390bd2b514ba43b6c5804ad"
+    }
+  ],
+  "unchangedLease": {
+    "acquiredAt": "2026-12-01T14:28:14Z",
+    "expiresAt": "2026-12-08T14:28:14Z"
+  },
+  "unchangedRegistryPolicy": {
+    "maxActiveTasks": 3,
+    "maxHighRiskTasks": 1
+  },
+  "requiredOriginalTestCount": 1078,
+  "requiredCurrentTestCount": 1124,
+  "jobTimeoutMinutes": 30,
+  "requireCompleteOfficialSourceAndActualMainCiAtEveryStage": true,
+  "requireIndependentTechnicalReviewAtEveryStage": true,
+  "allowScopeUnion": false,
+  "allowOriginalPocWritesDuringMaintenance": false,
+  "allowPriorHistoryRewrite": false,
+  "allowTimeoutException": false,
+  "allowedImplementationSemantics": [
+    "Equivalent validation with checked four-file checkouts for exact registered snapshots, with dense fallback.",
+    "Authenticate only the unique actual-main OPS-040 maintenance interval and the eventual metadata-only restoration."
+  ],
+  "restorationRequires": [
+    "Actual first-parent accepted admission and implementation with a fixed ordinary merge and source tree.",
+    "Same task, reviewer, integrator, lease, approved range, and unchanged pinned POC inputs through every edge.",
+    "Separate metadata-only actual restoration, exactly the two original claims, and no re-entry into maintenance."
+  ]
+}
