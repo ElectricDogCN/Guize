@@ -19,7 +19,7 @@ tasks:
   agentRole: implementer
   branch: chore/OPS-040-ci-maintenance-active
   baseBranch: main
-  baseSha: 60771fc35c37c2e5054ca388dbe6543e76029614
+  baseSha: 94f8ccdc29c076f8dd7b9250f73e593ef8bd6b27
   workPackage: WP-M0-01
   programPlan: specs/coordination/program-plan.yaml
   programTaskId: OPS-040

@@ -969,6 +969,188 @@ def validate_source_ci_maintenance_edge(root: str, before: str, after: str, path
         source_ci_maintenance_nodes(root, after)
 
 
+RECORDED_CI_ADMISSION = '60771fc35c37c2e5054ca388dbe6543e76029614'
+RECORDED_CI_ACTIVATION = '94f8ccdc29c076f8dd7b9250f73e593ef8bd6b27'
+RECORDED_CI_INTENT = 'evidence/OPS-040/ci-maintenance-intent-v1.json'
+RECORDED_CI_INTENT_SHA256 = '1495d34e6bca2dde0096313065d7a2e65ad38d70c8e86f3a74e10e42a62b921e'
+RECORDED_CI_RESTORATION = 'evidence/OPS-040/ci-maintenance-restoration-v1.json'
+RECORDED_CI_RESTORE_BRANCH = 'chore/OPS-040-ci-maintenance-close'
+RECORDED_CI_ACTIVE_BRANCH = 'chore/OPS-040-ci-maintenance-active'
+RECORDED_CI_PATHS = frozenset({
+    'scripts/check-program-plan-history.py', 'scripts/poc-contract-repair-admission.py',
+    'tests/governance/test_poc_contract_repair_admission.py',
+    'tests/governance/test_program_plan_history.py',
+})
+
+
+def _recorded_ci_source(root: str, before: str, merged: str) -> str:
+    parents = git(root, 'show', '-s', '--format=%P', merged).decode().split()
+    require(len(parents) == 2 and parents[0] == before and before in chain(root, parents[1])
+            and git(root, 'rev-parse', merged + '^{tree}') == git(root, 'rev-parse', parents[1] + '^{tree}'),
+            'Recorded CI maintenance requires an ordinary merge with the tested source tree')
+    return parents[1]
+
+
+def _recorded_ci_check_implementation(root: str, before: str, source: str) -> None:
+    task = RECORDED_QUALIFICATION.successor
+    task_path = f'specs/tasks/{task}.md'
+    metadata = {ACTIVE, task_path}
+    allowed = RECORDED_CI_PATHS | metadata
+    require(changed(root, before, source) == allowed,
+            'Recorded CI implementation requires four registered paths and its exact base synchronization')
+    original = entry_at(root, before, task)
+    require(original is not None and original.get('branch') == RECORDED_CI_ACTIVE_BRANCH,
+            'Recorded CI implementation lacks its registered active branch')
+    updated = dict(original, baseSha=before)
+    registry = document(root, before, ACTIVE)
+    registry['tasks'] = [updated if entry == original else entry for entry in registry['tasks']]
+    task_bytes = blob(root, before, task_path).replace(original['baseSha'].encode(), before.encode())
+    for commit in git(root, 'rev-list', before + '..' + source).decode().splitlines():
+        paths = changed(root, parent(root, commit), commit)
+        require(paths <= allowed, 'Recorded CI implementation contains a foreign source edit')
+        if paths & metadata or commit == source:
+            require(document(root, commit, ACTIVE) == registry and blob(root, commit, task_path) == task_bytes,
+                    'Recorded CI implementation may only synchronize its Task and Registry base')
+
+
+def _recorded_ci_restore_source(root: str, before: str, source: str, implemented: str,
+                                active: dict[str, Any]) -> None:
+    task = RECORDED_QUALIFICATION.successor
+    task_path = f'specs/tasks/{task}.md'
+    handoff = f'evidence/{task}/handoff.md'
+    protected = SOURCE_DEPENDENCY_PINS | {RECORDED_QUALIFICATION.intent, RECORDED_CI_INTENT}
+    require(git(root, 'show', '-s', '--format=%P', source).decode().split() == [before]
+            and changed(root, before, source) == {ACTIVE, task_path, handoff, RECORDED_CI_RESTORATION},
+            'Recorded CI restoration must be one exact metadata-only commit')
+    original = entry_at(root, parent(root, RECORDED_CI_ADMISSION), task)
+    expected = dict(active, exclusivePaths=original['exclusivePaths'], baseSha=before,
+                    branch=RECORDED_CI_RESTORE_BRANCH)
+    require(entry_at(root, source, task) == expected,
+            'Recorded CI restoration must restore the precise original repair entry')
+    require(not git(root, 'ls-tree', before, '--', RECORDED_CI_RESTORATION)
+            and git(root, 'ls-tree', source, '--', RECORDED_CI_RESTORATION).split()[:2] == [b'100644', b'blob'],
+            'Recorded CI restoration requires its own committed receipt')
+    implemented_source = _recorded_ci_source(root, parent(root, implemented), implemented)
+    receipt = json.loads(blob(root, source, RECORDED_CI_RESTORATION))
+    require(isinstance(receipt, dict) and type(receipt.get('schemaVersion')) is int and receipt == {
+        'schemaVersion': 1, 'taskId': task, 'activation': RECORDED_CI_ACTIVATION,
+        'implementation': implemented, 'implementationSource': implemented_source,
+        'implementationTree': git(root, 'rev-parse', implemented + '^{tree}').decode().strip(),
+    }, 'Recorded CI restoration receipt differs from the integrated implementation')
+    _audit_original_target_history(root, before, source, protected, 'Recorded CI restoration')
+
+
+def recorded_ci_maintenance(root: str, admitted: str) -> tuple[set[str], str | None, str | None]:
+    """Authenticate history on actual main; proposed scopes grant no POC writes."""
+    admitted = resolve(root, admitted)
+    nodes = chain(root, admitted)
+    manifest = git(root, 'ls-tree', admitted, '--', RECORDED_CI_INTENT)
+    if not manifest and RECORDED_CI_ADMISSION not in nodes:
+        return set(), None, None
+    require(_immutable_git_view(root) is not None, 'Recorded CI maintenance needs an immutable Git view')
+    trusted = scope_canonical_ref(root)
+    require(trusted is not None, 'Recorded CI maintenance needs actual main')
+    canonical = set(chain(root, trusted))
+    require(RECORDED_CI_ADMISSION in canonical and RECORDED_CI_ACTIVATION in canonical
+            and RECORDED_CI_ADMISSION in nodes,
+            'Recorded CI maintenance requires its fixed actual first-parent registration and activation')
+    expected_manifest = git(root, 'ls-tree', RECORDED_CI_ADMISSION, '--', RECORDED_CI_INTENT)
+    raw = blob(root, RECORDED_CI_ADMISSION, RECORDED_CI_INTENT)
+    require(expected_manifest.split()[:2] == [b'100644', b'blob']
+            and hashlib.sha256(raw).hexdigest() == RECORDED_CI_INTENT_SHA256,
+            'Recorded CI maintenance differs from its fixed intent')
+    intent = json.loads(raw)
+    require(set(intent['maintenanceClaims']) == RECORDED_CI_PATHS,
+            'Recorded CI maintenance changed its exact declared paths')
+    task = RECORDED_QUALIFICATION.successor
+    waiting = entry_at(root, RECORDED_CI_ADMISSION, task)
+    active = dict(waiting, status='in_progress', agentRole='implementer',
+                  baseSha=RECORDED_CI_ADMISSION, branch=RECORDED_CI_ACTIVE_BRANCH)
+    require((waiting['status'], waiting['agentRole']) == ('blocked', 'integrator')
+            and set(waiting['exclusivePaths']) == RECORDED_CI_PATHS
+            and waiting['lease'] == intent['unchangedLease']
+            and entry_at(root, RECORDED_CI_ACTIVATION, task) == active,
+            'Recorded CI maintenance changed its registered identity or lease')
+    historic = set()
+    implementation = restoration = None
+    protected = SOURCE_DEPENDENCY_PINS | {RECORDED_QUALIFICATION.intent, RECORDED_CI_INTENT}
+    for node in nodes[nodes.index(RECORDED_CI_ADMISSION):]:
+        require(git(root, 'ls-tree', node, '--', RECORDED_CI_INTENT) == expected_manifest,
+                'Recorded CI maintenance intent changed or disappeared')
+        entry = entry_at(root, node, task)
+        if restoration is not None:
+            require(not entry or not RECORDED_CI_PATHS.intersection(entry['exclusivePaths']),
+                    'Recorded CI maintenance cannot reopen after restoration')
+            require(git(root, 'ls-tree', node, '--', RECORDED_CI_RESTORATION) ==
+                    git(root, 'ls-tree', restoration, '--', RECORDED_CI_RESTORATION),
+                    'Recorded CI maintenance restoration receipt changed')
+            continue
+        require(node in canonical, 'Recorded CI maintenance history cannot originate on a side branch')
+        if node == RECORDED_CI_ADMISSION:
+            historic.add(node)
+            continue
+        previous = parent(root, node)
+        paths = changed(root, previous, node)
+        if paths.intersection(RECORDED_CI_PATHS):
+            require(implementation is None and RECORDED_CI_ACTIVATION in historic,
+                    'Recorded CI maintenance requires one integrated implementation after activation')
+            _recorded_ci_check_implementation(root, previous, _recorded_ci_source(root, previous, node))
+            active = dict(active, baseSha=previous)
+            implementation = node
+        elif node != RECORDED_CI_ACTIVATION and entry != active:
+            require(implementation is not None, 'Recorded CI restoration needs an earlier integrated implementation')
+            restore_source = _recorded_ci_source(root, previous, node)
+            _recorded_ci_restore_source(root, previous, restore_source, implementation, active)
+            restoration = node
+            continue
+        require(entry == active, 'Recorded CI maintenance differs from its exact active scope')
+        historic.add(node)
+    _audit_original_target_history(root, RECORDED_CI_ADMISSION, restoration or admitted,
+                                   protected, 'Recorded CI maintenance')
+    return historic, implementation, restoration
+
+
+def validate_recorded_ci_edge(root: str, before: str, after: str, paths: set[str]) -> None:
+    history, implementation, restoration = recorded_ci_maintenance(root, before)
+    if not history:
+        return
+    task = RECORDED_QUALIFICATION.successor
+    upcoming = entry_at(root, after, task)
+    if restoration is not None:
+        observed = {after, *git(root, 'rev-list', '--full-history', before + '..' + after,
+                                '--', ACTIVE).decode().splitlines()}
+        for node in observed:
+            entry = upcoming if node == after else entry_at(root, node, task)
+            require(not entry or not RECORDED_CI_PATHS.intersection(entry['exclusivePaths']),
+                    'Recorded CI maintenance cannot reopen after restoration')
+        _audit_original_target_history(root, before, after, {RECORDED_CI_INTENT, RECORDED_CI_RESTORATION},
+                                       'Recorded CI maintenance')
+        return
+    if before == RECORDED_CI_ADMISSION and after in {RECORDED_CI_ACTIVATION, _recorded_ci_source(
+        root, RECORDED_CI_ADMISSION, RECORDED_CI_ACTIVATION,
+    )}:
+        return  # The fixed metadata activation is already on actual main.
+    active = entry_at(root, before, task)
+    parents = git(root, 'show', '-s', '--format=%P', after).decode().split()
+    code_touched = git(root, 'rev-list', '-1', '--full-history', before + '..' + after,
+                       '--', *sorted(RECORDED_CI_PATHS))
+    if code_touched or upcoming == active:
+        require(not paths.intersection(SOURCE_DEPENDENCY_PINS | {RECORDED_CI_RESTORATION}),
+                'Recorded CI maintenance cannot write protected inputs or restore in its implementation')
+        _audit_original_target_history(root, before, after,
+            SOURCE_DEPENDENCY_PINS | {RECORDED_QUALIFICATION.intent, RECORDED_CI_INTENT, RECORDED_CI_RESTORATION},
+            'Recorded CI maintenance')
+        if code_touched:
+            require(implementation is None and RECORDED_CI_ACTIVATION in history,
+                    'Recorded CI maintenance only permits one implementation after activation')
+            source = _recorded_ci_source(root, before, after) if len(parents) > 1 else after
+            _recorded_ci_check_implementation(root, before, source)
+        return
+    require(implementation is not None, 'Recorded CI restoration needs the earlier integrated maintenance repair')
+    source = after if parents == [before] else _recorded_ci_source(root, before, after)
+    _recorded_ci_restore_source(root, before, source, implementation, active)
+
+
 def validate_entry(entry: dict[str, Any], task_id: str, paths: set[str], when: datetime,
                    *, historical: bool = False) -> None:
     require(entry.get('taskId') == task_id and entry.get('programTaskId') == task_id,
@@ -1538,6 +1720,8 @@ def prove_claims(root: str, task_id: str, entry: dict[str, Any], base_ref: str,
                     ('owner','coordinator','implementer','reviewer','integrator','issue','dependsOn')),
                 'Repair stable identity differs from its original reservation')
         source_ci_nodes = source_ci_maintenance_nodes(root, base) if task_id == SOURCE_DEPENDENCY.successor else set()
+        if task_id == RECORDED_QUALIFICATION.successor:
+            source_ci_nodes, _, _ = recorded_ci_maintenance(root, base)
         for node in chain(root,base)[chain(root,base).index(registration):]:
             historical = entry_at(root,node,task_id)
             require(historical is not None, 'Repair lease disappeared before its working state')
@@ -1597,9 +1781,12 @@ def recorded_qualification_scope_changed(root: str, before: str, after: str, pat
     task = RECORDED_QUALIFICATION.successor
     evidence = f'evidence/{task}/'
     watched = SOURCE_DEPENDENCY_PINS | {RECORDED_QUALIFICATION.intent, f'specs/tasks/{task}.md'}
+    left, right = entry_at(root, before, task), entry_at(root, after, task)
+    if left and set(left.get('exclusivePaths') or []) == RECORDED_CI_PATHS:
+        watched |= RECORDED_CI_PATHS
     if watched.intersection(paths) or any(path.startswith(evidence) for path in paths):
         return True
-    if entry_at(root, before, task) != entry_at(root, after, task):
+    if left != right:
         return True
     span = f'{before}..{after}'
     if git(root, 'rev-list', '-1', '--full-history', span, '--', *sorted(watched), evidence).strip():
@@ -1628,6 +1815,9 @@ def validate_active_recorded_qualification_write(root: str, before: str, after: 
     work = entry_at(root, after, task)
     require(work is not None and work.get('status') in {'in_progress', 'review', 'integration'},
             'Recorded qualification edits require a separately registered working repair')
+    if git(root, 'ls-tree', before, '--', RECORDED_CI_INTENT):
+        _, _, restored = recorded_ci_maintenance(root, before)
+        require(restored is not None, 'Recorded CI maintenance must be restored on actual main before POC writes')
     prove_claims(root, task, work, before, observed_ref=after)
 
 
@@ -1671,6 +1861,8 @@ def validate_repair_changes(root: str, before: str, after: str, task_id: str,
                 audit_performance_governance_phase(root,admitted,protected)
             elif task_id == SOURCE_DEPENDENCY.successor:
                 validate_source_ci_maintenance_edge(root, admitted, observation, paths)
+            elif task_id == RECORDED_QUALIFICATION.successor:
+                validate_recorded_ci_edge(root, admitted, observation, paths)
             authority(root, parent(root, original[0]), protected_through=protected, successor=task_id)
         except (AdmissionError,KeyError,TypeError,ValueError,OSError,yaml.YAMLError) as exc:
             errors.append('Bound POC contract authority audit rejected: '+str(exc))
