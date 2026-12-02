@@ -14,6 +14,14 @@
 
 `run_local_sync.py` 从批准的样本清单摘要、回环 WebDAV 地址和独立 PostgreSQL socket 读取输入。先执行 `checkpoint` 保存发现进度，再用 `ingest` 读取和重放，来源副本删除后用 `reconcile` 比较完整目录。每次调用指向不同的结果文件，输出读取摘要、真实重试时间以及数据库前后状态。
 
+## 分页证据
+
+用 `provision_openlist.py --directory-listing` 在独立实例准备 `/fixture-pagination` 的两个合成目录，同时保留同步使用的 `/fixture`。目录的内容和修改时间由固定样本清单决定。
+
+`capture_openlist_listing.py` 接受协议中的单页请求，用 `GUIZE_POC006_READER_FILE` 指向仓库外的测试账号配置。对 `/fixture-pagination` 执行两轮完整分页，每轮以独立的 `--request`、`--response` 和 `--stderr` 路径采集两页。采集器用 POC 原生 HTTP 解析器核对响应，只有符合固定目录形状的响应才保留原始字节。
+
+另对 `/fixture` 执行两轮文件分页，通过 `--file-metadata --manifest` 记录列表实际返回的名称、字节数、修改时间，以及对应的固定样本版本和响应摘要。记录保留签名是否存在，签名值留在内存中。目录原件和文件元数据分别归档，实际文件内容仍由 WebDAV 读取验证。
+
 ## 维护性评价
 
 先固定审查人、评分判据、版本和各项来源文档的 Git 身份与摘要。`record_openlist_assessment.py` 将审查人对 API、SDK、版本和支持四项中任一项的书面结论，转成 POC 协议的结构化输出。工具核对已批准的政策摘要和文档字节，再写入当次评价时间。评分由审查人作出。

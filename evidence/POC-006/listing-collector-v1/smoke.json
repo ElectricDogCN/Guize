@@ -1,0 +1,114 @@
+{
+  "observedAt": "2026-12-02T00:09:23.082024+00:00",
+  "formalQualification": false,
+  "scratchRemoved": true,
+  "fixtureManifestSha256": "788d63d4e97b77dcbebcd2e1ecf96af6d0ffc80430ac011064e61799cad3b83b",
+  "directoryPages": [
+    {
+      "repeat": 1,
+      "page": 1,
+      "directory": "sample-a",
+      "modified": "2026-12-01T08:00:00+08:00",
+      "status": 200,
+      "bytes": 488,
+      "responseSha256": "d4cb0f00bea5a55b3afd81e5c7c11c1c542a31296e43b8e3335c11f514fc0740"
+    },
+    {
+      "repeat": 1,
+      "page": 2,
+      "directory": "sample-b",
+      "modified": "2026-12-01T08:00:00+08:00",
+      "status": 200,
+      "bytes": 487,
+      "responseSha256": "cee76f9c35fed095f1b3f1ed83fb1f0fb9a90972f7e6b0ff079d8de545dfdebe"
+    },
+    {
+      "repeat": 2,
+      "page": 1,
+      "directory": "sample-a",
+      "modified": "2026-12-01T08:00:00+08:00",
+      "status": 200,
+      "bytes": 488,
+      "responseSha256": "7f1490fae570fa5482da7d7883d64ca08102e00cf516f791e6c3b0c90288eb19"
+    },
+    {
+      "repeat": 2,
+      "page": 2,
+      "directory": "sample-b",
+      "modified": "2026-12-01T08:00:00+08:00",
+      "status": 200,
+      "bytes": 487,
+      "responseSha256": "029fb2faa386f07fa749e8198a6fc3a14f686eaef52eda8e4e72a083ca3b96f6"
+    }
+  ],
+  "fileMetadataPages": [
+    {
+      "repeat": 1,
+      "scope": "GENERIC_OPENLIST_SANDBOX",
+      "page": 1,
+      "total": 2,
+      "status": 200,
+      "name": "listing-a.bin",
+      "byteCount": 32768,
+      "modifiedAt": "2026-12-01T08:00:00+08:00",
+      "fixtureId": "poc006-local-sample-a",
+      "fixtureVersion": "sha256:a60b8750a30e9a37aab59cccf34ff0aeb601c27ed8deeeb9e07e1613bb643258",
+      "fixtureSha256": "a60b8750a30e9a37aab59cccf34ff0aeb601c27ed8deeeb9e07e1613bb643258",
+      "signaturePresent": true,
+      "nativeResponseSha256": "5938ceef6ffe4fb986f994ba7647ad60f899888599655dde1a9ae7258e4d47af",
+      "nativeResponseBytes": 544,
+      "observedAt": "2026-12-02T00:09:19.477666+00:00"
+    },
+    {
+      "repeat": 1,
+      "scope": "GENERIC_OPENLIST_SANDBOX",
+      "page": 2,
+      "total": 2,
+      "status": 200,
+      "name": "listing-b.bin",
+      "byteCount": 16384,
+      "modifiedAt": "2026-12-01T08:00:00+08:00",
+      "fixtureId": "poc006-local-sample-b",
+      "fixtureVersion": "sha256:afa8eba79f453aca70b220c39b62c5b2ed1f4c05d7c7414d0b31b01795f588f6",
+      "fixtureSha256": "afa8eba79f453aca70b220c39b62c5b2ed1f4c05d7c7414d0b31b01795f588f6",
+      "signaturePresent": true,
+      "nativeResponseSha256": "3621a0eae777a174ded639e9a374278d0f5b90c1e4b8be8cc2b9869e80aa0de8",
+      "nativeResponseBytes": 544,
+      "observedAt": "2026-12-02T00:09:20.661475+00:00"
+    },
+    {
+      "repeat": 2,
+      "scope": "GENERIC_OPENLIST_SANDBOX",
+      "page": 1,
+      "total": 2,
+      "status": 200,
+      "name": "listing-a.bin",
+      "byteCount": 32768,
+      "modifiedAt": "2026-12-01T08:00:00+08:00",
+      "fixtureId": "poc006-local-sample-a",
+      "fixtureVersion": "sha256:a60b8750a30e9a37aab59cccf34ff0aeb601c27ed8deeeb9e07e1613bb643258",
+      "fixtureSha256": "a60b8750a30e9a37aab59cccf34ff0aeb601c27ed8deeeb9e07e1613bb643258",
+      "signaturePresent": true,
+      "nativeResponseSha256": "4ec1e9c13cbedf8a0e83f21443e0e79c87036647bb450e6cf16ba95fb1970ae6",
+      "nativeResponseBytes": 544,
+      "observedAt": "2026-12-02T00:09:21.793085+00:00"
+    },
+    {
+      "repeat": 2,
+      "scope": "GENERIC_OPENLIST_SANDBOX",
+      "page": 2,
+      "total": 2,
+      "status": 200,
+      "name": "listing-b.bin",
+      "byteCount": 16384,
+      "modifiedAt": "2026-12-01T08:00:00+08:00",
+      "fixtureId": "poc006-local-sample-b",
+      "fixtureVersion": "sha256:afa8eba79f453aca70b220c39b62c5b2ed1f4c05d7c7414d0b31b01795f588f6",
+      "fixtureSha256": "afa8eba79f453aca70b220c39b62c5b2ed1f4c05d7c7414d0b31b01795f588f6",
+      "signaturePresent": true,
+      "nativeResponseSha256": "be523f8e4f25d241e0a07391d56cc9b487faa6c34358c078d81ee024356c293a",
+      "nativeResponseBytes": 544,
+      "observedAt": "2026-12-02T00:09:22.961862+00:00"
+    }
+  ]
+}

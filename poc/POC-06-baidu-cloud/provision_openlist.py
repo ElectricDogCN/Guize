@@ -2,6 +2,7 @@
 
 from argparse import ArgumentParser
 from contextlib import contextmanager
+from datetime import datetime
 from hashlib import file_digest, sha256
 from http.client import HTTPConnection
 import json
@@ -13,6 +14,10 @@ from shutil import copy2
 import socket
 import subprocess
 from time import monotonic, sleep
+
+
+DIRECTORY_LISTING_PATH = "/fixture-pagination"
+DIRECTORY_NAMES = ("sample-a", "sample-b")
 
 
 def digest(path: Path) -> str:
@@ -41,6 +46,16 @@ def load_samples(manifest: Path, expected: str) -> tuple[tuple[Path, dict], ...]
     if len(samples) != 2:
         raise ValueError("This fixture uses two fixed objects for the listing and deletion checks")
     return tuple(samples)
+
+
+def provision_directory_listing(mount: Path, samples: tuple[tuple[Path, dict], ...]) -> None:
+    listing = mount / DIRECTORY_LISTING_PATH.lstrip("/")
+    for name, (source, row) in zip(DIRECTORY_NAMES, samples, strict=True):
+        directory = listing / name
+        directory.mkdir(parents=True)
+        copy2(source, directory / source.name)
+        fixed_time = datetime.fromisoformat(row["mtimeUtc"]).timestamp()
+        os.utime(directory, (fixed_time, fixed_time))
 
 
 def request(port: int, method: str, route: str, payload=None, token: str | None = None) -> tuple[int, bytes]:
@@ -122,6 +137,7 @@ def main():
     parser.add_argument("--manifest-sha256", required=True)
     parser.add_argument("--scratch", type=Path, required=True)
     parser.add_argument("--port", type=int, default=15626)
+    parser.add_argument("--directory-listing", action="store_true")
     args = parser.parse_args()
     os.umask(0o077)
     binary = args.binary.resolve(strict=True)
@@ -141,6 +157,8 @@ def main():
     fixture.mkdir(parents=True)
     for path, _ in samples:
         copy2(path, fixture / path.name)
+    if args.directory_listing:
+        provision_directory_listing(mount, samples)
 
     admin = {"username": "admin", "password": "guize_" + secrets.token_urlsafe(32)}
     reader = {"username": "poc006-source-reader", "password": "guize_" + secrets.token_urlsafe(32)}
@@ -170,6 +188,8 @@ def main():
                   "source": f"http://127.0.0.1:{args.port}/dav/fixture/",
                   "binarySha256": args.binary_sha256, "manifestSha256": args.manifest_sha256,
                   "syntheticSampleIds": [row["id"] for _, row in samples], "experimentStarted": False}
+        if args.directory_listing:
+            result["directoryListingPath"] = DIRECTORY_LISTING_PATH
         (scratch / "service.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
         print(json.dumps(result))
 

@@ -86,7 +86,7 @@ def main():
             "rubricVersion": args.rubric,
             "disposition": judgment["disposition"],
             "rationale": rationale,
-            "observedAt": datetime.now(timezone.utc).isoformat(),
+            "observedAt": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
         }
         with evidence_path(root, args.stdout).open("x", encoding="utf-8", newline="\n") as output:
             json.dump(result, output, ensure_ascii=False, indent=2)
