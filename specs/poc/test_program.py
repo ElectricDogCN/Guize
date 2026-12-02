@@ -11121,6 +11121,34 @@ class TestRecordedSourceScope(unittest.TestCase):
         self.assertFalse(CHECK.matches_recorded_import(original, original, original, projection(True)))
         self.assertFalse(CHECK.matches_recorded_import(original, original, original, projection(1.0)))
 
+    def test_poc006_archive_scope_accepts_merged_completion_command_correction(self):
+        checkout, git = self.recorded_history_fixture()
+        root = HERE.parents[1]
+        scope = CHECK.RECORDED_POC006_SCOPE_REF
+        raw = (root / scope).read_text(encoding="utf-8")
+        actual = "31bb72f2fcd2f0bef72fe5fad33b6446a6fa5a65"
+        row = json.loads(raw)["profiles"]["POC-06"]
+        git("update-ref", "refs/remotes/origin/main", actual)
+        plan = {"taskId": "POC-006", "pocId": "POC-06"}
+        _, result, execution, configuration = row["records"]
+        environment = {"acceptanceProfile": row["profile"], "acceptanceProfileConfigurationRef": configuration}
+
+        def read(*args):
+            if args == ("show", f"{actual}:{scope}"):
+                return raw
+            return git(*args)
+
+        fixture_scope = checkout / scope
+        fixture_scope.parent.mkdir(parents=True)
+        fixture_scope.write_bytes(raw.encode("utf-8"))
+        self.assertTrue(CHECK.validate_recorded_source_scope(
+            checkout, plan, row["testedSource"], environment, actual, read, (result, execution), (), (), (),
+        ))
+        with self.assertRaisesRegex(ValueError, "selected archive records"):
+            CHECK.validate_recorded_source_scope(
+                checkout, plan, row["testedSource"], environment, actual, read, (result, configuration), (), (), (),
+            )
+
     def test_scope_binds_archive_records_and_runtime_without_rebinding_source(self):
         task = "POC-003"
         plan = {"taskId": task, "pocId": "POC-03"}

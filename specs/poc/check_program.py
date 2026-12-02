@@ -1321,7 +1321,10 @@ RECORDED_SCOPE_HISTORY = ContextVar("recorded_source_scope_history", default=Non
 RECORDED_SCOPE_TESTED_COMMITS = {
     "POC-03": "2a6a6a9e62dc0fe7ef3144934d77c010811584ad",
     "POC-05": "be8a16ad0fcaeb64e5b169e6137fedfb91fe5ae6",
+    "POC-06": "1f8d6638e55c7821588e710d450e47945fc9ab59",
 }
+RECORDED_POC006_SCOPE_REF = "evidence/OPS-040/poc006-recorded-input-scope-v1.json"
+RECORDED_POC006_SCOPE_SHA256 = "370ec6c07a166b6ac8ca2eab60c4cf50f795b8c84a8f971ae063a44138bc7464"
 
 
 def source_shared_input(path, own_plan):
@@ -1913,14 +1916,19 @@ def validate_recorded_scope_history(root, base, context, git):
 
 def validate_recorded_source_scope(root, plan, source, environment, context, git, record_refs,
                                    dirty, untracked, ignored):
-    """Recognize the versioned dependency evidence for the two original local archives."""
+    """Recognize the original result inputs for an explicitly pinned local archive."""
     identity = environment.get("acceptanceProfile")
+    poc_id = plan["pocId"]
+    manifest_ref, manifest_sha = (
+        (RECORDED_POC006_SCOPE_REF, RECORDED_POC006_SCOPE_SHA256) if poc_id == "POC-06"
+        else (RECORDED_SCOPE_REF, RECORDED_SCOPE_SHA256)
+    )
     if (not isinstance(identity, dict) or identity.get("id") != "local-v1"
-            or source.get("commit") != RECORDED_SCOPE_TESTED_COMMITS.get(plan["pocId"])
-            or not (root / RECORDED_SCOPE_REF).is_file()):
+            or source.get("commit") != RECORDED_SCOPE_TESTED_COMMITS.get(poc_id)
+            or not (root / manifest_ref).is_file()):
         return False
-    raw = git("show", f"{context}:{RECORDED_SCOPE_REF}")
-    if hashlib.sha256(raw.encode("utf-8")).hexdigest() != RECORDED_SCOPE_SHA256:
+    raw = git("show", f"{context}:{manifest_ref}")
+    if hashlib.sha256(raw.encode("utf-8")).hexdigest() != manifest_sha:
         raise ValueError("recorded source scope must be the version bound by the verifier")
     manifest = json.loads(raw)
     if manifest.get("schemaVersion") != 1:
