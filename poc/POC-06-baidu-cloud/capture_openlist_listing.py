@@ -125,7 +125,10 @@ def main() -> None:
     parser.add_argument("--stderr", required=True, type=Path)
     parser.add_argument("--file-metadata", action="store_true")
     parser.add_argument("--manifest", type=Path)
+    parser.add_argument("--openlist-sha256", default=OPENLIST_BUILD, help="Exact approved Linux executable digest")
     args = parser.parse_args()
+    if not re.fullmatch(r"[0-9a-f]{64}", args.openlist_sha256):
+        parser.error("Use a lower-case SHA-256 digest for the approved OpenList executable")
     if args.file_metadata != (args.manifest is not None):
         parser.error("Use --file-metadata and --manifest together for the supplemental file coverage")
     if args.response.resolve() == args.stderr.resolve() or args.response.exists() or args.stderr.exists():
@@ -150,7 +153,7 @@ def main() -> None:
             or request["httpMethod"] != "POST"
             or service["source"] != f"http://127.0.0.1:{port}/dav/fixture/"
             or service["directoryListingPath"] != DIRECTORY_LISTING_PATH
-            or service["binarySha256"] != OPENLIST_BUILD
+            or service["binarySha256"] != args.openlist_sha256
             or service["manifestSha256"] != FIXTURE_MANIFEST
             or reader["username"] != "poc006-source-reader"
             or not re.fullmatch(r"guize_[A-Za-z0-9_-]{43}", reader["password"])

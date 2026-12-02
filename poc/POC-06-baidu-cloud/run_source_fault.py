@@ -95,7 +95,7 @@ def run_case(args):
     principal = json.loads(credentials.read_bytes())
     upstream = OpenListWebdav(UPSTREAM, principal["username"], principal["password"])
     sample, file_list = read_fixture_request(args.manifest, args.manifest_sha256, "poc006-local-sample-a")
-    state = FixtureState(args.psql, args.socket, args.database)
+    state = FixtureState(args.psql, args.socket, args.database, evidence_identity=args.evidence_identity)
     state.seed(upstream.endpoint)
     with (args.output / "fault-server.stderr").open("xb") as stderr:
         helper = subprocess.Popen([sys.executable, str(Path(__file__).resolve()), "serve", args.case, str(args.output)],
@@ -154,6 +154,8 @@ def main():
     run.add_argument("--psql", type=Path, required=True)
     run.add_argument("--socket", type=Path, required=True)
     run.add_argument("--database", required=True)
+    run.add_argument("--evidence-identity", action="store_true",
+                     help="Record the native provider object ID and a qualified content digest")
     args = parser.parse_args()
     if args.mode == "serve":
         serve_fault(args.case, args.output)

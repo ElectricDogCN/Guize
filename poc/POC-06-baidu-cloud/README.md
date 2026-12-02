@@ -14,13 +14,23 @@
 
 `run_local_sync.py` 从批准的样本清单摘要、回环 WebDAV 地址和独立 PostgreSQL socket 读取输入。先执行 `checkpoint` 保存发现进度，再用 `ingest` 读取和重放，来源副本删除后用 `reconcile` 比较完整目录。每次调用指向不同的结果文件，输出读取摘要、真实重试时间以及数据库前后状态。
 
+归档时，`run_local_sync.py` 与 `run_source_fault.py` 使用 `--evidence-identity`。证据中的来源 ID 来自实际数据库行 `src_poc006`，对象 ID 来自已持久化的 `provider_object_id`（`poc006-sample-a`），与 OpenList 原生读事件一致。版本来自已验证内容的 `sha256:` 摘要。资产、对象关联和检查点仍由一次数据库快照读取。在每次正式实验的全新数据库中启用证据模式。
+
 ## 分页证据
 
 用 `provision_openlist.py --directory-listing` 在独立实例准备 `/fixture-pagination` 的两个合成目录，同时保留同步使用的 `/fixture`。目录的内容和修改时间由固定样本清单决定。
 
 `capture_openlist_listing.py` 接受协议中的单页请求，用 `GUIZE_POC006_READER_FILE` 指向仓库外的测试账号配置。对 `/fixture-pagination` 执行两轮完整分页，每轮以独立的 `--request`、`--response` 和 `--stderr` 路径采集两页。采集器用 POC 原生 HTTP 解析器核对响应，只有符合固定目录形状的响应才保留原始字节。
 
+采集器默认核对固定原发行包的 SHA-256。使用另经批准的观测构建时，把二进制摘要以 `--openlist-sha256` 写入本次资源政策的采集参数。启动工具核对实际二进制，采集工具在登录前核对同一次启动回执。
+
 另对 `/fixture` 执行两轮文件分页，通过 `--file-metadata --manifest` 记录列表实际返回的名称、字节数、修改时间，以及对应的固定样本版本和响应摘要。记录保留签名是否存在，签名值留在内存中。目录原件和文件元数据分别归档，实际文件内容仍由 WebDAV 读取验证。
+
+## 读取鉴权证据
+
+`capture_openlist_authentication.py` 由实验编排调用。它只对已固定的 OpenList 回环服务请求 `/dav/fixture/listing-a.bin`，输出本次的非秘密请求记录、可留存的原始 HTTP 响应及实际客户端进程和计时。环境变量 `GUIZE_POC006_AUTH_INTENT_FILE` 指向当次请求范围，`GUIZE_POC006_READER_FILE` 指向仓库外的合成账号。账号值只用于本次请求。
+
+`assemble_openlist_authentication.py` 将同一实际请求的响应与服务端鉴权、来源读取和对象读取事件关联，验证本机时钟顺序及样本的长度和摘要，再生成现行 POC 协议记录。离线测试覆盖正常读取、匿名拒绝及固定合成无效凭据拒绝的记录格式。正式验收仍需在同一批准窗口实测并归档鉴权、分页、故障和同步重放。
 
 ## 维护性评价
 

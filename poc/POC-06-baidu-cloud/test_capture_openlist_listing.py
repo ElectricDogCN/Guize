@@ -3,8 +3,14 @@
 from copy import deepcopy
 from hashlib import sha256
 import json
+import os
+from pathlib import Path
+import sys
+from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
+import capture_openlist_listing as collector
 from capture_openlist_listing import check_reply, project_file_reply
 
 
@@ -55,6 +61,37 @@ class CaptureOpenListListingTest(unittest.TestCase):
         self.item["size"] += 1
         with self.assertRaises(ValueError):
             project_file_reply(self.reply(self.envelope), native, fixture, page=1)
+
+    def test_alternate_build_must_match_the_explicitly_approved_digest(self):
+        with TemporaryDirectory(prefix="poc006-listing-build-") as folder:
+            root = Path(folder)
+            reader, request, response, stderr = (root / name for name in ("reader.json", "request.json", "response.http", "stderr.txt"))
+            selected_build = "a" * 64
+            reader.write_text(json.dumps({"username": "poc006-source-reader", "password": "guize_" + "x" * 43}), encoding="utf-8")
+            (root / "service.json").write_text(json.dumps({
+                "scope": collector.SCOPE, "source": "http://127.0.0.1:15626/dav/fixture/",
+                "manifestSha256": collector.FIXTURE_MANIFEST, "directoryListingPath": collector.DIRECTORY_LISTING_PATH,
+                "binarySha256": selected_build,
+            }), encoding="utf-8")
+            request.write_text(json.dumps({
+                "scope": collector.SCOPE, "kind": "local_source_listing_request", "httpMethod": "POST",
+                "endpointURL": "http://127.0.0.1:15626/api/fs/list",
+                "body": {"path": collector.DIRECTORY_LISTING_PATH, "page": 1, "per_page": 1, "refresh": False},
+            }), encoding="utf-8")
+            _, headers, body = self.reply(self.envelope)
+            wire = b"HTTP/1.1 200 OK\r\n" + "".join(f"{key}: {value}\r\n" for key, value in headers.items()).encode() + b"\r\n" + body
+            argv = ["capture_openlist_listing.py", "--request", str(request), "--response", str(response), "--stderr", str(stderr)]
+            with patch.dict(os.environ, {"GUIZE_POC006_READER_FILE": str(reader)}), \
+                 patch.object(collector, "api", return_value={"token": "synthetic-test-session"}) as login, \
+                 patch.object(collector, "request_page", return_value=wire):
+                with patch.object(sys, "argv", argv), patch.object(sys, "stderr"):
+                    with self.assertRaises(SystemExit):
+                        collector.main()
+                login.assert_not_called()
+                with patch.object(sys, "argv", [*argv, "--openlist-sha256", selected_build]):
+                    collector.main()
+            self.assertEqual(response.read_bytes(), wire)
+            self.assertEqual(stderr.read_bytes(), b"")
 
 
 if __name__ == "__main__":
