@@ -1,6 +1,6 @@
 POC-006 Completion, implementation d539b91ddd69295c56f7ee249e2aac19a9fc8662
 Actual Review b52bcb3276542227c357a5b167978e1c82c108fe
-Command: python3 scripts/check-program-plan-history.py --base-ref d539b91ddd69295c56f7ee249e2aac19a9fc8662 --head-ref HEAD --task POC-006 --branch-name chore/POC-006-local-webdav
+Command: python3 scripts/check-program-plan-history.py --base-ref b52bcb3276542227c357a5b167978e1c82c108fe --head-ref HEAD --task POC-006 --branch-name chore/POC-006-normal-completion
 Exit Code: 0
 Result: PASS
 Official Review workflow: https://github.com/ElectricDogCN/Guize/actions/runs/46850404335
