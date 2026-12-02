@@ -13,10 +13,15 @@ runs global Registry validation for metadata-only lifecycle PRs.
 from __future__ import annotations
 
 import argparse
+from datetime import datetime, timedelta, timezone
+from hashlib import sha256
 import importlib.util
+import json
 import os
 import subprocess
 import sys
+from pathlib import Path
+from subprocess import CompletedProcess
 from typing import Any
 
 import yaml
@@ -46,6 +51,8 @@ def parse_args() -> argparse.Namespace:
         default="scripts/check-agent-coordination.py",
         help="Override only for isolated dispatcher tests",
     )
+    parser.add_argument('--paired-scope-base')
+    parser.add_argument('--paired-outcomes-file', type=Path)
     return parser.parse_args()
 
 
@@ -207,8 +214,7 @@ def validate_completed_program_specs(root: str, plan: dict[str, Any]) -> list[st
     return errors
 
 
-def main() -> int:
-    args = parse_args()
+def run_coordination(args, executor=subprocess.run) -> int:
     root = os.path.abspath(args.repo_root)
     script = args.coordination_script
     if not os.path.isabs(script):
@@ -270,8 +276,122 @@ def main() -> int:
             print(f"FAIL: Unsupported Task status for coordination dispatch: {status!r}")
             return 2
 
-    result = subprocess.run(command, cwd=root, check=False)
+    result = executor(command, cwd=root, check=False)
     return result.returncode
+
+
+def has_stable_history_lease_window(root):
+    """Use native history when a live lease can change within this CI job."""
+    now = datetime.now(timezone.utc)
+    end = now + timedelta(minutes=30)
+    try:
+        registry = yaml.safe_load((Path(root) / "specs/coordination/active-work.yaml").read_bytes())
+        tasks = registry["tasks"]
+        if not isinstance(tasks, list):
+            return False
+        for entry in tasks:
+            lease = entry["lease"]
+            acquired = datetime.fromisoformat(str(lease["acquiredAt"]).replace("Z", "+00:00"))
+            expires = datetime.fromisoformat(str(lease["expiresAt"]).replace("Z", "+00:00"))
+            if not acquired <= now < end < expires:
+                return False
+    except (KeyError, OSError, TypeError, ValueError, yaml.YAMLError):
+        return False
+    return True
+
+
+class ImmutableHistory:
+    """Share only an exact successful history invocation in this gate pair."""
+
+    def __init__(self):
+        self.results = {}
+
+    def state(self, root):
+        status = subprocess.run(
+            ["git", "-C", root, "status", "--porcelain", "--untracked-files=all"],
+            capture_output=True, check=False,
+        )
+        if status.returncode or status.stdout:
+            return None
+        # A clean status may hide paths marked assume-unchanged or skip-worktree.
+        index = subprocess.run(
+            ["git", "-C", root, "ls-files", "-v", "-z"], capture_output=True, check=False,
+        )
+        entries = index.stdout.rstrip(b"\0").split(b"\0")
+        if index.returncode or not index.stdout or any(not entry.startswith(b"H ") for entry in entries):
+            return None
+        view = RECOVERY.repair_module()._immutable_git_view(root)
+        if view is None or not has_stable_history_lease_window(root):
+            return None
+        environment = json.dumps(sorted(os.environ.items()), separators=(",", ":")).encode()
+        return view, sha256(environment).digest()
+
+    def run(self, command, *, cwd, capture_output, text):
+        state = self.state(cwd)
+        key = (state, tuple(command))
+        if state is not None and key in self.results:
+            return self.results[key]
+        result = subprocess.run(command, cwd=cwd, capture_output=capture_output, text=text)
+        if state is not None and result.returncode == 0 and self.state(cwd) == state:
+            self.results[key] = result
+        return result
+
+
+def load_sibling(filename):
+    source = Path(__file__).resolve().with_name(filename)
+    spec = importlib.util.spec_from_file_location("guize_paired_" + source.stem, source)
+    if spec is None or spec.loader is None:
+        raise RuntimeError(f"Cannot load native gate {filename}")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def native_executor(filename, history):
+    gate = load_sibling(filename)
+    native = Path(gate.__file__).resolve()
+
+    def execute(command, *, cwd, check):
+        if Path(command[1]).resolve() != native:
+            return subprocess.run(command, cwd=cwd, check=check)
+        try:
+            status = gate.main(command[2:], history_runner=history.run)
+        except SystemExit as error:
+            status = error.code
+        return CompletedProcess(command, int(status or 0))
+
+    return execute
+
+
+def paired_checks(args):
+    history = ImmutableHistory()
+    coordination_status = scope_status = 1
+    try:
+        coordination_status = run_coordination(
+            args, native_executor("check-agent-coordination.py", history)
+        )
+    finally:
+        scope = load_sibling("run-task-scope-gate.py")
+        print("Running native Task Scope in the same Git checkout", flush=True)
+        scope_status = scope.main(
+            ["--repo-root", args.repo_root, "--task", args.task, "--base", args.paired_scope_base],
+            scope_executor=native_executor("check-task-scope.py", history),
+        )
+        if args.paired_outcomes_file:
+            with args.paired_outcomes_file.open("a", encoding="utf-8") as stream:
+                for key, value in (("native_coordination", coordination_status), ("native_scope", scope_status)):
+                    stream.write(f"{key}={'success' if value == 0 else 'failure'}\n")
+    return coordination_status or scope_status
+
+
+def main() -> int:
+    args = parse_args()
+    if not args.paired_scope_base:
+        return run_coordination(args)
+    if not args.task or not args.base_ref or not args.head_ref or not args.branch_name:
+        print("FAIL: Paired checks require the complete Task Git context")
+        return 2
+    return paired_checks(args)
 
 
 if __name__ == "__main__":

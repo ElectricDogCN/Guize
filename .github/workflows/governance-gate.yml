@@ -189,7 +189,9 @@ jobs:
               --task "${{ steps.task-context.outputs.task_id }}" \
               --base-ref "origin/$GITHUB_BASE_REF" \
               --head-ref "HEAD" \
-              --branch-name "$GITHUB_HEAD_REF"
+              --branch-name "$GITHUB_HEAD_REF" \
+              --paired-scope-base "origin/main" \
+              --paired-outcomes-file "$GITHUB_OUTPUT"
           elif [ "$EVENT_NAME" = "push" ] && [ -n "$PUSH_BEFORE" ] && [ "$PUSH_BEFORE" != "$ZERO_SHA" ] && git rev-parse --verify "$PUSH_BEFORE^{commit}" >/dev/null 2>&1; then
             python scripts/run-agent-coordination-gate.py \
               --task "${{ steps.task-context.outputs.task_id }}" \
@@ -261,7 +263,7 @@ jobs:
 
       - name: Scope check
         id: scope-check
-        if: (success() || failure()) && steps.task-context.outputs.task_specific == 'true'
+        if: (success() || failure()) && steps.task-context.outputs.task_specific == 'true' && github.head_ref == ''
         run: |
           set -euo pipefail
           python scripts/run-task-scope-gate.py \
@@ -304,14 +306,14 @@ jobs:
           TASK_FILE: ${{ steps.task-file-validation.outcome }}
           PROJECT_READINESS: ${{ steps.project-readiness.outcome }}
           PROGRAM_INTEGRITY: ${{ steps.program-integrity.outcome }}
-          AGENT_COORDINATION: ${{ steps.agent-coordination.outcome }}
+          AGENT_COORDINATION: ${{ steps.agent-coordination.outputs.native_coordination || steps.agent-coordination.outcome }}
           MARKDOWN: ${{ steps.markdown-check.outcome }}
           SCHEMA: ${{ steps.schema-check.outcome }}
           SECRET_SCAN: ${{ steps.secret-scan.outcome }}
           EVIDENCE: ${{ steps.evidence-check.outcome }}
           EVIDENCE_INTEGRITY: ${{ steps.evidence-integrity.outcome }}
           LINKAGE: ${{ steps.linkage-check.outcome }}
-          SCOPE: ${{ steps.scope-check.outcome }}
+          SCOPE: ${{ steps.agent-coordination.outputs.native_scope || steps.scope-check.outcome }}
           SPEC_SYNC: ${{ steps.spec-sync.outcome }}
           PARENT_DIR: ${{ steps.parent-dir-check.outcome }}
           CI_VALIDATION: ${{ steps.ci-validation.outcome }}

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "incidentFixedSource": "863863554934e39d08d5802caddaaad9c36b38dd",
+  "controlledLocalDiagnostics": true,
+  "officialQualification": false,
+  "measuredPrototypePatchSha256": "86e6eb0c4c19086d77a75c8e5571d67831f8189022e655647743cc99ad718844",
+  "implementationPatchSha256": "04e36ba20cc17246b273709585ef069335482832246e5aadd35f863e5cbe6cd6",
+  "sameHistoryResult": true,
+  "pairElapsedSeconds": 543.407,
+  "historyElapsedSeconds": [
+    346.217,
+    0.148
+  ],
+  "priorOfficialCases": 1126,
+  "collectedCandidateCases": 1135,
+  "activationMain": "796b15c7b41116b328534472dced210d7780b526"
+}

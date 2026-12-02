@@ -10,7 +10,7 @@ import subprocess
 import sys
 
 
-def parse_args():
+def parse_args(argv=None):
     parser = argparse.ArgumentParser(
         description="Validate changed files against task allowed/forbidden scope.",
         formatter_class=argparse.RawDescriptionHelpFormatter,
@@ -19,7 +19,7 @@ def parse_args():
     parser.add_argument("--base", required=True, help="Base branch or commit to diff against, e.g. main")
     parser.add_argument("--spec-dir", default="specs/tasks", help="Directory containing task spec files (default: specs/tasks)")
     parser.add_argument("--repo-root", default=".", help="Repository root path (default: .)")
-    return parser.parse_args()
+    return parser.parse_args(argv)
 
 
 def find_task_file(repo_root, spec_dir, task_id):
@@ -218,8 +218,8 @@ def report(status, message, details=None):
     print(json.dumps(obj, ensure_ascii=False))
 
 
-def main():
-    args = parse_args()
+def main(argv=None, *, history_runner=None):
+    args = parse_args(argv)
     repo_root = os.path.abspath(args.repo_root)
     task_id = args.task.strip()
     base = args.base.strip()
@@ -270,7 +270,8 @@ def main():
         if branch == "main":
             branch = ""  # Push CI validates the originating task branch in its separate linkage gate.
         validated_metadata = coordination.validated_active_metadata_paths(
-            repo_root, task_id, task_path, base, "HEAD", branch, metadata_errors
+            repo_root, task_id, task_path, base, "HEAD", branch, metadata_errors,
+            history_runner=history_runner,
         )
         if validated_metadata:
             coordination.validate_task_context(

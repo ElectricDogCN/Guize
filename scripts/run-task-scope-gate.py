@@ -22,7 +22,7 @@ IMPLEMENTATION_TASK_STATES = {"in_progress", "review", "integration"}
 METADATA_TASK_STATES = {"reserved", "blocked", "cancelled", "completed"}
 
 
-def parse_args() -> argparse.Namespace:
+def parse_args(argv=None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Dispatch the Task Scope gate")
     parser.add_argument("--repo-root", default=".")
     parser.add_argument("--task", required=True)
@@ -32,7 +32,7 @@ def parse_args() -> argparse.Namespace:
         default="scripts/check-task-scope.py",
         help="Override only for isolated dispatcher tests",
     )
-    return parser.parse_args()
+    return parser.parse_args(argv)
 
 
 def find_task_file(root: str, task_id: str) -> str | None:
@@ -64,8 +64,8 @@ def task_status(path: str) -> str:
     return str(document.get("status") or "")
 
 
-def main() -> int:
-    args = parse_args()
+def main(argv=None, *, scope_executor=None) -> int:
+    args = parse_args(argv)
     root = os.path.abspath(args.repo_root)
     path = find_task_file(root, args.task)
     if not path:
@@ -99,7 +99,8 @@ def main() -> int:
     if not os.path.isfile(script):
         print(f"FAIL: Scope checker does not exist: {script}")
         return 2
-    return subprocess.run(
+    executor = scope_executor or subprocess.run
+    return executor(
         [
             sys.executable,
             script,
