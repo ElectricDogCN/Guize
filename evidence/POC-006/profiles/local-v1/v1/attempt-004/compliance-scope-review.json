@@ -1,0 +1,45 @@
+{
+  "taskId": "POC-006",
+  "kind": "fresh_attempt004_private_compliance_scope_review",
+  "reviewer": "/root/gz022_planning_independent_review",
+  "approvedAt": "2026-12-02T08:01:18Z",
+  "decision": "approved",
+  "scope": "GENERIC_OPENLIST_SANDBOX",
+  "subjectVersion": "{\"openlist_version\":\"v4.2.6-poc006-audit.2\",\"provider_api_or_sdk_version\":\"OpenList v4.2.6-poc006-audit.2 WebDAV and List API\"}",
+  "newProspectiveDecisions": true,
+  "priorScopeProjectionOrRun003AuthorityReused": false,
+  "records": [
+    {
+      "type": "privacy",
+      "ref": "privacy-review.json",
+      "sha256": "sha256:0ca4c9c84bf435f948437e6c721c3f1c6283d27d25f320b78cdfa370813b3f14",
+      "approvedAt": "2026-12-02T08:01:18Z",
+      "bindingRestrictionText": "GENERIC_OPENLIST_SANDBOX only: exact v4.2.6-poc006-audit.2, modified source 377f92f443e1f5d41a5690f549e00bd9b4a95885, tree ca139f4723b1d20ef87506f3a90b1139de197dc7, Linux amd64 binary sha256:90e47ae50d807a5a961e309e11fe90d6042e9add8f4a4b01635e0e93a87316e3, fixture manifest sha256:788d63d4e97b77dcbebcd2e1ecf96af6d0ffc80430ac011064e61799cad3b83b, only fixed synthetic listing-a.bin (32768 bytes, sha256:a60b8750a30e9a37aab59cccf34ff0aeb601c27ed8deeeb9e07e1613bb643258) and listing-b.bin (16384 bytes, sha256:afa8eba79f453aca70b220c39b62c5b2ed1f4c05d7c7414d0b31b01795f588f6). Private owned loopback/PID/network namespaces, no external network or external users; isolated fixture PostgreSQL Unix socket. This is a version-specific technical scope decision, not an execution permit or formal POC qualification. Credentials remain outside repository and approved output, no raw Authorization/Cookie/password/token/download-signature values, unrelated paths or personal data. Retain only allowlisted native response/status evidence and actual trace/process/monotonic-time/decision/fixed synthetic principal/object/byte-count/hash facts plus pinned command and original-stream provenance. Any synthetic response body retention is restricted to the exact approved fixture bytes and explicit capture policy. Audit file is explicit opt-in, create-only mode0600, exact fixed loopback GET; instrumentation currently observes listing-a only and does not prove all routes or both files. Keep authentication/debug logging disabled and normal signing/auth decisions intact. Separate future execution approval must bind collector/method/configuration/build hashes, sample and output policy; additional capture scope or real/provider data requires a new review. No service start, HTTP request, public evidence/binary release, Baidu/production compliance or profile PASS is authorized.",
+      "materialBasisOriginalSha256": "sha256:14d5a6e93ad568cb7e89caba06fb32df8800e2bd920dff415dee8fb68e375385"
+    },
+    {
+      "type": "license",
+      "ref": "license-review.json",
+      "sha256": "sha256:f8e681db89f823253a40535fec433d604e09f6a69398716674ed1e740f4079d2",
+      "approvedAt": "2026-12-02T08:01:18Z",
+      "bindingRestrictionText": "GENERIC_OPENLIST_SANDBOX only: exact v4.2.6-poc006-audit.2, modified source 377f92f443e1f5d41a5690f549e00bd9b4a95885, tree ca139f4723b1d20ef87506f3a90b1139de197dc7, Linux amd64 binary sha256:90e47ae50d807a5a961e309e11fe90d6042e9add8f4a4b01635e0e93a87316e3, fixture manifest sha256:788d63d4e97b77dcbebcd2e1ecf96af6d0ffc80430ac011064e61799cad3b83b, only fixed synthetic listing-a.bin (32768 bytes, sha256:a60b8750a30e9a37aab59cccf34ff0aeb601c27ed8deeeb9e07e1613bb643258) and listing-b.bin (16384 bytes, sha256:afa8eba79f453aca70b220c39b62c5b2ed1f4c05d7c7414d0b31b01795f588f6). Private owned loopback/PID/network namespaces, no external network or external users; isolated fixture PostgreSQL Unix socket. This is a version-specific technical scope decision, not an execution permit or formal POC qualification. Approved only for private development/testing under the same owning operator, without conveying copies or providing service to external/third-party network users. Technical basis is the exact retained GNU AGPLv3 LICENSE, especially sections2 and13; this is not a blanket legal opinion or production/distribution clearance. Keep original copyright/license and dependency notices, matching complete modified source archive, patch history, dependency locks and reproducible build instructions available to that operator. Only four observation paths differ from fixed upstream 2bdf16d5967d0a403f67d809efd5a418b8f5bd30; LICENSE/go.mod/go.sum remain unchanged in Git, and archive changes are only CRLF normalization. No modified-build relicensing is asserted. Any distribution, publication, third-party hosting or remote user access requires separate review of corresponding-source/notice and dependency obligations before that scope changes; stock approvals are historical inputs, not this approval.",
+      "materialBasisOriginalSha256": "sha256:fcfa2bd9ef1fb7a4f383c0d9b4dba10bb47f6e65125e10311f0d833158ab3eea"
+    }
+  ],
+  "exactFixtureManifestSha256": "sha256:788d63d4e97b77dcbebcd2e1ecf96af6d0ffc80430ac011064e61799cad3b83b",
+  "exactBuildSha256": "sha256:90e47ae50d807a5a961e309e11fe90d6042e9add8f4a4b01635e0e93a87316e3",
+  "exactSource": "377f92f443e1f5d41a5690f549e00bd9b4a95885",
+  "exactSourceTree": "ca139f4723b1d20ef87506f3a90b1139de197dc7",
+  "constraints": [
+    "Private same-operator owned loopback/PID/network namespace and disposable PostgreSQL Unix-socket fixture only.",
+    "Only original fixed listing-a32768B/a60b8750a30e9a37aab59cccf34ff0aeb601c27ed8deeeb9e07e1613bb643258 and listing-b16384B/afa8eba79f453aca70b220c39b62c5b2ed1f4c05d7c7414d0b31b01795f588f6 synthetic objects.",
+    "Keep raw authentication material and signatures outside approved retained outputs. Retain only previously inspected allowlisted native observations, approved fixed body bytes, exact command/original-stream provenance. No unrelated personal/provider data.",
+    "Preserve exact licenses/notices, matching complete modified source archive, patch history, dependency locks and build instructions for owning operator. No conveying modified binaries, third-party service, production or public release is authorized.",
+    "The two canonical token records and this full restriction receipt must stay together; new timestamps are real current decision times."
+  ],
+  "documentFormatDisposition": "Raw upstream Markdown bytes remain unchanged, prospectively referenced as .txt in attempt004. This does not relax the scanner, rubric or qualification requirements.",
+  "mustFix": [],
+  "formalExecutionAuthorizationIsSeparate": true,
+  "formalQualificationApproved": false,
+  "publicationApproved": false
+}

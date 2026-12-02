@@ -1,0 +1,25 @@
+{
+  "clientProcessId": 211,
+  "serverProcessId": 195,
+  "childExitCode": 0,
+  "childExitMonotonicNs": 71979934397948,
+  "serverAuditStartOffset": 658,
+  "serverAuditEndOffset": 825,
+  "sources": {
+    "clientStdout": {
+      "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/anonymous_denied-client.stdout.json",
+      "byteCount": 245,
+      "sha256": "sha256:ee3188327803b663dd4b7d05cf5d99d3b75ce5a5bbbfbdc73eea4c31e8e7f396"
+    },
+    "clientStderr": {
+      "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/anonymous_denied-client.stderr.txt",
+      "byteCount": 0,
+      "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "serverAudit": {
+      "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/anonymous_denied-server-audit.jsonl",
+      "byteCount": 167,
+      "sha256": "sha256:64888e085726944d6cc8d7b87b6e67208541120229e5c44d54b6768082c1d922"
+    }
+  }
+}

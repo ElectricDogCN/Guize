@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "kind": "local_source_fault_transport_execution",
+  "configurationRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/openlist-resource.json",
+  "acceptanceProfile": {
+    "id": "local-v1",
+    "version": 1,
+    "bindingRevision": 1,
+    "scope": "LOCAL_FULL_V1"
+  },
+  "subjectVersion": "{\"openlist_version\":\"v4.2.6-poc006-audit.2\",\"provider_api_or_sdk_version\":\"OpenList v4.2.6-poc006-audit.2 WebDAV and List API\"}",
+  "inputSamples": [
+    {
+      "id": "SAMPLE-CLOUD-NONSENSITIVE",
+      "immutableId": "sha256:a60b8750a30e9a37aab59cccf34ff0aeb601c27ed8deeeb9e07e1613bb643258",
+      "checksum": "sha256:a60b8750a30e9a37aab59cccf34ff0aeb601c27ed8deeeb9e07e1613bb643258"
+    }
+  ],
+  "scope": "GENERIC_OPENLIST_SANDBOX",
+  "sandboxId": "poc006-local-v1-attempt-004",
+  "sourceId": "src_poc006",
+  "objectId": "poc006-sample-a",
+  "objectVersion": "sha256:a60b8750a30e9a37aab59cccf34ff0aeb601c27ed8deeeb9e07e1613bb643258",
+  "caseId": "network_disconnect",
+  "attemptNo": 2,
+  "requestId": "38f2f4a341d84350b2238591f85b6245",
+  "traceId": "c537e34ce44b442fa7162a837d16edaa",
+  "requestRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/network_disconnect/2-request",
+  "responseRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/network_disconnect/2-response",
+  "progressRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/network_disconnect/2-progress",
+  "stderrRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/network_disconnect/2-stderr",
+  "commandArgs": [
+    "/home/sur/.cache/guize-takeover/python31117-official-runtime-v1/venv/bin/python3",
+    "-B",
+    "/run/guize-poc006/run-poc006-read-attempt.py",
+    "--request",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/network_disconnect/2-request",
+    "--response",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/network_disconnect/2-response",
+    "--progress",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/network_disconnect/2-progress",
+    "--stderr",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/network_disconnect/2-stderr"
+  ],
+  "toolBuild": "sha256:524a3d110b52f1b1a1bfb76c258843820304590cea921b68d775d59c56b417b0",
+  "pid": 440,
+  "startedAt": "2026-12-02T08:07:04.041401Z",
+  "finishedAt": "2026-12-02T08:07:09.141946Z",
+  "exitCode": 0
+}

@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "kind": "native_local_source_assessment_output",
+  "context": {
+    "sourceId": "src_poc006",
+    "sandboxId": "poc006-local-v1-attempt-004",
+    "subjectVersion": "{\"openlist_version\":\"v4.2.6-poc006-audit.2\",\"provider_api_or_sdk_version\":\"OpenList v4.2.6-poc006-audit.2 WebDAV and List API\"}",
+    "endpointURL": "http://127.0.0.1:15626/api/fs/list",
+    "configurationRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/openlist-resource.json",
+    "acceptanceProfile": {
+      "id": "local-v1",
+      "version": 1,
+      "bindingRevision": 1,
+      "scope": "LOCAL_FULL_V1"
+    },
+    "inputSamples": [
+      {
+        "id": "SAMPLE-CLOUD-NONSENSITIVE",
+        "immutableId": "sha256:a60b8750a30e9a37aab59cccf34ff0aeb601c27ed8deeeb9e07e1613bb643258",
+        "checksum": "sha256:a60b8750a30e9a37aab59cccf34ff0aeb601c27ed8deeeb9e07e1613bb643258"
+      }
+    ],
+    "criterionId": "sdk"
+  },
+  "documents": [
+    {
+      "documentId": "sdk-webdav-package-api",
+      "immutableId": "git-tree:491a7d0a18db1506560aadab7b830a4f6fbade2f",
+      "sourceURI": "https://github.com/OpenListTeam/OpenList/tree/2bdf16d5967d0a403f67d809efd5a418b8f5bd30/pkg/gowebdav",
+      "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/documents/sdk-webdav-package-api.txt",
+      "sha256": "sha256:f61fb952be544cd9089e5a60e00db1a0f5ce926d62efed40d271761cd886b848"
+    }
+  ],
+  "evaluatorBuild": "sha256:1a652c7f642833aacd09f8c955ef49be02fbceb25ae36dc29377f1ded437f1a6",
+  "reviewerId": "/root/gz022_planning_independent_review",
+  "rubricVersion": "local-openlist-maintainability-v1",
+  "disposition": "limited",
+  "rationale": "sdk-webdav-package-api.txt:3,66,86,89 (SHA256 f61fb952be544cd9089e5a60e00db1a0f5ce926d62efed40d271761cd886b848) is retained native go doc -all output for github.com/OpenListTeam/OpenList/v4/pkg/gowebdav: NewClient, ReadDir and ReadStream form an inspectable reusable WebDAV client. Native generation receipt e106970871408dc050056668a6c7123af1bdaadc06c628753441125d1a465ef2 identifies Go1.27.0 and tree 491a7d0a18db1506560aadab7b830a4f6fbade2f; independently checked upstream 2bdf16d5 and audit source 377f92f4 contain that exact package tree and matching source declarations. The repeat output and receipt are byte-identical. This is vendored WebDAV package documentation, not evidence of an independently released/supported OpenList List API SDK. No separate client release or support contract is established.",
+  "observedAt": "2026-12-02T08:06:48.650519Z"
+}

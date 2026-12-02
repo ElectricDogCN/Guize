@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "kind": "local_source_fault_denial_execution",
+  "context": {
+    "configurationRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/openlist-resource.json",
+    "acceptanceProfile": {
+      "id": "local-v1",
+      "version": 1,
+      "bindingRevision": 1,
+      "scope": "LOCAL_FULL_V1"
+    },
+    "subjectVersion": "{\"openlist_version\":\"v4.2.6-poc006-audit.2\",\"provider_api_or_sdk_version\":\"OpenList v4.2.6-poc006-audit.2 WebDAV and List API\"}",
+    "inputSamples": [
+      {
+        "id": "SAMPLE-CLOUD-NONSENSITIVE",
+        "immutableId": "sha256:a60b8750a30e9a37aab59cccf34ff0aeb601c27ed8deeeb9e07e1613bb643258",
+        "checksum": "sha256:a60b8750a30e9a37aab59cccf34ff0aeb601c27ed8deeeb9e07e1613bb643258"
+      }
+    ],
+    "scope": "GENERIC_OPENLIST_SANDBOX",
+    "sandboxId": "poc006-local-v1-attempt-004",
+    "sourceId": "src_poc006",
+    "objectId": "poc006-sample-a",
+    "objectVersion": "sha256:a60b8750a30e9a37aab59cccf34ff0aeb601c27ed8deeeb9e07e1613bb643258",
+    "caseId": "auth_expired",
+    "attemptNo": 1,
+    "requestId": "6e0f72951a4841dbb0999ffa0f8272d8",
+    "traceId": "c76afa694aee4745a83862bafb920441",
+    "endpointURL": "http://127.0.0.1:15626/dav/fixture/listing-a.bin",
+    "requestRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/auth_expired/1-request",
+    "requestSha256": "sha256:0e2d33dc0e2691f429a6e236cc3153121bca5756e28d83e24d02492490970ffa",
+    "responseRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/auth_expired/1-response",
+    "responseSha256": "sha256:ef8d32672c1d329a5665e7f1c08196f4a2a5d43c7bcd0b2d06cf669405a92e59"
+  },
+  "serverBuild": "sha256:90e47ae50d807a5a961e309e11fe90d6042e9add8f4a4b01635e0e93a87316e3",
+  "collectorBuild": "sha256:3fdc1f931a7285c9b3dfc4fa04c4e90f2c7e96bf20b84194963f6d90e56f131a",
+  "collectorCommandArgs": [
+    "python3",
+    "-B",
+    "/run/guize-poc006/collect-poc006-authentication.py",
+    "--configuration",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/openlist-resource.json",
+    "--output",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication",
+    "--execute"
+  ],
+  "commandArgs": [
+    "python3",
+    "-B",
+    "/run/guize-poc006/collect-poc006-authentication.py",
+    "--configuration",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/openlist-resource.json",
+    "--output",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication",
+    "--execute",
+    "--request",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/auth_expired/1-request",
+    "--response",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/auth_expired/1-response",
+    "--trace",
+    "c76afa694aee4745a83862bafb920441"
+  ],
+  "clientProcessId": 680,
+  "serverProcessId": 195,
+  "events": [
+    {
+      "type": "process_start",
+      "component": "client",
+      "processId": 680,
+      "requestId": "6e0f72951a4841dbb0999ffa0f8272d8",
+      "traceId": "c76afa694aee4745a83862bafb920441",
+      "observedAt": "2026-12-02T08:07:21.347643Z",
+      "monotonicNs": 72014763256938
+    },
+    {
+      "type": "request",
+      "component": "client",
+      "processId": 680,
+      "requestId": "6e0f72951a4841dbb0999ffa0f8272d8",
+      "traceId": "c76afa694aee4745a83862bafb920441",
+      "observedAt": "2026-12-02T08:07:23.383297Z",
+      "monotonicNs": 72016798910986
+    },
+    {
+      "type": "authorization",
+      "component": "server",
+      "processId": 195,
+      "requestId": "6e0f72951a4841dbb0999ffa0f8272d8",
+      "traceId": "c76afa694aee4745a83862bafb920441",
+      "observedAt": "2026-12-02T08:07:23.385429Z",
+      "monotonicNs": 72016801043128,
+      "decision": "denied",
+      "authenticatedPrincipalId": null
+    },
+    {
+      "type": "response",
+      "component": "client",
+      "processId": 680,
+      "requestId": "6e0f72951a4841dbb0999ffa0f8272d8",
+      "traceId": "c76afa694aee4745a83862bafb920441",
+      "observedAt": "2026-12-02T08:07:23.385636Z",
+      "monotonicNs": 72016801250121,
+      "statusCode": 401,
+      "responseRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/auth_expired/1-response",
+      "responseSha256": "sha256:ef8d32672c1d329a5665e7f1c08196f4a2a5d43c7bcd0b2d06cf669405a92e59"
+    },
+    {
+      "type": "process_exit",
+      "component": "client",
+      "processId": 680,
+      "requestId": "6e0f72951a4841dbb0999ffa0f8272d8",
+      "traceId": "c76afa694aee4745a83862bafb920441",
+      "observedAt": "2026-12-02T08:07:23.434660Z",
+      "monotonicNs": 72016850274229,
+      "exitCode": 0
+    }
+  ]
+}

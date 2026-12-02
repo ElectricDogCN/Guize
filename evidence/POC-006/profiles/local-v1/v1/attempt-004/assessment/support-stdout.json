@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "kind": "native_local_source_assessment_output",
+  "context": {
+    "sourceId": "src_poc006",
+    "sandboxId": "poc006-local-v1-attempt-004",
+    "subjectVersion": "{\"openlist_version\":\"v4.2.6-poc006-audit.2\",\"provider_api_or_sdk_version\":\"OpenList v4.2.6-poc006-audit.2 WebDAV and List API\"}",
+    "endpointURL": "http://127.0.0.1:15626/api/fs/list",
+    "configurationRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/openlist-resource.json",
+    "acceptanceProfile": {
+      "id": "local-v1",
+      "version": 1,
+      "bindingRevision": 1,
+      "scope": "LOCAL_FULL_V1"
+    },
+    "inputSamples": [
+      {
+        "id": "SAMPLE-CLOUD-NONSENSITIVE",
+        "immutableId": "sha256:a60b8750a30e9a37aab59cccf34ff0aeb601c27ed8deeeb9e07e1613bb643258",
+        "checksum": "sha256:a60b8750a30e9a37aab59cccf34ff0aeb601c27ed8deeeb9e07e1613bb643258"
+      }
+    ],
+    "criterionId": "support"
+  },
+  "documents": [
+    {
+      "documentId": "support",
+      "immutableId": "2bdf16d5967d0a403f67d809efd5a418b8f5bd30",
+      "sourceURI": "https://raw.githubusercontent.com/OpenListTeam/OpenList/2bdf16d5967d0a403f67d809efd5a418b8f5bd30/.github/ISSUE_TEMPLATE/config.yml",
+      "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/documents/support-config.yml",
+      "sha256": "sha256:332d7fe25cf2f86b6c629df7e5b9b1fbae9e6faec06a98cc4d243770ee78d9a3"
+    }
+  ],
+  "evaluatorBuild": "sha256:1a652c7f642833aacd09f8c955ef49be02fbceb25ae36dc29377f1ded437f1a6",
+  "reviewerId": "/root/gz022_planning_independent_review",
+  "rubricVersion": "local-openlist-maintainability-v1",
+  "disposition": "limited",
+  "rationale": "support-config.yml:1-13 (SHA256 332d7fe25cf2f86b6c629df7e5b9b1fbae9e6faec06a98cc4d243770ee78d9a3), byte-identical in fixed upstream and audit.2 source, lists GitHub Discussions and Telegram community intake. It supplies no interface-specific lifecycle, response commitment, or upstream undertaking to support the private audit.2 instrumentation. Availability of those remote channels was not checked and is not inferred from retained configuration alone.",
+  "observedAt": "2026-12-02T08:06:48.707208Z"
+}

@@ -1,0 +1,3 @@
+{"type":"authorization","traceId":"78b766594d8e40078899d1874e2be4c2","processId":195,"monotonicNs":71978966794698,"decision":"allowed","authenticatedPrincipalId":"poc006-source-reader"}
+{"type":"origin_request","traceId":"78b766594d8e40078899d1874e2be4c2","processId":195,"monotonicNs":71978968243143,"authenticatedPrincipalId":null,"objectId":"poc006-sample-a","requestedBytes":-1}
+{"type":"object_read","traceId":"78b766594d8e40078899d1874e2be4c2","processId":195,"monotonicNs":71978968307283,"authenticatedPrincipalId":null,"objectId":"poc006-sample-a","byteCount":32768,"sha256":"sha256:a60b8750a30e9a37aab59cccf34ff0aeb601c27ed8deeeb9e07e1613bb643258"}

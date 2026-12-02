@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "kind": "native_local_source_assessment_output",
+  "context": {
+    "sourceId": "src_poc006",
+    "sandboxId": "poc006-local-v1-attempt-004",
+    "subjectVersion": "{\"openlist_version\":\"v4.2.6-poc006-audit.2\",\"provider_api_or_sdk_version\":\"OpenList v4.2.6-poc006-audit.2 WebDAV and List API\"}",
+    "endpointURL": "http://127.0.0.1:15626/api/fs/list",
+    "configurationRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/openlist-resource.json",
+    "acceptanceProfile": {
+      "id": "local-v1",
+      "version": 1,
+      "bindingRevision": 1,
+      "scope": "LOCAL_FULL_V1"
+    },
+    "inputSamples": [
+      {
+        "id": "SAMPLE-CLOUD-NONSENSITIVE",
+        "immutableId": "sha256:a60b8750a30e9a37aab59cccf34ff0aeb601c27ed8deeeb9e07e1613bb643258",
+        "checksum": "sha256:a60b8750a30e9a37aab59cccf34ff0aeb601c27ed8deeeb9e07e1613bb643258"
+      }
+    ],
+    "criterionId": "api"
+  },
+  "documents": [
+    {
+      "documentId": "api-webdav-guide",
+      "immutableId": "git:6da7ecadcfa668db33355f60aa8c26cd6ff9fe25:pages/guide/advanced/webdav.md",
+      "sourceURI": "https://github.com/OpenListTeam/OpenList-Docs/blob/6da7ecadcfa668db33355f60aa8c26cd6ff9fe25/pages/guide/advanced/webdav.md",
+      "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/documents/api-webdav-guide.txt",
+      "sha256": "sha256:18732161e23d50e475435d2cab89316e0247980652edc6f270e765363c59f76e"
+    },
+    {
+      "documentId": "api-catalog-guide",
+      "immutableId": "git:6da7ecadcfa668db33355f60aa8c26cd6ff9fe25:pages/api/apidocs.md",
+      "sourceURI": "https://github.com/OpenListTeam/OpenList-Docs/blob/6da7ecadcfa668db33355f60aa8c26cd6ff9fe25/pages/api/apidocs.md",
+      "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/documents/api-catalog-guide.txt",
+      "sha256": "sha256:0f1d2ed6ca7adbe2f6c2dacb2b27d887d349e798080a0df153c5e1e6a52d1308"
+    }
+  ],
+  "evaluatorBuild": "sha256:1a652c7f642833aacd09f8c955ef49be02fbceb25ae36dc29377f1ded437f1a6",
+  "reviewerId": "/root/gz022_planning_independent_review",
+  "rubricVersion": "local-openlist-maintainability-v1",
+  "disposition": "limited",
+  "rationale": "Pinned OpenList-Docs 6da7ecadcfa668db33355f60aa8c26cd6ff9fe25 WebDAV guide (api-webdav-guide.txt:30-33,53-69; SHA256 18732161e23d50e475435d2cab89316e0247980652edc6f270e765363c59f76e) documents read permission, /dav endpoint and account authentication. Its API catalog guide (api-catalog-guide.txt:22; SHA256 0f1d2ed6ca7adbe2f6c2dacb2b27d887d349e798080a0df153c5e1e6a52d1308) only links an external catalog; these fixed bytes do not contain a versioned List API request/response/authentication specification or establish its applicability to private audit.2. No linked site was fetched. No new attempt-004 runtime capture has occurred in this documentary review. The documented WebDAV route and pinned implementation support a limited integration finding, not the rubric available condition requiring version applicability and matching runtime operations.",
+  "observedAt": "2026-12-02T08:06:48.620200Z"
+}

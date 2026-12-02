@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "kind": "native_local_source_assessment_output",
+  "context": {
+    "sourceId": "src_poc006",
+    "sandboxId": "poc006-local-v1-attempt-004",
+    "subjectVersion": "{\"openlist_version\":\"v4.2.6-poc006-audit.2\",\"provider_api_or_sdk_version\":\"OpenList v4.2.6-poc006-audit.2 WebDAV and List API\"}",
+    "endpointURL": "http://127.0.0.1:15626/api/fs/list",
+    "configurationRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/openlist-resource.json",
+    "acceptanceProfile": {
+      "id": "local-v1",
+      "version": 1,
+      "bindingRevision": 1,
+      "scope": "LOCAL_FULL_V1"
+    },
+    "inputSamples": [
+      {
+        "id": "SAMPLE-CLOUD-NONSENSITIVE",
+        "immutableId": "sha256:a60b8750a30e9a37aab59cccf34ff0aeb601c27ed8deeeb9e07e1613bb643258",
+        "checksum": "sha256:a60b8750a30e9a37aab59cccf34ff0aeb601c27ed8deeeb9e07e1613bb643258"
+      }
+    ],
+    "criterionId": "versioning"
+  },
+  "documents": [
+    {
+      "documentId": "versioning",
+      "immutableId": "2bdf16d5967d0a403f67d809efd5a418b8f5bd30",
+      "sourceURI": "https://raw.githubusercontent.com/OpenListTeam/OpenList/2bdf16d5967d0a403f67d809efd5a418b8f5bd30/go.mod",
+      "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/documents/versioning-go.mod",
+      "sha256": "sha256:14b60d58d992af7091fa0d0f2ccc32167f2000a1d8cb616eef5fcd408c08e8e5"
+    }
+  ],
+  "evaluatorBuild": "sha256:1a652c7f642833aacd09f8c955ef49be02fbceb25ae36dc29377f1ded437f1a6",
+  "reviewerId": "/root/gz022_planning_independent_review",
+  "rubricVersion": "local-openlist-maintainability-v1",
+  "disposition": "limited",
+  "rationale": "versioning-go.mod:1-5 (SHA256 14b60d58d992af7091fa0d0f2ccc32167f2000a1d8cb616eef5fcd408c08e8e5) pins the OpenList/v4 module, Go and toolchain plus dependency versions; its raw bytes equal fixed upstream 2bdf16d5967d0a403f67d809efd5a418b8f5bd30 and audit.2 source 377f92f443e1f5d41a5690f549e00bd9b4a95885. The private observation build remains independently identified, with the vendored WebDAV tree unchanged. These immutable identities do not establish a compatibility/deprecation policy covering either used interface, and no such guarantee for the private derivative is evidenced.",
+  "observedAt": "2026-12-02T08:06:48.678621Z"
+}

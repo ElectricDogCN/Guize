@@ -1,0 +1,208 @@
+{
+  "schemaVersion": 2,
+  "pocId": "POC-06",
+  "taskId": "POC-006",
+  "acceptanceProfile": {
+    "id": "local-v1",
+    "version": 1,
+    "bindingRevision": 1,
+    "scope": "LOCAL_FULL_V1"
+  },
+  "kind": "resource_configuration",
+  "resourceId": "RES-OPENLIST-LOCAL",
+  "configuration": {
+    "localSourceAuthenticationPolicy": {
+      "sourceId": "src_poc006",
+      "sandboxId": "poc006-local-v1-attempt-004",
+      "subjectVersion": "{\"openlist_version\":\"v4.2.6-poc006-audit.2\",\"provider_api_or_sdk_version\":\"OpenList v4.2.6-poc006-audit.2 WebDAV and List API\"}",
+      "endpointURL": "http://127.0.0.1:15626/dav/fixture/listing-a.bin",
+      "objectId": "poc006-sample-a",
+      "objectVersion": "sha256:a60b8750a30e9a37aab59cccf34ff0aeb601c27ed8deeeb9e07e1613bb643258",
+      "principalId": "poc006-source-reader",
+      "sampleId": "SAMPLE-CLOUD-NONSENSITIVE",
+      "immutableId": "sha256:a60b8750a30e9a37aab59cccf34ff0aeb601c27ed8deeeb9e07e1613bb643258",
+      "authMethod": "basic",
+      "authorizedAuthRef": "secretref_poc006_reader",
+      "invalidAuthRef": "secretref_poc006_invalid_fixture",
+      "payloadSha256": "sha256:a60b8750a30e9a37aab59cccf34ff0aeb601c27ed8deeeb9e07e1613bb643258",
+      "nativeExecution": {
+        "clientBuild": "sha256:20abbc8b64d4bd2eabb5d8195808b27b9ab92f3028e17b4161c8e988fa855ac7",
+        "clientCommandArgs": [
+          "python3",
+          "-B",
+          "poc/POC-06-baidu-cloud/capture_openlist_authentication.py"
+        ],
+        "serverBuild": "sha256:90e47ae50d807a5a961e309e11fe90d6042e9add8f4a4b01635e0e93a87316e3",
+        "collectorBuild": "sha256:3fdc1f931a7285c9b3dfc4fa04c4e90f2c7e96bf20b84194963f6d90e56f131a",
+        "collectorCommandArgs": [
+          "python3",
+          "-B",
+          "/run/guize-poc006/collect-poc006-authentication.py",
+          "--configuration",
+          "evidence/POC-006/profiles/local-v1/v1/attempt-004/openlist-resource.json",
+          "--output",
+          "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication",
+          "--execute"
+        ]
+      }
+    },
+    "localSourceListingPolicy": {
+      "sourceId": "src_poc006",
+      "sandboxId": "poc006-local-v1-attempt-004",
+      "subjectVersion": "{\"openlist_version\":\"v4.2.6-poc006-audit.2\",\"provider_api_or_sdk_version\":\"OpenList v4.2.6-poc006-audit.2 WebDAV and List API\"}",
+      "endpointURL": "http://127.0.0.1:15626/api/fs/list",
+      "listingPath": "/fixture-pagination",
+      "pageSize": 1,
+      "transportCommandArgs": [
+        "python3",
+        "-B",
+        "poc/POC-06-baidu-cloud/capture_openlist_listing.py",
+        "--openlist-sha256",
+        "90e47ae50d807a5a961e309e11fe90d6042e9add8f4a4b01635e0e93a87316e3"
+      ],
+      "transportToolBuild": "sha256:ebf870481db0970a63308609f43a7bd9a617843511dde798851f1d7990965de0",
+      "transportInputSpan": {
+        "sampleId": "SAMPLE-CLOUD-NONSENSITIVE",
+        "byteOffset": 0,
+        "byteCount": 32768
+      },
+      "objects": [
+        {
+          "objectId": "poc006-sample-a-directory",
+          "versionId": "sha256:151441bb61919b406b5c4117465c9f70615c6b7337fc8ef81ac15d2c7ac88db4",
+          "name": "sample-a",
+          "kind": "directory",
+          "listingMetadata": {
+            "modified": "2026-12-01T08:00:00+08:00",
+            "size": 0,
+            "hashinfo": "null"
+          }
+        },
+        {
+          "objectId": "poc006-sample-b-directory",
+          "versionId": "sha256:92ea6de768341aa57234289f5f8ab6a6063b2b3871ae8681844ecef68b3b0823",
+          "name": "sample-b",
+          "kind": "directory",
+          "listingMetadata": {
+            "modified": "2026-12-01T08:00:00+08:00",
+            "size": 0,
+            "hashinfo": "null"
+          }
+        }
+      ],
+      "minimumListingRuns": 2,
+      "criteria": [
+        {
+          "criterionId": "api",
+          "weight": 1,
+          "documentation": [
+            {
+              "documentId": "api-webdav-guide",
+              "immutableId": "git:6da7ecadcfa668db33355f60aa8c26cd6ff9fe25:pages/guide/advanced/webdav.md",
+              "sourceURI": "https://github.com/OpenListTeam/OpenList-Docs/blob/6da7ecadcfa668db33355f60aa8c26cd6ff9fe25/pages/guide/advanced/webdav.md",
+              "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/documents/api-webdav-guide.txt",
+              "sha256": "sha256:18732161e23d50e475435d2cab89316e0247980652edc6f270e765363c59f76e"
+            },
+            {
+              "documentId": "api-catalog-guide",
+              "immutableId": "git:6da7ecadcfa668db33355f60aa8c26cd6ff9fe25:pages/api/apidocs.md",
+              "sourceURI": "https://github.com/OpenListTeam/OpenList-Docs/blob/6da7ecadcfa668db33355f60aa8c26cd6ff9fe25/pages/api/apidocs.md",
+              "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/documents/api-catalog-guide.txt",
+              "sha256": "sha256:0f1d2ed6ca7adbe2f6c2dacb2b27d887d349e798080a0df153c5e1e6a52d1308"
+            }
+          ]
+        },
+        {
+          "criterionId": "sdk",
+          "weight": 1,
+          "documentation": [
+            {
+              "documentId": "sdk-webdav-package-api",
+              "immutableId": "git-tree:491a7d0a18db1506560aadab7b830a4f6fbade2f",
+              "sourceURI": "https://github.com/OpenListTeam/OpenList/tree/2bdf16d5967d0a403f67d809efd5a418b8f5bd30/pkg/gowebdav",
+              "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/documents/sdk-webdav-package-api.txt",
+              "sha256": "sha256:f61fb952be544cd9089e5a60e00db1a0f5ce926d62efed40d271761cd886b848"
+            }
+          ]
+        },
+        {
+          "criterionId": "versioning",
+          "weight": 1,
+          "documentation": [
+            {
+              "documentId": "versioning",
+              "immutableId": "2bdf16d5967d0a403f67d809efd5a418b8f5bd30",
+              "sourceURI": "https://raw.githubusercontent.com/OpenListTeam/OpenList/2bdf16d5967d0a403f67d809efd5a418b8f5bd30/go.mod",
+              "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/documents/versioning-go.mod",
+              "sha256": "sha256:14b60d58d992af7091fa0d0f2ccc32167f2000a1d8cb616eef5fcd408c08e8e5"
+            }
+          ]
+        },
+        {
+          "criterionId": "support",
+          "weight": 1,
+          "documentation": [
+            {
+              "documentId": "support",
+              "immutableId": "2bdf16d5967d0a403f67d809efd5a418b8f5bd30",
+              "sourceURI": "https://raw.githubusercontent.com/OpenListTeam/OpenList/2bdf16d5967d0a403f67d809efd5a418b8f5bd30/.github/ISSUE_TEMPLATE/config.yml",
+              "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/documents/support-config.yml",
+              "sha256": "sha256:332d7fe25cf2f86b6c629df7e5b9b1fbae9e6faec06a98cc4d243770ee78d9a3"
+            }
+          ]
+        }
+      ],
+      "gradeValues": {
+        "available": 1,
+        "limited": 0.5,
+        "unavailable": 0
+      },
+      "assessmentExecution": {
+        "evaluatorBuild": "sha256:1a652c7f642833aacd09f8c955ef49be02fbceb25ae36dc29377f1ded437f1a6",
+        "reviewerId": "/root/gz022_planning_independent_review",
+        "rubricVersion": "local-openlist-maintainability-v1",
+        "commandArgs": [
+          "python3",
+          "-B",
+          "poc/POC-06-baidu-cloud/record_openlist_assessment.py",
+          "--policy",
+          "evidence/POC-006/profiles/local-v1/v1/attempt-004/assessment-policy.json",
+          "--policy-sha256",
+          "sha256:715518b743086d443f352d7af450c8a8c7908058ea4dca2dd2f6d816e7d6aed1",
+          "--decision",
+          "evidence/POC-006/profiles/local-v1/v1/attempt-004/assessment-judgments.json"
+        ]
+      }
+    },
+    "localSourceFaultPolicy": {
+      "sandboxId": "poc006-local-v1-attempt-004",
+      "sourceId": "src_poc006",
+      "objectId": "poc006-sample-a",
+      "objectVersion": "sha256:a60b8750a30e9a37aab59cccf34ff0aeb601c27ed8deeeb9e07e1613bb643258",
+      "subjectVersion": "{\"openlist_version\":\"v4.2.6-poc006-audit.2\",\"provider_api_or_sdk_version\":\"OpenList v4.2.6-poc006-audit.2 WebDAV and List API\"}",
+      "scope": "GENERIC_OPENLIST_SANDBOX",
+      "assetId": "ast_poc006",
+      "assetVersion": "ver_poc006",
+      "idempotencyKey": "poc006-fixed-fixture-v1",
+      "maxAttempts": 2,
+      "maxBackoffSeconds": 2,
+      "transportCommandArgs": [
+        "/home/sur/.cache/guize-takeover/python31117-official-runtime-v1/venv/bin/python3",
+        "-B",
+        "/run/guize-poc006/run-poc006-read-attempt.py"
+      ],
+      "transportToolBuild": "sha256:524a3d110b52f1b1a1bfb76c258843820304590cea921b68d775d59c56b417b0",
+      "transportEndpointURL": "http://127.0.0.1:15626/dav/fixture/listing-a.bin",
+      "transportInputSpan": {
+        "sampleId": "SAMPLE-CLOUD-NONSENSITIVE",
+        "byteOffset": 0,
+        "byteCount": 32768
+      }
+    }
+  },
+  "status": "approved",
+  "approvedBy": "/root/gz022_planning_independent_review",
+  "approvedAt": "2026-12-02T08:01:18Z",
+  "validFrom": "2026-12-02T08:06:18Z",
+  "validUntil": "2026-12-02T08:31:18Z"
+}

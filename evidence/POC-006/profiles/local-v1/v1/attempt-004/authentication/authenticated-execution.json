@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "kind": "native_local_source_authentication_execution",
+  "context": {
+    "subjectVersion": "{\"openlist_version\":\"v4.2.6-poc006-audit.2\",\"provider_api_or_sdk_version\":\"OpenList v4.2.6-poc006-audit.2 WebDAV and List API\"}",
+    "sourceId": "src_poc006",
+    "sandboxId": "poc006-local-v1-attempt-004",
+    "endpointURL": "http://127.0.0.1:15626/dav/fixture/listing-a.bin",
+    "objectId": "poc006-sample-a",
+    "objectVersion": "sha256:a60b8750a30e9a37aab59cccf34ff0aeb601c27ed8deeeb9e07e1613bb643258",
+    "principalId": "poc006-source-reader",
+    "configurationRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/openlist-resource.json",
+    "acceptanceProfile": {
+      "id": "local-v1",
+      "version": 1,
+      "bindingRevision": 1,
+      "scope": "LOCAL_FULL_V1"
+    },
+    "inputSamples": [
+      {
+        "id": "SAMPLE-CLOUD-NONSENSITIVE",
+        "immutableId": "sha256:a60b8750a30e9a37aab59cccf34ff0aeb601c27ed8deeeb9e07e1613bb643258",
+        "checksum": "sha256:a60b8750a30e9a37aab59cccf34ff0aeb601c27ed8deeeb9e07e1613bb643258"
+      }
+    ],
+    "scope": "GENERIC_OPENLIST_SANDBOX",
+    "case": "authenticated",
+    "requestId": "c7d9915905c54d9ea5ff61e5ccc20c1f",
+    "traceId": "78b766594d8e40078899d1874e2be4c2"
+  },
+  "requestRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/authenticated-request.json",
+  "responseRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/authenticated-response.http",
+  "clientBuild": "sha256:20abbc8b64d4bd2eabb5d8195808b27b9ab92f3028e17b4161c8e988fa855ac7",
+  "serverBuild": "sha256:90e47ae50d807a5a961e309e11fe90d6042e9add8f4a4b01635e0e93a87316e3",
+  "collectorBuild": "sha256:3fdc1f931a7285c9b3dfc4fa04c4e90f2c7e96bf20b84194963f6d90e56f131a",
+  "collectorCommandArgs": [
+    "python3",
+    "-B",
+    "/run/guize-poc006/collect-poc006-authentication.py",
+    "--configuration",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/openlist-resource.json",
+    "--output",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication",
+    "--execute"
+  ],
+  "commandArgs": [
+    "python3",
+    "-B",
+    "poc/POC-06-baidu-cloud/capture_openlist_authentication.py",
+    "--request",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/authenticated-request.json",
+    "--response",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/authenticated-response.http"
+  ],
+  "clientProcessId": 210,
+  "serverProcessId": 195,
+  "events": [
+    {
+      "type": "process_start",
+      "component": "client",
+      "processId": 210,
+      "requestId": "c7d9915905c54d9ea5ff61e5ccc20c1f",
+      "traceId": "78b766594d8e40078899d1874e2be4c2",
+      "observedAt": "2026-12-02T08:06:42.333259Z",
+      "monotonicNs": 71978709627944
+    },
+    {
+      "type": "request",
+      "component": "client",
+      "processId": 210,
+      "requestId": "c7d9915905c54d9ea5ff61e5ccc20c1f",
+      "traceId": "78b766594d8e40078899d1874e2be4c2",
+      "observedAt": "2026-12-02T08:06:42.587681Z",
+      "monotonicNs": 71978964050652
+    },
+    {
+      "type": "authorization",
+      "component": "server",
+      "processId": 195,
+      "requestId": "c7d9915905c54d9ea5ff61e5ccc20c1f",
+      "traceId": "78b766594d8e40078899d1874e2be4c2",
+      "observedAt": "2026-12-02T08:06:42.590425Z",
+      "monotonicNs": 71978966794698,
+      "decision": "allowed",
+      "authenticatedPrincipalId": "poc006-source-reader"
+    },
+    {
+      "type": "origin_request",
+      "component": "server",
+      "processId": 195,
+      "requestId": "c7d9915905c54d9ea5ff61e5ccc20c1f",
+      "traceId": "78b766594d8e40078899d1874e2be4c2",
+      "observedAt": "2026-12-02T08:06:42.591874Z",
+      "monotonicNs": 71978968243143,
+      "objectId": "poc006-sample-a",
+      "objectVersion": "sha256:a60b8750a30e9a37aab59cccf34ff0aeb601c27ed8deeeb9e07e1613bb643258"
+    },
+    {
+      "type": "object_read",
+      "component": "server",
+      "processId": 195,
+      "requestId": "c7d9915905c54d9ea5ff61e5ccc20c1f",
+      "traceId": "78b766594d8e40078899d1874e2be4c2",
+      "observedAt": "2026-12-02T08:06:42.591938Z",
+      "monotonicNs": 71978968307283,
+      "objectId": "poc006-sample-a",
+      "objectVersion": "sha256:a60b8750a30e9a37aab59cccf34ff0aeb601c27ed8deeeb9e07e1613bb643258",
+      "byteCount": 32768,
+      "sha256": "sha256:a60b8750a30e9a37aab59cccf34ff0aeb601c27ed8deeeb9e07e1613bb643258"
+    },
+    {
+      "type": "response",
+      "component": "client",
+      "processId": 210,
+      "requestId": "c7d9915905c54d9ea5ff61e5ccc20c1f",
+      "traceId": "78b766594d8e40078899d1874e2be4c2",
+      "observedAt": "2026-12-02T08:06:42.592572Z",
+      "monotonicNs": 71978968940871,
+      "responseRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/authenticated-response.http",
+      "responseSha256": "sha256:0f1583790328fbb6eac8a2daa733431bf7c217bca409be016dfba77d8083154c"
+    },
+    {
+      "type": "process_exit",
+      "component": "client",
+      "processId": 210,
+      "requestId": "c7d9915905c54d9ea5ff61e5ccc20c1f",
+      "traceId": "78b766594d8e40078899d1874e2be4c2",
+      "observedAt": "2026-12-02T08:06:42.614205Z",
+      "monotonicNs": 71978990574527,
+      "exitCode": 0
+    }
+  ]
+}

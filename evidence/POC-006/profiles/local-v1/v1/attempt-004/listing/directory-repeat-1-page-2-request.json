@@ -1,0 +1,42 @@
+{
+  "sourceId": "src_poc006",
+  "sandboxId": "poc006-local-v1-attempt-004",
+  "subjectVersion": "{\"openlist_version\":\"v4.2.6-poc006-audit.2\",\"provider_api_or_sdk_version\":\"OpenList v4.2.6-poc006-audit.2 WebDAV and List API\"}",
+  "endpointURL": "http://127.0.0.1:15626/api/fs/list",
+  "configurationRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/openlist-resource.json",
+  "acceptanceProfile": {
+    "id": "local-v1",
+    "version": 1,
+    "bindingRevision": 1,
+    "scope": "LOCAL_FULL_V1"
+  },
+  "inputSamples": [
+    {
+      "id": "SAMPLE-CLOUD-NONSENSITIVE",
+      "immutableId": "sha256:a60b8750a30e9a37aab59cccf34ff0aeb601c27ed8deeeb9e07e1613bb643258",
+      "checksum": "sha256:a60b8750a30e9a37aab59cccf34ff0aeb601c27ed8deeeb9e07e1613bb643258"
+    }
+  ],
+  "scope": "GENERIC_OPENLIST_SANDBOX",
+  "runId": "directory-repeat-1",
+  "pageNo": 2,
+  "requestId": "f27d7a4035e140d9a70baad54d0e2f6e",
+  "traceId": "c8a61969b0a24183af26fdeae2fdab7c",
+  "schemaVersion": 1,
+  "kind": "local_source_listing_request",
+  "requestedAt": "2026-12-02T08:06:46.583820Z",
+  "inputSpan": {
+    "sampleId": "SAMPLE-CLOUD-NONSENSITIVE",
+    "byteOffset": 0,
+    "byteCount": 32768,
+    "immutableId": "sha256:a60b8750a30e9a37aab59cccf34ff0aeb601c27ed8deeeb9e07e1613bb643258",
+    "sha256": "sha256:a60b8750a30e9a37aab59cccf34ff0aeb601c27ed8deeeb9e07e1613bb643258"
+  },
+  "httpMethod": "POST",
+  "body": {
+    "path": "/fixture-pagination",
+    "page": 2,
+    "per_page": 1,
+    "refresh": false
+  }
+}

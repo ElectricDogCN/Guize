@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "kind": "local_source_fault_progress",
+  "requestId": "38f2f4a341d84350b2238591f85b6245",
+  "traceId": "c537e34ce44b442fa7162a837d16edaa",
+  "observedAt": "2026-12-02T08:07:09.141946Z",
+  "checkpointAfter": "1:fixture-accepted",
+  "completedObjectIds": [
+    "poc006-sample-a"
+  ],
+  "returnedAssetIds": [
+    "ast_poc006"
+  ],
+  "createdAssetIds": [
+    "ast_poc006"
+  ]
+}

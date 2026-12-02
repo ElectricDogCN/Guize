@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "kind": "local_source_fault_progress",
+  "requestId": "927c552b65844f6a83e7a08ee1b16f65",
+  "traceId": "64deb0d82f3d44d7b5b93a7e26da9dcc",
+  "observedAt": "2026-12-02T08:07:11.450330Z",
+  "checkpointAfter": "1:fixture-interrupted",
+  "completedObjectIds": [],
+  "returnedAssetIds": [],
+  "createdAssetIds": []
+}

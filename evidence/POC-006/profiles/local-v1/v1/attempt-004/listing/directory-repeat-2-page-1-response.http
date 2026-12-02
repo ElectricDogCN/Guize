@@ -1,0 +1,7 @@
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+Date: Wed, 02 Dec 2026 08:06:47 GMT
+Content-Length: 345
+Connection: close
+
+{"code":200,"message":"success","data":{"content":[{"name":"sample-a","size":0,"is_dir":true,"modified":"2026-12-01T08:00:00+08:00","created":"2026-12-02T16:06:38.228739071+08:00","sign":"","thumb":"","type":1,"hashinfo":"null","hash_info":null}],"total":2,"readme":"","header":"","write":true,"write_content_bypass":false,"provider":"unknown"}}

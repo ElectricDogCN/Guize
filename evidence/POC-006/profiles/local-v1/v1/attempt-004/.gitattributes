@@ -1,0 +1,5 @@
+* -text
+*.http whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
+*-response whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
+/documents/** whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
+/pre-execution-environment.json whitespace=cr-at-eol

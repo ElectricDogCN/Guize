@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "kind": "native_local_source_authentication_execution",
+  "context": {
+    "subjectVersion": "{\"openlist_version\":\"v4.2.6-poc006-audit.2\",\"provider_api_or_sdk_version\":\"OpenList v4.2.6-poc006-audit.2 WebDAV and List API\"}",
+    "sourceId": "src_poc006",
+    "sandboxId": "poc006-local-v1-attempt-004",
+    "endpointURL": "http://127.0.0.1:15626/dav/fixture/listing-a.bin",
+    "objectId": "poc006-sample-a",
+    "objectVersion": "sha256:a60b8750a30e9a37aab59cccf34ff0aeb601c27ed8deeeb9e07e1613bb643258",
+    "principalId": "poc006-source-reader",
+    "configurationRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/openlist-resource.json",
+    "acceptanceProfile": {
+      "id": "local-v1",
+      "version": 1,
+      "bindingRevision": 1,
+      "scope": "LOCAL_FULL_V1"
+    },
+    "inputSamples": [
+      {
+        "id": "SAMPLE-CLOUD-NONSENSITIVE",
+        "immutableId": "sha256:a60b8750a30e9a37aab59cccf34ff0aeb601c27ed8deeeb9e07e1613bb643258",
+        "checksum": "sha256:a60b8750a30e9a37aab59cccf34ff0aeb601c27ed8deeeb9e07e1613bb643258"
+      }
+    ],
+    "scope": "GENERIC_OPENLIST_SANDBOX",
+    "case": "anonymous_denied",
+    "requestId": "f9f2fc19eea54f9a9dc960ae14abe4ff",
+    "traceId": "e9cb359d74ee4c7fa835a4d268170b86"
+  },
+  "requestRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/anonymous_denied-request.json",
+  "responseRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/anonymous_denied-response.http",
+  "clientBuild": "sha256:20abbc8b64d4bd2eabb5d8195808b27b9ab92f3028e17b4161c8e988fa855ac7",
+  "serverBuild": "sha256:90e47ae50d807a5a961e309e11fe90d6042e9add8f4a4b01635e0e93a87316e3",
+  "collectorBuild": "sha256:3fdc1f931a7285c9b3dfc4fa04c4e90f2c7e96bf20b84194963f6d90e56f131a",
+  "collectorCommandArgs": [
+    "python3",
+    "-B",
+    "/run/guize-poc006/collect-poc006-authentication.py",
+    "--configuration",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/openlist-resource.json",
+    "--output",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication",
+    "--execute"
+  ],
+  "commandArgs": [
+    "python3",
+    "-B",
+    "poc/POC-06-baidu-cloud/capture_openlist_authentication.py",
+    "--request",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/anonymous_denied-request.json",
+    "--response",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/anonymous_denied-response.http"
+  ],
+  "clientProcessId": 211,
+  "serverProcessId": 195,
+  "events": [
+    {
+      "type": "process_start",
+      "component": "client",
+      "processId": 211,
+      "requestId": "f9f2fc19eea54f9a9dc960ae14abe4ff",
+      "traceId": "e9cb359d74ee4c7fa835a4d268170b86",
+      "observedAt": "2026-12-02T08:06:43.312288Z",
+      "monotonicNs": 71979688657176
+    },
+    {
+      "type": "request",
+      "component": "client",
+      "processId": 211,
+      "requestId": "f9f2fc19eea54f9a9dc960ae14abe4ff",
+      "traceId": "e9cb359d74ee4c7fa835a4d268170b86",
+      "observedAt": "2026-12-02T08:06:43.534716Z",
+      "monotonicNs": 71979911084883
+    },
+    {
+      "type": "authorization",
+      "component": "server",
+      "processId": 195,
+      "requestId": "f9f2fc19eea54f9a9dc960ae14abe4ff",
+      "traceId": "e9cb359d74ee4c7fa835a4d268170b86",
+      "observedAt": "2026-12-02T08:06:43.536067Z",
+      "monotonicNs": 71979912436320,
+      "decision": "denied",
+      "authenticatedPrincipalId": null
+    },
+    {
+      "type": "response",
+      "component": "client",
+      "processId": 211,
+      "requestId": "f9f2fc19eea54f9a9dc960ae14abe4ff",
+      "traceId": "e9cb359d74ee4c7fa835a4d268170b86",
+      "observedAt": "2026-12-02T08:06:43.536375Z",
+      "monotonicNs": 71979912744087,
+      "responseRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/anonymous_denied-response.http",
+      "responseSha256": "sha256:449307ec81a8c3b028f2d172c3c69df6fc37eb809d7f7b93cbfe9db702a4a8de"
+    },
+    {
+      "type": "process_exit",
+      "component": "client",
+      "processId": 211,
+      "requestId": "f9f2fc19eea54f9a9dc960ae14abe4ff",
+      "traceId": "e9cb359d74ee4c7fa835a4d268170b86",
+      "observedAt": "2026-12-02T08:06:43.558029Z",
+      "monotonicNs": 71979934397948,
+      "exitCode": 0
+    }
+  ]
+}
