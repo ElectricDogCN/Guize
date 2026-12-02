@@ -11,15 +11,17 @@ from urllib.parse import urlsplit
 
 SOURCE = "src_poc006"
 OBJECT = "obj_poc006"
+EVIDENCE_OBJECT = "poc006-sample-a"
 ASSET = "ast_poc006"
 VERSION = "ver_poc006"
 
 
 class FixtureState:
-    def __init__(self, psql: Path, socket_dir: Path, database: str):
+    def __init__(self, psql: Path, socket_dir: Path, database: str, *, evidence_identity: bool = False):
         self.psql = psql.resolve(strict=True)
         self.socket_dir = socket_dir.resolve(strict=True)
         self.database = database
+        self.evidence_identity = evidence_identity
         if (self.psql.name != "psql" or self.socket_dir.name != "socket"
                 or not self.socket_dir.parent.name.startswith("guize-poc006-")
                 or not (self.socket_dir / ".s.PGSQL.5432").is_socket()
@@ -91,7 +93,7 @@ INSERT INTO source.object (
     id, data_source_id, asset_id, provider_object_id, current_path, current_filename, size_bytes, etag,
     provider_hash, last_seen_at, sync_status, availability_status
 ) VALUES (
-    'obj_poc006', 'src_poc006', 'ast_poc006', 'fixture-object-a', 'fixture/' || :'name', :'name',
+    'obj_poc006', 'src_poc006', 'ast_poc006', :'provider_object', 'fixture/' || :'name', :'name',
     :'size'::bigint, :'digest', :'digest', clock_timestamp(), 'SYNCED', 'AVAILABLE'
 ) ON CONFLICT (data_source_id, provider_object_id) DO NOTHING;
 INSERT INTO asset.version (
@@ -111,11 +113,13 @@ JOIN source.object o ON o.id = v.origin_source_object_id AND o.asset_id = a.id
 JOIN asset.content_hash h ON h.asset_version_id = v.id
 WHERE (a.id, v.id, o.id, o.data_source_id) = ('ast_poc006', 'ver_poc006', 'obj_poc006', 'src_poc006')
   AND o.current_filename = :'name' AND o.size_bytes = :'size'::bigint AND v.content_length = o.size_bytes
-  AND o.provider_hash = :'digest' AND h.algorithm = 'SHA256' AND h.scope = 'FULL' AND h.hash_value = :'digest'
+  AND o.provider_object_id = :'provider_object' AND o.provider_hash = :'digest'
+  AND h.algorithm = 'SHA256' AND h.scope = 'FULL' AND h.hash_value = :'digest'
   AND o.availability_status = 'AVAILABLE'
 \gset
 COMMIT;
-""", job=job, revision=revision, cursor=cursor, name=name, size=len(data), digest=digest)
+""", job=job, revision=revision, cursor=cursor, name=name, size=len(data), digest=digest,
+                      provider_object=EVIDENCE_OBJECT if self.evidence_identity else "fixture-object-a")
 
     def mark_source_unavailable(self, job: str, revision: int, cursor: str) -> None:
         self._sql(r"""
@@ -147,12 +151,18 @@ SELECT jsonb_build_object(
     ), '[]'),
     'sourceObjects', COALESCE((
         SELECT jsonb_agg(jsonb_build_object(
-            'sourceId', data_source_id, 'objectId', id, 'versionId', provider_hash,
-            'availability', CASE availability_status WHEN 'AVAILABLE' THEN 'available' ELSE 'source_unavailable' END
+            'sourceId', data_source_id,
+            'objectId', CASE WHEN :'evidence_identity'::boolean THEN provider_object_id ELSE id END,
+            'versionId', CASE WHEN :'evidence_identity'::boolean THEN 'sha256:' || provider_hash ELSE provider_hash END,
+            'availability', CASE availability_status
+                WHEN 'AVAILABLE' THEN 'available' WHEN 'UNAVAILABLE' THEN 'source_unavailable' ELSE 'unknown' END
         )) FROM source.object WHERE id = 'obj_poc006'
     ), '[]'),
     'links', COALESCE((
-        SELECT jsonb_agg(jsonb_build_object('sourceId', data_source_id, 'objectId', id, 'assetId', asset_id))
+        SELECT jsonb_agg(jsonb_build_object(
+            'sourceId', data_source_id,
+            'objectId', CASE WHEN :'evidence_identity'::boolean THEN provider_object_id ELSE id END,
+            'assetId', asset_id))
         FROM source.object WHERE id = 'obj_poc006'
     ), '[]'),
     'checkpoint', (
@@ -161,5 +171,5 @@ SELECT jsonb_build_object(
             ('src_poc006', 1, 'fixture', 'INCREMENTAL')
     )
 );
-""")
+""", evidence_identity=str(self.evidence_identity).lower())
         return json.loads(result)

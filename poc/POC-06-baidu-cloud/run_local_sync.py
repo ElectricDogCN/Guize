@@ -83,6 +83,8 @@ def main():
     parser.add_argument("--attempt", type=int, required=True)
     parser.add_argument("--receipt", type=Path, required=True)
     parser.add_argument("--seed", action="store_true")
+    parser.add_argument("--evidence-identity", action="store_true",
+                        help="Record the native provider object ID and a qualified content digest")
     args = parser.parse_args()
     if args.receipt.exists():
         parser.error("Use an unused receipt path for every observed action")
@@ -92,7 +94,7 @@ def main():
         parser.error("Use the fixture principal from the private external sandbox directory")
     credentials = json.loads(credentials_path.read_bytes())
     client = OpenListWebdav(args.endpoint, credentials["username"], credentials["password"])
-    state = FixtureState(args.psql, args.socket, args.database)
+    state = FixtureState(args.psql, args.socket, args.database, evidence_identity=args.evidence_identity)
     sample, expected_files = read_fixture_request(args.fixture_manifest, args.fixture_manifest_sha256, args.sample)
     if args.seed:
         state.seed(client.endpoint)

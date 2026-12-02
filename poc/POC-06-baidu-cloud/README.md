@@ -14,6 +14,8 @@
 
 `run_local_sync.py` 从批准的样本清单摘要、回环 WebDAV 地址和独立 PostgreSQL socket 读取输入。先执行 `checkpoint` 保存发现进度，再用 `ingest` 读取和重放，来源副本删除后用 `reconcile` 比较完整目录。每次调用指向不同的结果文件，输出读取摘要、真实重试时间以及数据库前后状态。
 
+归档时，`run_local_sync.py` 与 `run_source_fault.py` 使用 `--evidence-identity`。证据中的来源 ID 来自实际数据库行 `src_poc006`，对象 ID 来自已持久化的 `provider_object_id`（`poc006-sample-a`），与 OpenList 原生读事件一致。版本来自已验证内容的 `sha256:` 摘要。资产、对象关联和检查点仍由一次数据库快照读取。在每次正式实验的全新数据库中启用证据模式。
+
 ## 分页证据
 
 用 `provision_openlist.py --directory-listing` 在独立实例准备 `/fixture-pagination` 的两个合成目录，同时保留同步使用的 `/fixture`。目录的内容和修改时间由固定样本清单决定。
