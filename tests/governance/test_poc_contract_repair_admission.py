@@ -853,6 +853,97 @@ class TestSourceCiMaintenanceAdmission(unittest.TestCase):
                 with self.assertRaisesRegex(PROOF.AdmissionError, 'cannot re-enter'):
                     PROOF.source_ci_maintenance_nodes(str(root), reopened)
 
+    def test_recorded_ci_maintenance_requires_actual_activation_implementation_and_restoration(self):
+        with tempfile.TemporaryDirectory(prefix='guize-recorded-ci-maintenance-') as directory:
+            root = Path(directory)
+            self.git(root, 'init', '--quiet', '-b', 'main')
+            self.git(root, 'config', 'user.email', 'fixture@example.invalid')
+            self.git(root, 'config', 'user.name', 'Recorded CI maintenance fixture')
+            self.git(root, 'config', 'core.autocrlf', 'false')
+            task = 'OPS-040'
+            task_file = f'specs/tasks/{task}.md'
+            evidence = f'evidence/{task}/handoff.md'
+            original = sorted(PROOF.RECORDED_QUALIFICATION.paths)
+            claims = sorted(PROOF.RECORDED_CI_PATHS)
+            lease = {'acquiredAt': '2026-01-01T00:00:00Z', 'expiresAt': '2026-01-08T00:00:00Z'}
+            entry = {'taskId': task, 'status': 'review', 'agentRole': 'reviewer',
+                     'exclusivePaths': original, 'lease': lease}
+            plan = {'status': 'active', 'tasks': [{'taskId': 'GZ-021', 'status': 'completed'}]}
+            for path in PROOF.SOURCE_DEPENDENCY_PINS | {PROOF.RECORDED_QUALIFICATION.intent,
+                                                        task_file, evidence, *claims}:
+                self.write(root, path, 'Original fixture bytes\n')
+            self.write(root, PROOF.ACTIVE, {'tasks': [entry]})
+            base = self.commit(root, 'Original qualification scope')
+
+            def capture(parent, updates, message):
+                self.git(root, 'checkout', '--quiet', '--detach', parent)
+                for path, value in updates.items():
+                    self.write(root, path, value)
+                return self.commit(root, message)
+
+            def integrate(source):
+                self.git(root, 'switch', 'main')
+                self.git(root, 'merge', '--quiet', '--no-ff', '--no-edit', source)
+                merged = self.git(root, 'rev-parse', 'HEAD')
+                self.git(root, 'update-ref', 'refs/remotes/origin/main', merged)
+                return merged
+
+            waiting = dict(entry, status='blocked', agentRole='integrator', exclusivePaths=claims,
+                           baseSha=base, branch='chore/OPS-040-ci-maintenance-blocked-admission')
+            raw = json.dumps({'maintenanceClaims': claims, 'unchangedLease': lease})
+            admitted = integrate(capture(base, {PROOF.ACTIVE: {'tasks': [waiting]},
+                                               PROOF.RECORDED_CI_INTENT: raw}, 'Register maintenance'))
+            active = dict(waiting, status='in_progress', agentRole='implementer', baseSha=admitted,
+                          branch=PROOF.RECORDED_CI_ACTIVE_BRANCH)
+            activation_source = capture(admitted, {PROOF.ACTIVE: {'tasks': [active]}, task_file: admitted},
+                                        'Activate maintenance')
+            activated = integrate(activation_source)
+            with mock.patch.multiple(PROOF, RECORDED_CI_ADMISSION=admitted, RECORDED_CI_ACTIVATION=activated,
+                                     RECORDED_CI_INTENT_SHA256=hashlib.sha256(raw.encode()).hexdigest()):
+                self.assertEqual(PROOF.recorded_ci_maintenance(str(root), base), (set(), None, None))
+                self.assertEqual(PROOF.recorded_ci_maintenance(str(root), activated),
+                                 ({admitted, activated}, None, None))
+                PROOF.validate_recorded_ci_edge(str(root), admitted, activation_source, {PROOF.ACTIVE})
+                premature = capture(activated, {PROOF.ACTIVE: {'tasks': [entry]}}, 'Premature restoration')
+                with self.assertRaisesRegex(PROOF.AdmissionError, 'earlier integrated maintenance repair'):
+                    PROOF.validate_recorded_ci_edge(str(root), activated, premature, {PROOF.ACTIVE})
+                with self.assertRaisesRegex(PROOF.AdmissionError, 'restored on actual main before POC writes'):
+                    PROOF.validate_active_recorded_qualification_write(str(root), activated, activated, plan, plan)
+                foreign = capture(activated, {**dict.fromkeys(claims, 'Changed fixture bytes\n'),
+                                               original[0]: 'Changed protected bytes\n'}, 'Foreign edit')
+                with self.assertRaisesRegex(PROOF.AdmissionError, 'cannot write protected inputs'):
+                    PROOF.validate_recorded_ci_edge(str(root), activated, foreign, set(claims) | {original[0]})
+                implementation_updates = {**dict.fromkeys(claims, 'Changed fixture bytes\n'),
+                                          PROOF.ACTIVE: {'tasks': [dict(active, baseSha=activated)]},
+                                          task_file: activated}
+                source = capture(activated, implementation_updates, 'Maintain CI')
+                PROOF.validate_recorded_ci_edge(str(root), activated, source, set(implementation_updates))
+                with self.assertRaisesRegex(PROOF.AdmissionError, 'side branch'):
+                    PROOF.recorded_ci_maintenance(str(root), source)
+                implementation = integrate(source)
+                restore_entry = dict(active, branch=PROOF.RECORDED_CI_RESTORE_BRANCH,
+                                     baseSha=implementation, exclusivePaths=original)
+                restore_files = {PROOF.ACTIVE: {'tasks': [restore_entry]}, task_file: 'Restored scope\n',
+                                 evidence: 'Restoration handoff\n', PROOF.RECORDED_CI_RESTORATION: json.dumps({
+                                     'schemaVersion': 1, 'taskId': task, 'activation': activated,
+                                     'implementation': implementation, 'implementationSource': source,
+                                     'implementationTree': self.git(root, 'rev-parse', implementation + '^{tree}'),
+                                 })}
+                restore_source = capture(implementation, restore_files, 'Restore scope separately')
+                PROOF.validate_recorded_ci_edge(str(root), implementation, restore_source, set(restore_files))
+                with self.assertRaisesRegex(PROOF.AdmissionError, 'side branch'):
+                    PROOF.recorded_ci_maintenance(str(root), restore_source)
+                restored = integrate(restore_source)
+                self.assertEqual(PROOF.recorded_ci_maintenance(str(root), restored),
+                                 ({admitted, activated, implementation}, implementation, restored))
+                reopened = capture(restored, {PROOF.ACTIVE: {'tasks': [active]}}, 'Try reopening maintenance')
+                with self.assertRaisesRegex(PROOF.AdmissionError, 'cannot reopen'):
+                    PROOF.recorded_ci_maintenance(str(root), reopened)
+                reverted = capture(reopened, {PROOF.ACTIVE: {'tasks': [restore_entry]}}, 'Hide reopening at tip')
+                with self.assertRaisesRegex(PROOF.AdmissionError, 'cannot reopen'):
+                    PROOF.validate_recorded_ci_edge(str(root), restored, reverted, set())
+
+
 class TestFoundationCleanImports(unittest.TestCase):
     """Real, small Git graphs reproduce both POC main-import shapes.
 

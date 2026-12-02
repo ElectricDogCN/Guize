@@ -1369,11 +1369,15 @@ _OPS026_SNAPSHOT_TREES = {
 }
 _OPS026_SNAPSHOT_INPUTS = (ACTIVE, PLAN, f"{TASK_DIR}/OPS-026.md", "evidence/OPS-026/handoff.md")
 
-# Compared with the dense checkout on the actual OPS-036 Completion preview.
+# Compared with dense checkouts for these fixed source and actual-main snapshots.
 # Use the same validator and ordinary Git view guard as the OPS-026 snapshots.
 _SOURCE_REPAIR_SNAPSHOT_TREES = {
     ("OPS-035", "1d4daa8b33f12b771946c9cafa6e13777314f696"): "a868949507598691d84e33f76420360bb4da1a82",
     ("OPS-036", "fe31506fd3a992bd16353ad0bc88adf5eeac99b9"): "1c33310a2f1a67420c2bb80f0d26e931cc7f3ac3",
+    ("OPS-037", "15b65195f5d6e8bda452cad40c4eb73881d03131"): "b3f77a4ab20b3d43334aa9e9ce906b950bda28ce",
+    ("OPS-037", "9b54271076b69365f17bb9dd7ec0ae8e83bfdc48"): "9e59ea2345418a460920312aec9ccab64f395e3f",
+    ("OPS-039", "d5619fc661991ccc8431d9841f3126962c914d32"): "c9a8619d48d67d49217b094ce06041d60a304e5e",
+    ("OPS-040", "f74f9ce38c1259d2508778f220d3d55f67ffd0d2"): "c5f5f779202fdb5c01818de5b474993a67a8c949",
 }
 
 
@@ -1382,19 +1386,51 @@ def _ops023_snapshot_validators_match() -> bool:
     return _ordinary_task_file_context(scripts) and _pinned_snapshot_validators_match(scripts)
 
 
+_LIFECYCLE_DELEGATION_PINS = {
+    "run-program-lifecycle-gate.py": "459e8e22b06e2e9478100afc07980e63b8b819568b28f36983c14f797bf8ec2e",
+    "check-program-lifecycle-guards.py": "2f81fc8a7d4c663da7d833e078e4a6cc910854b9d593cbe98a3673ad71761a63",
+}
+
+
+def _pinned_lifecycle_delegation_matches(scripts: str, entry: str) -> bool:
+    """Recognize the fixed lifecycle runner after it delegates to the guard."""
+    wrapper = os.path.join(scripts, "run-program-lifecycle-gate.py")
+    guard = os.path.join(scripts, "check-program-lifecycle-guards.py")
+    if os.path.abspath(entry) != wrapper or not _ordinary_script_context(scripts, guard):
+        return False
+    active_main_code = set()
+    getframe = getattr(sys, "_getframe", None)
+    frame = getframe() if getframe else None
+    while frame is not None:
+        if frame.f_code.co_name == "main":
+            active_main_code.add(marshal.dumps(frame.f_code, 2))
+        frame = frame.f_back
+    for path in (wrapper, guard):
+        with open(path, "rb") as handle:
+            source = handle.read()
+        if hashlib.sha256(source).hexdigest() != _LIFECYCLE_DELEGATION_PINS[os.path.basename(path)]:
+            return False
+        compiled = compile(source, path, "exec", dont_inherit=True)
+        if not any(getattr(code, "co_name", None) == "main"
+                   and marshal.dumps(code, 2) in active_main_code for code in compiled.co_consts):
+            return False
+    return True
+
+
 def _ops026_snapshot_validators_match() -> bool:
     scripts = os.path.dirname(os.path.abspath(__file__))
     if _ordinary_task_file_context(scripts):
         return _pinned_snapshot_validators_match(scripts)
-    # The POC admission audit imports this module while the actual runner
-    # executes one of the two normal governance commands directly.
+    # The POC audit can run under a direct governance command or under the
+    # lifecycle runner, which retains __main__ but delegates argv to the guard.
     entry = getattr(sys.modules.get("__main__"), "__file__", None)
     known_entries = {os.path.join(scripts, name) for name in (
         "check-program-plan-history.py", "check-program-lifecycle-guards.py",
     )}
     return (
         __name__ == "guize_poc_admission_history" and isinstance(entry, str)
-        and os.path.abspath(entry) in known_entries and _ordinary_script_context(scripts, entry)
+        and ((os.path.abspath(entry) in known_entries and _ordinary_script_context(scripts, entry))
+             or _pinned_lifecycle_delegation_matches(scripts, entry))
         and _pinned_snapshot_validators_match(scripts)
     )
 

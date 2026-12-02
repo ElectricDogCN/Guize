@@ -2376,6 +2376,44 @@ class TestProgramPlanHistory(unittest.TestCase):
                     self.assertEqual(checkout.returncode, 0, checkout.stderr)
                     self.assertTrue(pathlib.Path(snapshot, extra_path).is_file())
 
+    def test_pinned_lifecycle_delegation_requires_exact_running_code_and_context(self):
+        spec = importlib.util.spec_from_file_location("guize_poc_admission_history", SCRIPT)
+        history = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(history)
+        scripts = os.path.dirname(SCRIPT)
+        wrapper = os.path.join(scripts, "run-program-lifecycle-gate.py")
+        guard = os.path.join(scripts, "check-program-lifecycle-guards.py")
+
+        def running_code(path):
+            source = pathlib.Path(path).read_bytes()
+            compiled = compile(source, path, "exec", dont_inherit=True)
+            return next(code for code in compiled.co_consts if getattr(code, "co_name", None) == "main")
+
+        wrapper_frame = history.SimpleNamespace(f_code=running_code(wrapper), f_back=None)
+        guard_frame = history.SimpleNamespace(f_code=running_code(guard), f_back=wrapper_frame)
+        pins = {os.path.basename(path): history.hashlib.sha256(pathlib.Path(path).read_bytes()).hexdigest()
+                for path in (wrapper, guard)}
+        with patch.object(history, "_ordinary_script_context", return_value=True) as ordinary, patch.object(
+            history, "_pinned_snapshot_validators_match", return_value=True,
+        ), patch.dict(history._LIFECYCLE_DELEGATION_PINS, pins, clear=True):
+            for entry, frame, expected in ((wrapper, guard_frame, True), (wrapper, wrapper_frame, False),
+                                           (wrapper, None, False), ("other.py", guard_frame, False)):
+                with self.subTest(entry=entry, frame=frame is not None), patch.object(
+                    history, "sys", history.SimpleNamespace(
+                        modules={"__main__": history.SimpleNamespace(__file__=entry)},
+                        _getframe=lambda: frame,
+                    ),
+                ):
+                    self.assertIs(history._ops026_snapshot_validators_match(), expected)
+            ordinary.assert_called_with(scripts, guard)
+            with patch.object(history, "sys", history.SimpleNamespace(_getframe=lambda: guard_frame)):
+                ordinary.return_value = False
+                self.assertFalse(history._pinned_lifecycle_delegation_matches(scripts, wrapper))
+                ordinary.return_value = True
+                for name in pins:
+                    with patch.dict(history._LIFECYCLE_DELEGATION_PINS, {name: "0" * 64}):
+                        self.assertFalse(history._pinned_lifecycle_delegation_matches(scripts, wrapper))
+
     def test_source_repair_pins_use_exact_checkout_or_dense_fallback(self):
         spec = importlib.util.spec_from_file_location("source_repair_snapshot_history", SCRIPT)
         history = importlib.util.module_from_spec(spec)
