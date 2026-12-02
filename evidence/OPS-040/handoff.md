@@ -23,3 +23,7 @@ PR #405 等待检查点范围修订在 `0296a2897086c5b126fe792239bc8f92aa2c23b6
 固定意图 `ci-maintenance-intent-v1.json` SHA-256 `1495d34e6bca2dde0096313065d7a2e65ad38d70c8e86f3a74e10e42a62b921e`。此阶段提交自身元数据与证据，实施必须等待实际登记验收。原 #1351 结果按取消保留，完整官方源和实际主线检查均继续执行。[CI 数据和修复范围](https://github.com/ElectricDogCN/Guize/issues/343#issuecomment-7344871731)
 
 #422 官方 #1353 的三个分片共 1,124 项通过，治理控制在代理协调检查中达到 30 分钟上限。此候选将任务登记为受阻并保留当前租约，提交内容仅为登记元数据及证据。正式实施必须等待独立审查以及登记源和实际主线的完整官方 CI。
+
+## 激活临时 CI 维护登记
+
+#423 的同头审查及完整官方源 #1354 通过，实际普通合并 `60771fc35c37c2e5054ca388dbe6543e76029614` 的完整官方 #1355 和独立终验均已通过。源和实际主线各核对 1,124 项测试及原 1,078 项，30 分钟上限保持。此阶段仅更新 OPS-040 任务、Program、Registry 与交接，将状态切换为 `in_progress`，使用原 Implementer、Reviewer、Integrator 和租约。四条维护路径、原两条 POC 校验器、三条共享输入及固定意图继续绑定实际登记。待本阶段的完整官方源和实际主线 CI 与独立审查通过后，从受验主线开始维护实现。[维护登记 #423](https://github.com/ElectricDogCN/Guize/pull/423) · [实际登记 CI #1355](https://github.com/ElectricDogCN/Guize/actions/runs/46893777046)
