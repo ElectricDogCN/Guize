@@ -8,6 +8,8 @@ OpenList v4.2.6 的回环 WebDAV 与 PostgreSQL 16.15 的现有迁移可联合�
 
 分页采集器在独立 OpenList v4.2.6 实例完成两轮目录分页与两轮文件元数据采集，每轮各两页。目录响应通过原生解析，文件记录包含名称、字节数、修改时间、固定版本及签名存在标记。临时实例和运行目录已回收，归档仅保存本次预检的摘要和元数据。Windows 与 Linux 各九项本模块用例通过。正式执行仍须固定完整窗口、原件和运行条件。[采集方法](../../poc/POC-06-baidu-cloud/README.md#分页证据) · [回环预检](listing-collector-v1/smoke.json) · [Windows 日志](listing-collector-v1/windows.txt) · [Linux 日志](listing-collector-v1/linux.txt)
 
+正式组装预演用现行 POC 页面派生器回读四份真实目录响应、相应子进程记录和固定样本输入，四页通过。同时再次采集四份文件元数据。预演发现维护性工具试录的四份 UTC 时间以 `+00:00` 表示，现行资格读取要求 `Z`，因此将输出统一为 `Z` 并用现行时间读取函数增加断言。[页面派生预演](listing-collector-v1/protocol-rehearsal.json)
+
 ## 初始登记
 
 # POC-006 核验登记

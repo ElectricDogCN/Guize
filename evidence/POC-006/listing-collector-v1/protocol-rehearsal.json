@@ -1,0 +1,30 @@
+{
+  "privateLoopbackOnly": true,
+  "directoryPagesDerived": [
+    {
+      "runId": "directory-repeat-1",
+      "page": 1,
+      "status": 200
+    },
+    {
+      "runId": "directory-repeat-1",
+      "page": 2,
+      "status": 200
+    },
+    {
+      "runId": "directory-repeat-2",
+      "page": 1,
+      "status": 200
+    },
+    {
+      "runId": "directory-repeat-2",
+      "page": 2,
+      "status": 200
+    }
+  ],
+  "fileMetadataPagesCaptured": 4,
+  "artifactCount": 28,
+  "readbackFromActualCapture": true,
+  "rehearsalFilesRemoved": true,
+  "formalQualification": false
+}

@@ -1,6 +1,7 @@
 import hashlib
 import json
 from pathlib import Path
+import runpy
 import subprocess
 import sys
 import tempfile
@@ -64,6 +65,8 @@ class OpenListAssessmentRecorderTest(unittest.TestCase):
             self.assertEqual(observed["documents"], [document])
             self.assertEqual(observed["context"]["criterionId"], "api")
             self.assertEqual(observed["disposition"], judgment["disposition"])
+            validate = runpy.run_path(str(RECORDER.resolve().parents[2] / "specs/poc/check_program.py"))
+            self.assertIsNotNone(validate["utc"](observed["observedAt"]))
 
             self.assertNotEqual(record("test-reviewer", "assessment.json").returncode, 0)
             self.assertEqual((evidence / "assessment.json").read_bytes(), output)
