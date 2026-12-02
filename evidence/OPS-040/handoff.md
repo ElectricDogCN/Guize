@@ -52,3 +52,7 @@ python scripts/run-program-lifecycle-gate.py --base-ref d7bf95d424ba73b12cd68c53
 python scripts/run-agent-coordination-gate.py --base-ref d7bf95d424ba73b12cd68c531ac79434cff798e9 --head-ref HEAD --task OPS-040 --branch-name chore/OPS-040-ci-history-dedup-admission
 python scripts/run-task-scope-gate.py --task OPS-040 --base d7bf95d424ba73b12cd68c531ac79434cff798e9
 ```
+
+## #343 治理维护激活
+
+实际登记主线 a56c98d0ac86befff8ea90b2d145ca9c60c2a4ca 已通过完整实际 CI 和独立终验。本次只激活原六条治理权限，保持既有 POC 原件和生命周期顺序。需等待该激活在固定源和实际主线都通过检查后再写性能代码。
