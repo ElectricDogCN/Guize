@@ -1,3 +1,11 @@
+# POC-006 正常结项
+
+Status: COMPLETED
+
+POC-006 的固定本地执行由 PR #416 合入为 `d539b91ddd69295c56f7ee249e2aac19a9fc8662`。正常 Review 的实际主线为 `b52bcb3276542227c357a5b167978e1c82c108fe`。
+固定 `local-v1` 结果包含 12 项指标和 141 份带类型原件。百度云生产互通按现行一期计划后置。
+官方运行覆盖 1,124 项，保留原 1,078 项，最长 1009 秒。[实际官方 CI](https://github.com/ElectricDogCN/Guize/actions/runs/46850404335) · [本地结果](profiles/local-v1/v1/index.yaml)
+
 # POC-006 本地实现
 
 OpenList v4.2.6 的回环 WebDAV 与 PostgreSQL 16.15 的现有迁移可联合运行，真实只读请求取回 32 KiB 合成样本。检查点续跑和重放保留同一资产及版本，移走来源副本后资产仍存在。三类临时故障均在第二次尝试恢复，注入 403 终止并保留原状态。[固定联试和故障证据](local-trial-v1/README.md)
