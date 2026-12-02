@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "archiveMain": "d539b91ddd69295c56f7ee249e2aac19a9fc8662",
+  "sharedRoots": [
+    "specs/poc",
+    "specs/requirements/v1",
+    "docs/18-testing-and-acceptance.md",
+    "docs/19-risk-assumptions-and-poc.md"
+  ],
+  "profiles": {
+    "POC-06": {
+      "testedSource": {
+        "commit": "1f8d6638e55c7821588e710d450e47945fc9ab59",
+        "tree": "704679c3fa66e97f0cde29583b1b814af9973a58"
+      },
+      "profile": {
+        "id": "local-v1",
+        "version": 1,
+        "bindingRevision": 1,
+        "scope": "LOCAL_FULL_V1"
+      },
+      "module": "poc/POC-06-baidu-cloud",
+      "moduleTree": "716777e83ccc962f43c1f228ecb0f0331ea1b4a8",
+      "plan": "specs/poc/plans/POC-006.yaml",
+      "sharedInputsSha256": "cff6b170e15ec4c6e46b304435f402066b488545917b4d8fdd302ee577a0290f",
+      "historicalCheckerBlob": "6ce2cc0ee3078d7761381d1a879e12557f617074",
+      "records": [
+        "evidence/POC-006/profiles/local-v1/v1/index.yaml",
+        "evidence/POC-006/profiles/local-v1/v1/attempt-004/result.yaml",
+        "evidence/POC-006/profiles/local-v1/v1/attempt-004/qualification-execution.json",
+        "evidence/POC-006/profiles/local-v1/v1/attempt-004/profile-configuration.json"
+      ],
+      "archivedApproval": "evidence/POC-006/profiles/local-v1/v1/attempt-004/approvals/sample-approval.json",
+      "slot": "evidence/POC-006/profiles/local-v1/v1",
+      "slotTree": "3c79638e7f62f1b074e87fb27a7b8a0ecf1ff195"
+    }
+  }
+}
