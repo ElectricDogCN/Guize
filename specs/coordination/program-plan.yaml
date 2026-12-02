@@ -202,7 +202,7 @@ foundationTasks:
     mergeCommit: eed6d9c8049cbc454c0fc158a06f89caa6fb9edd
   - taskId: OPS-040
     title: 修复固定 POC 证据的现行源码归属校验
-    status: in_progress
+    status: blocked
     completionRef: ISSUE-280
     mergeCommit: null
 waves:
