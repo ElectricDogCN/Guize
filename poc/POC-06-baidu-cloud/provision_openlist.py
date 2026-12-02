@@ -2,7 +2,7 @@
 
 from argparse import ArgumentParser
 from contextlib import contextmanager
-from datetime import datetime
+from datetime import datetime, timezone
 from hashlib import file_digest, sha256
 from http.client import HTTPConnection
 import json
@@ -13,6 +13,7 @@ import secrets
 from shutil import copy2
 import socket
 import subprocess
+import sys
 from time import monotonic, sleep
 
 
@@ -96,8 +97,18 @@ def wait_ready(port: int, server: subprocess.Popen):
     raise RuntimeError("The isolated OpenList process did not become ready")
 
 
+def stop_server(server):
+    if server is not None and server.poll() is None:
+        server.terminate()
+        try:
+            server.wait(timeout=10)
+        except subprocess.TimeoutExpired:
+            server.kill()
+            server.wait(timeout=5)
+
+
 @contextmanager
-def configure_server(binary: Path, scratch: Path, data: Path, port: int, admin: dict):
+def configure_server(binary: Path, scratch: Path, data: Path, port: int, admin: dict, *, headless: bool = False):
     server = None
     try:
         subprocess.run([str(binary), "admin", "set", admin["password"], "--data", str(data)],
@@ -112,6 +123,11 @@ def configure_server(binary: Path, scratch: Path, data: Path, port: int, admin: 
             if protocol in settings:
                 settings[protocol]["enable"] = False
         settings["log"]["enable"] = False
+        if headless:
+            frontend = scratch / "headless"
+            frontend.mkdir(mode=0o700)
+            (frontend / "index.html").write_text("<!doctype html><title>POC-006 fixture</title>\n", encoding="utf-8")
+            settings.update(cdn="", dist_dir=str(frontend))
         config.write_text(json.dumps(settings, indent=2), encoding="utf-8")
         with (scratch / "openlist.stdout").open("xb") as stdout, (scratch / "openlist.stderr").open("xb") as stderr:
             server = subprocess.Popen([str(binary), "server", "--data", str(data)], cwd=scratch,
@@ -119,14 +135,111 @@ def configure_server(binary: Path, scratch: Path, data: Path, port: int, admin: 
             wait_ready(port, server)
             yield server
     except BaseException:
-        if server and server.poll() is None:
-            server.terminate()
-            try:
-                server.wait(timeout=10)
-            except subprocess.TimeoutExpired:
-                server.kill()
-                server.wait(timeout=5)
+        stop_server(server)
         raise
+
+
+def new_reader_rotation(port: int, token: str, registered: dict, server: subprocess.Popen):
+    """Return a one-use operation for the existing synthetic read-only principal."""
+    identity = {key: registered[key] for key in ("id", "username", "base_path", "role", "permission", "disabled")}
+    if (type(identity["id"]) is not int or identity["id"] < 1
+            or (identity["username"], identity["base_path"], identity["role"], identity["permission"], identity["disabled"])
+            != ("poc006-source-reader", "/poc006", 0, 256, False)):
+        raise ValueError("Credential rotation requires the original fixture reader")
+    attempted = False
+
+    def rotate():
+        nonlocal attempted
+        if attempted or server.poll() is not None:
+            raise RuntimeError("The fixture reader rotation may run once while the owned server is active")
+        attempted = True
+        route = f'/api/admin/user/get?id={identity["id"]}'
+        before = api(port, route, token=token)
+        if any(before.get(key) != value for key, value in identity.items()):
+            raise RuntimeError("The original read-only fixture identity changed before rotation")
+        started = datetime.now(timezone.utc)
+        replacement = "guize_" + secrets.token_urlsafe(32)
+        api(port, "/api/admin/user/update", {**identity, "password": replacement}, token=token)
+        after = api(port, route, token=token)
+        if any(after.get(key) != value for key, value in identity.items()):
+            raise RuntimeError("Credential rotation changed the read-only fixture identity")
+        return {
+            "kind": "fixture_reader_credential_rotation",
+            "principal": identity["username"],
+            "previousCredentialRef": "secretref_poc006_reader",
+            "startedAt": started.isoformat().replace("+00:00", "Z"),
+            "finishedAt": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
+            "readerPermissionsPreserved": True,
+        }
+
+    return rotate
+
+
+@contextmanager
+def provision_fixture(binary: Path, binary_sha256: str, manifest: Path, manifest_sha256: str,
+                      scratch: Path, port: int, *, directory_listing: bool = False, headless: bool = False):
+    binary = binary.resolve(strict=True)
+    scratch = scratch.resolve()
+    if not scratch.name.startswith("guize-poc006-") or scratch.exists() or not 1024 <= port <= 65535:
+        raise ValueError("Use a new isolated scratch directory and a local test port")
+    if headless and (sys.platform != "linux" or {name for _, name in socket.if_nameindex()} != {"lo"}):
+        raise ValueError("The integrated fixture requires a private Linux loopback namespace")
+    if digest(binary) != binary_sha256:
+        raise ValueError("OpenList executable differs from the pinned Linux build")
+    samples = load_samples(manifest.resolve(strict=True), manifest_sha256)
+    with socket.socket() as port_check:
+        port_check.bind(("127.0.0.1", port))
+    scratch.mkdir(mode=0o700)
+    data = scratch / "data"
+    data.mkdir(mode=0o700)
+    mount = scratch / "mount"
+    fixture = mount / "fixture"
+    fixture.mkdir(parents=True)
+    for path, _ in samples:
+        copy2(path, fixture / path.name)
+    if directory_listing:
+        provision_directory_listing(mount, samples)
+
+    admin = {"username": "admin", "password": "guize_" + secrets.token_urlsafe(32)}
+    reader = {"username": "poc006-source-reader", "password": "guize_" + secrets.token_urlsafe(32)}
+    with configure_server(binary, scratch, data, port, admin, headless=headless) as server:
+        token = api(port, "/api/auth/login", admin)["token"]
+        users = api(port, "/api/admin/user/list", token=token)["content"]
+        if not next(user for user in users if user["username"] == "guest")["disabled"]:
+            raise RuntimeError("Guest access must be disabled in the isolated OpenList process")
+        mount_path = "/poc006"
+        api(port, "/api/admin/storage/create", {
+            "mount_path": mount_path, "driver": "Local", "order": 0, "cache_expiration": 0,
+            "webdav_policy": "native_proxy", "enable_sign": False, "disable_proxy_sign": False, "disabled": False,
+            "remark": "POC-006 synthetic loopback source",
+            "addition": json.dumps({"root_folder_path": str(mount), "thumbnail": False, "show_hidden": False,
+                                    "directory_size": False, "recycle_bin_path": str(scratch / "recycle")}),
+        }, token=token)
+        api(port, "/api/admin/user/create", {
+            **reader, "base_path": mount_path, "role": 0, "permission": 256, "disabled": False,
+        }, token=token)
+        users = api(port, "/api/admin/user/list", token=token)["content"]
+        registered = next(user for user in users if user["username"] == reader["username"])
+        if (registered["role"], registered["base_path"], registered["permission"], registered["disabled"]) != (
+                0, mount_path, 256, False):
+            raise RuntimeError("The live fixture reader has unexpected access")
+        descriptor = os.open(scratch / "reader.json", os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+        with os.fdopen(descriptor, "w", encoding="utf-8") as output:
+            json.dump(reader, output)
+        result = {"pid": server.pid, "scope": "GENERIC_OPENLIST_SANDBOX",
+                  "source": f"http://127.0.0.1:{port}/dav/fixture/",
+                  "binarySha256": binary_sha256, "manifestSha256": manifest_sha256,
+                  "syntheticSampleIds": [row["id"] for _, row in samples], "experimentStarted": False}
+        if directory_listing:
+            result["directoryListingPath"] = DIRECTORY_LISTING_PATH
+        (scratch / "service.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+        rotate_reader = new_reader_rotation(port, token, registered, server) if headless else None
+        try:
+            yield result, rotate_reader
+        finally:
+            if headless:
+                stop_server(server)
+
 
 
 def main():
@@ -140,58 +253,12 @@ def main():
     parser.add_argument("--directory-listing", action="store_true")
     args = parser.parse_args()
     os.umask(0o077)
-    binary = args.binary.resolve(strict=True)
-    scratch = args.scratch.resolve()
-    if not scratch.name.startswith("guize-poc006-") or scratch.exists() or not 1024 <= args.port <= 65535:
-        parser.error("Use a new isolated scratch directory and a local test port")
-    if digest(binary) != args.binary_sha256:
-        raise ValueError("OpenList executable differs from the official pinned Linux build")
-    samples = load_samples(args.manifest.resolve(strict=True), args.manifest_sha256)
-    with socket.socket() as port_check:
-        port_check.bind(("127.0.0.1", args.port))
-    scratch.mkdir(mode=0o700)
-    data = scratch / "data"
-    data.mkdir(mode=0o700)
-    mount = scratch / "mount"
-    fixture = mount / "fixture"
-    fixture.mkdir(parents=True)
-    for path, _ in samples:
-        copy2(path, fixture / path.name)
-    if args.directory_listing:
-        provision_directory_listing(mount, samples)
-
-    admin = {"username": "admin", "password": "guize_" + secrets.token_urlsafe(32)}
-    reader = {"username": "poc006-source-reader", "password": "guize_" + secrets.token_urlsafe(32)}
-    with configure_server(binary, scratch, data, args.port, admin) as server:
-        token = api(args.port, "/api/auth/login", admin)["token"]
-        users = api(args.port, "/api/admin/user/list", token=token)["content"]
-        if not next(user for user in users if user["username"] == "guest")["disabled"]:
-            raise RuntimeError("Guest access must be disabled in the isolated OpenList process")
-        mount_path = "/poc006"
-        api(args.port, "/api/admin/storage/create", {
-            "mount_path": mount_path, "driver": "Local", "order": 0, "cache_expiration": 0,
-            "webdav_policy": "native_proxy", "enable_sign": False, "disable_proxy_sign": False, "disabled": False,
-            "remark": "POC-006 synthetic loopback source",
-            "addition": json.dumps({"root_folder_path": str(mount), "thumbnail": False, "show_hidden": False,
-                                    "directory_size": False, "recycle_bin_path": str(scratch / "recycle")}),
-        }, token=token)
-        api(args.port, "/api/admin/user/create", {
-            **reader, "base_path": mount_path, "role": 0, "permission": 256, "disabled": False,
-        }, token=token)
-        users = api(args.port, "/api/admin/user/list", token=token)["content"]
-        registered = next(user for user in users if user["username"] == reader["username"])
-        if (registered["role"], registered["base_path"], registered["permission"], registered["disabled"]) != (
-                0, mount_path, 256, False):
-            raise RuntimeError("The live fixture reader has unexpected access")
-        (scratch / "reader.json").write_text(json.dumps(reader), encoding="utf-8")
-        result = {"pid": server.pid, "scope": "GENERIC_OPENLIST_SANDBOX",
-                  "source": f"http://127.0.0.1:{args.port}/dav/fixture/",
-                  "binarySha256": args.binary_sha256, "manifestSha256": args.manifest_sha256,
-                  "syntheticSampleIds": [row["id"] for _, row in samples], "experimentStarted": False}
-        if args.directory_listing:
-            result["directoryListingPath"] = DIRECTORY_LISTING_PATH
-        (scratch / "service.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
-        print(json.dumps(result))
+    try:
+        with provision_fixture(args.binary, args.binary_sha256, args.manifest, args.manifest_sha256,
+                               args.scratch, args.port, directory_listing=args.directory_listing) as (receipt, _):
+            print(json.dumps(receipt))
+    except ValueError as error:
+        parser.error(str(error))
 
 
 if __name__ == "__main__":

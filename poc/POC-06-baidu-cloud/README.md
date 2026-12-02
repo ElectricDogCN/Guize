@@ -16,6 +16,8 @@
 
 归档时，`run_local_sync.py` 与 `run_source_fault.py` 使用 `--evidence-identity`。证据中的来源 ID 来自实际数据库行 `src_poc006`，对象 ID 来自已持久化的 `provider_object_id`（`poc006-sample-a`），与 OpenList 原生读事件一致。版本来自已验证内容的 `sha256:` 摘要。资产、对象关联和检查点仍由一次数据库快照读取。在每次正式实验的全新数据库中启用证据模式。
 
+集成夹具通过 `provision_fixture(..., headless=True)` 在独立 Linux 回环命名空间启动，并在退出上下文时停止所启动的进程。返回的轮换回调只用于这个合成只读账号，保留账号权限，最多执行一次。正式验证先留存当前凭据的成功读取，再轮换凭据，最后留存同一旧凭据的一次普通读取结果以及服务端拒绝事件。回执仅保留受控凭据引用和轮换时间。
+
 ## 分页证据
 
 用 `provision_openlist.py --directory-listing` 在独立实例准备 `/fixture-pagination` 的两个合成目录，同时保留同步使用的 `/fixture`。目录的内容和修改时间由固定样本清单决定。
