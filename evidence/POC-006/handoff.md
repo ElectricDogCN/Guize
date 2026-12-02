@@ -1,3 +1,11 @@
+# POC-006 结项交接
+
+Status: COMPLETED
+
+POC-006 的固定本地执行由 PR #416 合入为 `d539b91ddd69295c56f7ee249e2aac19a9fc8662`。正常 Review 的实际主线为 `b52bcb3276542227c357a5b167978e1c82c108fe`。
+后续本地接入可继续引用同一套固定 OpenList/WebDAV 契约、结果索引和原件。百度云生产互通另行验收。
+[任务跟踪 #314](https://github.com/ElectricDogCN/Guize/issues/314) · [固定本地结果](profiles/local-v1/v1/index.yaml)
+
 # POC-006 正常 Review 交接
 
 实施证据由 PR #416 合入实际主线 `d539b91ddd69295c56f7ee249e2aac19a9fc8662`。固定本地验收覆盖 12 项指标及 141 份带类型原件，结果索引位于 [local-v1](profiles/local-v1/v1/index.yaml)。
