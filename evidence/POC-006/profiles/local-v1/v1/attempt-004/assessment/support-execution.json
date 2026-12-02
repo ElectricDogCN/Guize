@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "kind": "native_local_source_assessment_execution",
+  "context": {
+    "sourceId": "src_poc006",
+    "sandboxId": "poc006-local-v1-attempt-004",
+    "subjectVersion": "{\"openlist_version\":\"v4.2.6-poc006-audit.2\",\"provider_api_or_sdk_version\":\"OpenList v4.2.6-poc006-audit.2 WebDAV and List API\"}",
+    "endpointURL": "http://127.0.0.1:15626/api/fs/list",
+    "configurationRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/openlist-resource.json",
+    "acceptanceProfile": {
+      "id": "local-v1",
+      "version": 1,
+      "bindingRevision": 1,
+      "scope": "LOCAL_FULL_V1"
+    },
+    "inputSamples": [
+      {
+        "id": "SAMPLE-CLOUD-NONSENSITIVE",
+        "immutableId": "sha256:a60b8750a30e9a37aab59cccf34ff0aeb601c27ed8deeeb9e07e1613bb643258",
+        "checksum": "sha256:a60b8750a30e9a37aab59cccf34ff0aeb601c27ed8deeeb9e07e1613bb643258"
+      }
+    ],
+    "criterionId": "support"
+  },
+  "documents": [
+    {
+      "documentId": "support",
+      "immutableId": "2bdf16d5967d0a403f67d809efd5a418b8f5bd30",
+      "sourceURI": "https://raw.githubusercontent.com/OpenListTeam/OpenList/2bdf16d5967d0a403f67d809efd5a418b8f5bd30/.github/ISSUE_TEMPLATE/config.yml",
+      "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/documents/support-config.yml",
+      "sha256": "sha256:332d7fe25cf2f86b6c629df7e5b9b1fbae9e6faec06a98cc4d243770ee78d9a3"
+    }
+  ],
+  "evaluatorBuild": "sha256:1a652c7f642833aacd09f8c955ef49be02fbceb25ae36dc29377f1ded437f1a6",
+  "reviewerId": "/root/gz022_planning_independent_review",
+  "rubricVersion": "local-openlist-maintainability-v1",
+  "pid": 226,
+  "commandArgs": [
+    "python3",
+    "-B",
+    "poc/POC-06-baidu-cloud/record_openlist_assessment.py",
+    "--policy",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/assessment-policy.json",
+    "--policy-sha256",
+    "sha256:715518b743086d443f352d7af450c8a8c7908058ea4dca2dd2f6d816e7d6aed1",
+    "--decision",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/assessment-judgments.json",
+    "--criterion",
+    "support",
+    "--rubric",
+    "local-openlist-maintainability-v1",
+    "--reviewer",
+    "/root/gz022_planning_independent_review",
+    "--stdout",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/assessment/support-stdout.json",
+    "--document",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/documents/support-config.yml"
+  ],
+  "exitCode": 0,
+  "startedAt": "2026-12-02T08:06:48.683496Z",
+  "finishedAt": "2026-12-02T08:06:48.712790Z",
+  "stdoutRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/assessment/support-stdout.json",
+  "stdoutSha256": "sha256:f2b8eed8e2b5b362ba1d3a4729b90259a16fd70c1e1c6690712eef37e19f5848"
+}

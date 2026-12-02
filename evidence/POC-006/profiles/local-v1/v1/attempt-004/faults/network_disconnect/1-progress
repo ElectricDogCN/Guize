@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "kind": "local_source_fault_progress",
+  "requestId": "0b13615dd43540fd9140002d5f50fdcb",
+  "traceId": "21c39b148bb54621bf2276c3d4138e20",
+  "observedAt": "2026-12-02T08:07:03.747020Z",
+  "checkpointAfter": null,
+  "completedObjectIds": [],
+  "returnedAssetIds": [],
+  "createdAssetIds": []
+}

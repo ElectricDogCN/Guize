@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "pocId": "POC-06",
+  "taskId": "POC-006",
+  "type": "license",
+  "subjectVersion": "{\"openlist_version\":\"v4.2.6-poc006-audit.2\",\"provider_api_or_sdk_version\":\"OpenList v4.2.6-poc006-audit.2 WebDAV and List API\"}",
+  "decision": "approved",
+  "reviewer": "/root/gz022_planning_independent_review",
+  "approvedAt": "2026-12-02T08:01:18Z",
+  "scope": "GENERIC_OPENLIST_SANDBOX"
+}

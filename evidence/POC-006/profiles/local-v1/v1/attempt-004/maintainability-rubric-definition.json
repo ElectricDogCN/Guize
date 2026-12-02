@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "taskId": "POC-006",
+  "measurementId": "maintainability",
+  "subjectVersion": "{\"openlist_version\":\"v4.2.6-poc006-audit.2\",\"provider_api_or_sdk_version\":\"OpenList v4.2.6-poc006-audit.2 WebDAV and List API\"}",
+  "rubricVersion": "local-openlist-maintainability-v1",
+  "gradeValues": {
+    "available": 1,
+    "limited": 0.5,
+    "unavailable": 0
+  },
+  "criteria": [
+    {
+      "criterionId": "api",
+      "weight": 1,
+      "available": "Versioned upstream documentation identifies the authenticated read and listing interface, and a matching local capture verifies those operations.",
+      "limited": "The pinned implementation or runtime demonstrates the operations, with a gap in the documented behavior, authentication or version applicability.",
+      "unavailable": "The cited evidence establishes no documented or reproducible integration route."
+    },
+    {
+      "criterionId": "sdk",
+      "weight": 1,
+      "available": "Upstream documents a supported client library with independently identifiable releases and an integration interface.",
+      "limited": "Upstream provides a client example or internal driver whose behavior is inspectable, with no evidenced client-library release and support contract.",
+      "unavailable": "The cited evidence identifies no reusable upstream client implementation."
+    },
+    {
+      "criterionId": "versioning",
+      "weight": 1,
+      "available": "An immutable provider release and an upstream compatibility or deprecation policy cover the used API or protocol.",
+      "limited": "The provider release and source are pinned, while public continuity or deprecation commitments for the used interface are unverified.",
+      "unavailable": "The integration interface cannot be bound to an identifiable provider release."
+    },
+    {
+      "criterionId": "support",
+      "weight": 1,
+      "available": "Upstream publishes an incident or issue intake channel and a support lifecycle or response commitment for the used interface.",
+      "limited": "Upstream lists community support channels, with no evidenced lifecycle or response commitment for the used interface.",
+      "unavailable": "The cited evidence identifies no upstream support channel."
+    }
+  ],
+  "aggregation": "Sum(weight * grade)/sum(weight), four equal weights, bounded0 through1 inclusive; no passing threshold is redefined.",
+  "rubricSourceSha256": "sha256:41f479bb9df9a8a0965d1e7e44f6e9d5d9f7f492b0f2644908660df9ab6620b5",
+  "assessmentPolicySha256": "sha256:715518b743086d443f352d7af450c8a8c7908058ea4dca2dd2f6d816e7d6aed1"
+}

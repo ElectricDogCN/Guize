@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 2,
+  "pocId": "POC-06",
+  "pocTaskId": "POC-006",
+  "ownerTask": "POC-006",
+  "acceptanceProfile": {
+    "id": "local-v1",
+    "version": 1,
+    "bindingRevision": 1,
+    "scope": "LOCAL_FULL_V1"
+  },
+  "resultRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/result.yaml"
+}

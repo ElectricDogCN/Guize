@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 2,
+  "pocId": "POC-06",
+  "taskId": "POC-006",
+  "acceptanceProfile": {
+    "id": "local-v1",
+    "version": 1,
+    "bindingRevision": 1,
+    "scope": "LOCAL_FULL_V1"
+  },
+  "sourceValidationScope": "GENERIC_OPENLIST_SANDBOX",
+  "resourceIds": [
+    "RES-OPENLIST-LOCAL"
+  ],
+  "measurementIds": [
+    "auth_flow_supported",
+    "duplicate_objects_prevented",
+    "generic_source_scope_verified",
+    "interrupted_sync_resume_or_idempotent_rerun",
+    "license_review_approved",
+    "listing_stability",
+    "maintainability",
+    "network_failure_classified_retried",
+    "privacy_review_approved",
+    "rate_limit_429_classified_retried",
+    "source_deletion_preserves_logical_asset",
+    "upstream_5xx_classified_retried"
+  ],
+  "testedSource": {
+    "commit": "1f8d6638e55c7821588e710d450e47945fc9ab59",
+    "tree": "704679c3fa66e97f0cde29583b1b814af9973a58"
+  },
+  "capturedSettings": {
+    "injected_failure_matrix": {
+      "schemaVersion": 1,
+      "scope": "LOCAL_FULL_V1",
+      "cases": [
+        {
+          "caseId": "http_429",
+          "fault": "http_429",
+          "parameters": {
+            "attempts": 2
+          },
+          "observation": "exercised",
+          "rawOutputRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/outcomes.json"
+        },
+        {
+          "caseId": "http_5xx",
+          "fault": "http_5xx",
+          "parameters": {
+            "attempts": 2
+          },
+          "observation": "exercised",
+          "rawOutputRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/outcomes.json"
+        },
+        {
+          "caseId": "network_disconnect",
+          "fault": "network_disconnect",
+          "parameters": {
+            "attempts": 2
+          },
+          "observation": "exercised",
+          "rawOutputRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/outcomes.json"
+        },
+        {
+          "caseId": "auth_expired",
+          "fault": "auth_expired",
+          "parameters": {
+            "attempts": 1
+          },
+          "observation": "exercised",
+          "rawOutputRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/outcomes.json"
+        }
+      ]
+    }
+  },
+  "numericDomainReviewRefs": {
+    "maintainability": "evidence/POC-006/profiles/local-v1/v1/attempt-004/maintainability-domain-review.json"
+  },
+  "decision": "approved",
+  "approvedBy": "/root/gz022_planning_independent_review",
+  "approvedAt": "2026-12-02T08:01:18Z"
+}

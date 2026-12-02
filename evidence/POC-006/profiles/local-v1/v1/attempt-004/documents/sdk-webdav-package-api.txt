@@ -1,0 +1,210 @@
+package gowebdav // import "github.com/OpenListTeam/OpenList/v4/pkg/gowebdav"
+
+Package gowebdav is a WebDAV client library with a command line tool included.
+
+FUNCTIONS
+
+func FixSlash(s string) string
+    FixSlash appends a trailing / to our string
+
+func FixSlashes(s string) string
+    FixSlashes appends and prepends a / if they are missing
+
+func IsErrCode(err error, code int) bool
+    IsErrCode returns true if the given error is an os.PathError wrapping a
+    StatusError with the given status code.
+
+func IsErrNotFound(err error) bool
+    IsErrNotFound is shorthand for IsErrCode for status 404.
+
+func Join(path0 string, path1 string) string
+    Join joins two paths
+
+func PathEscape(path string) string
+    PathEscape escapes all segments of a given path
+
+func ReadConfig(uri, netrc string) (string, string)
+    ReadConfig reads login and password configuration from ~/.netrc machine
+    foo.com login username password 123456
+
+func String(r io.Reader) string
+    String pulls a string out of our io.Reader
+
+
+TYPES
+
+type Authenticator interface {
+	Type() string
+	User() string
+	Pass() string
+	Authorize(*http.Request, string, string)
+}
+    Authenticator stub
+
+type BasicAuth struct {
+	// Has unexported fields.
+}
+    BasicAuth structure holds our credentials
+
+func (b *BasicAuth) Authorize(req *http.Request, method string, path string)
+    Authorize the current request
+
+func (b *BasicAuth) Pass() string
+    Pass holds the BasicAuth password
+
+func (b *BasicAuth) Type() string
+    Type identifies the BasicAuthenticator
+
+func (b *BasicAuth) User() string
+    User holds the BasicAuth username
+
+type Client struct {
+	// Has unexported fields.
+}
+    Client defines our structure
+
+func NewClient(uri, user, pw string) *Client
+    NewClient creates a new instance of client
+
+func (c *Client) Connect() error
+    Connect connects to our dav server
+
+func (c *Client) Copy(oldpath, newpath string, overwrite bool) error
+    Copy copies a file from A to B
+
+func (c *Client) Link(path string) (string, http.Header, error)
+
+func (c *Client) Mkdir(path string, _ os.FileMode) (err error)
+    Mkdir makes a directory
+
+func (c *Client) MkdirAll(path string, _ os.FileMode) (err error)
+    MkdirAll like mkdir -p, but for webdav
+
+func (c *Client) Read(path string) ([]byte, error)
+    Read reads the contents of a remote file
+
+func (c *Client) ReadDir(path string) ([]os.FileInfo, error)
+    ReadDir reads the contents of a remote directory
+
+func (c *Client) ReadStream(path string, callback func(rq *http.Request)) (io.ReadCloser, http.Header, error)
+    ReadStream reads the stream for a given path
+
+func (c *Client) ReadStreamRange(path string, offset, length int64) (io.ReadCloser, error)
+    ReadStreamRange reads the stream representing a subset of bytes for a
+    given path, utilizing HTTP Range Requests if the server supports it.
+    The range is expressed as offset from the start of the file and length,
+    for example offset=10, length=10 will return bytes 10 through 19.
+
+    If the server does not support partial content requests and returns full
+    content instead, this function will emulate the behavior by skipping
+    `offset` bytes and limiting the result to `length`.
+
+func (c *Client) Remove(path string) error
+    Remove removes a remote file
+
+func (c *Client) RemoveAll(path string) error
+    RemoveAll removes remote files
+
+func (c *Client) Rename(oldpath, newpath string, overwrite bool) error
+    Rename moves a file from A to B
+
+func (c *Client) SetHeader(key, value string)
+    SetHeader lets us set arbitrary headers for a given client
+
+func (c *Client) SetInterceptor(interceptor func(method string, rq *http.Request))
+    SetInterceptor lets us set an arbitrary interceptor for a given client
+
+func (c *Client) SetJar(jar http.CookieJar)
+    SetJar exposes the ability to set a cookie jar to the client.
+
+func (c *Client) SetTimeout(timeout time.Duration)
+    SetTimeout exposes the ability to set a time limit for requests
+
+func (c *Client) SetTransport(transport http.RoundTripper)
+    SetTransport exposes the ability to define custom transports
+
+func (c *Client) Stat(path string) (os.FileInfo, error)
+    Stat returns the file stats for a specified path
+
+func (c *Client) Write(path string, data []byte, _ os.FileMode) (err error)
+    Write writes data to a given path
+
+func (c *Client) WriteStream(path string, stream io.Reader, _ os.FileMode, callback func(r *http.Request)) (err error)
+    WriteStream writes a stream
+
+type DigestAuth struct {
+	// Has unexported fields.
+}
+    DigestAuth structure holds our credentials
+
+func (d *DigestAuth) Authorize(req *http.Request, method string, path string)
+    Authorize the current request
+
+func (d *DigestAuth) Pass() string
+    Pass holds the DigestAuth password
+
+func (d *DigestAuth) Type() string
+    Type identifies the DigestAuthenticator
+
+func (d *DigestAuth) User() string
+    User holds the DigestAuth username
+
+type File struct {
+	// Has unexported fields.
+}
+    File is our structure for a given file
+
+func (f File) ContentType() string
+    ContentType returns the content type of a file
+
+func (f File) ETag() string
+    ETag returns the ETag of a file
+
+func (f File) IsDir() bool
+    IsDir let us see if a given file is a directory or not
+
+func (f File) ModTime() time.Time
+    ModTime returns the modified time of a file
+
+func (f File) Mode() os.FileMode
+    Mode will return the mode of a given file
+
+func (f File) Name() string
+    Name returns the name of a file
+
+func (f File) Path() string
+    Path returns the full path of a file
+
+func (f File) Size() int64
+    Size returns the size of a file
+
+func (f File) String() string
+    String lets us see file information
+
+func (f File) Sys() interface{}
+    Sys ????
+
+type NoAuth struct {
+	// Has unexported fields.
+}
+    NoAuth structure holds our credentials
+
+func (n *NoAuth) Authorize(req *http.Request, method string, path string)
+    Authorize the current request
+
+func (n *NoAuth) Pass() string
+    Pass returns the current password
+
+func (n *NoAuth) Type() string
+    Type identifies the authenticator
+
+func (n *NoAuth) User() string
+    User returns the current user
+
+type StatusError struct {
+	Status int
+}
+    StatusError implements error and wraps an erroneous status code.
+
+func (se StatusError) Error() string
+

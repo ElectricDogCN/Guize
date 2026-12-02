@@ -1,0 +1,25 @@
+{
+  "clientProcessId": 212,
+  "serverProcessId": 195,
+  "childExitCode": 0,
+  "childExitMonotonicNs": 71980957858001,
+  "serverAuditStartOffset": 825,
+  "serverAuditEndOffset": 992,
+  "sources": {
+    "clientStdout": {
+      "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/invalid_auth_denied-client.stdout.json",
+      "byteCount": 245,
+      "sha256": "sha256:1e79f71a37fe99576f6e882833078e1788d31a304d3fb07cb869a3af7938afc6"
+    },
+    "clientStderr": {
+      "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/invalid_auth_denied-client.stderr.txt",
+      "byteCount": 0,
+      "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "serverAudit": {
+      "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/invalid_auth_denied-server-audit.jsonl",
+      "byteCount": 167,
+      "sha256": "sha256:2ad98a711b8cc75a0aa7d1372fb2ea61229df43fd67cd41a60fad638dc388bcd"
+    }
+  }
+}

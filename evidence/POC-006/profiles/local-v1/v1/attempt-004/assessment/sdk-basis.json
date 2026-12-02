@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "kind": "source_maintainability_basis",
+  "criterionId": "sdk",
+  "subjectVersion": "{\"openlist_version\":\"v4.2.6-poc006-audit.2\",\"provider_api_or_sdk_version\":\"OpenList v4.2.6-poc006-audit.2 WebDAV and List API\"}",
+  "observedAt": "2026-12-02T08:06:48.654905Z",
+  "toolBuild": "sha256:1a652c7f642833aacd09f8c955ef49be02fbceb25ae36dc29377f1ded437f1a6",
+  "reference": "https://github.com/OpenListTeam/OpenList/tree/2bdf16d5967d0a403f67d809efd5a418b8f5bd30/pkg/gowebdav",
+  "details": "Version-specific independent assessment.",
+  "evaluationRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/assessment/sdk-execution.json"
+}

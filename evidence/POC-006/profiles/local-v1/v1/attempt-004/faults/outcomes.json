@@ -1,0 +1,549 @@
+{
+  "schemaVersion": 1,
+  "kind": "local_source_fault_outcomes",
+  "configurationRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/openlist-resource.json",
+  "subjectVersion": "{\"openlist_version\":\"v4.2.6-poc006-audit.2\",\"provider_api_or_sdk_version\":\"OpenList v4.2.6-poc006-audit.2 WebDAV and List API\"}",
+  "inputSamples": [
+    {
+      "id": "SAMPLE-CLOUD-NONSENSITIVE",
+      "immutableId": "sha256:a60b8750a30e9a37aab59cccf34ff0aeb601c27ed8deeeb9e07e1613bb643258",
+      "checksum": "sha256:a60b8750a30e9a37aab59cccf34ff0aeb601c27ed8deeeb9e07e1613bb643258"
+    }
+  ],
+  "acceptanceProfile": {
+    "id": "local-v1",
+    "version": 1,
+    "bindingRevision": 1,
+    "scope": "LOCAL_FULL_V1"
+  },
+  "scope": "GENERIC_OPENLIST_SANDBOX",
+  "sandboxId": "poc006-local-v1-attempt-004",
+  "cases": [
+    {
+      "case": "http_429",
+      "caseId": "http_429",
+      "recoveryMode": "resume",
+      "outcome": "recovered",
+      "before": {
+        "assets": [],
+        "sourceObjects": [],
+        "links": []
+      },
+      "after": {
+        "assets": [
+          {
+            "assetId": "ast_poc006",
+            "versionId": "ver_poc006"
+          }
+        ],
+        "sourceObjects": [
+          {
+            "objectId": "poc006-sample-a",
+            "sourceId": "src_poc006",
+            "versionId": "sha256:a60b8750a30e9a37aab59cccf34ff0aeb601c27ed8deeeb9e07e1613bb643258",
+            "availability": "available"
+          }
+        ],
+        "links": [
+          {
+            "assetId": "ast_poc006",
+            "objectId": "poc006-sample-a",
+            "sourceId": "src_poc006"
+          }
+        ]
+      },
+      "attempts": [
+        {
+          "transportExecutionRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/http_429/1-execution",
+          "requestedAt": "2026-12-02T08:06:50.985332Z",
+          "finishedAt": "2026-12-02T08:06:53.214234Z",
+          "transport": "http_response",
+          "httpStatus": 429,
+          "classification": "http_429",
+          "retryAfterSeconds": 1,
+          "backoffAfterSeconds": 1.041107,
+          "attemptNo": 1,
+          "requestId": "7f746faa4eaa415da93eb3ce55d418a6",
+          "traceId": "f7238d52fe4a45558905a49b90da34c5",
+          "idempotencyKey": "poc006-fixed-fixture-v1",
+          "authorization": "valid",
+          "checkpointBefore": null,
+          "checkpointAfter": null,
+          "completedObjectIds": [],
+          "returnedAssetIds": [],
+          "createdAssetIds": []
+        },
+        {
+          "transportExecutionRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/http_429/2-execution",
+          "requestedAt": "2026-12-02T08:06:54.255341Z",
+          "finishedAt": "2026-12-02T08:06:56.440123Z",
+          "transport": "http_response",
+          "httpStatus": 200,
+          "classification": "success",
+          "retryAfterSeconds": 0,
+          "backoffAfterSeconds": 0,
+          "attemptNo": 2,
+          "requestId": "68c90adac13b4b719b880f4b965a7045",
+          "traceId": "3d93e6191d864326b1956ab7e984a6d3",
+          "idempotencyKey": "poc006-fixed-fixture-v1",
+          "authorization": "valid",
+          "checkpointBefore": null,
+          "checkpointAfter": "1:fixture-accepted",
+          "completedObjectIds": [
+            "poc006-sample-a"
+          ],
+          "returnedAssetIds": [
+            "ast_poc006"
+          ],
+          "createdAssetIds": [
+            "ast_poc006"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "http_5xx",
+      "caseId": "http_5xx",
+      "recoveryMode": "resume",
+      "outcome": "recovered",
+      "before": {
+        "assets": [],
+        "sourceObjects": [],
+        "links": []
+      },
+      "after": {
+        "assets": [
+          {
+            "assetId": "ast_poc006",
+            "versionId": "ver_poc006"
+          }
+        ],
+        "sourceObjects": [
+          {
+            "objectId": "poc006-sample-a",
+            "sourceId": "src_poc006",
+            "versionId": "sha256:a60b8750a30e9a37aab59cccf34ff0aeb601c27ed8deeeb9e07e1613bb643258",
+            "availability": "available"
+          }
+        ],
+        "links": [
+          {
+            "assetId": "ast_poc006",
+            "objectId": "poc006-sample-a",
+            "sourceId": "src_poc006"
+          }
+        ]
+      },
+      "attempts": [
+        {
+          "transportExecutionRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/http_5xx/1-execution",
+          "requestedAt": "2026-12-02T08:06:56.697134Z",
+          "finishedAt": "2026-12-02T08:06:58.900652Z",
+          "transport": "http_response",
+          "httpStatus": 503,
+          "classification": "http_5xx",
+          "retryAfterSeconds": 0,
+          "backoffAfterSeconds": 0.294952,
+          "attemptNo": 1,
+          "requestId": "cd122e490bd74a0e9e69d78d90b07c07",
+          "traceId": "479f6234d18a4abb9dc8f4dd8ab803e6",
+          "idempotencyKey": "poc006-fixed-fixture-v1",
+          "authorization": "valid",
+          "checkpointBefore": null,
+          "checkpointAfter": null,
+          "completedObjectIds": [],
+          "returnedAssetIds": [],
+          "createdAssetIds": []
+        },
+        {
+          "transportExecutionRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/http_5xx/2-execution",
+          "requestedAt": "2026-12-02T08:06:59.195604Z",
+          "finishedAt": "2026-12-02T08:07:01.336882Z",
+          "transport": "http_response",
+          "httpStatus": 200,
+          "classification": "success",
+          "retryAfterSeconds": 0,
+          "backoffAfterSeconds": 0,
+          "attemptNo": 2,
+          "requestId": "70c0d596c6574a8db10c6c407c6007d0",
+          "traceId": "08530e515fe54ac3a1b4c568e080ab45",
+          "idempotencyKey": "poc006-fixed-fixture-v1",
+          "authorization": "valid",
+          "checkpointBefore": null,
+          "checkpointAfter": "1:fixture-accepted",
+          "completedObjectIds": [
+            "poc006-sample-a"
+          ],
+          "returnedAssetIds": [
+            "ast_poc006"
+          ],
+          "createdAssetIds": [
+            "ast_poc006"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "network_disconnect",
+      "caseId": "network_disconnect",
+      "recoveryMode": "resume",
+      "outcome": "recovered",
+      "before": {
+        "assets": [],
+        "sourceObjects": [],
+        "links": []
+      },
+      "after": {
+        "assets": [
+          {
+            "assetId": "ast_poc006",
+            "versionId": "ver_poc006"
+          }
+        ],
+        "sourceObjects": [
+          {
+            "objectId": "poc006-sample-a",
+            "sourceId": "src_poc006",
+            "versionId": "sha256:a60b8750a30e9a37aab59cccf34ff0aeb601c27ed8deeeb9e07e1613bb643258",
+            "availability": "available"
+          }
+        ],
+        "links": [
+          {
+            "assetId": "ast_poc006",
+            "objectId": "poc006-sample-a",
+            "sourceId": "src_poc006"
+          }
+        ]
+      },
+      "attempts": [
+        {
+          "transportExecutionRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/network_disconnect/1-execution",
+          "requestedAt": "2026-12-02T08:07:01.567687Z",
+          "finishedAt": "2026-12-02T08:07:03.747020Z",
+          "transport": "network_disconnect",
+          "httpStatus": null,
+          "classification": "network_disconnect",
+          "retryAfterSeconds": 0,
+          "backoffAfterSeconds": 0.294381,
+          "attemptNo": 1,
+          "requestId": "0b13615dd43540fd9140002d5f50fdcb",
+          "traceId": "21c39b148bb54621bf2276c3d4138e20",
+          "idempotencyKey": "poc006-fixed-fixture-v1",
+          "authorization": "valid",
+          "checkpointBefore": null,
+          "checkpointAfter": null,
+          "completedObjectIds": [],
+          "returnedAssetIds": [],
+          "createdAssetIds": []
+        },
+        {
+          "transportExecutionRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/network_disconnect/2-execution",
+          "requestedAt": "2026-12-02T08:07:04.041401Z",
+          "finishedAt": "2026-12-02T08:07:09.141946Z",
+          "transport": "http_response",
+          "httpStatus": 200,
+          "classification": "success",
+          "retryAfterSeconds": 0,
+          "backoffAfterSeconds": 0,
+          "attemptNo": 2,
+          "requestId": "38f2f4a341d84350b2238591f85b6245",
+          "traceId": "c537e34ce44b442fa7162a837d16edaa",
+          "idempotencyKey": "poc006-fixed-fixture-v1",
+          "authorization": "valid",
+          "checkpointBefore": null,
+          "checkpointAfter": "1:fixture-accepted",
+          "completedObjectIds": [
+            "poc006-sample-a"
+          ],
+          "returnedAssetIds": [
+            "ast_poc006"
+          ],
+          "createdAssetIds": [
+            "ast_poc006"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "interrupted_sync",
+      "caseId": "interrupted_sync",
+      "recoveryMode": "resume",
+      "outcome": "recovered",
+      "before": {
+        "assets": [],
+        "sourceObjects": [],
+        "links": []
+      },
+      "after": {
+        "assets": [
+          {
+            "assetId": "ast_poc006",
+            "versionId": "ver_poc006"
+          }
+        ],
+        "sourceObjects": [
+          {
+            "objectId": "poc006-sample-a",
+            "sourceId": "src_poc006",
+            "versionId": "sha256:a60b8750a30e9a37aab59cccf34ff0aeb601c27ed8deeeb9e07e1613bb643258",
+            "availability": "available"
+          }
+        ],
+        "links": [
+          {
+            "assetId": "ast_poc006",
+            "objectId": "poc006-sample-a",
+            "sourceId": "src_poc006"
+          }
+        ]
+      },
+      "attempts": [
+        {
+          "transportExecutionRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/interrupted_sync/1-execution",
+          "requestedAt": "2026-12-02T08:07:09.294851Z",
+          "finishedAt": "2026-12-02T08:07:11.450330Z",
+          "transport": "interrupted",
+          "httpStatus": null,
+          "classification": "interrupted_sync",
+          "retryAfterSeconds": 0,
+          "backoffAfterSeconds": 0.060123,
+          "attemptNo": 1,
+          "requestId": "927c552b65844f6a83e7a08ee1b16f65",
+          "traceId": "64deb0d82f3d44d7b5b93a7e26da9dcc",
+          "idempotencyKey": "poc006-fixed-fixture-v1",
+          "authorization": "valid",
+          "checkpointBefore": null,
+          "checkpointAfter": "1:fixture-interrupted",
+          "completedObjectIds": [],
+          "returnedAssetIds": [],
+          "createdAssetIds": []
+        },
+        {
+          "transportExecutionRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/interrupted_sync/2-execution",
+          "requestedAt": "2026-12-02T08:07:11.510453Z",
+          "finishedAt": "2026-12-02T08:07:13.645182Z",
+          "transport": "http_response",
+          "httpStatus": 200,
+          "classification": "success",
+          "retryAfterSeconds": 0,
+          "backoffAfterSeconds": 0,
+          "attemptNo": 2,
+          "requestId": "ff66b0e00c3f4d8085fab52e0b8cab7f",
+          "traceId": "e00d939b29634560b1b305771cb395bb",
+          "idempotencyKey": "poc006-fixed-fixture-v1",
+          "authorization": "valid",
+          "checkpointBefore": "1:fixture-interrupted",
+          "checkpointAfter": "2:fixture-accepted",
+          "completedObjectIds": [
+            "poc006-sample-a"
+          ],
+          "returnedAssetIds": [
+            "ast_poc006"
+          ],
+          "createdAssetIds": [
+            "ast_poc006"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "duplicate_replay",
+      "caseId": "duplicate_replay",
+      "recoveryMode": "resume",
+      "outcome": "recovered",
+      "before": {
+        "assets": [],
+        "sourceObjects": [],
+        "links": []
+      },
+      "after": {
+        "assets": [
+          {
+            "assetId": "ast_poc006",
+            "versionId": "ver_poc006"
+          }
+        ],
+        "sourceObjects": [
+          {
+            "objectId": "poc006-sample-a",
+            "sourceId": "src_poc006",
+            "versionId": "sha256:a60b8750a30e9a37aab59cccf34ff0aeb601c27ed8deeeb9e07e1613bb643258",
+            "availability": "available"
+          }
+        ],
+        "links": [
+          {
+            "assetId": "ast_poc006",
+            "objectId": "poc006-sample-a",
+            "sourceId": "src_poc006"
+          }
+        ]
+      },
+      "attempts": [
+        {
+          "transportExecutionRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/duplicate_replay/1-execution",
+          "requestedAt": "2026-12-02T08:07:13.787692Z",
+          "finishedAt": "2026-12-02T08:07:15.998092Z",
+          "transport": "http_response",
+          "httpStatus": 200,
+          "classification": "success",
+          "retryAfterSeconds": 0,
+          "backoffAfterSeconds": 0.046732,
+          "attemptNo": 1,
+          "requestId": "3c963df67b4649bd9b9cdebdf7c85af1",
+          "traceId": "148efe6fa3ae4d5e8f0385357affa0fb",
+          "idempotencyKey": "poc006-fixed-fixture-v1",
+          "authorization": "valid",
+          "checkpointBefore": null,
+          "checkpointAfter": "1:fixture-accepted",
+          "completedObjectIds": [
+            "poc006-sample-a"
+          ],
+          "returnedAssetIds": [
+            "ast_poc006"
+          ],
+          "createdAssetIds": [
+            "ast_poc006"
+          ]
+        },
+        {
+          "transportExecutionRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/duplicate_replay/2-execution",
+          "requestedAt": "2026-12-02T08:07:16.044824Z",
+          "finishedAt": "2026-12-02T08:07:18.186318Z",
+          "transport": "http_response",
+          "httpStatus": 200,
+          "classification": "success",
+          "retryAfterSeconds": 0,
+          "backoffAfterSeconds": 0,
+          "attemptNo": 2,
+          "requestId": "914324a5875e421da29d694e46d37c39",
+          "traceId": "9b2f6c8b5de64772a609b959763cb278",
+          "idempotencyKey": "poc006-fixed-fixture-v1",
+          "authorization": "valid",
+          "checkpointBefore": "1:fixture-accepted",
+          "checkpointAfter": "2:fixture-accepted",
+          "completedObjectIds": [
+            "poc006-sample-a"
+          ],
+          "returnedAssetIds": [
+            "ast_poc006"
+          ],
+          "createdAssetIds": []
+        }
+      ]
+    },
+    {
+      "case": "source_delete",
+      "caseId": "source_delete",
+      "recoveryMode": "none",
+      "outcome": "source_unavailable",
+      "before": {
+        "assets": [
+          {
+            "assetId": "ast_poc006",
+            "versionId": "ver_poc006"
+          }
+        ],
+        "sourceObjects": [
+          {
+            "objectId": "poc006-sample-a",
+            "sourceId": "src_poc006",
+            "versionId": "sha256:a60b8750a30e9a37aab59cccf34ff0aeb601c27ed8deeeb9e07e1613bb643258",
+            "availability": "available"
+          }
+        ],
+        "links": [
+          {
+            "assetId": "ast_poc006",
+            "objectId": "poc006-sample-a",
+            "sourceId": "src_poc006"
+          }
+        ]
+      },
+      "after": {
+        "assets": [
+          {
+            "assetId": "ast_poc006",
+            "versionId": "ver_poc006"
+          }
+        ],
+        "sourceObjects": [
+          {
+            "objectId": "poc006-sample-a",
+            "sourceId": "src_poc006",
+            "versionId": "sha256:a60b8750a30e9a37aab59cccf34ff0aeb601c27ed8deeeb9e07e1613bb643258",
+            "availability": "source_unavailable"
+          }
+        ],
+        "links": [
+          {
+            "assetId": "ast_poc006",
+            "objectId": "poc006-sample-a",
+            "sourceId": "src_poc006"
+          }
+        ]
+      },
+      "attempts": [
+        {
+          "transportExecutionRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/source_delete/1-execution",
+          "requestedAt": "2026-12-02T08:07:18.379230Z",
+          "finishedAt": "2026-12-02T08:07:20.569884Z",
+          "transport": "http_response",
+          "httpStatus": 204,
+          "classification": "source_delete",
+          "retryAfterSeconds": 0,
+          "backoffAfterSeconds": 0,
+          "attemptNo": 1,
+          "requestId": "3990955dc39c44a9afd27e93a8ca817e",
+          "traceId": "a05553417a6b4214b7d65c63a7314d5e",
+          "idempotencyKey": "poc006-fixed-fixture-v1",
+          "authorization": "valid",
+          "checkpointBefore": "1:fixture-prepared",
+          "checkpointAfter": "2:fixture-unavailable",
+          "completedObjectIds": [],
+          "returnedAssetIds": [],
+          "createdAssetIds": []
+        }
+      ]
+    },
+    {
+      "case": "auth_expired",
+      "caseId": "auth_expired",
+      "recoveryMode": "none",
+      "outcome": "explicit_failure",
+      "before": {
+        "assets": [],
+        "sourceObjects": [],
+        "links": []
+      },
+      "after": {
+        "assets": [],
+        "sourceObjects": [],
+        "links": []
+      },
+      "attempts": [
+        {
+          "transportExecutionRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/auth_expired/1-execution",
+          "requestedAt": "2026-12-02T08:07:23.383297Z",
+          "finishedAt": "2026-12-02T08:07:23.385636Z",
+          "transport": "http_response",
+          "httpStatus": 401,
+          "classification": "auth_expired",
+          "retryAfterSeconds": 0,
+          "backoffAfterSeconds": 0,
+          "attemptNo": 1,
+          "requestId": "6e0f72951a4841dbb0999ffa0f8272d8",
+          "traceId": "c76afa694aee4745a83862bafb920441",
+          "idempotencyKey": "poc006-fixed-fixture-v1",
+          "authorization": "expired",
+          "checkpointBefore": null,
+          "checkpointAfter": null,
+          "completedObjectIds": [],
+          "returnedAssetIds": [],
+          "createdAssetIds": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "clientProcessId": 210,
+  "serverProcessId": 195,
+  "childExitCode": 0,
+  "childExitMonotonicNs": 71978990574527,
+  "serverAuditStartOffset": 0,
+  "serverAuditEndOffset": 658,
+  "sources": {
+    "clientStdout": {
+      "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/authenticated-client.stdout.json",
+      "byteCount": 245,
+      "sha256": "sha256:e9961b62e05e6671c27713b98b7abeba52227738a882c9440e25c2b4287b1a95"
+    },
+    "clientStderr": {
+      "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/authenticated-client.stderr.txt",
+      "byteCount": 0,
+      "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "serverAudit": {
+      "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/authenticated-server-audit.jsonl",
+      "byteCount": 658,
+      "sha256": "sha256:2c8358125ea2e46da63e633c9c374c0fa69c66de8479879937047ebe34ff4ba6"
+    }
+  }
+}

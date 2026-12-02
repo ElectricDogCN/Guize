@@ -1,0 +1,21 @@
+schemaVersion: 1
+pocId: POC-06
+taskId: POC-006
+status: pass
+evidencePath: evidence/POC-006
+executionRef: evidence/POC-006/profiles/local-v1/v1/attempt-004/qualification-execution.json
+decision: pass
+rationale: PASS is confined to local-v1 v1 bindingRevision1 LOCAL_FULL_V1 / GENERIC_OPENLIST_SANDBOX on actual source1f8d6638e55c7821588e710d450e47945fc9ab59/tree704679c3fa66e97f0cde29583b1b814af9973a58,
+  the fixed audit.2 build, two approved synthetic fixture objects, private loopback and isolated PostgreSQL. This
+  binds execution SHA256 31bcdc35982bf0b2744a6a818f60c5c2cd51e56f26ce8be4bb64e113987e7888, byte-identical to the
+  actual compiled attempt004 record. Its four representative assessor commands are actual same-run argv, exit0 and
+  selected output references, not a portable rerun or substituted native command. The one execution08:06:19.166946Z
+  through08:07:31.172989Z completed within the newly approved window4. All12 measurements and141 typed originals
+  pass the unchanged current full execution validator. Fresh08:01:18Z privacy/license decisions and their compliance-scope-review.json
+  restrictions cover this exact private fixture before execution; no run003 projection supplies this authority.
+  Maintainability remains0.5 with four limited dispositions and unchanged thresholds. Public disclosure is separately
+  restricted to the exact160-file allowlist in public-evidence-review.json; this local PASS does not establish Baidu/production,
+  authorize additional execution, accept task completion, close Issue314, release capacity or clean branches.
+reviewer: /root/gz022_planning_independent_review
+approvedAt: '2026-12-02T08:13:07Z'
+approval: approved

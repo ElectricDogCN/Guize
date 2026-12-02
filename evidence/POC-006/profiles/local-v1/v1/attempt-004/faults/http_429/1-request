@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "kind": "local_source_fault_request",
+  "configurationRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/openlist-resource.json",
+  "acceptanceProfile": {
+    "id": "local-v1",
+    "version": 1,
+    "bindingRevision": 1,
+    "scope": "LOCAL_FULL_V1"
+  },
+  "subjectVersion": "{\"openlist_version\":\"v4.2.6-poc006-audit.2\",\"provider_api_or_sdk_version\":\"OpenList v4.2.6-poc006-audit.2 WebDAV and List API\"}",
+  "scope": "GENERIC_OPENLIST_SANDBOX",
+  "sandboxId": "poc006-local-v1-attempt-004",
+  "inputSamples": [
+    {
+      "id": "SAMPLE-CLOUD-NONSENSITIVE",
+      "immutableId": "sha256:a60b8750a30e9a37aab59cccf34ff0aeb601c27ed8deeeb9e07e1613bb643258",
+      "checksum": "sha256:a60b8750a30e9a37aab59cccf34ff0aeb601c27ed8deeeb9e07e1613bb643258"
+    }
+  ],
+  "sourceId": "src_poc006",
+  "objectId": "poc006-sample-a",
+  "objectVersion": "sha256:a60b8750a30e9a37aab59cccf34ff0aeb601c27ed8deeeb9e07e1613bb643258",
+  "caseId": "http_429",
+  "attemptNo": 1,
+  "requestId": "7f746faa4eaa415da93eb3ce55d418a6",
+  "traceId": "f7238d52fe4a45558905a49b90da34c5",
+  "idempotencyKey": "poc006-fixed-fixture-v1",
+  "endpointURL": "http://127.0.0.1:15626/dav/fixture/listing-a.bin",
+  "inputSpan": {
+    "sampleId": "SAMPLE-CLOUD-NONSENSITIVE",
+    "byteOffset": 0,
+    "byteCount": 32768,
+    "immutableId": "sha256:a60b8750a30e9a37aab59cccf34ff0aeb601c27ed8deeeb9e07e1613bb643258",
+    "sha256": "sha256:a60b8750a30e9a37aab59cccf34ff0aeb601c27ed8deeeb9e07e1613bb643258"
+  },
+  "httpMethod": "GET",
+  "checkpointBefore": null,
+  "authorization": "valid",
+  "requestedAt": "2026-12-02T08:06:50.985332Z"
+}

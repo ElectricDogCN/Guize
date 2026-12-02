@@ -1,0 +1,48 @@
+{
+  "sourceId": "src_poc006",
+  "sandboxId": "poc006-local-v1-attempt-004",
+  "subjectVersion": "{\"openlist_version\":\"v4.2.6-poc006-audit.2\",\"provider_api_or_sdk_version\":\"OpenList v4.2.6-poc006-audit.2 WebDAV and List API\"}",
+  "endpointURL": "http://127.0.0.1:15626/api/fs/list",
+  "configurationRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/openlist-resource.json",
+  "acceptanceProfile": {
+    "id": "local-v1",
+    "version": 1,
+    "bindingRevision": 1,
+    "scope": "LOCAL_FULL_V1"
+  },
+  "inputSamples": [
+    {
+      "id": "SAMPLE-CLOUD-NONSENSITIVE",
+      "immutableId": "sha256:a60b8750a30e9a37aab59cccf34ff0aeb601c27ed8deeeb9e07e1613bb643258",
+      "checksum": "sha256:a60b8750a30e9a37aab59cccf34ff0aeb601c27ed8deeeb9e07e1613bb643258"
+    }
+  ],
+  "scope": "GENERIC_OPENLIST_SANDBOX",
+  "runId": "directory-repeat-1",
+  "pageNo": 1,
+  "requestId": "a633d2ce5b5f4c99bc2520b639f76a3b",
+  "traceId": "fe409253d330467db295d89842e17fe7",
+  "schemaVersion": 1,
+  "kind": "local_source_listing_transport_execution",
+  "commandArgs": [
+    "python3",
+    "-B",
+    "poc/POC-06-baidu-cloud/capture_openlist_listing.py",
+    "--openlist-sha256",
+    "90e47ae50d807a5a961e309e11fe90d6042e9add8f4a4b01635e0e93a87316e3",
+    "--request",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/listing/directory-repeat-1-page-1-request.json",
+    "--response",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/listing/directory-repeat-1-page-1-response.http",
+    "--stderr",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/listing/directory-repeat-1-page-1-stderr.txt"
+  ],
+  "toolBuild": "sha256:ebf870481db0970a63308609f43a7bd9a617843511dde798851f1d7990965de0",
+  "pid": 215,
+  "startedAt": "2026-12-02T08:06:45.934907Z",
+  "finishedAt": "2026-12-02T08:06:46.236341Z",
+  "exitCode": 0,
+  "requestRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/listing/directory-repeat-1-page-1-request.json",
+  "responseRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/listing/directory-repeat-1-page-1-response.http",
+  "stderrRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/listing/directory-repeat-1-page-1-stderr.txt"
+}

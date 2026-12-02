@@ -1,0 +1,83 @@
+{
+  "observedAt": "2026-12-02T07:58:07.189178+00:00",
+  "captureBeforeExecutionFields": {
+    "host_os": "Ubuntu 24.04.1 LTS",
+    "kernel": "6.18.58.1-microsoft-standard-WSL2",
+    "cpu": {
+      "architecture": "x86_64",
+      "model": "AMD Ryzen 7 8845H w/ Radeon 780M Graphics"
+    },
+    "memory": {
+      "totalKiB": 16009080
+    },
+    "gpu": "unused in this POC",
+    "driver": "GPU driver unused in this POC",
+    "runtime": "Linux processes in an isolated WSL venue",
+    "tool_versions": {
+      "python": "3.11.17",
+      "postgresSelectedBuild": "postgres (PostgreSQL) 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)",
+      "openlistSelectedBuild": "v4.2.6-poc006-audit.2"
+    },
+    "network_profile": "planned private PID and network namespaces with loopback only",
+    "storage_profile": "planned temporary OpenList local directories and peer PostgreSQL over a Unix socket",
+    "source_validation_scope": "GENERIC_OPENLIST_SANDBOX",
+    "injected_failure_matrix": {
+      "schemaVersion": 1,
+      "scope": "LOCAL_FULL_V1",
+      "cases": [
+        {
+          "caseId": "http_429",
+          "fault": "http_429",
+          "parameters": {
+            "attempts": 2
+          },
+          "observation": "exercised",
+          "rawOutputRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/outcomes.json"
+        },
+        {
+          "caseId": "http_5xx",
+          "fault": "http_5xx",
+          "parameters": {
+            "attempts": 2
+          },
+          "observation": "exercised",
+          "rawOutputRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/outcomes.json"
+        },
+        {
+          "caseId": "network_disconnect",
+          "fault": "network_disconnect",
+          "parameters": {
+            "attempts": 2
+          },
+          "observation": "exercised",
+          "rawOutputRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/outcomes.json"
+        },
+        {
+          "caseId": "auth_expired",
+          "fault": "auth_expired",
+          "parameters": {
+            "attempts": 1
+          },
+          "observation": "exercised",
+          "rawOutputRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/outcomes.json"
+        }
+      ]
+    },
+    "openlist_version": "v4.2.6-poc006-audit.2",
+    "provider_api_or_sdk_version": "OpenList v4.2.6-poc006-audit.2 WebDAV and List API"
+  },
+  "snapshot": {
+    "runtimeToolDigests": {
+      "psql": "sha256:df8031178589c31c7bc20aa2adf902e1cc3f0aa9ea12428aa5db3d476cbcac1a",
+      "createdb": "sha256:a463523de0ddc2871bae56e82b84b16e2618f8cc909e9e3a42089f20fd75d792",
+      "curl": "sha256:1ccbd3dae948374ba8eef1ebda26c64b783ede50b463196e53666e0880bdac60"
+    }
+  },
+  "postgres": "postgres (PostgreSQL) 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)",
+  "futureOnly": true,
+  "servicesStarted": 0,
+  "networkRequests": 0,
+  "completeFixedSourceMarkdownCount": 1006,
+  "fullMarkdownProjectionCheck": "Checking 1006 Markdown files...\n\nOK: No issues found\n",
+  "newRawDocuments": 5
+}

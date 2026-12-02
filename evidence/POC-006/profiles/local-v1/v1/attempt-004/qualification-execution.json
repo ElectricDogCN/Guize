@@ -1,0 +1,1207 @@
+{
+  "schemaVersion": 1,
+  "pocId": "POC-06",
+  "taskId": "POC-006",
+  "evidencePath": "evidence/POC-006",
+  "executor": "/root",
+  "samples": [
+    {
+      "id": "SAMPLE-CLOUD-NONSENSITIVE",
+      "immutableId": "sha256:a60b8750a30e9a37aab59cccf34ff0aeb601c27ed8deeeb9e07e1613bb643258",
+      "checksum": "sha256:a60b8750a30e9a37aab59cccf34ff0aeb601c27ed8deeeb9e07e1613bb643258",
+      "approved": true,
+      "approvalRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/approvals/sample-approval.json"
+    }
+  ],
+  "environmentCaptured": {
+    "host_os": "Ubuntu 24.04.1 LTS",
+    "kernel": "6.18.58.1-microsoft-standard-WSL2",
+    "cpu": {
+      "architecture": "x86_64",
+      "model": "AMD Ryzen 7 8845H w/ Radeon 780M Graphics"
+    },
+    "memory": {
+      "totalKiB": 16009080
+    },
+    "gpu": "unused in this POC",
+    "driver": "GPU driver unused in this POC",
+    "runtime": "Linux processes in an isolated WSL venue",
+    "tool_versions": {
+      "python": "3.11.17",
+      "postgresSelectedBuild": "postgres (PostgreSQL) 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)",
+      "openlistSelectedBuild": "v4.2.6-poc006-audit.2"
+    },
+    "network_profile": "planned private PID and network namespaces with loopback only",
+    "storage_profile": "planned temporary OpenList local directories and peer PostgreSQL over a Unix socket",
+    "source_validation_scope": "GENERIC_OPENLIST_SANDBOX",
+    "injected_failure_matrix": {
+      "schemaVersion": 1,
+      "scope": "LOCAL_FULL_V1",
+      "cases": [
+        {
+          "caseId": "http_429",
+          "fault": "http_429",
+          "parameters": {
+            "attempts": 2
+          },
+          "observation": "exercised",
+          "rawOutputRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/outcomes.json"
+        },
+        {
+          "caseId": "http_5xx",
+          "fault": "http_5xx",
+          "parameters": {
+            "attempts": 2
+          },
+          "observation": "exercised",
+          "rawOutputRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/outcomes.json"
+        },
+        {
+          "caseId": "network_disconnect",
+          "fault": "network_disconnect",
+          "parameters": {
+            "attempts": 2
+          },
+          "observation": "exercised",
+          "rawOutputRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/outcomes.json"
+        },
+        {
+          "caseId": "auth_expired",
+          "fault": "auth_expired",
+          "parameters": {
+            "attempts": 1
+          },
+          "observation": "exercised",
+          "rawOutputRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/outcomes.json"
+        }
+      ]
+    },
+    "openlist_version": "v4.2.6-poc006-audit.2",
+    "provider_api_or_sdk_version": "OpenList v4.2.6-poc006-audit.2 WebDAV and List API",
+    "acceptanceProfile": {
+      "id": "local-v1",
+      "version": 1,
+      "bindingRevision": 1,
+      "scope": "LOCAL_FULL_V1"
+    },
+    "sourceFaultOutcomeRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/outcomes.json",
+    "rawExecutionArtifacts": [
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/listing/directory-repeat-1-page-1-request.json",
+        "artifactType": "command_output",
+        "byteCount": 1504,
+        "sha256": "sha256:745009f9ecf0e9c0a105f8e3666872eff4b8d5f45cbdf58d1c01990903b0fc9a"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/listing/directory-repeat-1-page-1-response.http",
+        "artifactType": "produced_media",
+        "byteCount": 488,
+        "sha256": "sha256:620c11c9fd9832838893ae6acdc48b271402f92e0e72aa56d0b36e284a8d8627"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/listing/directory-repeat-1-page-1-stderr.txt",
+        "artifactType": "command_output",
+        "byteCount": 0,
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/listing/directory-repeat-1-page-1-execution.json",
+        "artifactType": "measurement_output",
+        "byteCount": 2169,
+        "sha256": "sha256:3b477f308e2876ed14467289e7ba1484641e96f87e1edb6c183ec5566442c136"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/listing/directory-repeat-1-page-1-file-request.json",
+        "artifactType": "command_output",
+        "byteCount": 1488,
+        "sha256": "sha256:efa850be3634e955d7bdc5356897d829c00ed722c0a9e33f233d2dbceb68f900"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/listing/directory-repeat-1-page-1-file-metadata.json",
+        "artifactType": "command_output",
+        "byteCount": 606,
+        "sha256": "sha256:b585818fc1463fb73d18b6fff25813f0d8848218d45508efd164d17cf8eb6b03"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/listing/directory-repeat-1-page-1-file-stderr.txt",
+        "artifactType": "command_output",
+        "byteCount": 0,
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/listing/directory-repeat-1-page-2-request.json",
+        "artifactType": "command_output",
+        "byteCount": 1504,
+        "sha256": "sha256:d54c121e949b65b419e1853bc3b16260b500257334fcba46aa38b828f9560e6a"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/listing/directory-repeat-1-page-2-response.http",
+        "artifactType": "produced_media",
+        "byteCount": 488,
+        "sha256": "sha256:e82bff3a1631b536ce693804d3ce00082b5c6c319a89afa51326186fe9fa4c49"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/listing/directory-repeat-1-page-2-stderr.txt",
+        "artifactType": "command_output",
+        "byteCount": 0,
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/listing/directory-repeat-1-page-2-execution.json",
+        "artifactType": "measurement_output",
+        "byteCount": 2169,
+        "sha256": "sha256:b58af2468e393b546605891d2cfc1188ba74c0beb5bfae3eb5efed32fe0656e6"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/listing/directory-repeat-1-page-2-file-request.json",
+        "artifactType": "command_output",
+        "byteCount": 1488,
+        "sha256": "sha256:3c0a92d29b5b9049ba69c4ef12a6da29c1b73d7dc891c2c8eb8d11df8099dd6b"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/listing/directory-repeat-1-page-2-file-metadata.json",
+        "artifactType": "command_output",
+        "byteCount": 606,
+        "sha256": "sha256:b79cb12766c1aecddfee085582673ff7dc494c4c0617df42ab77e73fc134db65"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/listing/directory-repeat-1-page-2-file-stderr.txt",
+        "artifactType": "command_output",
+        "byteCount": 0,
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/listing/directory-repeat-2-page-1-request.json",
+        "artifactType": "command_output",
+        "byteCount": 1504,
+        "sha256": "sha256:c838c2af9552f17d9efd02fce6544a6e2de277557fde5e43aff59438155fa9f6"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/listing/directory-repeat-2-page-1-response.http",
+        "artifactType": "produced_media",
+        "byteCount": 488,
+        "sha256": "sha256:035876901b240ac7dd3834fafac01f8d46bfc5d6174f118ca84aa27d8657a4bb"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/listing/directory-repeat-2-page-1-stderr.txt",
+        "artifactType": "command_output",
+        "byteCount": 0,
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/listing/directory-repeat-2-page-1-execution.json",
+        "artifactType": "measurement_output",
+        "byteCount": 2169,
+        "sha256": "sha256:a3f1fe1f92c23221b88d0d0c22c141843296afe8de34cae989a8d7c48cc6f406"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/listing/directory-repeat-2-page-1-file-request.json",
+        "artifactType": "command_output",
+        "byteCount": 1488,
+        "sha256": "sha256:b3e618bbd241d1ccccaf718c31d24fd2a5bc16e68120d60731c95c03a67ce38f"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/listing/directory-repeat-2-page-1-file-metadata.json",
+        "artifactType": "command_output",
+        "byteCount": 606,
+        "sha256": "sha256:1e497de7883cf3dd5689978ec793e049edbe274e8c1c3ba9ac2c30cc9aefaacb"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/listing/directory-repeat-2-page-1-file-stderr.txt",
+        "artifactType": "command_output",
+        "byteCount": 0,
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/listing/directory-repeat-2-page-2-request.json",
+        "artifactType": "command_output",
+        "byteCount": 1504,
+        "sha256": "sha256:4d6fa0ff82f8331c559dabb636dc5b197a489ef134412adc878eb961967103aa"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/listing/directory-repeat-2-page-2-response.http",
+        "artifactType": "produced_media",
+        "byteCount": 488,
+        "sha256": "sha256:51dbc697dd4d4c2032b37880104fd4dd9f86e04748f32299c6c4532256c116c0"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/listing/directory-repeat-2-page-2-stderr.txt",
+        "artifactType": "command_output",
+        "byteCount": 0,
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/listing/directory-repeat-2-page-2-execution.json",
+        "artifactType": "measurement_output",
+        "byteCount": 2169,
+        "sha256": "sha256:7fc09fed382470022ffe7ae0a1af245437a071e198e8fb1c1c1e7ec939942f46"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/listing/directory-repeat-2-page-2-file-request.json",
+        "artifactType": "command_output",
+        "byteCount": 1488,
+        "sha256": "sha256:27f1d9d66f5de5b3e34d3246e578424cccfcacd130e8cf109f2ccaeb1b954686"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/listing/directory-repeat-2-page-2-file-metadata.json",
+        "artifactType": "command_output",
+        "byteCount": 606,
+        "sha256": "sha256:b36af25c7ccab566df932ab3f62ce71b780dc8ffdafa45d07ae6bcad365cd9b5"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/listing/directory-repeat-2-page-2-file-stderr.txt",
+        "artifactType": "command_output",
+        "byteCount": 0,
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/assessment-policy.json",
+        "artifactType": "command_output",
+        "sha256": "sha256:715518b743086d443f352d7af450c8a8c7908058ea4dca2dd2f6d816e7d6aed1",
+        "byteCount": 3929
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/assessment-judgments.json",
+        "artifactType": "command_output",
+        "sha256": "sha256:2284cc61137fe9480848ec0ee749aef872ed4686239f96065723a03ebb6549fe",
+        "byteCount": 3267
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/documents/api-webdav-guide.txt",
+        "artifactType": "command_output",
+        "sha256": "sha256:18732161e23d50e475435d2cab89316e0247980652edc6f270e765363c59f76e",
+        "byteCount": 10958
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/documents/api-catalog-guide.txt",
+        "artifactType": "command_output",
+        "sha256": "sha256:0f1d2ed6ca7adbe2f6c2dacb2b27d887d349e798080a0df153c5e1e6a52d1308",
+        "byteCount": 1094
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/assessment/api-stdout.json",
+        "artifactType": "command_output",
+        "sha256": "sha256:18f24e1f21f4721149ea80fa13bbdede2bc98b095a1f2493a8d69df382fcb36e",
+        "byteCount": 3064
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/assessment/api-execution.json",
+        "artifactType": "command_output",
+        "sha256": "sha256:6e539a105c43b9b280732983ce688d69e429070fb6fc6f0555de880fcf1cbfc2",
+        "byteCount": 3304
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/assessment/api-basis.json",
+        "artifactType": "measurement_output",
+        "sha256": "sha256:c89d83b901aa4755364d6db1a97dc75812987d490354ef666184e20016d54ac8",
+        "byteCount": 687
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/documents/sdk-webdav-package-api.txt",
+        "artifactType": "command_output",
+        "sha256": "sha256:f61fb952be544cd9089e5a60e00db1a0f5ce926d62efed40d271761cd886b848",
+        "byteCount": 6270
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/assessment/sdk-stdout.json",
+        "artifactType": "command_output",
+        "sha256": "sha256:85c07e9559d5212fedfc97c0142e745eb1aac323aa0a9ba01c464418f65858f8",
+        "byteCount": 2517
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/assessment/sdk-execution.json",
+        "artifactType": "command_output",
+        "sha256": "sha256:9ba6aa3e62e4dd6720214c71c73a55c9d59d12882e829753ccb0de82121c7725",
+        "byteCount": 2699
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/assessment/sdk-basis.json",
+        "artifactType": "measurement_output",
+        "sha256": "sha256:54cb7bed4f0fa9bde97311f794c7d6d1d617533507adc352e9dc7a51b838c53f",
+        "byteCount": 664
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/documents/versioning-go.mod",
+        "artifactType": "command_output",
+        "sha256": "sha256:14b60d58d992af7091fa0d0f2ccc32167f2000a1d8cb616eef5fcd408c08e8e5",
+        "byteCount": 15614
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/assessment/versioning-stdout.json",
+        "artifactType": "command_output",
+        "sha256": "sha256:07352e91a5e345a96d7e22f4ad1b05de258ef6ea103cbacc7ce79dd43c8ceb07",
+        "byteCount": 2271
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/assessment/versioning-execution.json",
+        "artifactType": "command_output",
+        "sha256": "sha256:be9ad2a3a3d78065abde5abc99ec13a8a107de7629af9b667818a52f9d2ac9ac",
+        "byteCount": 2692
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/assessment/versioning-basis.json",
+        "artifactType": "measurement_output",
+        "sha256": "sha256:58f67327a0b35656eaaac68e16a355548d8a23cca2f48a792e5e75402c4240d4",
+        "byteCount": 682
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/documents/support-config.yml",
+        "artifactType": "command_output",
+        "sha256": "sha256:332d7fe25cf2f86b6c629df7e5b9b1fbae9e6faec06a98cc4d243770ee78d9a3",
+        "byteCount": 463
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/assessment/support-stdout.json",
+        "artifactType": "command_output",
+        "sha256": "sha256:f2b8eed8e2b5b362ba1d3a4729b90259a16fd70c1e1c6690712eef37e19f5848",
+        "byteCount": 2164
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/assessment/support-execution.json",
+        "artifactType": "command_output",
+        "sha256": "sha256:ddf1b91e4f8234b3ac93fe8c5f8332b6f3bd613c969d64f0836ee5dcbd0faee1",
+        "byteCount": 2706
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/assessment/support-basis.json",
+        "artifactType": "measurement_output",
+        "sha256": "sha256:baa43117ab27418e3e392e34e6057c3c35eb91fe18671f7c95ab517322064c22",
+        "byteCount": 703
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/listing-observation.json",
+        "artifactType": "measurement_output",
+        "sha256": "sha256:d12e8b2fb6381791039d1e9085bff3c12d579035cb90869c224dc76d928ac586",
+        "byteCount": 8149
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/http_429/1-request",
+        "artifactType": "command_output",
+        "byteCount": 1632,
+        "sha256": "sha256:e083286bb4784939c723726fffe1149f389c600fe361060878371cec81ef6112"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/http_429/1-response",
+        "artifactType": "produced_media",
+        "byteCount": 88,
+        "sha256": "sha256:c377e607a4d59d73ef8c85264488e2ec392139ee8510e29ea67fba8d487f5267"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/http_429/1-progress",
+        "artifactType": "command_output",
+        "byteCount": 319,
+        "sha256": "sha256:14d7bb9409bbc74c914fc75def48323e9dae279ff362ad2c70df86ea30dbd95b"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/http_429/1-stderr",
+        "artifactType": "command_output",
+        "byteCount": 0,
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/http_429/1-execution",
+        "artifactType": "measurement_output",
+        "byteCount": 2278,
+        "sha256": "sha256:8b60f00a5e3ab645c5626d0ad6b30378b341906707561ce23b769ea27c4a1bca"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/http_429/2-request",
+        "artifactType": "command_output",
+        "byteCount": 1632,
+        "sha256": "sha256:88807a21025a692f2cddbb1704f365de08d2f36634229d88bdef73a44cc01216"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/http_429/2-response",
+        "artifactType": "produced_media",
+        "byteCount": 33088,
+        "sha256": "sha256:2820cf52e69c828aa4ce7fa68d682227d0f50501c10e1a885d533c244be44d69"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/http_429/2-progress",
+        "artifactType": "command_output",
+        "byteCount": 400,
+        "sha256": "sha256:8eaeca1e767af9863d60f10ebd7f55f9917f81657e48459b818b40737aacf0af"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/http_429/2-stderr",
+        "artifactType": "command_output",
+        "byteCount": 0,
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/http_429/2-execution",
+        "artifactType": "measurement_output",
+        "byteCount": 2278,
+        "sha256": "sha256:193770f673db5c3da87e3df9d8cda8ef1995ca3f72da50da33c41500951c869f"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/http_5xx/1-request",
+        "artifactType": "command_output",
+        "byteCount": 1632,
+        "sha256": "sha256:fee544fef5365cd38aacd164d956f178c6b3f93c929e22369ada49534480fe3b"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/http_5xx/1-response",
+        "artifactType": "produced_media",
+        "byteCount": 74,
+        "sha256": "sha256:03d50455a5e5fc0650a851dfd896384c0820a9e254e1068b08f09a3c0d2875c2"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/http_5xx/1-progress",
+        "artifactType": "command_output",
+        "byteCount": 319,
+        "sha256": "sha256:11639527def44370cc0d3d818a66397ebe1a6596ece060338d1a0a4569470891"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/http_5xx/1-stderr",
+        "artifactType": "command_output",
+        "byteCount": 0,
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/http_5xx/1-execution",
+        "artifactType": "measurement_output",
+        "byteCount": 2278,
+        "sha256": "sha256:f1988e8915d04bac37a62996a037d28be53d924f93b38730094b02445163b890"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/http_5xx/2-request",
+        "artifactType": "command_output",
+        "byteCount": 1632,
+        "sha256": "sha256:c3607fc3cb80db9b753e00856bf8af219917b3480402ca3cbbd9cc31075c4e12"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/http_5xx/2-response",
+        "artifactType": "produced_media",
+        "byteCount": 33088,
+        "sha256": "sha256:20694dc1b4be69b6ad55f7a8581f6c0ef0d6fef9b8a082f9b33e6562d0a85d58"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/http_5xx/2-progress",
+        "artifactType": "command_output",
+        "byteCount": 400,
+        "sha256": "sha256:b7f2a4957e432aa70addd5021bf2c1b4b619fd5b28aa5d5825bd92f32a547d4b"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/http_5xx/2-stderr",
+        "artifactType": "command_output",
+        "byteCount": 0,
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/http_5xx/2-execution",
+        "artifactType": "measurement_output",
+        "byteCount": 2278,
+        "sha256": "sha256:f685410b1b535107883bd30ca56a4ed157698ecdefa1de3d42f1f1145631c6e9"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/network_disconnect/1-request",
+        "artifactType": "command_output",
+        "byteCount": 1642,
+        "sha256": "sha256:7a50ca6a564bd35e2e97d3b761fc71920b01d8804af253e6205b554ef458beba"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/network_disconnect/1-response",
+        "artifactType": "produced_media",
+        "byteCount": 0,
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/network_disconnect/1-progress",
+        "artifactType": "command_output",
+        "byteCount": 319,
+        "sha256": "sha256:1b39e5b5ee8db5a4bc7d724e32ba5b379d72553640f9475a2a1f96031769e4e4"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/network_disconnect/1-stderr",
+        "artifactType": "command_output",
+        "byteCount": 35,
+        "sha256": "sha256:4e259361391d0599e6abafa1cc7512aa08c900f5e6044a2bee609135744e1276"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/network_disconnect/1-execution",
+        "artifactType": "measurement_output",
+        "byteCount": 2369,
+        "sha256": "sha256:a123d024e5c7348e85b1a4fe63e2b6bf2c749661cd339ebc0563292ff01d1bd4"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/network_disconnect/2-request",
+        "artifactType": "command_output",
+        "byteCount": 1642,
+        "sha256": "sha256:b2381f22a0a5ed0a390d0dbbcae16106584681f7001f3fa1bce3761a9cd33ea6"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/network_disconnect/2-response",
+        "artifactType": "produced_media",
+        "byteCount": 33088,
+        "sha256": "sha256:356044f3a49c75a7fd030489ddea77f0a318d9751aa81b5c7521f9f12ee344bd"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/network_disconnect/2-progress",
+        "artifactType": "command_output",
+        "byteCount": 400,
+        "sha256": "sha256:d5ed9bef8eb4070098c9838627dd3b9243ff50b1ec0a568daa394c5e1d7f50cc"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/network_disconnect/2-stderr",
+        "artifactType": "command_output",
+        "byteCount": 0,
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/network_disconnect/2-execution",
+        "artifactType": "measurement_output",
+        "byteCount": 2368,
+        "sha256": "sha256:729582e4dfebb9f0afd2d4f4feeda6a0f92100a365436386dc79a4cf6ce80908"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/interrupted_sync/1-request",
+        "artifactType": "command_output",
+        "byteCount": 1640,
+        "sha256": "sha256:827d2d19155021116923fc071a2a4fb641c56ae625cf1dc7c9bc016d82e3803c"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/interrupted_sync/1-response",
+        "artifactType": "produced_media",
+        "byteCount": 0,
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/interrupted_sync/1-progress",
+        "artifactType": "command_output",
+        "byteCount": 338,
+        "sha256": "sha256:16af95931bb382c4938a8bf223051ed779db281705ecd68105e63b2bf963a0f0"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/interrupted_sync/1-stderr",
+        "artifactType": "command_output",
+        "byteCount": 0,
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/interrupted_sync/1-execution",
+        "artifactType": "measurement_output",
+        "byteCount": 2352,
+        "sha256": "sha256:e74ffeb21d75a8fee9c177a08691538ec6095d99ab826afe9a0234203989129b"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/interrupted_sync/2-request",
+        "artifactType": "command_output",
+        "byteCount": 1659,
+        "sha256": "sha256:bf23c87de207d1990f622c69fffc921662733d23f8b90f51dbc800fd3103c95f"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/interrupted_sync/2-response",
+        "artifactType": "produced_media",
+        "byteCount": 33088,
+        "sha256": "sha256:7ee122e1d41abfbf9e4452c025c90bc339c10b3857e3195ca72394090cf4f599"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/interrupted_sync/2-progress",
+        "artifactType": "command_output",
+        "byteCount": 400,
+        "sha256": "sha256:bb8f6e12618f49e11a1f6373406f644b5bcb37f4a9ed387f537666b3f72cb105"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/interrupted_sync/2-stderr",
+        "artifactType": "command_output",
+        "byteCount": 0,
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/interrupted_sync/2-execution",
+        "artifactType": "measurement_output",
+        "byteCount": 2350,
+        "sha256": "sha256:fb60464da32be62e8ba65a87fc2a048cccac4d6f35583cee1aba6f48fbfed30c"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/duplicate_replay/1-request",
+        "artifactType": "command_output",
+        "byteCount": 1640,
+        "sha256": "sha256:2a49da6e9a37e446a7f328f9a2240e56fc73fd8e790a01eeeabaf4b888c252a9"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/duplicate_replay/1-response",
+        "artifactType": "produced_media",
+        "byteCount": 33088,
+        "sha256": "sha256:26c5d83f6c4b837bcade6ee9d83535329b8ef062d1ab45a8934886f8b04e14a7"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/duplicate_replay/1-progress",
+        "artifactType": "command_output",
+        "byteCount": 400,
+        "sha256": "sha256:0f1646cea2d6aa78c52e250d92d108440d04fe2a90a912d70d08f9560cdb5377"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/duplicate_replay/1-stderr",
+        "artifactType": "command_output",
+        "byteCount": 0,
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/duplicate_replay/1-execution",
+        "artifactType": "measurement_output",
+        "byteCount": 2350,
+        "sha256": "sha256:6804f74f3b06b348827aa8ba03b986bd22940203edf4c3c55d96addd284ded50"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/duplicate_replay/2-request",
+        "artifactType": "command_output",
+        "byteCount": 1656,
+        "sha256": "sha256:7bc3051fbeaf1d7168181805bff518e97c34fbe56408ed578a862dce085e3535"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/duplicate_replay/2-response",
+        "artifactType": "produced_media",
+        "byteCount": 33088,
+        "sha256": "sha256:f8be395f1f2cdb0b252e8aed0c1a17ae27e140059574695837d419e620ff51b1"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/duplicate_replay/2-progress",
+        "artifactType": "command_output",
+        "byteCount": 380,
+        "sha256": "sha256:6a10d68ac291c5cfd252ea5216bafeb004bdee8495e1c1f34d27fc9580bb12e1"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/duplicate_replay/2-stderr",
+        "artifactType": "command_output",
+        "byteCount": 0,
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/duplicate_replay/2-execution",
+        "artifactType": "measurement_output",
+        "byteCount": 2350,
+        "sha256": "sha256:149108df2f3618991462530653297f682b8d14af95d774043045622b60c1706e"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/source_delete/1-request",
+        "artifactType": "command_output",
+        "byteCount": 1656,
+        "sha256": "sha256:0fda845cdcf97fea6a11811a8597cb642f2ecbd4d5d337fe1d3b2dd9eea9c605"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/source_delete/1-response",
+        "artifactType": "produced_media",
+        "byteCount": 65,
+        "sha256": "sha256:0b08949642b04219d93f38b9822add4de6a4d1ee7cbd1ba82d7af6d877d104d4"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/source_delete/1-progress",
+        "artifactType": "command_output",
+        "byteCount": 338,
+        "sha256": "sha256:67c16ce0102169f5ccd34dac3699cd6052f5bcf5dedd4ce7f72e21eedbe553d0"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/source_delete/1-stderr",
+        "artifactType": "command_output",
+        "byteCount": 0,
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/source_delete/1-execution",
+        "artifactType": "measurement_output",
+        "byteCount": 2323,
+        "sha256": "sha256:9204647764278efe5e118c572d980a672bbeef4ff4c605c0d59efb9060259ffb"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/auth_expired/1-request",
+        "artifactType": "command_output",
+        "byteCount": 1638,
+        "sha256": "sha256:0e2d33dc0e2691f429a6e236cc3153121bca5756e28d83e24d02492490970ffa"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/auth_expired/1-response",
+        "artifactType": "produced_media",
+        "byteCount": 104,
+        "sha256": "sha256:ef8d32672c1d329a5665e7f1c08196f4a2a5d43c7bcd0b2d06cf669405a92e59"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/auth_expired/1-progress",
+        "artifactType": "command_output",
+        "byteCount": 319,
+        "sha256": "sha256:b8ad7514c41c59f955d1b5a13e7defa83ee4a6e1111819e85143b8ac0133aafe"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/auth_expired/1-stderr",
+        "artifactType": "command_output",
+        "byteCount": 0,
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/auth_expired/1-execution",
+        "artifactType": "measurement_output",
+        "byteCount": 2426,
+        "sha256": "sha256:0c9dd319547d325d52c599e65add82a6d318abdbcf7e09e75f142825ec938629"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/expired-origin.json",
+        "artifactType": "command_output",
+        "byteCount": 4568,
+        "sha256": "sha256:0c6565ea8768110d8b715219ac8e89715dc6ecdb1b9e22756cc435bb724b5152"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/expired-server-audit.jsonl",
+        "artifactType": "command_output",
+        "byteCount": 167,
+        "sha256": "sha256:e98377d1e10d94085b11e274bdddcbcab61b4d2139c020b71b0eea9938acfce8"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/outcomes.json",
+        "artifactType": "scope_observation",
+        "byteCount": 17895,
+        "sha256": "sha256:24529adf3f141ba4e5c92c9972fc8e2bb3c1aa20b32583b822bc31420643eaef"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/authenticated-request.json",
+        "artifactType": "command_output",
+        "byteCount": 1452,
+        "sha256": "sha256:bde38dfe6fe1cf48ca444b8b92275bb96ea4c7945c8fd61ab219a8ecb626e4bb"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/authenticated-response.http",
+        "artifactType": "produced_media",
+        "byteCount": 33088,
+        "sha256": "sha256:0f1583790328fbb6eac8a2daa733431bf7c217bca409be016dfba77d8083154c"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/authenticated-execution.json",
+        "artifactType": "command_output",
+        "byteCount": 5262,
+        "sha256": "sha256:49d234569c976b36f38b6538645518e9bdef3e2f30bb4ddcceb141552797f30a"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/authenticated-body.bin",
+        "artifactType": "produced_media",
+        "byteCount": 32768,
+        "sha256": "sha256:a60b8750a30e9a37aab59cccf34ff0aeb601c27ed8deeeb9e07e1613bb643258"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/authenticated-origin.json",
+        "artifactType": "measurement_output",
+        "byteCount": 1485,
+        "sha256": "sha256:f9658ce8c55a4601a0da29665c2a4c177f3dbaa948b377890c4b8e0f58d32699"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/authenticated-process.json",
+        "artifactType": "command_output",
+        "byteCount": 967,
+        "sha256": "sha256:3479dbfa71de1b9f669b3820af737b226ed218fb82f4474f023bd1ec00ed102c"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/authenticated-client.stdout.json",
+        "artifactType": "command_output",
+        "byteCount": 245,
+        "sha256": "sha256:e9961b62e05e6671c27713b98b7abeba52227738a882c9440e25c2b4287b1a95"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/authenticated-client.stderr.txt",
+        "artifactType": "command_output",
+        "byteCount": 0,
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/authenticated-server-audit.jsonl",
+        "artifactType": "command_output",
+        "byteCount": 658,
+        "sha256": "sha256:2c8358125ea2e46da63e633c9c374c0fa69c66de8479879937047ebe34ff4ba6"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/anonymous_denied-request.json",
+        "artifactType": "command_output",
+        "byteCount": 1415,
+        "sha256": "sha256:c6eda2c17bfb07b5f75947162c69c7fbeffda7cb1f77c0af673002fb0f799fa1"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/anonymous_denied-response.http",
+        "artifactType": "produced_media",
+        "byteCount": 146,
+        "sha256": "sha256:449307ec81a8c3b028f2d172c3c69df6fc37eb809d7f7b93cbfe9db702a4a8de"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/anonymous_denied-execution.json",
+        "artifactType": "command_output",
+        "byteCount": 4291,
+        "sha256": "sha256:2f6d76c5dbfb445af046730f4eae21701d20ef04c6bc8c19076d9665e22f360d"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/anonymous_denied-body.bin",
+        "artifactType": "produced_media",
+        "byteCount": 0,
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/anonymous_denied-origin.json",
+        "artifactType": "measurement_output",
+        "byteCount": 1431,
+        "sha256": "sha256:294879019b7e83618da477b8c4a4372c1fcde412f157816294653747eeb9c13a"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/anonymous_denied-process.json",
+        "artifactType": "command_output",
+        "byteCount": 978,
+        "sha256": "sha256:decb012b86d2af39d84caaee4c4a370c147579751f3a460786d444f923bd7492"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/anonymous_denied-client.stdout.json",
+        "artifactType": "command_output",
+        "byteCount": 245,
+        "sha256": "sha256:ee3188327803b663dd4b7d05cf5d99d3b75ce5a5bbbfbdc73eea4c31e8e7f396"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/anonymous_denied-client.stderr.txt",
+        "artifactType": "command_output",
+        "byteCount": 0,
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/anonymous_denied-server-audit.jsonl",
+        "artifactType": "command_output",
+        "byteCount": 167,
+        "sha256": "sha256:64888e085726944d6cc8d7b87b6e67208541120229e5c44d54b6768082c1d922"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/invalid_auth_denied-request.json",
+        "artifactType": "command_output",
+        "byteCount": 1467,
+        "sha256": "sha256:8dd8a7f0f3f7e9764c759edf84ce2b69c8837dcb4cffa4779adb9dee7d561d37"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/invalid_auth_denied-response.http",
+        "artifactType": "produced_media",
+        "byteCount": 104,
+        "sha256": "sha256:d353da07ae8b1fb40473d780dd6d9f56e252f1d3f583d6cd4597f6eddf783ed6"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/invalid_auth_denied-execution.json",
+        "artifactType": "command_output",
+        "byteCount": 4309,
+        "sha256": "sha256:1dfff9074c73f6e270ef5c0d1728ff1598f9cf97ebde4ec93141293dd216bbd9"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/invalid_auth_denied-body.bin",
+        "artifactType": "produced_media",
+        "byteCount": 0,
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/invalid_auth_denied-origin.json",
+        "artifactType": "measurement_output",
+        "byteCount": 1482,
+        "sha256": "sha256:1a7847fd963a2f3f7c38f3839404f0ac3810aed6501267512b34485abdf8c739"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/invalid_auth_denied-process.json",
+        "artifactType": "command_output",
+        "byteCount": 987,
+        "sha256": "sha256:e651a589f58303e2590e52996aabdbd82028195113836633b6b118571cae6a2c"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/invalid_auth_denied-client.stdout.json",
+        "artifactType": "command_output",
+        "byteCount": 245,
+        "sha256": "sha256:1e79f71a37fe99576f6e882833078e1788d31a304d3fb07cb869a3af7938afc6"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/invalid_auth_denied-client.stderr.txt",
+        "artifactType": "command_output",
+        "byteCount": 0,
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/invalid_auth_denied-server-audit.jsonl",
+        "artifactType": "command_output",
+        "byteCount": 167,
+        "sha256": "sha256:2ad98a711b8cc75a0aa7d1372fb2ea61229df43fd67cd41a60fad638dc388bcd"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/report.json",
+        "artifactType": "measurement_output",
+        "byteCount": 4545,
+        "sha256": "sha256:ff404d955ff41aefd59f6312c8c4f2c602ac3508cf1eea5380ee7f8d96e14716"
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/native-pipeline.stdout",
+        "artifactType": "command_output",
+        "sha256": "sha256:2c5a17901589c7b7fc168a57484babe78ba35556ceda7506a51de748d99dc13e",
+        "byteCount": 238
+      },
+      {
+        "ref": "evidence/POC-006/profiles/local-v1/v1/attempt-004/pre-execution-environment.json",
+        "artifactType": "scope_observation",
+        "sha256": "sha256:4b307a1318235edf857103b60b6b10033d22f405f7cd3d9e39b8dd61381fe84f",
+        "byteCount": 3011
+      }
+    ],
+    "inputSampleArtifacts": [
+      {
+        "sampleId": "SAMPLE-CLOUD-NONSENSITIVE",
+        "inputArtifactRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/sample-a.bin",
+        "sha256": "sha256:a60b8750a30e9a37aab59cccf34ff0aeb601c27ed8deeeb9e07e1613bb643258",
+        "byteCount": 32768,
+        "immutableId": "sha256:a60b8750a30e9a37aab59cccf34ff0aeb601c27ed8deeeb9e07e1613bb643258"
+      }
+    ],
+    "sourceListingRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/listing-observation.json",
+    "sourceAuthenticationRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/report.json",
+    "testedSource": {
+      "commit": "1f8d6638e55c7821588e710d450e47945fc9ab59",
+      "tree": "704679c3fa66e97f0cde29583b1b814af9973a58"
+    },
+    "acceptanceProfileConfigurationRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/profile-configuration.json",
+    "executionWindow": {
+      "startedAt": "2026-12-02T08:06:19.166946Z",
+      "finishedAt": "2026-12-02T08:07:31.172989Z"
+    }
+  },
+  "resources": [
+    {
+      "id": "RES-OPENLIST-LOCAL",
+      "configurationRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/openlist-resource.json",
+      "bookingRef": null
+    }
+  ],
+  "commands": [
+    {
+      "command": "python3 -B poc/POC-06-baidu-cloud/record_openlist_assessment.py --policy evidence/POC-006/profiles/local-v1/v1/attempt-004/assessment-policy.json --policy-sha256 sha256:715518b743086d443f352d7af450c8a8c7908058ea4dca2dd2f6d816e7d6aed1 --decision evidence/POC-006/profiles/local-v1/v1/attempt-004/assessment-judgments.json --criterion api --rubric local-openlist-maintainability-v1 --reviewer /root/gz022_planning_independent_review --stdout evidence/POC-006/profiles/local-v1/v1/attempt-004/assessment/api-stdout.json --document evidence/POC-006/profiles/local-v1/v1/attempt-004/documents/api-webdav-guide.txt --document evidence/POC-006/profiles/local-v1/v1/attempt-004/documents/api-catalog-guide.txt",
+      "expectedExitCodes": [
+        0
+      ],
+      "exitCode": 0,
+      "outputRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/assessment/api-stdout.json"
+    },
+    {
+      "command": "python3 -B poc/POC-06-baidu-cloud/record_openlist_assessment.py --policy evidence/POC-006/profiles/local-v1/v1/attempt-004/assessment-policy.json --policy-sha256 sha256:715518b743086d443f352d7af450c8a8c7908058ea4dca2dd2f6d816e7d6aed1 --decision evidence/POC-006/profiles/local-v1/v1/attempt-004/assessment-judgments.json --criterion sdk --rubric local-openlist-maintainability-v1 --reviewer /root/gz022_planning_independent_review --stdout evidence/POC-006/profiles/local-v1/v1/attempt-004/assessment/sdk-stdout.json --document evidence/POC-006/profiles/local-v1/v1/attempt-004/documents/sdk-webdav-package-api.txt",
+      "expectedExitCodes": [
+        0
+      ],
+      "exitCode": 0,
+      "outputRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/assessment/sdk-stdout.json"
+    },
+    {
+      "command": "python3 -B poc/POC-06-baidu-cloud/record_openlist_assessment.py --policy evidence/POC-006/profiles/local-v1/v1/attempt-004/assessment-policy.json --policy-sha256 sha256:715518b743086d443f352d7af450c8a8c7908058ea4dca2dd2f6d816e7d6aed1 --decision evidence/POC-006/profiles/local-v1/v1/attempt-004/assessment-judgments.json --criterion support --rubric local-openlist-maintainability-v1 --reviewer /root/gz022_planning_independent_review --stdout evidence/POC-006/profiles/local-v1/v1/attempt-004/assessment/support-stdout.json --document evidence/POC-006/profiles/local-v1/v1/attempt-004/documents/support-config.yml",
+      "expectedExitCodes": [
+        0
+      ],
+      "exitCode": 0,
+      "outputRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/assessment/support-stdout.json"
+    },
+    {
+      "command": "python3 -B poc/POC-06-baidu-cloud/record_openlist_assessment.py --policy evidence/POC-006/profiles/local-v1/v1/attempt-004/assessment-policy.json --policy-sha256 sha256:715518b743086d443f352d7af450c8a8c7908058ea4dca2dd2f6d816e7d6aed1 --decision evidence/POC-006/profiles/local-v1/v1/attempt-004/assessment-judgments.json --criterion versioning --rubric local-openlist-maintainability-v1 --reviewer /root/gz022_planning_independent_review --stdout evidence/POC-006/profiles/local-v1/v1/attempt-004/assessment/versioning-stdout.json --document evidence/POC-006/profiles/local-v1/v1/attempt-004/documents/versioning-go.mod",
+      "expectedExitCodes": [
+        0
+      ],
+      "exitCode": 0,
+      "outputRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/assessment/versioning-stdout.json"
+    }
+  ],
+  "rawOutputRefs": [
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/listing/directory-repeat-1-page-1-request.json",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/listing/directory-repeat-1-page-1-response.http",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/listing/directory-repeat-1-page-1-stderr.txt",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/listing/directory-repeat-1-page-1-execution.json",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/listing/directory-repeat-1-page-1-file-request.json",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/listing/directory-repeat-1-page-1-file-metadata.json",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/listing/directory-repeat-1-page-1-file-stderr.txt",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/listing/directory-repeat-1-page-2-request.json",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/listing/directory-repeat-1-page-2-response.http",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/listing/directory-repeat-1-page-2-stderr.txt",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/listing/directory-repeat-1-page-2-execution.json",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/listing/directory-repeat-1-page-2-file-request.json",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/listing/directory-repeat-1-page-2-file-metadata.json",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/listing/directory-repeat-1-page-2-file-stderr.txt",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/listing/directory-repeat-2-page-1-request.json",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/listing/directory-repeat-2-page-1-response.http",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/listing/directory-repeat-2-page-1-stderr.txt",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/listing/directory-repeat-2-page-1-execution.json",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/listing/directory-repeat-2-page-1-file-request.json",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/listing/directory-repeat-2-page-1-file-metadata.json",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/listing/directory-repeat-2-page-1-file-stderr.txt",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/listing/directory-repeat-2-page-2-request.json",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/listing/directory-repeat-2-page-2-response.http",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/listing/directory-repeat-2-page-2-stderr.txt",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/listing/directory-repeat-2-page-2-execution.json",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/listing/directory-repeat-2-page-2-file-request.json",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/listing/directory-repeat-2-page-2-file-metadata.json",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/listing/directory-repeat-2-page-2-file-stderr.txt",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/assessment-policy.json",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/assessment-judgments.json",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/documents/api-webdav-guide.txt",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/documents/api-catalog-guide.txt",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/assessment/api-stdout.json",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/assessment/api-execution.json",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/assessment/api-basis.json",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/documents/sdk-webdav-package-api.txt",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/assessment/sdk-stdout.json",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/assessment/sdk-execution.json",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/assessment/sdk-basis.json",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/documents/versioning-go.mod",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/assessment/versioning-stdout.json",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/assessment/versioning-execution.json",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/assessment/versioning-basis.json",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/documents/support-config.yml",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/assessment/support-stdout.json",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/assessment/support-execution.json",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/assessment/support-basis.json",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/listing-observation.json",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/http_429/1-request",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/http_429/1-response",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/http_429/1-progress",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/http_429/1-stderr",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/http_429/1-execution",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/http_429/2-request",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/http_429/2-response",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/http_429/2-progress",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/http_429/2-stderr",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/http_429/2-execution",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/http_5xx/1-request",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/http_5xx/1-response",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/http_5xx/1-progress",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/http_5xx/1-stderr",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/http_5xx/1-execution",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/http_5xx/2-request",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/http_5xx/2-response",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/http_5xx/2-progress",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/http_5xx/2-stderr",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/http_5xx/2-execution",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/network_disconnect/1-request",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/network_disconnect/1-response",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/network_disconnect/1-progress",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/network_disconnect/1-stderr",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/network_disconnect/1-execution",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/network_disconnect/2-request",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/network_disconnect/2-response",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/network_disconnect/2-progress",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/network_disconnect/2-stderr",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/network_disconnect/2-execution",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/interrupted_sync/1-request",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/interrupted_sync/1-response",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/interrupted_sync/1-progress",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/interrupted_sync/1-stderr",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/interrupted_sync/1-execution",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/interrupted_sync/2-request",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/interrupted_sync/2-response",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/interrupted_sync/2-progress",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/interrupted_sync/2-stderr",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/interrupted_sync/2-execution",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/duplicate_replay/1-request",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/duplicate_replay/1-response",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/duplicate_replay/1-progress",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/duplicate_replay/1-stderr",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/duplicate_replay/1-execution",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/duplicate_replay/2-request",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/duplicate_replay/2-response",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/duplicate_replay/2-progress",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/duplicate_replay/2-stderr",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/duplicate_replay/2-execution",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/source_delete/1-request",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/source_delete/1-response",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/source_delete/1-progress",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/source_delete/1-stderr",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/source_delete/1-execution",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/auth_expired/1-request",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/auth_expired/1-response",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/auth_expired/1-progress",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/auth_expired/1-stderr",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/auth_expired/1-execution",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/expired-origin.json",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/expired-server-audit.jsonl",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/outcomes.json",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/authenticated-request.json",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/authenticated-response.http",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/authenticated-execution.json",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/authenticated-body.bin",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/authenticated-origin.json",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/authenticated-process.json",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/authenticated-client.stdout.json",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/authenticated-client.stderr.txt",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/authenticated-server-audit.jsonl",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/anonymous_denied-request.json",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/anonymous_denied-response.http",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/anonymous_denied-execution.json",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/anonymous_denied-body.bin",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/anonymous_denied-origin.json",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/anonymous_denied-process.json",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/anonymous_denied-client.stdout.json",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/anonymous_denied-client.stderr.txt",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/anonymous_denied-server-audit.jsonl",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/invalid_auth_denied-request.json",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/invalid_auth_denied-response.http",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/invalid_auth_denied-execution.json",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/invalid_auth_denied-body.bin",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/invalid_auth_denied-origin.json",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/invalid_auth_denied-process.json",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/invalid_auth_denied-client.stdout.json",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/invalid_auth_denied-client.stderr.txt",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/invalid_auth_denied-server-audit.jsonl",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/authentication/report.json",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/native-pipeline.stdout",
+    "evidence/POC-006/profiles/local-v1/v1/attempt-004/pre-execution-environment.json"
+  ],
+  "measurements": [
+    {
+      "id": "listing_stability",
+      "actual": true
+    },
+    {
+      "id": "maintainability",
+      "actual": 0.5
+    },
+    {
+      "id": "rate_limit_429_classified_retried",
+      "actual": true
+    },
+    {
+      "id": "upstream_5xx_classified_retried",
+      "actual": true
+    },
+    {
+      "id": "network_failure_classified_retried",
+      "actual": true
+    },
+    {
+      "id": "interrupted_sync_resume_or_idempotent_rerun",
+      "actual": true
+    },
+    {
+      "id": "duplicate_objects_prevented",
+      "actual": true
+    },
+    {
+      "id": "source_deletion_preserves_logical_asset",
+      "actual": true
+    },
+    {
+      "id": "generic_source_scope_verified",
+      "actual": true
+    },
+    {
+      "id": "auth_flow_supported",
+      "actual": true
+    },
+    {
+      "id": "privacy_review_approved",
+      "actual": true
+    },
+    {
+      "id": "license_review_approved",
+      "actual": true
+    }
+  ],
+  "complianceReviews": [
+    {
+      "type": "privacy",
+      "subjectVersion": "{\"openlist_version\":\"v4.2.6-poc006-audit.2\",\"provider_api_or_sdk_version\":\"OpenList v4.2.6-poc006-audit.2 WebDAV and List API\"}",
+      "reviewRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/privacy-review.json"
+    },
+    {
+      "type": "license",
+      "subjectVersion": "{\"openlist_version\":\"v4.2.6-poc006-audit.2\",\"provider_api_or_sdk_version\":\"OpenList v4.2.6-poc006-audit.2 WebDAV and List API\"}",
+      "reviewRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/license-review.json"
+    }
+  ],
+  "provenance": {
+    "input_sha256": "sha256:a60b8750a30e9a37aab59cccf34ff0aeb601c27ed8deeeb9e07e1613bb643258"
+  },
+  "notes": "Private Generic OpenList and WebDAV local fixture. Baidu production scope remains deferred."
+}

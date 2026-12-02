@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "kind": "local_source_listing_observations",
+  "sourceId": "src_poc006",
+  "sandboxId": "poc006-local-v1-attempt-004",
+  "subjectVersion": "{\"openlist_version\":\"v4.2.6-poc006-audit.2\",\"provider_api_or_sdk_version\":\"OpenList v4.2.6-poc006-audit.2 WebDAV and List API\"}",
+  "endpointURL": "http://127.0.0.1:15626/api/fs/list",
+  "configurationRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/openlist-resource.json",
+  "acceptanceProfile": {
+    "id": "local-v1",
+    "version": 1,
+    "bindingRevision": 1,
+    "scope": "LOCAL_FULL_V1"
+  },
+  "inputSamples": [
+    {
+      "id": "SAMPLE-CLOUD-NONSENSITIVE",
+      "immutableId": "sha256:a60b8750a30e9a37aab59cccf34ff0aeb601c27ed8deeeb9e07e1613bb643258",
+      "checksum": "sha256:a60b8750a30e9a37aab59cccf34ff0aeb601c27ed8deeeb9e07e1613bb643258"
+    }
+  ],
+  "runs": [
+    {
+      "runId": "directory-repeat-1",
+      "pages": [
+        {
+          "transportExecutionRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/listing/directory-repeat-1-page-1-execution.json",
+          "traceId": "fe409253d330467db295d89842e17fe7",
+          "requestId": "a633d2ce5b5f4c99bc2520b639f76a3b",
+          "requestedAt": "2026-12-02T08:06:45.934907Z",
+          "finishedAt": "2026-12-02T08:06:46.236341Z",
+          "requestCursor": null,
+          "nextCursor": "2",
+          "statusCode": 200,
+          "objects": [
+            {
+              "objectId": "poc006-sample-a-directory",
+              "versionId": "sha256:151441bb61919b406b5c4117465c9f70615c6b7337fc8ef81ac15d2c7ac88db4",
+              "name": "sample-a",
+              "kind": "directory"
+            }
+          ]
+        },
+        {
+          "transportExecutionRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/listing/directory-repeat-1-page-2-execution.json",
+          "traceId": "c8a61969b0a24183af26fdeae2fdab7c",
+          "requestId": "f27d7a4035e140d9a70baad54d0e2f6e",
+          "requestedAt": "2026-12-02T08:06:46.583820Z",
+          "finishedAt": "2026-12-02T08:06:46.894038Z",
+          "requestCursor": "2",
+          "nextCursor": null,
+          "statusCode": 200,
+          "objects": [
+            {
+              "objectId": "poc006-sample-b-directory",
+              "versionId": "sha256:92ea6de768341aa57234289f5f8ab6a6063b2b3871ae8681844ecef68b3b0823",
+              "name": "sample-b",
+              "kind": "directory"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "runId": "directory-repeat-2",
+      "pages": [
+        {
+          "transportExecutionRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/listing/directory-repeat-2-page-1-execution.json",
+          "traceId": "eeb8d95ad2a34e0c8864a0fac34e3c29",
+          "requestId": "b4a5ad5bcd2c48b5af5bf83d9bef2ddb",
+          "requestedAt": "2026-12-02T08:06:47.220513Z",
+          "finishedAt": "2026-12-02T08:06:47.516789Z",
+          "requestCursor": null,
+          "nextCursor": "2",
+          "statusCode": 200,
+          "objects": [
+            {
+              "objectId": "poc006-sample-a-directory",
+              "versionId": "sha256:151441bb61919b406b5c4117465c9f70615c6b7337fc8ef81ac15d2c7ac88db4",
+              "name": "sample-a",
+              "kind": "directory"
+            }
+          ]
+        },
+        {
+          "transportExecutionRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/listing/directory-repeat-2-page-2-execution.json",
+          "traceId": "97f760c9aa074c9c86a938cddec209c4",
+          "requestId": "fa523a3d8ea24b21bd5b787c9288afa0",
+          "requestedAt": "2026-12-02T08:06:47.851131Z",
+          "finishedAt": "2026-12-02T08:06:48.181576Z",
+          "requestCursor": "2",
+          "nextCursor": null,
+          "statusCode": 200,
+          "objects": [
+            {
+              "objectId": "poc006-sample-b-directory",
+              "versionId": "sha256:92ea6de768341aa57234289f5f8ab6a6063b2b3871ae8681844ecef68b3b0823",
+              "name": "sample-b",
+              "kind": "directory"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "assessment": [
+    {
+      "criterionId": "api",
+      "status": "limited",
+      "rationale": "Pinned OpenList-Docs 6da7ecadcfa668db33355f60aa8c26cd6ff9fe25 WebDAV guide (api-webdav-guide.txt:30-33,53-69; SHA256 18732161e23d50e475435d2cab89316e0247980652edc6f270e765363c59f76e) documents read permission, /dav endpoint and account authentication. Its API catalog guide (api-catalog-guide.txt:22; SHA256 0f1d2ed6ca7adbe2f6c2dacb2b27d887d349e798080a0df153c5e1e6a52d1308) only links an external catalog; these fixed bytes do not contain a versioned List API request/response/authentication specification or establish its applicability to private audit.2. No linked site was fetched. No new attempt-004 runtime capture has occurred in this documentary review. The documented WebDAV route and pinned implementation support a limited integration finding, not the rubric available condition requiring version applicability and matching runtime operations.",
+      "observedAt": "2026-12-02T08:06:48.624872Z",
+      "basisRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/assessment/api-basis.json",
+      "basisSha256": "sha256:c89d83b901aa4755364d6db1a97dc75812987d490354ef666184e20016d54ac8"
+    },
+    {
+      "criterionId": "sdk",
+      "status": "limited",
+      "rationale": "sdk-webdav-package-api.txt:3,66,86,89 (SHA256 f61fb952be544cd9089e5a60e00db1a0f5ce926d62efed40d271761cd886b848) is retained native go doc -all output for github.com/OpenListTeam/OpenList/v4/pkg/gowebdav: NewClient, ReadDir and ReadStream form an inspectable reusable WebDAV client. Native generation receipt e106970871408dc050056668a6c7123af1bdaadc06c628753441125d1a465ef2 identifies Go1.27.0 and tree 491a7d0a18db1506560aadab7b830a4f6fbade2f; independently checked upstream 2bdf16d5 and audit source 377f92f4 contain that exact package tree and matching source declarations. The repeat output and receipt are byte-identical. This is vendored WebDAV package documentation, not evidence of an independently released/supported OpenList List API SDK. No separate client release or support contract is established.",
+      "observedAt": "2026-12-02T08:06:48.654994Z",
+      "basisRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/assessment/sdk-basis.json",
+      "basisSha256": "sha256:54cb7bed4f0fa9bde97311f794c7d6d1d617533507adc352e9dc7a51b838c53f"
+    },
+    {
+      "criterionId": "versioning",
+      "status": "limited",
+      "rationale": "versioning-go.mod:1-5 (SHA256 14b60d58d992af7091fa0d0f2ccc32167f2000a1d8cb616eef5fcd408c08e8e5) pins the OpenList/v4 module, Go and toolchain plus dependency versions; its raw bytes equal fixed upstream 2bdf16d5967d0a403f67d809efd5a418b8f5bd30 and audit.2 source 377f92f443e1f5d41a5690f549e00bd9b4a95885. The private observation build remains independently identified, with the vendored WebDAV tree unchanged. These immutable identities do not establish a compatibility/deprecation policy covering either used interface, and no such guarantee for the private derivative is evidenced.",
+      "observedAt": "2026-12-02T08:06:48.683438Z",
+      "basisRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/assessment/versioning-basis.json",
+      "basisSha256": "sha256:58f67327a0b35656eaaac68e16a355548d8a23cca2f48a792e5e75402c4240d4"
+    },
+    {
+      "criterionId": "support",
+      "status": "limited",
+      "rationale": "support-config.yml:1-13 (SHA256 332d7fe25cf2f86b6c629df7e5b9b1fbae9e6faec06a98cc4d243770ee78d9a3), byte-identical in fixed upstream and audit.2 source, lists GitHub Discussions and Telegram community intake. It supplies no interface-specific lifecycle, response commitment, or upstream undertaking to support the private audit.2 instrumentation. Availability of those remote channels was not checked and is not inferred from retained configuration alone.",
+      "observedAt": "2026-12-02T08:06:48.713231Z",
+      "basisRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/assessment/support-basis.json",
+      "basisSha256": "sha256:baa43117ab27418e3e392e34e6057c3c35eb91fe18671f7c95ab517322064c22"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 2,
+  "pocId": "POC-06",
+  "taskId": "POC-006",
+  "acceptanceProfile": {
+    "id": "local-v1",
+    "version": 1,
+    "bindingRevision": 1,
+    "scope": "LOCAL_FULL_V1"
+  },
+  "kind": "measurement_domain_review",
+  "measurementId": "maintainability",
+  "unit": "ordinal",
+  "environmentCaptured": {
+    "host_os": "Ubuntu 24.04.1 LTS",
+    "kernel": "6.18.58.1-microsoft-standard-WSL2",
+    "cpu": {
+      "architecture": "x86_64",
+      "model": "AMD Ryzen 7 8845H w/ Radeon 780M Graphics"
+    },
+    "memory": {
+      "totalKiB": 16009080
+    },
+    "gpu": "unused in this POC",
+    "driver": "GPU driver unused in this POC",
+    "runtime": "Linux processes in an isolated WSL venue",
+    "tool_versions": {
+      "python": "3.11.17",
+      "postgresSelectedBuild": "postgres (PostgreSQL) 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)",
+      "openlistSelectedBuild": "v4.2.6-poc006-audit.2"
+    },
+    "network_profile": "planned private PID and network namespaces with loopback only",
+    "storage_profile": "planned temporary OpenList local directories and peer PostgreSQL over a Unix socket",
+    "source_validation_scope": "GENERIC_OPENLIST_SANDBOX",
+    "injected_failure_matrix": {
+      "schemaVersion": 1,
+      "scope": "LOCAL_FULL_V1",
+      "cases": [
+        {
+          "caseId": "http_429",
+          "fault": "http_429",
+          "parameters": {
+            "attempts": 2
+          },
+          "observation": "exercised",
+          "rawOutputRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/outcomes.json"
+        },
+        {
+          "caseId": "http_5xx",
+          "fault": "http_5xx",
+          "parameters": {
+            "attempts": 2
+          },
+          "observation": "exercised",
+          "rawOutputRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/outcomes.json"
+        },
+        {
+          "caseId": "network_disconnect",
+          "fault": "network_disconnect",
+          "parameters": {
+            "attempts": 2
+          },
+          "observation": "exercised",
+          "rawOutputRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/outcomes.json"
+        },
+        {
+          "caseId": "auth_expired",
+          "fault": "auth_expired",
+          "parameters": {
+            "attempts": 1
+          },
+          "observation": "exercised",
+          "rawOutputRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/faults/outcomes.json"
+        }
+      ]
+    },
+    "openlist_version": "v4.2.6-poc006-audit.2",
+    "provider_api_or_sdk_version": "OpenList v4.2.6-poc006-audit.2 WebDAV and List API"
+  },
+  "domain": {
+    "mode": "bounded",
+    "minimum": 0,
+    "maximum": 1,
+    "integral": false
+  },
+  "definitionRef": "evidence/POC-006/profiles/local-v1/v1/attempt-004/maintainability-rubric-definition.json",
+  "decision": "approved",
+  "reviewer": "/root/gz022_planning_independent_review",
+  "approvedAt": "2026-12-02T08:01:18Z"
+}

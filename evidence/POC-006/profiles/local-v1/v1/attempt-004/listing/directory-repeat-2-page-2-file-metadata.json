@@ -1,0 +1,16 @@
+{
+  "scope": "GENERIC_OPENLIST_SANDBOX",
+  "page": 2,
+  "total": 2,
+  "status": 200,
+  "name": "listing-b.bin",
+  "byteCount": 16384,
+  "modifiedAt": "2026-12-01T08:00:00+08:00",
+  "fixtureId": "poc006-local-sample-b",
+  "fixtureVersion": "sha256:afa8eba79f453aca70b220c39b62c5b2ed1f4c05d7c7414d0b31b01795f588f6",
+  "fixtureSha256": "afa8eba79f453aca70b220c39b62c5b2ed1f4c05d7c7414d0b31b01795f588f6",
+  "signaturePresent": true,
+  "nativeResponseSha256": "c681fe372845b4420d6a2c25dc73498748997afeda401a274b4797d85ba1be0e",
+  "nativeResponseBytes": 544,
+  "observedAt": "2026-12-02T08:06:48.520256+00:00"
+}
