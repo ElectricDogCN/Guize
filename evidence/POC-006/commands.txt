@@ -15,3 +15,9 @@ Command: python -B -m unittest discover -s poc/POC-06-baidu-cloud -v
 Exit Code: 0
 Result: Windows 7 tests passed. Linux 7 tests passed.
 Evidence: assessment-recorder-v1/receipt.json
+
+POC-006 目录和文件分页采集器
+Command: python -B -m unittest discover -s poc/POC-06-baidu-cloud -v
+Exit Code: 0
+Result: Windows 9 tests passed. Linux 9 tests passed.
+Evidence: listing-collector-v1/windows.txt, listing-collector-v1/linux.txt, listing-collector-v1/smoke.json
