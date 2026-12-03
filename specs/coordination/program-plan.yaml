@@ -215,6 +215,11 @@ foundationTasks:
     status: completed
     completionRef: PR-443
     mergeCommit: 570cef89f9bd10b420591e398ff26d603e4fc1ee
+  - taskId: OPS-044
+    title: 保留独立主线 CI 并优化零号分片调度
+    status: reserved
+    completionRef: ISSUE-451
+    mergeCommit: null
 waves:
   - {id: W1, order: 1, name: "需求与 POC 计划", maxConcurrent: 2, maxHighRisk: 1}
   - {id: W2, order: 2, name: "OpenAPI + 独立 POC", maxConcurrent: 3, maxHighRisk: 1}
