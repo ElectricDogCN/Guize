@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 2,
+  "kind": "v1-implementation-split",
+  "taskId": "OPS-042",
+  "issue": 434,
+  "reservationParent": "e734290b6cb89b6747c1987631384d6b5b67de07",
+  "parentTaskId": "GZ-013",
+  "originalParentSha256": "2c7b390513ce4b9928589fa2fa129f6536d3f449da998d4c809056a46bc42af1",
+  "child": {
+    "taskId": "GZ-036",
+    "title": "独立实现 WebDAV 来源发现和读取连接器",
+    "kind": "vertical-slice",
+    "status": "planned",
+    "workPackage": "WP-M1",
+    "riskLevel": "medium",
+    "ownerRole": "task-owner-agent",
+    "reviewerRole": "independent-review-agent",
+    "coordinationGroup": "gz-036",
+    "wave": "W12",
+    "integrationOrder": 1,
+    "dependsOn": [
+      "POC-005"
+    ],
+    "requirementIds": [
+      "REQ-V1-0001",
+      "REQ-V1-0008"
+    ],
+    "moduleIds": [
+      "MOD-CONNECTOR",
+      "MOD-SOURCE"
+    ],
+    "outputPaths": [
+      "plugins/connectors/webdav/**",
+      "evidence/GZ-036/**"
+    ],
+    "sharedPaths": [],
+    "producesContracts": [],
+    "consumesContracts": [
+      "OPENAPI-V1",
+      "POC-05-EVIDENCE"
+    ],
+    "acceptanceIds": [],
+    "pocIds": [],
+    "issue": null,
+    "branchPattern": "feat/GZ-036-*",
+    "exitGate": "用本地 OpenList 固定样本验证探测、有界目录发现、元数据和有限字节读取，区分定位符、版本校验值和已验证的提供方身份。普通 WebDAV 不声明提供方稳定 ID 或原生分页；来源无稳定 ID 时由上层使用内部标识及路径历史。资产、访问授权和 ATS 播放由 GZ-013 联验。"
+  }
+}

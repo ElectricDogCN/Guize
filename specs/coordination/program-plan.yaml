@@ -205,6 +205,11 @@ foundationTasks:
     status: completed
     completionRef: PR-431
     mergeCommit: 925cd2fd231094c3f0bd618d17a04bbc115fce36
+  - taskId: OPS-042
+    title: 登记 GZ-036 WebDAV 插件独立交付
+    status: reserved
+    completionRef: ISSUE-434
+    mergeCommit: null
 waves:
   - {id: W1, order: 1, name: "需求与 POC 计划", maxConcurrent: 2, maxHighRisk: 1}
   - {id: W2, order: 2, name: "OpenAPI + 独立 POC", maxConcurrent: 3, maxHighRisk: 1}
