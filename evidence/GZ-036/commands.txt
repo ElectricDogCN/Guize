@@ -1,0 +1,4 @@
+# GZ-036
+
+git diff --check 570cef89f9bd10b420591e398ff26d603e4fc1ee...HEAD
+python scripts/check-task-file.py --task GZ-036
