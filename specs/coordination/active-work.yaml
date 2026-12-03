@@ -19,7 +19,7 @@ tasks:
   agentRole: implementer
   branch: chore/OPS-044-governance-ci-scheduling
   baseBranch: main
-  baseSha: 9021754b0bf75dfeeaed82f697716575db189afc
+  baseSha: ac5b8b2c33856054d86337cb637ac1b37f88adb6
   workPackage: WP-M0-01
   programPlan: specs/coordination/program-plan.yaml
   programTaskId: OPS-044

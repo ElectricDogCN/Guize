@@ -1,5 +1,13 @@
 # OPS-044
 
+## 当前实施
+
+阶段 `in_progress/implementer`，OPS-044 工作分支 `chore/OPS-044-governance-ci-scheduling`，Issue [#451](https://github.com/ElectricDogCN/Guize/issues/451)，当前基线 `ac5b8b2c33856054d86337cb637ac1b37f88adb6`。受验前置是 `f76cd22f50d5b30af09b7b6588e519c8a9cadc36`。按已受验启用的两条独占写范围实施固定补丁，本地 12 项工作流契约已通过。
+
+Owner ElectricDogCN，Coordinator、Implementer 与 Integrator 为 /root，Reviewer 为 `/root/gz022_planning_independent_review`。 [当前回执](test-results/implementation-ci-scheduling.json) 保留上阶段实际独立决定、原生输出及官方执行清单。原 1,078 项、完整 1,140 项和 30 分钟上限继续验收。Reviewer 核对准确实施源，Integrator 合入后完整复验。必要时沿正式流程回退两条实施路径。
+
+## 上阶段历史交接
+
 ## 当前启用
 
 阶段 `in_progress/implementer`，OPS-044 工作分支 `chore/OPS-044-governance-ci-scheduling`，Issue [#451](https://github.com/ElectricDogCN/Guize/issues/451)，当前基线 `9021754b0bf75dfeeaed82f697716575db189afc`。受验前置是 `20408306aab16e0257cc6c51ad839c44712c48fd`。以已受验登记启用本任务的两条范围。本次只更新生命周期及自身交接。
