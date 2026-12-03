@@ -1,0 +1,11 @@
+OPS-042 登记验证命令
+
+python scripts/check-task-file.py --task OPS-042
+python scripts/check-schemas.py
+python scripts/check-program-plan-history.py --base-ref origin/main --head-ref HEAD --task OPS-042
+python scripts/check-program-plan-transitions.py --base-ref origin/main --head-ref HEAD --task OPS-042
+python scripts/run-task-scope-gate.py --task OPS-042 --base origin/main
+python scripts/check-evidence.py --task OPS-042
+python scripts/check-markdown.py
+
+固定源运行保存真实退出码。
