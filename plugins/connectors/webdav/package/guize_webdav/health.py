@@ -2,8 +2,12 @@
 
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
+from time import monotonic
 
 from .capabilities import observed_capabilities
+
+
+HEALTH_PROBE_SECONDS = 0.65
 
 
 def create_health_server(connector, locator: str, sample: bytes, port: int) -> ThreadingHTTPServer:
@@ -12,7 +16,8 @@ def create_health_server(connector, locator: str, sample: bytes, port: int) -> T
             if self.path != "/health":
                 self.send_error(404)
                 return
-            capabilities = observed_capabilities(connector, locator, sample)
+            deadline = monotonic() + HEALTH_PROBE_SECONDS
+            capabilities = observed_capabilities(connector, locator, sample, deadline=deadline)
             response = {"status": "READY" if capabilities else "UNAVAILABLE", "capabilities": capabilities}
             body = json.dumps(response, separators=(",", ":")).encode("utf-8")
             self.send_response(200 if capabilities else 503)

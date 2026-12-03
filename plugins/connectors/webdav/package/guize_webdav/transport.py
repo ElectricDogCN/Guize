@@ -2,14 +2,15 @@
 from __future__ import annotations
 
 import base64
+from contextlib import contextmanager, suppress
 import hashlib
 import http.client
 import math
 import re
+import socket
+from threading import Event, Timer
 import time
-import urllib.error
 import urllib.parse
-import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 
@@ -48,11 +49,6 @@ def _segments(locator):
     return parts
 
 
-class _NoRedirect(urllib.request.HTTPRedirectHandler):
-    def redirect_request(self, req, fp, code, msg, headers, newurl):
-        return None
-
-
 class OpenListSource:
     """No mutation, proxy, remote origin, redirect, or persistent credentials."""
     def __init__(self, base_url, *, username=None, password=None, timeout=5.0):
@@ -69,14 +65,14 @@ class OpenListSource:
                 or parsed.query or parsed.fragment or not parsed.path.startswith("/dav/")
                 or not parsed.path.endswith("/") or "%" in parsed.path):
             raise SourceError("LOOPBACK_DAV_PREFIX_REQUIRED")
-        _segments(parsed.path[1:])
+        prefix_segments = _segments(parsed.path[1:])
         if type(timeout) not in (int, float) or not math.isfinite(timeout) or not 0 < timeout <= 30:
             raise SourceError("INVALID_SOCKET_TIMEOUT")
-        self.base = urllib.parse.urlunsplit(parsed)
+        encoded_prefix = "/" + "/".join(urllib.parse.quote(part, safe="") for part in prefix_segments) + "/"
+        self.base = urllib.parse.urlunsplit(parsed._replace(path=encoded_prefix))
         self.origin = parsed.scheme, parsed.hostname, port
         self.prefix = parsed.path
         self.timeout = float(timeout)
-        self.opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), _NoRedirect())
         self._authorization = None
         if username is not None or password is not None:
             if (not isinstance(username, str) or not username or ":" in username
@@ -91,7 +87,56 @@ class OpenListSource:
         path = "/".join(urllib.parse.quote(part, safe="") for part in parts)
         return self.base + path + ("/" if directory and path else "")
 
-    def observe(self, method, locator="", *, maximum_bytes, headers=None):
+    @contextmanager
+    def _response(self, method, url, headers, deadline):
+        remaining = self.timeout if deadline is None else deadline - time.monotonic()
+        if remaining <= 0:
+            raise SourceError("DAV_DEADLINE_EXCEEDED")
+        connection = http.client.HTTPConnection(self.origin[1], self.origin[2], timeout=min(self.timeout, remaining))
+        watched_socket = None
+        timer = None
+        interrupted = Event()
+
+        def deadline_reached():
+            return deadline is not None and (interrupted.is_set() or time.monotonic() >= deadline)
+
+        try:
+            if deadline is not None:
+                connection.connect()
+                # Own a handle to this connection even if HTTPConnection releases its socket.
+                watched_socket = connection.sock.dup()
+                remaining = deadline - time.monotonic()
+                if remaining <= 0:
+                    raise SourceError("DAV_DEADLINE_EXCEEDED")
+
+                def interrupt_read():
+                    interrupted.set()
+                    with suppress(OSError):
+                        watched_socket.shutdown(socket.SHUT_RDWR)
+
+                watcher = Timer(remaining, interrupt_read)
+                watcher.daemon = True
+                watcher.start()
+                timer = watcher
+            connection.request(method, urllib.parse.urlsplit(url).path,
+                               body=PROPFIND_BODY if method == "PROPFIND" else None, headers=headers)
+            with connection.getresponse() as response:
+                yield response
+            if deadline_reached():
+                raise SourceError("DAV_DEADLINE_EXCEEDED")
+        except (OSError, http.client.HTTPException, SourceError):
+            if deadline_reached():
+                raise SourceError("DAV_DEADLINE_EXCEEDED") from None
+            raise
+        finally:
+            if timer is not None:
+                timer.cancel()
+                timer.join()
+            if watched_socket is not None:
+                watched_socket.close()
+            connection.close()
+
+    def observe(self, method, locator="", *, maximum_bytes, headers=None, deadline=None):
         if method not in ("PROPFIND", "HEAD", "GET"):
             raise SourceError("READ_ONLY_METHOD_REQUIRED")
         if type(maximum_bytes) is not int or not 0 < maximum_bytes <= MAX_BODY_BYTES:
@@ -104,7 +149,7 @@ class OpenListSource:
             if not isinstance(value, str) or len(value) > 1024 or any(ord(c) < 32 for c in value):
                 raise SourceError("INVALID_REQUEST_HEADER")
         url = self._url(locator, method == "PROPFIND")
-        request_headers = {**supplied, "Accept-Encoding": "identity",
+        request_headers = {**supplied, "Accept-Encoding": "identity", "Connection": "close",
                            "User-Agent": "Guize-POC005-read-only"}
         if self._authorization is not None:
             request_headers["Authorization"] = self._authorization
@@ -126,14 +171,7 @@ class OpenListSource:
         if method == "PROPFIND":
             observation["requestHeaders"]["Depth"] = "1"
         try:
-            request = urllib.request.Request(
-                url, data=PROPFIND_BODY if method == "PROPFIND" else None,
-                method=method, headers=request_headers)
-            try:
-                response = self.opener.open(request, timeout=self.timeout)
-            except urllib.error.HTTPError as error:
-                response = error
-            with response:
+            with self._response(method, url, request_headers, deadline) as response:
                 observation["status"] = response.status
                 for name in RESPONSE_HEADERS:
                     values = response.headers.get_all(name, [])
@@ -170,8 +208,10 @@ class OpenListSource:
         except SourceError as error:
             error.observation = observation
             observation["error"] = error.code
+            if error.code == "DAV_DEADLINE_EXCEEDED":
+                observation["bodyComplete"] = False
             raise
-        except (OSError, urllib.error.URLError, http.client.HTTPException, ValueError):
+        except (OSError, http.client.HTTPException, ValueError):
             observation["error"] = "SOURCE_TRANSPORT_FAILURE"
             raise SourceError("SOURCE_TRANSPORT_FAILURE", observation) from None
         finally:
