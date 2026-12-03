@@ -3,3 +3,7 @@ OPS-044 登记
 Command: python -B -m pytest -q -p no:cacheprovider tests/governance/test_workflow_contract.py
 Exit Code: 0
 Result: PASS
+
+Command: python3.11 -B -m pytest -q -p no:cacheprovider tests/governance/test_workflow_contract.py tests/governance/test_ci_parallel_execution.py
+Exit Code: 0
+Result: PASS

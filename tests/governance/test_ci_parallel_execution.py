@@ -14,7 +14,10 @@ import yaml
 
 
 ROOT = Path(__file__).resolve().parents[2]
-PARALLEL_OPTIONS = ['-n', '2', '--dist', 'loadfile', '--max-worker-restart=0']
+DISTRIBUTION_ENV = 'GOVERNANCE_DISTRIBUTION'
+DISTRIBUTION_EXPRESSION = "${{ matrix.shard == 0 && 'loadscope' || 'loadfile' }}"
+PARALLEL_OPTIONS = ['-n', '2', '--dist', '$' + DISTRIBUTION_ENV, '--max-worker-restart=0']
+SCHEDULERS = {'loadfile': 'LoadFileScheduling', 'loadscope': 'LoadScopeScheduling'}
 
 
 def workflow_command():
@@ -24,7 +27,10 @@ def workflow_command():
     lines = [line.strip() for line in step['run'].splitlines() if line.strip()]
     command = [line for line in lines if line.startswith('python -m pytest ') and '--junitxml=' in line]
     assert len(command) == 1
-    return workflow, job, step, shlex.split(command[0])
+    assert step['env'][DISTRIBUTION_ENV] == DISTRIBUTION_EXPRESSION
+    options = shlex.split(command[0])
+    assert options[-5:] == PARALLEL_OPTIONS
+    return workflow, job, step, options
 
 
 def test_workflow_preserves_full_selection_and_explicit_file_workers(tmp_path):
@@ -32,7 +38,7 @@ def test_workflow_preserves_full_selection_and_explicit_file_workers(tmp_path):
     assert command == [
         'python', '-m', 'pytest', '${governance_cases[@]}', '-v', '-ra', '-o', 'xfail_strict=true',
         '--junitxml=/tmp/test-results/governance-junit.xml',
-        '-n', '2', '--dist', 'loadfile', '--max-worker-restart=0',
+        *PARALLEL_OPTIONS,
     ]
     assert step['run'].splitlines()[0].strip() == 'set -euo pipefail'
     install = next(item for item in job['steps'] if item.get('id') == 'install-deps')
@@ -170,13 +176,22 @@ def test_b_second(request):
 @pytest.mark.parametrize('outcome', ['success', 'assertion_failure', 'process_crash'])
 def test_pytest_execution_preserves_auditable_results(tmp_path, outcome, request):
     mode = execution_mode(request)
+    _, _, _, workflow_argv = workflow_command()
+    # Exercise both actual workflow modes under the existing scenario test identities.
+    # Local environments without the CI plugin run the supported serial case once.
+    distributions = tuple(SCHEDULERS) if mode == 'parallel' else (None,)
+    for distribution in distributions:
+        command = workflow_argv.copy()
+        if distribution is None:
+            command = command[:-5]
+        else:
+            command[command.index('$' + DISTRIBUTION_ENV)] = distribution
+        directory = tmp_path / (distribution or 'serial')
+        verify_execution_outcome(directory, outcome, mode, distribution, command)
+
+
+def verify_execution_outcome(tmp_path, outcome, mode, distribution, command):
     write_suite(tmp_path, outcome, mode)
-    _, _, _, command = workflow_command()
-    assert command[-5:] == PARALLEL_OPTIONS
-    # The supported local setup runs serial pytest without CI-only plugins.
-    # Never retry a plugin/CLI failure with fewer options.
-    if mode == 'serial':
-        command = command[:-5]
     junit = tmp_path / 'governance-junit.xml'
     # Keep the selected execution options; isolate the fixture and its report.
     command[0] = sys.executable
@@ -185,6 +200,8 @@ def test_pytest_execution_preserves_auditable_results(tmp_path, outcome, request
     result = subprocess.run(command, cwd=tmp_path, env=os.environ.copy(), capture_output=True, text=True, timeout=90)
     output = result.stdout + result.stderr
     assert junit.is_file(), output
+    if distribution is not None:
+        assert f'scheduling tests via {SCHEDULERS[distribution]}' in output, output
     report = ET.parse(junit).getroot()
     cases = list(report.iter('testcase'))
     failures = list(report.iter('failure')) + list(report.iter('error'))

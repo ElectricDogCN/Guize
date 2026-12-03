@@ -13,7 +13,7 @@ on:
         default: ''
 
 concurrency:
-  group: governance-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  group: governance-${{ github.workflow }}-${{ github.event.pull_request.number || (github.event_name == 'push' && github.sha) || github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -388,6 +388,7 @@ jobs:
       - name: Governance tests
         id: governance-tests
         env:
+          GOVERNANCE_DISTRIBUTION: ${{ matrix.shard == 0 && 'loadscope' || 'loadfile' }}
           GUIZE_GOVERNANCE_ISSUE_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
@@ -395,7 +396,7 @@ jobs:
           python -m pytest --collect-only -q --color=no tests/governance/ > /tmp/test-results/collection.txt
           python scripts/select-governance-cases.py select /tmp/test-results/collection.txt "$GOVERNANCE_SHARD" > /tmp/test-results/cases.txt
           mapfile -t governance_cases < /tmp/test-results/cases.txt
-          python -m pytest "${governance_cases[@]}" -v -ra -o xfail_strict=true --junitxml=/tmp/test-results/governance-junit.xml -n 2 --dist loadfile --max-worker-restart=0
+          python -m pytest "${governance_cases[@]}" -v -ra -o xfail_strict=true --junitxml=/tmp/test-results/governance-junit.xml -n 2 --dist "$GOVERNANCE_DISTRIBUTION" --max-worker-restart=0
 
       - name: Skip and coverage audit
         if: success() || failure()
