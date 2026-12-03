@@ -17,9 +17,9 @@ tasks:
   reviewer: /root/gz022_planning_independent_review
   integrator: /root
   agentRole: implementer
-  branch: chore/OPS-044-governance-ci-scheduling
+  branch: chore/OPS-044-ci-scheduler-contract-scope
   baseBranch: main
-  baseSha: 9021754b0bf75dfeeaed82f697716575db189afc
+  baseSha: ac5b8b2c33856054d86337cb637ac1b37f88adb6
   workPackage: WP-M0-01
   programPlan: specs/coordination/program-plan.yaml
   programTaskId: OPS-044
@@ -39,6 +39,7 @@ tasks:
   exclusivePaths:
   - .github/workflows/governance-gate.yml
   - tests/governance/test_workflow_contract.py
+  - tests/governance/test_ci_parallel_execution.py
   sharedPaths: []
   handoffPath: evidence/OPS-044/handoff.md
   integrationStrategy: merge

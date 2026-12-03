@@ -1,0 +1,35 @@
+{
+  "taskId": "OPS-044",
+  "actualBase": "ac5b8b2c33856054d86337cb637ac1b37f88adb6",
+  "issue": 451,
+  "closedUnmergedPr": 456,
+  "failedOfficialSource": "390d94c1adf1a6eeb869b49b4fb2b1406505c269",
+  "failedRunId": 47137857088,
+  "failedJobId": 144364805526,
+  "failedJobLogSha256": "3ec99cd16a33a7cded27b4b633ca87e8a606a395d856ae6ea46e5fd7c7a3d306",
+  "independentWithholdSha256": "fed8a8b2f4efe6fe2732de7f70c11ed6ee2499503275d71b1aed39b0354d28df",
+  "oldWorkBranch": "chore/OPS-044-governance-ci-scheduling",
+  "workBranch": "chore/OPS-044-ci-scheduler-contract-scope",
+  "failedCaseIds": [
+    "tests/governance/test_ci_parallel_execution.py::test_workflow_preserves_full_selection_and_explicit_file_workers",
+    "tests/governance/test_ci_parallel_execution.py::test_pytest_execution_preserves_auditable_results[success]",
+    "tests/governance/test_ci_parallel_execution.py::test_pytest_execution_preserves_auditable_results[assertion_failure]",
+    "tests/governance/test_ci_parallel_execution.py::test_pytest_execution_preserves_auditable_results[process_crash]",
+    "tests/governance/test_ci_parallel_execution.py::test_ci_plugin_unavailability_does_not_succeed_serially"
+  ],
+  "failedCaseCount": 5,
+  "sameShardPassed": 428,
+  "oldClaims": [
+    ".github/workflows/governance-gate.yml",
+    "tests/governance/test_workflow_contract.py"
+  ],
+  "newClaims": [
+    ".github/workflows/governance-gate.yml",
+    "tests/governance/test_workflow_contract.py",
+    "tests/governance/test_ci_parallel_execution.py"
+  ],
+  "verifiedFailure": "The existing audit parses quoted shell argv and expects the literal loadfile; it does not resolve the workflow's explicit per-shard distribution value.",
+  "implementationPlan": "Retain all five test IDs, resolve both configured scheduler values in the existing success, assertion failure and worker crash audits, and keep the strict missing-plugin control. Run the 17 affected existing tests locally before complete official validation.",
+  "thisChangeOnlyRegistersScope": true,
+  "officialFailedRunRetried": false
+}
