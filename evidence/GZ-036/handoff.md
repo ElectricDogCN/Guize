@@ -1,5 +1,17 @@
 # GZ-036
 
+## 当前结项
+
+阶段 `completed/integrator`，工作分支 `feat/GZ-036-normal-completion`，基线 `f76cd22f50d5b30af09b7b6588e519c8a9cadc36`。Issue [#419](https://github.com/ElectricDogCN/Guize/issues/419) 已按 completed 关闭。已受验正常 Review 为 `9021754b0bf75dfeeaed82f697716575db189afc`，原实施 [#449](https://github.com/ElectricDogCN/Guize/pull/449) 合入 `e4236cb57ce69b0302d25cad787b8302aa9201fa`。 [结项回执](completion/review-acceptance.json) 固定官方和原生复验。
+
+Status: COMPLETED
+
+Owner ElectricDogCN，Coordinator、Implementer 和 Integrator 为 /root，Reviewer 为 `/root/gz022_planning_independent_review`。Reviewer 核对精确结项源，Integrator 合入后完整复验，仅释放 GZ-036 登记。核实实际结项后按精确头清理结束分支。插件和跨模块真实联验继续使用现有证据与各任务范围。
+
+## 历史交接
+
+以下保留审查及此前阶段的交接原文。
+
 ## 当前审查
 
 阶段 `review/reviewer`，实际基线 `20408306aab16e0257cc6c51ad839c44712c48fd`，工作分支 `feat/GZ-036-local-webdav`，Issue [#419](https://github.com/ElectricDogCN/Guize/issues/419)。正式实施 [#449](https://github.com/ElectricDogCN/Guize/pull/449)，实际完整 [#1401](https://github.com/ElectricDogCN/Guize/actions/runs/47112188270)。 [实际实施回执](review/implementation-acceptance.json) 包含 11 项原生的执行、退出与公开可取输出，仅 Task Spec 行的临时检出路径归一，保留原摘要。同一回执固定官方 1,140 项、独立决定与同一制品的启动隔离证据。

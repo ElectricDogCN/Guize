@@ -34,3 +34,9 @@ Command: python3.11 -B scripts/check-evidence.py --task GZ-036
 Exit Code: 0
 Result: PASS
 The actual implementation commands and results are retained in review/implementation-acceptance.json.
+
+GZ-036 原实施合入 `e4236cb57ce69b0302d25cad787b8302aa9201fa`。
+
+Command: python3.11 -B scripts/check-evidence.py --task GZ-036
+Exit Code: 0
+Result: PASS
