@@ -2198,7 +2198,7 @@ tasks:
   - taskId: GZ-034
     title: 建立可独立打包和安装的 Python Worker 启动入口
     kind: scaffold
-    status: planned
+    status: reserved
     workPackage: WP-M0-06
     riskLevel: medium
     ownerRole: task-owner-agent
