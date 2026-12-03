@@ -1,3 +1,24 @@
+# OPS-045 正常审查交接
+
+Task OPS-045，Issue [#462](https://github.com/ElectricDogCN/Guize/issues/462)，阶段 `review/reviewer`，工作分支 `chore/OPS-045-v1-worker-planning`，本轮基线 `0f0af745d9f0e8bcd36d35fd957081d4d484e1c1`。Owner ElectricDogCN，Coordinator、Implementer、Integrator 为 `/root`，Reviewer 为 `/root/gz022_planning_independent_review`。Foundation 集成序号 36，共享写范围为空。
+
+原规划已在 `a509cb5f19417d25ba80dd335b0ee90b75687f53` 完整验收。独立 Worker 按自己的 GZ-034 范围开展。固定声明、该规划的准确路径、原生命令、退出码和原始输出见 [实际规划回执](review/planning-implementation-acceptance.json)。[完整官方实际运行](https://github.com/ElectricDogCN/Guize/actions/runs/47185540420) · [公开独立验收](https://github.com/ElectricDogCN/Guize/issues/462#issuecomment-7390175241)
+
+## 本轮净变更
+
+- `evidence/OPS-045/commands.txt`
+- `evidence/OPS-045/handoff.md`
+- `evidence/OPS-045/review/planning-implementation-acceptance.json`
+- `specs/coordination/active-work.yaml`
+- `specs/coordination/program-plan.yaml`
+- `specs/tasks/OPS-045.md`
+
+## 审查与回退
+
+Reviewer 核对准确源、公开 PR 的本头原生命令及退出记录、完整官方源 CI。Integrator 同头普通合入并复验实际审查，随后按正常结项流程办理。未合入的候选如需撤回，在审查 PR 留存准确头及失败回执后关闭 PR，并保持 Issue #462 当前状态。真实主线若已合入审查却需要返修，在 #462 保留实际 SHA 与复验原文，按当前 Program、Registry 和 Task 状态提交后继正常审查修订或取消，再复验实际主线。GZ-034 按自身任务状态另行推进。
+
+## 已验收规划及登记交接
+
 # OPS-045 Worker 规划实施交接
 
 Task OPS-045，Issue [#462](https://github.com/ElectricDogCN/Guize/issues/462)，阶段 `in_progress/implementer`，工作分支 `chore/OPS-045-v1-worker-planning`，基线 `7bf2e15d7f53471004057177cc97b284121386e0`。Owner ElectricDogCN，Coordinator、Implementer、Integrator 为 `/root`，Reviewer 为 `/root/gz022_planning_independent_review`。Foundation 集成序号 36。[实际登记 #1420](https://github.com/ElectricDogCN/Guize/actions/runs/47178224563)

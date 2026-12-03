@@ -9,3 +9,5 @@ python scripts/check-evidence.py --task OPS-045
 python scripts/check-markdown.py
 
 固定源运行保存真实退出码。
+
+实际实施复验命令、真实退出码和原文见 review/planning-implementation-acceptance.json。
