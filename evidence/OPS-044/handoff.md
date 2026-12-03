@@ -1,5 +1,15 @@
 # OPS-044
 
+## 当前正常审查
+
+Task OPS-044，Issue [#451](https://github.com/ElectricDogCN/Guize/issues/451)，阶段 review/reviewer，工作分支 chore/OPS-044-ci-scheduler-contract-scope，实际受验基线 3fab25f7c83435c1a59695b70696a3adbe26a6b0。
+
+Owner ElectricDogCN，Coordinator、Implementer、Integrator 为 /root，Reviewer 为 /root/gz022_planning_independent_review。原实施由 [#458](https://github.com/ElectricDogCN/Guize/pull/458) 合入，实际 [#1414](https://github.com/ElectricDogCN/Guize/actions/runs/47155192231) 全量通过。 1,140 项逐用例、原 1,078 项和 30 分钟上限、11 项实际原生及三分片实际调度均见 [实现验收回执](review/ci-implementation-acceptance.json)。
+
+本轮提交正常审查所需任务元数据与本任务回执。独立 Reviewer 核对准确源和完整官方 CI，Integrator 普通合入后复验实际审查状态，再以正式结项释放本任务名额。
+
+## 既有实施与准入交接
+
 ## 当前实施
 
 阶段 `in_progress/implementer`，OPS-044 工作分支 `chore/OPS-044-ci-scheduler-contract-scope`，Issue [#451](https://github.com/ElectricDogCN/Guize/issues/451)，当前基线 `a81f2b7938a344bffa12958a23db31e335fd0650`。受验前置是 `a81f2b7938a344bffa12958a23db31e335fd0650`。按已受验范围实施原工作流补丁及其运行审计修订。本地 17 项既有合同通过，保留原 5 个分配和失败审计用例身份。
