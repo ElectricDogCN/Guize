@@ -17,3 +17,9 @@
 ## 等待检查点范围验证
 
 固定代码 `0296a2897086c5b126fe792239bc8f92aa2c23b6` 在 WSL 原生 Linux 通过全部 15 项，耗时 51.864 秒。两种等待检查点路径与普通自身证据分别分类，原合法登记、等待释放和已验收同步保持通过。草稿逐边和净差异都执行这项路径判定。[定向回执](../implementation/wait-checkpoint-boundary-validation.json)
+
+## OPS-040 正常结项验证
+
+Status: PASS
+
+实施 `925cd2fd231094c3f0bd618d17a04bbc115fce36` 的实际 Review `6850a8f4b40c93345260785979e090c817a5aff2` 通过完整源及主线官方 CI 的同一 1,135 项、11 项原生和两条历史边。最终结项和实际主线另行执行完整门禁。[原始记录](../completion/normal-review-receipts.json)
