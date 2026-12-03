@@ -2156,7 +2156,7 @@ tasks:
   - taskId: GZ-036
     title: 独立实现 WebDAV 来源发现和读取连接器
     kind: vertical-slice
-    status: reserved
+    status: in_progress
     workPackage: WP-M1
     riskLevel: medium
     ownerRole: task-owner-agent

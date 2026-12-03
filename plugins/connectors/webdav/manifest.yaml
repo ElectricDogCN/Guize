@@ -1,0 +1,13 @@
+apiVersion: guize.plugin/v1
+kind: SourceConnector
+metadata:
+  id: source-webdav
+  version: 0.1.0
+spec:
+  runtime:
+    mode: EXTERNAL_SERVICE
+    healthEndpoint: /health
+  capabilities: [LIST, STAT, RANGE_READ, FULL_READ]
+  permissions:
+    network: [LOOPBACK]
+    secrets: [guize/webdav/source-basic-auth]

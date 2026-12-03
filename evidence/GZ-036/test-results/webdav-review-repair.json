@@ -1,0 +1,51 @@
+{
+  "taskId": "GZ-036",
+  "base": "c7c1c08dbfce17e6d30f47918a537ef2b0deb6c2",
+  "previousSource": "1ae6b42da9fdbe80b00fb5a572efb2341ad3a0f0",
+  "sourcePr": 449,
+  "reviewComments": [
+    4784080265,
+    4784080276
+  ],
+  "oldIndependentReviewSha256": "701004031ce51de272af294afafe5e38992025e97802feb87201613677246014",
+  "oldOfficialSource": {
+    "sha256": "1e1008132ff6397c49f2f3e3679391b6b94188bc1fb553f270a1133e99252d61",
+    "recordText": "{\r\n  \"runId\": 47096764218,\r\n  \"runNumber\": 1397,\r\n  \"event\": \"pull_request\",\r\n  \"attempt\": 1,\r\n  \"source\": \"1ae6b42da9fdbe80b00fb5a572efb2341ad3a0f0\",\r\n  \"checkout\": \"87a892c89c9e4011739aba71c76939e91db6d832\",\r\n  \"tree\": \"f91a1fec825c80f6b3524c7bccc399d9462669bc\",\r\n  \"orderedParents\": [\r\n    \"24324b4f247f18fe54ffff64ef1c18884ba485a3\",\r\n    \"1ae6b42da9fdbe80b00fb5a572efb2341ad3a0f0\"\r\n  ],\r\n  \"caseCount\": 1140,\r\n  \"collectionSha256\": \"1eaad9f3ff53a61dd80d847a5d32448e0acd418bf06edd531f0a31d75fb5d24f\",\r\n  \"officialJobDurationsSeconds\": {\r\n    \"Governance Tests (shard 1)\": 554,\r\n    \"Governance Tests (shard 0)\": 886,\r\n    \"Governance Tests (shard 2)\": 521,\r\n    \"Governance Controls\": 160,\r\n    \"Governance Checks\": 8\r\n  }\r\n}\r\n"
+  },
+  "historicalImplementationGitBlob": "2dffb6fa87c5828bb710d83ef369b2c38e90ca1e",
+  "windowsAndLinux": {
+    "windows": {
+      "moduleTests": {
+        "sha256": "da26cea47f7c527931bf16091c36a8743e6337693a04f8b6ccf5ce127da5cadd",
+        "recordText": "test_healthy_fixture_completes_in_probe_budget (test_connector.TestLocalWebDav.test_healthy_fixture_completes_in_probe_budget) ... ok\r\ntest_list_stat_range_and_complete_transfer (test_connector.TestLocalWebDav.test_list_stat_range_and_complete_transfer) ... ok\r\ntest_unicode_and_space_in_configured_root_are_encoded_once (test_connector.TestLocalWebDav.test_unicode_and_space_in_configured_root_are_encoded_once) ... ok\r\ntest_version_change_leaves_preexisting_stage_untouched (test_connector.TestLocalWebDav.test_version_change_leaves_preexisting_stage_untouched) ... ok\r\ntest_deadline_cancels_waiting_connection_and_releases_handles (test_connector.TestReadinessBudget.test_deadline_cancels_waiting_connection_and_releases_handles) ... ok\r\ntest_shared_budget_stops_later_capabilities (test_connector.TestReadinessBudget.test_shared_budget_stops_later_capabilities) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 6 tests in 0.326s\r\n\r\nOK\r\n"
+      },
+      "standalone": {
+        "sha256": "09ea2076e97e44847de46abab6643beaedabd4e17508553c38287783e4c2915e",
+        "recordText": "{\r\n  \"platform\": \"win32\",\r\n  \"archiveSha256\": \"0c3254fc1f944cc86022c72a13c298185c5179810af5638eff662fa1eea845bd\",\r\n  \"transportMemberSha256\": \"711278ca39cda81c9e9f7849f727c93bb10b695fd377b5c3a318bfcedb2c71bd\",\r\n  \"nativeUnitLogSha256\": \"da26cea47f7c527931bf16091c36a8743e6337693a04f8b6ccf5ce127da5cadd\",\r\n  \"nativeUnitCount\": 6,\r\n  \"readinessResponse\": {\r\n    \"status\": \"READY\",\r\n    \"capabilities\": [\r\n      \"LIST\",\r\n      \"STAT\",\r\n      \"RANGE_READ\",\r\n      \"FULL_READ\"\r\n    ]\r\n  },\r\n  \"roundTripSeconds\": 0.5310000000172295,\r\n  \"nonAsciiConfiguredPrefixVerified\": true,\r\n  \"standaloneProcessStopped\": true,\r\n  \"syntheticLocalFixture\": true,\r\n  \"formalPluginAccepted\": false\r\n}\r\n"
+      }
+    },
+    "linux": {
+      "moduleTests": {
+        "sha256": "fa259bfac8b84356e0e2902a5238e06f626d603c7f5f6dbe5a19d58004529a25",
+        "recordText": "test_healthy_fixture_completes_in_probe_budget (test_connector.TestLocalWebDav.test_healthy_fixture_completes_in_probe_budget) ... ok\ntest_list_stat_range_and_complete_transfer (test_connector.TestLocalWebDav.test_list_stat_range_and_complete_transfer) ... ok\ntest_unicode_and_space_in_configured_root_are_encoded_once (test_connector.TestLocalWebDav.test_unicode_and_space_in_configured_root_are_encoded_once) ... ok\ntest_version_change_leaves_preexisting_stage_untouched (test_connector.TestLocalWebDav.test_version_change_leaves_preexisting_stage_untouched) ... ok\ntest_deadline_cancels_waiting_connection_and_releases_handles (test_connector.TestReadinessBudget.test_deadline_cancels_waiting_connection_and_releases_handles) ... ok\ntest_shared_budget_stops_later_capabilities (test_connector.TestReadinessBudget.test_shared_budget_stops_later_capabilities) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.312s\n\nOK\n"
+      },
+      "standalone": {
+        "sha256": "b446e4f9e9755674922c5376c1d7fcea6f6c4ec15ee51ce1871aab46a263452b",
+        "recordText": "{\n  \"platform\": \"linux\",\n  \"archiveSha256\": \"0c3254fc1f944cc86022c72a13c298185c5179810af5638eff662fa1eea845bd\",\n  \"transportMemberSha256\": \"711278ca39cda81c9e9f7849f727c93bb10b695fd377b5c3a318bfcedb2c71bd\",\n  \"nativeUnitLogSha256\": \"fa259bfac8b84356e0e2902a5238e06f626d603c7f5f6dbe5a19d58004529a25\",\n  \"nativeUnitCount\": 6,\n  \"readinessResponse\": {\n    \"status\": \"READY\",\n    \"capabilities\": [\n      \"LIST\",\n      \"STAT\",\n      \"RANGE_READ\",\n      \"FULL_READ\"\n    ]\n  },\n  \"roundTripSeconds\": 0.009785843983991072,\n  \"nonAsciiConfiguredPrefixVerified\": true,\n  \"standaloneProcessStopped\": true,\n  \"syntheticLocalFixture\": true,\n  \"formalPluginAccepted\": false\n}\n"
+      }
+    }
+  },
+  "realOpenListRepair": {
+    "sha256": "d13e775c44366c7c64891eaf8397cb1744198891f64a6563e1b43b4f5060d777",
+    "recordText": "{\n  \"implementationBase\": \"24324b4f247f18fe54ffff64ef1c18884ba485a3\",\n  \"archiveSha256\": \"0c3254fc1f944cc86022c72a13c298185c5179810af5638eff662fa1eea845bd\",\n  \"openListSha256\": \"64d4f1af1097b8bccf9d6d43f9d05a1b83df50d49e4ccf3d8151a5bea7d53742\",\n  \"provisionerGitBlob\": \"cca3c2e096a4ba9a7bd6eaff19c83636f40b9854\",\n  \"fixtureSha256\": \"9348042fcbd1ab0972a55d98003e09219ce8feae30ea71000042042d9112412c\",\n  \"loopbackNamespaceOnly\": true,\n  \"nonAsciiPrefixListed\": [\n    \"large.bin\",\n    \"sample.bin\"\n  ],\n  \"readiness\": [\n    \"LIST\",\n    \"STAT\",\n    \"RANGE_READ\",\n    \"FULL_READ\"\n  ],\n  \"readinessSeconds\": 0.007395008986350149,\n  \"verifiedTransferBytes\": 1048593,\n  \"verifiedTransferSha256\": \"7ff6b26cee9e7a86093467ca7378d6619b5b378c25f05d269c6f161d44635e61\",\n  \"verifiedRanges\": [\n    [\n      0,\n      1048575,\n      1048576\n    ],\n    [\n      1048576,\n      1048592,\n      17\n    ]\n  ],\n  \"processAndFixtureRemoved\": true,\n  \"formalProductAccepted\": false\n}\n"
+  },
+  "archiveSha256": "0c3254fc1f944cc86022c72a13c298185c5179810af5638eff662fa1eea845bd",
+  "fixedProductFiles": {
+    "README.md": "2fcd56b30755562e134dcc3e856ea111740e8298f88524ba183e59594d8a62d5",
+    "package/guize_webdav/transport.py": "711278ca39cda81c9e9f7849f727c93bb10b695fd377b5c3a318bfcedb2c71bd",
+    "package/guize_webdav/connector.py": "1dba17949a25fb5552b46bf92b63b4872c637e5bd6380f8800935ed3b6e4c1ef",
+    "package/guize_webdav/capabilities.py": "3ce79dcbdb5c1b94d418f2f329668a71a1e80aa1bc264b046e0959f786037b02",
+    "package/guize_webdav/health.py": "e0d5868a4e1e949a0a9a56a00f37100305e6757c4b8b0b84bea9e9031c59a08c",
+    "tests/test_connector.py": "d1159fc0253412a4dee7db54e4dc9454c43cdbe2e343e04995b34b5090eea55e"
+  }
+}
