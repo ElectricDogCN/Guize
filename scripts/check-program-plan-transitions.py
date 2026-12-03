@@ -755,6 +755,48 @@ def stable_spec_matches(
         errors.append(f"{task_id} Task Spec shared paths do not match Active Work")
 
 
+def validate_unapplied_foundation_cancellation(
+    root: str, base: str, head: str, task_id: str, base_plan: dict[str, Any],
+    current_plan: dict[str, Any], entry: dict[str, Any],
+) -> None:
+    """Verify retirement of an unused, already registered V1 split declaration."""
+    require = PLANNING.require
+    require(base_plan.get("status") == current_plan.get("status") == "active",
+            "Foundation planning cancellation requires an active Program")
+    head = resolve_ref(root, head)
+    require(head is not None and RECOVERY.is_ancestor(root, base, head),
+            "Foundation planning cancellation must descend from its target base")
+    introduced = git(root, "rev-list", "--parents", "--max-count=3", f"{base}..{head}")
+    require(introduced.returncode == 0, "Cannot inspect Foundation planning cancellation history")
+    commits = {commit: parents for commit, *parents in (line.split() for line in introduced.stdout.splitlines())}
+    parents = commits.get(head, [])
+    direct = commits == {head: [base]}
+    ordinary_merge = (
+        len(commits) == 2 and len(parents) == 2 and parents[0] == base
+        and commits.get(parents[1]) == [base]
+        and git(root, "diff", "--quiet", "--no-ext-diff", parents[1], head, "--").returncode == 0
+    )
+    require(direct or ordinary_merge, "Foundation planning cancellation requires one metadata commit on the exact target base")
+    reservation, reservation_parent, original = PLANNING.original_registration(root, base, task_id)
+    path, raw = PLANNING.immutable_manifest(root, reservation, head, task_id)
+    require(path == f"evidence/{task_id}/{PLANNING.SPLIT_MANIFEST}",
+            "Foundation planning cancellation requires the original typed V1 split")
+    authorized = PLANNING.registered_scope(root, base, task_id, reservation, original)
+    mutable = {"status", "agentRole", "baseSha", "lease"}
+    require(entry_without_fields(entry, mutable) == entry_without_fields(authorized, mutable),
+            "Foundation planning cancellation requires its own stable registered authority")
+    manifest = json.loads(raw)
+    require((manifest["schemaVersion"], manifest["kind"], manifest["taskId"], manifest["issue"],
+             manifest["reservationParent"]) == (2, "v1-implementation-split", task_id,
+                                                original["issue"], reservation_parent),
+            "Foundation planning declaration does not bind its original registration")
+    child = manifest["child"]["taskId"]
+    require(child not in PLANNING.tasks(base_plan) and child not in PLANNING.tasks(current_plan),
+            "An already applied implementation split requires its normal lifecycle")
+    require(all(task_id not in row.get("dependsOn", []) for row in PLANNING.tasks(current_plan).values()),
+            "Foundation planning cancellation would leave other tasks relying on the cancelled planner")
+
+
 def validate_cancel_transition(
     root: str,
     base_ref: str,
@@ -769,15 +811,17 @@ def validate_cancel_transition(
     current_ledger: dict[str, Any],
     errors: list[str],
 ) -> None:
-    base_tasks = mapping(base_plan.get("tasks"))
-    current_tasks = mapping(current_plan.get("tasks"))
+    foundation = task_id in mapping(base_plan.get("foundationTasks"))
+    section = "foundationTasks" if foundation else "tasks"
+    base_tasks = mapping(base_plan.get(section))
+    current_tasks = mapping(current_plan.get(section))
     before = base_tasks.get(task_id)
     after = current_tasks.get(task_id)
     if not before or not after or before.get("status") not in ACTIVE_STATES or after.get("status") != "cancelled":
         errors.append(f"Cancellation task {task_id} has an invalid Program status transition")
         return
     if not only_lifecycle_target_changed(
-        base_plan, current_plan, "tasks", task_id, {"status"}
+        base_plan, current_plan, section, task_id, {"status"}
     ):
         errors.append(
             f"Cancellation task {task_id} may only change its Program status and matching POC mirror"
@@ -786,7 +830,7 @@ def validate_cancel_transition(
         item for item in base_active.get("tasks") or [] if item.get("taskId") == task_id
     ]
     parked = (
-        not prior_entries and before.get("status") == "blocked"
+        not foundation and not prior_entries and before.get("status") == "blocked"
         and RECOVERY.has_wait_checkpoint(root, task_id, base_ref)
     )
     if len(prior_entries) != 1 and not parked:
@@ -808,6 +852,18 @@ def validate_cancel_transition(
         errors.append(f"Cancellation task {task_id} Task Spec baseSha must equal target base")
     if branch_name and str(front.get("workBranch") or "") != branch_name:
         errors.append(f"Cancellation task {task_id} Task Spec branch does not match PR branch")
+    if foundation:
+        if task_path != find_task_path(root, task_id, base_ref):
+            errors.append(f"Foundation planning cancellation {task_id} must preserve the Task Spec path")
+        if not resolved_base or prior_entries[0].get("status") != before.get("status"):
+            errors.append(f"Foundation planning cancellation {task_id} requires its matching active registration")
+        else:
+            try:
+                validate_unapplied_foundation_cancellation(
+                    root, resolved_base, head_ref, task_id, base_plan, current_plan, prior_entries[0],
+                )
+            except (PLANNING.PlanningError, OSError, KeyError, ValueError, TypeError) as error:
+                errors.append(f"Foundation planning cancellation {task_id} rejected: {error}")
     if parked:
         prior_path = find_task_path(root, task_id, base_ref)
         prior_front, prior_body = parse_front_matter(read_ref(root, base_ref, prior_path or ""))

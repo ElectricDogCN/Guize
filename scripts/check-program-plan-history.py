@@ -76,8 +76,9 @@ AUDITED_OWNER_CAPACITY_FAILURES: dict[str, dict[str, Any]] = {}
 VALIDATED_TASK_SNAPSHOTS: set[tuple[str, str, str, str]] = set()
 PR_REF_RE = re.compile(r"^PR-([0-9]+)$")
 _HISTORY_BLOB_READER: ContextVar[Any] = ContextVar("guize_history_blob_reader", default=None)
-_PROGRAM_SCHEMA_TEXT_SHA256 = "dab4ab80bfed3caf5ab87629880ba54831d90271fad1c274a45b0e649b7d0c72"
+_PROGRAM_SCHEMA_TEXT_SHA256 = "d427ada11f64427dcb4d219b585960b3ce25dd1a32254e9229496c599c2f71be"
 _LEGACY_PROGRAM_SCHEMA_TEXT_SHA256 = {
+    "dab4ab80bfed3caf5ab87629880ba54831d90271fad1c274a45b0e649b7d0c72",
     "82255c831c74aa51b98ebc5209c4430d75144d9b5ca97737c9dd7eb9710fe26f",
     "06778d02cf0be4abb4edd2aa382df3056c863e7be31b0589573ddc9792116c6f",
 }
@@ -2438,6 +2439,40 @@ def foundation_preflight_needed(root: str, task_id: str, base_ref: str, head_ref
     return False
 
 
+def cancelled_foundations(plan: dict[str, Any]) -> dict[str, dict[str, Any]]:
+    return {task_id: row for task_id, row in mapping(plan.get("foundationTasks")).items()
+            if row.get("status") == "cancelled"}
+
+
+def validate_foundation_cancellation_history(
+    root: str, previous: str, node: str, before: dict[str, Any], after: dict[str, Any],
+    registry: dict[str, Any] | None, base_cancelled: dict[str, dict[str, Any]],
+    tip_cancelled: dict[str, dict[str, Any]], errors: list[str],
+) -> None:
+    prior = cancelled_foundations(before)
+    current = cancelled_foundations(after)
+    if not prior and not current:
+        return
+    if not isinstance(registry, dict):
+        errors.append(f"Cancelled Foundation history at {node} requires a readable registry")
+    else:
+        active = mapping(registry.get("tasks"))
+        for task_id in (prior.keys() | current.keys()) & active.keys():
+            errors.append(f"History at {node} registered cancelled Foundation {task_id} again")
+    for task_id in current.keys() - prior.keys():
+        if task_id in base_cancelled or current[task_id] != tip_cancelled.get(task_id):
+            errors.append(f"History at {node} introduced a Foundation {task_id} cancellation outside the terminal transition")
+    for task_id, row in prior.items():
+        if current.get(task_id) != row:
+            errors.append(f"Cancelled Foundation {task_id} provenance is immutable at {node}")
+        paths = (
+            f"{TASK_DIR}/{task_id}.md", f"{TASK_DIR}/{task_id}-*.md",
+            f"evidence/{task_id}/{PLANNING.SPLIT_MANIFEST}", f"evidence/{task_id}/cancellation.md",
+        )
+        if git(root, "diff", "--quiet", "--no-ext-diff", previous, node, "--", *paths).returncode:
+            errors.append(f"History at {node} must preserve cancelled Foundation {task_id} Task Spec and evidence")
+
+
 def validate_foundations(
     root: str,
     base_plan: dict[str, Any],
@@ -2480,8 +2515,17 @@ def _validate_foundations(
         after = after_map.get(task_id)
         if before.get("status") == "completed" and after != before:
             errors.append(f"Completed Foundation {task_id} provenance is immutable")
+        if before.get("status") == "cancelled" and after != before:
+            errors.append(f"Cancelled Foundation {task_id} provenance is immutable")
     for task_id, after in after_map.items():
         before = before_map.get(task_id)
+        if after.get("status") == "cancelled" and (not before or before.get("status") != "cancelled"):
+            TRANSITIONS.validate_cancel_transition(
+                root, base_ref, head_ref, "" if branch_name == "main" else branch_name,
+                task_id, base_plan, current_plan, base_active, current_active,
+                base_ledger, current_ledger, errors,
+            )
+            continue
         if after.get("status") in ACTIVE_STATES and resolve_ref(root, base_ref) != resolve_ref(root, head_ref) and foundation_preflight_needed(root, task_id, base_ref, head_ref, before, after, base_active, task_hint, branch_name, errors):
             prior = [item for item in base_active.get("tasks") or [] if item.get("taskId") == task_id]
             if len(prior) != 1:
@@ -2639,12 +2683,20 @@ def main() -> int:
     if wait_history.returncode:
         errors.append("Cannot inspect introduced wait checkpoint history")
     wait_nodes = set(wait_history.stdout.split())
+    base_cancelled = cancelled_foundations(base_plan)
+    tip_cancelled = cancelled_foundations(current_plan)
     for node in introduced.stdout.split():
         previous = resolve_ref(root, f"{node}^1")
         if not previous:
             continue
         before_node, after_node = load_ref(root, previous, PLAN), load_ref(root, node, PLAN)
         before_registry, after_registry = load_ref(root, previous, ACTIVE), load_ref(root, node, ACTIVE)
+        validate_foundation_cancellation_history(
+            root, previous, node,
+            before_node if isinstance(before_node, dict) else {},
+            after_node if isinstance(after_node, dict) else {},
+            after_registry, base_cancelled, tip_cancelled, errors,
+        )
         if not all(isinstance(item, dict) for item in (before_node, after_node, before_registry, after_registry)):
             if node in wait_nodes:
                 errors.append(f"Wait checkpoint history at {node} has no readable Program or Registry state")

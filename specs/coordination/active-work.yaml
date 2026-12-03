@@ -9,17 +9,17 @@ tasks:
 - taskId: OPS-042
   issue: 434
   title: 登记 GZ-036 WebDAV 插件独立交付
-  status: reserved
+  status: in_progress
   riskLevel: high
   owner: ElectricDogCN
   coordinator: /root
   implementer: /root
   reviewer: /root/gz022_planning_independent_review
   integrator: /root
-  agentRole: coordinator
+  agentRole: implementer
   branch: chore/OPS-042-v1-webdav-planning
   baseBranch: main
-  baseSha: a441aab8bfdb8d36ea53e47142aa9ff3161a9400
+  baseSha: b4af5f535ae0e1796407aa997b09f30e4c83864c
   workPackage: WP-M0-01
   programPlan: specs/coordination/program-plan.yaml
   programTaskId: OPS-042
