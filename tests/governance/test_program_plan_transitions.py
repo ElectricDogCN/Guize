@@ -716,24 +716,14 @@ class TestProgramPlanTransitions(unittest.TestCase):
             self.assertTrue(any("contains implementation or unrelated files" in error for error in errors))
 
     def test_current_repository_passes(self):
-        result = subprocess.run(
-            [
-                sys.executable,
-                SCRIPT,
-                "--repo-root",
-                REPO_ROOT,
-                "--base-ref",
-                "origin/main",
-                "--head-ref",
-                "HEAD",
-                "--task",
-                "GZ-014",
-                "--branch-name",
-                "chore/GZ-014-post-merge-review-repair",
-            ],
-            capture_output=True,
-            text=True,
-        )
+        command = [
+            sys.executable, SCRIPT, "--repo-root", REPO_ROOT,
+            "--base-ref", "origin/main", "--head-ref", "HEAD",
+        ]
+        pr_branch = os.environ.get("GITHUB_HEAD_REF")
+        if pr_branch:
+            command.extend(("--branch-name", pr_branch))
+        result = subprocess.run(command, capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
 

@@ -1,0 +1,13 @@
+{
+  "actualImplementationBase": "fe6af92bbbe976431bd7dc8b85973fbc620c168a",
+  "priorRejectedOfficialRun": 47050118983,
+  "priorRejectedPreview": "628284efdbcaae4dbe051c21f9dcb925120d3104",
+  "scope": "Repository transition smoke test context",
+  "fixedPreviewSameCheckoutPair": {
+    "previousFailJunit": "5dd5a5c21850de8ff7b9a2a2aaf03b3fbc431e7295c45b6e23862d714594ec1b",
+    "correctedPassJunit": "7a880f651778d9c0e9410f9580776e2412936f647d037822551586e025161b62"
+  },
+  "fullTransitionSuiteJunit": "42fdc35aae75dfb7540300bf0cf97858126abec7b91906a63e75bb4c35fd9bf3",
+  "schemaAndTransitionImplementationPreserved": true,
+  "exactCompleteCollectionSha256": "1eaad9f3ff53a61dd80d847a5d32448e0acd418bf06edd531f0a31d75fb5d24f"
+}
