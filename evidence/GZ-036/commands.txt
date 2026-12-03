@@ -1,4 +1,31 @@
-# GZ-036
+# GZ-036 原生登记回执
 
-git diff --check 570cef89f9bd10b420591e398ff26d603e4fc1ee...HEAD
-python scripts/check-task-file.py --task GZ-036
+受测提交 `9fafbd52faa363b9e6e739c17137c60e80ed6450`，基线 `570cef89f9bd10b420591e398ff26d603e4fc1ee`，实际主线依据为 [#1391](https://github.com/ElectricDogCN/Guize/actions/runs/47078147239)。
+复验从该提交的干净检出开始，并设置下列环境。以下退出码对应本页绑定的受测提交。
+
+```bash
+export GITHUB_REPOSITORY=ElectricDogCN/Guize
+export GITHUB_HEAD_REF=feat/GZ-036-local-webdav
+git diff --check 570cef89f9bd10b420591e398ff26d603e4fc1ee...9fafbd52faa363b9e6e739c17137c60e80ed6450  # exit 0
+timeout 300 /home/sur/.cache/guize-takeover/python31117-official-runtime-v1/venv/bin/python3.11 -B scripts/check-task-file.py --task GZ-036  # exit 0
+timeout 300 /home/sur/.cache/guize-takeover/python31117-official-runtime-v1/venv/bin/python3.11 -B scripts/check-evidence.py --task GZ-036  # exit 0
+timeout 300 /home/sur/.cache/guize-takeover/python31117-official-runtime-v1/venv/bin/python3.11 -B scripts/run-task-scope-gate.py --task GZ-036 --base 570cef89f9bd10b420591e398ff26d603e4fc1ee  # exit 0
+timeout 300 /home/sur/.cache/guize-takeover/python31117-official-runtime-v1/venv/bin/python3.11 -B scripts/run-agent-coordination-gate.py --base-ref 570cef89f9bd10b420591e398ff26d603e4fc1ee --head-ref HEAD --task GZ-036 --branch-name feat/GZ-036-local-webdav  # exit 0
+timeout 300 /home/sur/.cache/guize-takeover/python31117-official-runtime-v1/venv/bin/python3.11 -B scripts/run-program-lifecycle-gate.py --base-ref 570cef89f9bd10b420591e398ff26d603e4fc1ee --head-ref HEAD --task GZ-036 --branch-name feat/GZ-036-local-webdav  # exit 0
+timeout 300 /home/sur/.cache/guize-takeover/python31117-official-runtime-v1/venv/bin/python3.11 -B scripts/check-program-plan-history.py --base-ref 570cef89f9bd10b420591e398ff26d603e4fc1ee --head-ref HEAD --task GZ-036 --branch-name feat/GZ-036-local-webdav  # exit 0
+timeout 300 /home/sur/.cache/guize-takeover/python31117-official-runtime-v1/venv/bin/python3.11 -B scripts/check-program-plan-transitions.py --base-ref 570cef89f9bd10b420591e398ff26d603e4fc1ee --head-ref HEAD --task GZ-036 --branch-name feat/GZ-036-local-webdav  # exit 0
+timeout 300 /home/sur/.cache/guize-takeover/python31117-official-runtime-v1/venv/bin/python3.11 -B scripts/check-program-plan-integrity.py --base-ref 570cef89f9bd10b420591e398ff26d603e4fc1ee  # exit 0
+timeout 300 /home/sur/.cache/guize-takeover/python31117-official-runtime-v1/venv/bin/python3.11 -B scripts/check-program-plan-finalization.py --base-ref 570cef89f9bd10b420591e398ff26d603e4fc1ee --head-ref HEAD --task GZ-036  # exit 0
+timeout 300 /home/sur/.cache/guize-takeover/python31117-official-runtime-v1/venv/bin/python3.11 -B scripts/check-schemas.py  # exit 0
+timeout 300 /home/sur/.cache/guize-takeover/python31117-official-runtime-v1/venv/bin/python3.11 -B scripts/check-project-readiness.py  # exit 0
+timeout 300 /home/sur/.cache/guize-takeover/python31117-official-runtime-v1/venv/bin/python3.11 -B scripts/check-markdown.py  # exit 0
+timeout 300 /home/sur/.cache/guize-takeover/python31117-official-runtime-v1/venv/bin/python3.11 -B scripts/check-secrets.py  # exit 0
+```
+
+在普通合并预览 `0fdd65b5a351e2ce362eaeaa19cca2c69bd18ce0` 上运行仓库冒烟，退出 0。
+
+```bash
+GITHUB_ACTIONS=true /home/sur/.cache/guize-takeover/python31117-official-runtime-v1/venv/bin/python3.11 -B -m pytest -q -p no:cacheprovider tests/governance/test_program_plan_transitions.py::TestProgramPlanTransitions::test_current_repository_passes
+```
+
+每项原始 stdout 与 stderr 的合并字节、退出码与摘要见同一归档。
