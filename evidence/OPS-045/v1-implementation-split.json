@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 2,
+  "kind": "v1-implementation-split",
+  "taskId": "OPS-045",
+  "issue": 462,
+  "reservationParent": "3a7d7e64374d1fa36b3e83cea661a1990e946c89",
+  "parentTaskId": "GZ-012",
+  "originalParentSha256": "1ce0fd5a22cbd1999a3d7b0c71d08932e624af96f3df25b85fce8b5f2d71b1a4",
+  "child": {
+    "taskId": "GZ-034",
+    "title": "建立可独立打包和安装的 Python Worker 启动入口",
+    "kind": "scaffold",
+    "status": "planned",
+    "workPackage": "WP-M0-06",
+    "riskLevel": "medium",
+    "ownerRole": "task-owner-agent",
+    "reviewerRole": "independent-review-agent",
+    "coordinationGroup": "gz-034",
+    "wave": "W5",
+    "integrationOrder": 1,
+    "dependsOn": [
+      "GZ-008",
+      "GZ-031"
+    ],
+    "requirementIds": [
+      "REQ-V1-0007",
+      "REQ-V1-0010"
+    ],
+    "moduleIds": [
+      "MOD-WORKER"
+    ],
+    "outputPaths": [
+      "services/guize-worker-agent/pyproject.toml",
+      "services/guize-worker-agent/tests/package/**",
+      "evidence/GZ-034/**"
+    ],
+    "sharedPaths": [],
+    "producesContracts": [],
+    "consumesContracts": [
+      "WORKER-CONTRACT-V1",
+      "WORKFLOW-CONTRACT-V1"
+    ],
+    "acceptanceIds": [],
+    "pocIds": [],
+    "issue": null,
+    "branchPattern": "chore/GZ-034-*",
+    "exitGate": "同一份 Wheel 在 Windows 与 Linux 独立离线安装，调用既有 Worker 启动代码并通过固定 40 项协议向量，无效合成 SDK 保持退出 1。"
+  }
+}
