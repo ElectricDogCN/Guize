@@ -144,7 +144,7 @@ $defs:
       taskId: {$ref: '#/$defs/taskId'}
       title: {type: string, minLength: 1}
       status:
-        enum: [reserved, completed, in_progress, review, integration, blocked]
+        enum: [reserved, completed, in_progress, review, integration, blocked, cancelled]
       completionRef: {type: string, minLength: 1}
       mergeCommit:
         type: [string, 'null']

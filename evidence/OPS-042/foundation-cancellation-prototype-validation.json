@@ -1,0 +1,31 @@
+{
+  "scopeActualMain": "b4af5f535ae0e1796407aa997b09f30e4c83864c",
+  "activation": "d6a091e519d239030d72c17d0b1be2d3ae69fe32",
+  "supportedCase": "Unapplied V1 split planning Foundation",
+  "retainedManifestSha256": "a130a55d368062eccb64a418f8d80d9fd17c0b68363b740fe15d223adf982638",
+  "paths": {
+    "specs/coordination/program-plan.schema.yaml": "d427ada11f64427dcb4d219b585960b3ce25dd1a32254e9229496c599c2f71be",
+    "scripts/check-program-plan-transitions.py": "af2fc073d14b2d1db3a574b8d6f444763307fecbd2aa7839133a588a1a03ddf5",
+    "scripts/check-program-plan-history.py": "174f9cee19a9e24008b355b9191a4273e871bfec5461a09e5d5811241f79f4ad",
+    "tests/governance/test_program_plan_transitions.py": "e53a93dc9b077a719caa5552243817c00cfd9d74b9ba2f66f088179c5a9cb40b"
+  },
+  "isolatedTestsPassed": 24,
+  "collection": {
+    "priorCases": 1135,
+    "candidateCases": 1140,
+    "newCases": [
+      "tests/governance/test_program_plan_transitions.py::TestProgramPlanTransitions::test_cancelled_foundation_remains_historical_after_later_changes",
+      "tests/governance/test_program_plan_transitions.py::TestProgramPlanTransitions::test_cancelled_foundation_retains_evidence_during_later_changes",
+      "tests/governance/test_program_plan_transitions.py::TestProgramPlanTransitions::test_foundation_cancellation_rejects_ineligible_registration_and_foreign_changes",
+      "tests/governance/test_program_plan_transitions.py::TestProgramPlanTransitions::test_foundation_cancellation_requires_one_commit",
+      "tests/governance/test_program_plan_transitions.py::TestProgramPlanTransitions::test_unapplied_foundation_cancellation_has_canonical_ownership"
+    ],
+    "previousCasesRetained": true
+  },
+  "prospectiveTechnicalReviewSha256": "f6dd61c3a0482d648058a72d3343e78cc85f4a78ad892abfd255439f43bd7aa7",
+  "prototypeExitFixture": {
+    "check-program-plan-transitions.py": 0,
+    "check-program-plan-history.py": 0,
+    "check-program-lifecycle-guards.py": 0
+  }
+}

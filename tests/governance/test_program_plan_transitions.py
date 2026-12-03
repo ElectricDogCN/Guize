@@ -7,6 +7,7 @@ import sys
 import tempfile
 import unittest
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
 import yaml
 
@@ -191,7 +192,7 @@ class TestProgramPlanTransitions(unittest.TestCase):
             command += ["--task", task, "--branch-name", f"chore/{task}-reservation"]
         return subprocess.run(command, capture_output=True, text=True)
 
-    def write_leased_spec(self, root, entry, status=None):
+    def write_leased_spec(self, root, entry, status=None, *, schema_version=None):
         task_id = entry["taskId"]
         front = {
             "id": task_id,
@@ -212,6 +213,8 @@ class TestProgramPlanTransitions(unittest.TestCase):
             front[key] = entry[key]
         front["taskOwner"] = entry["owner"]
         front["workBranch"] = entry["branch"]
+        if schema_version is not None:
+            front["schemaVersion"] = schema_version
         exclusive = "".join(f"- `{path}`\n" for path in entry["exclusivePaths"])
         content = f"---\n{yaml.safe_dump(front)}---\n\n## Exclusive write scope\n\n{exclusive}\n## Shared modification scope\n"
         self.write_text(root, f"specs/tasks/{task_id}.md", content)
@@ -444,6 +447,141 @@ class TestProgramPlanTransitions(unittest.TestCase):
                 result = self.run_lifecycle_guard(root)
                 self.assertNotEqual(result.returncode, 0)
                 self.assertIn(expected, result.stdout)
+
+    def prepare_foundation_cancellation(self, root, scenario="valid"):
+        plan, active, ledger = self.documents()
+        plan["parallelPolicy"] = {"maxActiveTasks": 3, "maxHighRiskTasks": 1}
+        self.write_yaml(root, TRANSITIONS.PLAN, plan)
+        self.write_yaml(root, TRANSITIONS.ACTIVE, active)
+        self.write_yaml(root, TRANSITIONS.LEDGER, ledger)
+        self.write_yaml(root, "specs/designs/module-ownership.yaml",
+                        {"modules": [{"id": "MOD-GOV", "ownedPaths": ["specs/coordination/**"]}]})
+        self.init_git(root)
+        parent = self.commit(root, "Base of a typed planning fixture")
+        owner = "OPS-042"
+        branch = f"chore/{owner}-reservation"
+        planner = self.program_task(owner, "FOUNDATION", "reserved", TRANSITIONS.PLAN)
+        planner.update(riskLevel="high", moduleIds=["MOD-GOV"], requirementIds=["REQ-V1-0010"])
+        entry = self.active_entry(planner)
+        now = datetime.now(timezone.utc).replace(microsecond=0)
+        entry.update(baseSha=parent, branch=branch, lease={
+            "acquiredAt": (now - timedelta(minutes=1)).isoformat(),
+            "expiresAt": (now + timedelta(days=1)).isoformat(),
+        })
+        row = {"taskId": owner, "title": planner["title"], "status": "reserved",
+               "completionRef": "ISSUE-42", "mergeCommit": None}
+        plan["foundationTasks"].append(row)
+        active["tasks"] = [entry]
+        self.write_yaml(root, TRANSITIONS.PLAN, plan)
+        self.write_yaml(root, TRANSITIONS.ACTIVE, active)
+        self.write_leased_spec(root, entry, schema_version=2)
+        manifest = f"evidence/{owner}/{TRANSITIONS.PLANNING.SPLIT_MANIFEST}"
+        declaration = {"schemaVersion": 2, "kind": "v1-implementation-split", "taskId": owner, "issue": 42,
+                       "reservationParent": parent, "child": {"taskId": "GZ-036"}}
+        self.write_text(root, manifest, json.dumps(declaration))
+        if scenario == "applied":
+            plan["tasks"].append(self.program_task("GZ-036", "W2", "planned", "specs/gz036/**"))
+        base = self.commit(root, "Canonical original V1 planning reservation")
+        if scenario == "applied":
+            self.write_yaml(root, TRANSITIONS.PLAN, plan)
+            base = self.commit(root, "Previously applied split")
+        self.git(root, "checkout", "-b", branch)
+        if scenario == "noncanonical":
+            self.git(root, "update-ref", "refs/heads/main", parent)
+        row["status"] = "cancelled"
+        active["tasks"] = []
+        if scenario == "foreign-plan":
+            plan["tasks"][0]["title"] = "Unrelated definition"
+        if scenario == "manifest":
+            self.write_text(root, manifest, json.dumps(declaration) + "\n")
+        if scenario == "ledger":
+            ledger["records"].append({"taskId": "GZ-004"})
+            self.write_yaml(root, TRANSITIONS.LEDGER, ledger)
+        self.write_yaml(root, TRANSITIONS.PLAN, plan)
+        self.write_yaml(root, TRANSITIONS.ACTIVE, active)
+        self.write_leased_spec(root, {**entry, "baseSha": base}, "cancelled", schema_version=2)
+        self.write_text(root, f"evidence/{owner}/cancellation.md",
+                        f"Task: {owner}\nTransition: reserved -> cancelled\n"
+                        "Reason: The unapplied split requires a corrected future declaration.\n"
+                        "Retained Artifacts: Original typed declaration and verification record.\n"
+                        "Validation: PASS\n")
+        self.commit(root, "Cancel only the unapplied Foundation planning task")
+        return owner, branch, base, plan
+
+    def run_foundation_cancellation(self, root, owner, branch, base, script=SCRIPT):
+        return subprocess.run(
+            [sys.executable, script, "--repo-root", root, "--base-ref", base, "--head-ref", "HEAD",
+             "--task", owner, "--branch-name", branch],
+            capture_output=True, text=True,
+        )
+
+    def test_unapplied_foundation_cancellation_has_canonical_ownership(self):
+        with tempfile.TemporaryDirectory() as root:
+            owner, branch, base, _ = self.prepare_foundation_cancellation(root)
+            history = os.path.join(REPO_ROOT, "scripts", "check-program-plan-history.py")
+            for script in (SCRIPT, TRANSITIONS.RECOVERY.__file__, history):
+                result = self.run_foundation_cancellation(root, owner, branch, base, script)
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.git(root, "checkout", "main")
+            self.git(root, "merge", "--no-ff", branch, "-m", "Ordinary cancellation merge")
+            for script in (SCRIPT, history):
+                result = self.run_foundation_cancellation(root, owner, branch, base, script)
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_foundation_cancellation_rejects_ineligible_registration_and_foreign_changes(self):
+        for scenario, message in (
+            ("noncanonical", "not on canonical main history"),
+            ("applied", "already applied implementation split"),
+            ("foreign-plan", "may only change its Program status"),
+            ("ledger", "must not modify the completion ledger"),
+            ("manifest", "Original registered planning manifest changed"),
+        ):
+            with self.subTest(scenario=scenario), tempfile.TemporaryDirectory() as root:
+                owner, branch, base, _ = self.prepare_foundation_cancellation(root, scenario)
+                result = self.run_foundation_cancellation(root, owner, branch, base)
+                self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+                self.assertIn(message, result.stdout)
+
+    def test_cancelled_foundation_remains_historical_after_later_changes(self):
+        with tempfile.TemporaryDirectory() as root:
+            owner, branch, _, plan = self.prepare_foundation_cancellation(root)
+            terminal = self.git(root, "rev-parse", "HEAD").stdout.strip()
+            row = plan["foundationTasks"].pop()
+            self.write_yaml(root, TRANSITIONS.PLAN, plan)
+            self.commit(root, "Remove the cancelled record")
+            plan["foundationTasks"].append(row)
+            self.write_yaml(root, TRANSITIONS.PLAN, plan)
+            self.commit(root, "Restore the cancelled record")
+            script = os.path.join(REPO_ROOT, "scripts", "check-program-plan-history.py")
+            result = self.run_foundation_cancellation(root, owner, branch, terminal, script)
+            self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertIn(f"Cancelled Foundation {owner} provenance is immutable", result.stdout)
+
+    def test_foundation_cancellation_requires_one_commit(self):
+        with tempfile.TemporaryDirectory() as root:
+            owner, branch, base, _ = self.prepare_foundation_cancellation(root)
+            evidence = f"evidence/{owner}/cancellation.md"
+            original = Path(root, evidence).read_text(encoding="utf-8")
+            self.write_text(root, evidence, original + "Additional fixture note.\n")
+            self.commit(root, "Edit terminal evidence")
+            result = self.run_foundation_cancellation(root, owner, branch, base)
+            self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertIn("requires one metadata commit on the exact target base", result.stdout)
+
+    def test_cancelled_foundation_retains_evidence_during_later_changes(self):
+        with tempfile.TemporaryDirectory() as root:
+            owner, branch, _, _ = self.prepare_foundation_cancellation(root)
+            terminal = self.git(root, "rev-parse", "HEAD").stdout.strip()
+            evidence = f"evidence/{owner}/cancellation.md"
+            original = Path(root, evidence).read_text(encoding="utf-8")
+            self.write_text(root, evidence, original + "Edited fixture evidence.\n")
+            self.commit(root, "Edit historical cancellation evidence")
+            self.write_text(root, evidence, original)
+            self.commit(root, "Restore historical cancellation evidence")
+            script = os.path.join(REPO_ROOT, "scripts", "check-program-plan-history.py")
+            result = self.run_foundation_cancellation(root, owner, branch, terminal, script)
+            self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertIn(f"must preserve cancelled Foundation {owner} Task Spec and evidence", result.stdout)
 
     def test_active_registry_scope_must_match_program(self):
         plan, active, _ = self.documents()
