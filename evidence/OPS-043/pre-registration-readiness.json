@@ -1,0 +1,14 @@
+{
+  "actualBase": "64c892c0915f97a842ee2ad3c5b405ce3a09a67b",
+  "declarationSha256": "fb7e1d97b02dc0e1712db0bea8052331f8f9b0ab3b1ef11bdb095c7c520a6abf",
+  "projectionCommit": "4df2012a232661206564a0a218ffd6a19e06fc3e",
+  "projectionTree": "96d7a536afd86e3382106eb6d1ae48a5aa4ffc53",
+  "projectedProgramBlob": "427eaa7da3c690f2760bbb20a940f6bc8e11a17e",
+  "projectedProgramPatch": "diff --git a/specs/coordination/program-plan.yaml b/specs/coordination/program-plan.yaml\nindex 2fca2ec5..427eaa7d 100644\n--- a/specs/coordination/program-plan.yaml\n+++ b/specs/coordination/program-plan.yaml\n@@ -1127,6 +1127,7 @@ tasks:\n     - POC-003\n     - POC-005\n     - POC-007\n+    - GZ-036\n     requirementIds:\n     - REQ-V1-0001\n     - REQ-V1-0002\n@@ -2147,9 +2148,41 @@ tasks:\n     issue: null\n     branchPattern: chore/GZ-032-*\n     exitGate: 固定 Go 工具链，独立构建和执行单元测试，验证版本与帮助入口及退出码，留存可复现命令和制品摘要；部署和回滚实现按后续对应任务验收。\n+  - taskId: GZ-036\n+    title: 独立实现 WebDAV 来源发现和读取连接器\n+    kind: vertical-slice\n+    status: planned\n+    workPackage: WP-M1\n+    riskLevel: medium\n+    ownerRole: task-owner-agent\n+    reviewerRole: independent-review-agent\n+    coordinationGroup: gz-036\n+    wave: W2\n+    integrationOrder: 1\n+    dependsOn:\n+    - POC-005\n+    requirementIds:\n+    - REQ-V1-0001\n+    - REQ-V1-0008\n+    moduleIds:\n+    - MOD-CONNECTOR\n+    - MOD-SOURCE\n+    outputPaths:\n+    - plugins/connectors/webdav/**\n+    - evidence/GZ-036/**\n+    sharedPaths: []\n+    producesContracts: []\n+    consumesContracts:\n+    - POC-05-EVIDENCE\n+    acceptanceIds: []\n+    pocIds: []\n+    issue: null\n+    branchPattern: feat/GZ-036-*\n+    exitGate: 用本地 OpenList 固定样本验证探测、有界目录发现、元数据和有限字节读取，区分定位符、版本校验值和已验证的提供方身份。普通 WebDAV 不声明提供方稳定 ID 或原生分页；来源无稳定 ID 时由上层使用内部标识及路径历史。资产、访问授权和 ATS 播放由 GZ-013 联验。\n v1ImplementationSplits:\n   GZ-031: GZ-012\n   GZ-032: GZ-012\n+  GZ-036: GZ-013\n planningBaselines:\n   - id: BASELINE-GZ-021\n     taskId: GZ-021\n",
+  "projectedProgramPatchSha256": "2286b20cab59d98f079d3deb16edb4f6b8d882206f230d7abb4ffd64764585ea",
+  "nativeCommand": "python -B scripts/check-project-readiness.py",
+  "nativeReadinessExitCode": 0,
+  "nativeReadinessStdout": "{\"status\": \"WARN\", \"message\": \"GitHub main branch protection/Ruleset remains an external blocker\"}\n{\"status\": \"WARN\", \"message\": \"Machine contracts not frozen for 10 requirements\"}\n{\"status\": \"WARN\", \"message\": \"Implementation not verified for 10 requirements\"}\n{\"status\": \"PASS\", \"message\": \"Project readiness indexes and Program Plan are structurally consistent\", \"details\": {\"requirements\": 10, \"modules\": 21, \"contractNamespaces\": 40, \"plannedTasks\": 39, \"pocs\": 10, \"waves\": 17, \"contractGapCount\": 10, \"implementationGapCount\": 10}}\n",
+  "nativeReadinessStdoutSha256": "795c846a9abe58bdffd1be4696788b8dab1869f49b06e2303d649e2dbd8d217f",
+  "fullV1DependencyClosurePreserved": true
+}
