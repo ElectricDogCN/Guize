@@ -1,0 +1,298 @@
+{
+  "taskId": "GZ-036",
+  "issue": 419,
+  "base": "570cef89f9bd10b420591e398ff26d603e4fc1ee",
+  "validatedSource": "9fafbd52faa363b9e6e739c17137c60e80ed6450",
+  "tree": "d1f32f5f4584fb40a440fd282a3a92bb90b5b1b2",
+  "branch": "feat/GZ-036-local-webdav",
+  "roles": {
+    "taskOwner": "ElectricDogCN",
+    "coordinator": "/root",
+    "reviewer": "/root/gz022_planning_independent_review",
+    "implementer": "/root",
+    "integrator": "/root",
+    "agentRole": "coordinator"
+  },
+  "reservationChanges": [
+    "evidence/GZ-036/EVIDENCE-STRUCTURE.md",
+    "evidence/GZ-036/assumptions.md",
+    "evidence/GZ-036/changed-files.md",
+    "evidence/GZ-036/commands.txt",
+    "evidence/GZ-036/follow-ups.md",
+    "evidence/GZ-036/handoff.md",
+    "evidence/GZ-036/risks.md",
+    "evidence/GZ-036/scope.md",
+    "evidence/GZ-036/summary.md",
+    "evidence/GZ-036/test-results/README.md",
+    "specs/coordination/active-work.yaml",
+    "specs/coordination/program-plan.yaml",
+    "specs/tasks/GZ-036.md"
+  ],
+  "acceptedPlanningOfficialMain": "https://github.com/ElectricDogCN/Guize/actions/runs/47078147239",
+  "acceptedPlanningReviewSha256": "89a9c9634e2b54575bfcda8a370ccd6448a871b369b423724f165ec6021d2fe6",
+  "poc005ResultsIndexGitBlob": "64d43dd89ef9ed736d80a7a44febd87ed285d7cd",
+  "environment": {
+    "GITHUB_REPOSITORY": "ElectricDogCN/Guize",
+    "GITHUB_HEAD_REF": "feat/GZ-036-local-webdav"
+  },
+  "native": [
+    {
+      "check": "task",
+      "exitCode": 0,
+      "seconds": 0.12,
+      "sha256": "18f69d5bb1df8944e4012536e702f04d582afabda26867eec57390e03c5a2ec4",
+      "argv": [
+        "timeout",
+        "300",
+        "/home/sur/.cache/guize-takeover/python31117-official-runtime-v1/venv/bin/python3.11",
+        "-B",
+        "scripts/check-task-file.py",
+        "--task",
+        "GZ-036"
+      ],
+      "recordText": "{\"status\": \"PASS\", \"message\": \"Task file valid: /tmp/guize-gz036-reservation-rehearsal-og5jk_uw/specs/tasks/GZ-036.md\"}\n"
+    },
+    {
+      "check": "evidence",
+      "exitCode": 0,
+      "seconds": 0.036,
+      "sha256": "712db6e266dbda25d1dce3736f054da55426f7cedde4d5e7c8000bf75b286a48",
+      "argv": [
+        "timeout",
+        "300",
+        "/home/sur/.cache/guize-takeover/python31117-official-runtime-v1/venv/bin/python3.11",
+        "-B",
+        "scripts/check-evidence.py",
+        "--task",
+        "GZ-036"
+      ],
+      "recordText": "{\"status\": \"WARN\", \"message\": \"Command evidence may be missing command/exit-code indicators.\"}\n{\"status\": \"PASS\", \"message\": \"Evidence contract passed with warnings for GZ-036.\"}\n"
+    },
+    {
+      "check": "scope",
+      "exitCode": 0,
+      "seconds": 0.062,
+      "sha256": "532465e6f635af1c04e538e57fa0d9baa8c376e2afb6828a41b515e96ba919a9",
+      "argv": [
+        "timeout",
+        "300",
+        "/home/sur/.cache/guize-takeover/python31117-official-runtime-v1/venv/bin/python3.11",
+        "-B",
+        "scripts/run-task-scope-gate.py",
+        "--task",
+        "GZ-036",
+        "--base",
+        "570cef89f9bd10b420591e398ff26d603e4fc1ee"
+      ],
+      "recordText": "INFO: GZ-036 is a Reservation PR; exact changed-file scope is owned by Program History and Program Transitions against the target branch.\n"
+    },
+    {
+      "check": "coordination",
+      "exitCode": 0,
+      "seconds": 0.498,
+      "sha256": "a121bc35d59f69ac6a7c65fbcaa56d67a759142d195c4cb7784cc05bf049d8f1",
+      "argv": [
+        "timeout",
+        "300",
+        "/home/sur/.cache/guize-takeover/python31117-official-runtime-v1/venv/bin/python3.11",
+        "-B",
+        "scripts/run-agent-coordination-gate.py",
+        "--base-ref",
+        "570cef89f9bd10b420591e398ff26d603e4fc1ee",
+        "--head-ref",
+        "HEAD",
+        "--task",
+        "GZ-036",
+        "--branch-name",
+        "feat/GZ-036-local-webdav"
+      ],
+      "recordText": "{\"status\": \"PASS\", \"message\": \"Agent coordination valid: 2 active tasks, 1 high/critical\", \"details\": {\"activeTaskIds\": [\"GZ-036\", \"OPS-043\"]}}\nINFO: GZ-036 is a Reservation PR; exact target-base lifecycle and file scope are validated by the mandatory Program History/Transitions/Finalization gates.\n"
+    },
+    {
+      "check": "lifecycle",
+      "exitCode": 0,
+      "seconds": 2.749,
+      "sha256": "8a307732b2e1be49663124d0fda661af16330da833f2609a1593c6e957cce9e8",
+      "argv": [
+        "timeout",
+        "300",
+        "/home/sur/.cache/guize-takeover/python31117-official-runtime-v1/venv/bin/python3.11",
+        "-B",
+        "scripts/run-program-lifecycle-gate.py",
+        "--base-ref",
+        "570cef89f9bd10b420591e398ff26d603e4fc1ee",
+        "--head-ref",
+        "HEAD",
+        "--task",
+        "GZ-036",
+        "--branch-name",
+        "feat/GZ-036-local-webdav"
+      ],
+      "recordText": "{\"status\": \"PASS\", \"message\": \"Program lifecycle scope, Foundation ownership, rename and Evidence guards passed\", \"details\": {\"affectedTaskIds\": [\"GZ-036\"], \"changedPathCount\": 13, \"baseRef\": \"570cef89f9bd10b420591e398ff26d603e4fc1ee\"}}\n{\"status\": \"PASS\", \"message\": \"Exact lifecycle diff and Completion Issue verification passed\"}\n"
+    },
+    {
+      "check": "history",
+      "exitCode": 0,
+      "seconds": 1.994,
+      "sha256": "f126f011826d5124e6dbc1137c94e819c239f8e6401a0e0fa0fa7ce8c19b6a00",
+      "argv": [
+        "timeout",
+        "300",
+        "/home/sur/.cache/guize-takeover/python31117-official-runtime-v1/venv/bin/python3.11",
+        "-B",
+        "scripts/check-program-plan-history.py",
+        "--base-ref",
+        "570cef89f9bd10b420591e398ff26d603e4fc1ee",
+        "--head-ref",
+        "HEAD",
+        "--task",
+        "GZ-036",
+        "--branch-name",
+        "feat/GZ-036-local-webdav"
+      ],
+      "recordText": "{\"status\": \"PASS\", \"message\": \"Program Plan history transitions are valid\", \"details\": {\"baseRef\": \"570cef89f9bd10b420591e398ff26d603e4fc1ee\", \"headRef\": \"HEAD\", \"completionRecords\": 14, \"auditedOwnerCapacityFailures\": []}}\n"
+    },
+    {
+      "check": "transitions",
+      "exitCode": 0,
+      "seconds": 4.201,
+      "sha256": "55c46a769cd6323f4555ef4846dfd7126e07dafe9264222bb215cbe6603144c8",
+      "argv": [
+        "timeout",
+        "300",
+        "/home/sur/.cache/guize-takeover/python31117-official-runtime-v1/venv/bin/python3.11",
+        "-B",
+        "scripts/check-program-plan-transitions.py",
+        "--base-ref",
+        "570cef89f9bd10b420591e398ff26d603e4fc1ee",
+        "--head-ref",
+        "HEAD",
+        "--task",
+        "GZ-036",
+        "--branch-name",
+        "feat/GZ-036-local-webdav"
+      ],
+      "recordText": "{\"status\": \"PASS\", \"message\": \"Program reservation scope, wave and lifecycle transitions passed\", \"details\": {\"task\": \"GZ-036\", \"activeTasks\": 2, \"completionRecords\": 14}}\n"
+    },
+    {
+      "check": "integrity",
+      "exitCode": 0,
+      "seconds": 2.691,
+      "sha256": "adf37bae09db2e2ef6c80e4c10f6ded6b6a7ee2c7138bb89207b2e1a97f0541f",
+      "argv": [
+        "timeout",
+        "300",
+        "/home/sur/.cache/guize-takeover/python31117-official-runtime-v1/venv/bin/python3.11",
+        "-B",
+        "scripts/check-program-plan-integrity.py",
+        "--base-ref",
+        "570cef89f9bd10b420591e398ff26d603e4fc1ee"
+      ],
+      "recordText": "{\"status\": \"PASS\", \"message\": \"Program Plan execution and completion integrity passed\", \"details\": {\"foundationTasks\": 38, \"programTasks\": 39, \"activeTasks\": 2, \"completionRecords\": 14, \"baseRef\": \"570cef89f9bd10b420591e398ff26d603e4fc1ee\"}}\n"
+    },
+    {
+      "check": "finalization",
+      "exitCode": 0,
+      "seconds": 0.314,
+      "sha256": "b572a7895c5052a6138d6e57356a272b488fac8af20c924addb30fd79eba32ac",
+      "argv": [
+        "timeout",
+        "300",
+        "/home/sur/.cache/guize-takeover/python31117-official-runtime-v1/venv/bin/python3.11",
+        "-B",
+        "scripts/check-program-plan-finalization.py",
+        "--base-ref",
+        "570cef89f9bd10b420591e398ff26d603e4fc1ee",
+        "--head-ref",
+        "HEAD",
+        "--task",
+        "GZ-036"
+      ],
+      "recordText": "{\"status\": \"PASS\", \"message\": \"Program finalization invariants passed\", \"details\": {\"activeTasks\": 2, \"completedFoundations\": 36, \"task\": \"GZ-036\"}}\n"
+    },
+    {
+      "check": "schema",
+      "exitCode": 0,
+      "seconds": 6.809,
+      "sha256": "e528cebf8d02da2e15fc5af39fa80c1d5248aa7e9ef5b6dbcb1a4be8a12aa130",
+      "argv": [
+        "timeout",
+        "300",
+        "/home/sur/.cache/guize-takeover/python31117-official-runtime-v1/venv/bin/python3.11",
+        "-B",
+        "scripts/check-schemas.py"
+      ],
+      "recordText": "OK YAML: .github/workflows/governance-gate.yml\nOK JSON-SCHEMA: contracts/connectors/v1/capability-package.schema.yaml\nOK JSON-SCHEMA: contracts/connectors/v1/release-lock.schema.yaml\nOK JSON-SCHEMA: contracts/events/ai/artifact.published-v1.schema.json\nOK JSON-SCHEMA: contracts/events/asset/asset.created-v1.schema.json\nOK JSON-SCHEMA: contracts/events/asset/asset.version.created-v1.schema.json\nOK CONTRACT DOCUMENT: contracts/events/catalog.json\nOK JSON-SCHEMA: contracts/events/event-envelope.schema.json\nOK JSON-SCHEMA: contracts/events/media/rendition.published-v1.schema.json\nOK JSON-SCHEMA: contracts/events/policy/policy.published-v1.schema.json\nOK JSON-SCHEMA: contracts/events/source/source.object.deleted-v1.schema.json\nOK JSON-SCHEMA: contracts/events/source/source.object.observed-v1.schema.json\nOK JSON-SCHEMA: contracts/events/storage/cache.complete.verified-v1.schema.json\nOK JSON-SCHEMA: contracts/events/storage/replica.verified-v1.schema.json\nOK JSON-SCHEMA: contracts/events/task/task.attempt.cancellation.requested-v1.schema.json\nOK JSON-SCHEMA: contracts/events/task/task.attempt.cancelled-v1.schema.json\nOK JSON-SCHEMA: contracts/events/task/task.attempt.capability.bound-v1.schema.json\nOK JSON-SCHEMA: contracts/events/task/task.attempt.leased-v1.schema.json\nOK JSON-SCHEMA: contracts/events/task/task.attempt.result.accepted-v1.schema.json\nOK JSON-SCHEMA: contracts/events/task/task.plan.accepted-v1.schema.json\nOK JSON-SCHEMA: contracts/events/task/task.resource.released-v1.schema.json\nOK JSON-SCHEMA: contracts/events/task/task.resource.reserved-v1.schema.json\nOK JSON-SCHEMA: contracts/events/task/task.status.changed-v1.schema.json\nOK JSON-SCHEMA: contracts/events/task/task.step.ready-v1.schema.json\nOK CONTRACT DOCUMENT: contracts/openapi/ai/paths.yaml\nOK CONTRACT DOCUMENT: contracts/openapi/asset/paths.yaml\nOK CONTRACT DOCUMENT: contracts/openapi/common/errors.yaml\nOK CONTRACT DOCUMENT: contracts/openapi/common/http-samples.json\nOK CONTRACT DOCUMENT: contracts/openapi/common/openapi.yaml\nOK CONTRACT DOCUMENT: contracts/openapi/common/schemas.yaml\nOK CONTRACT DOCUMENT: contracts/openapi/config/paths.yaml\nOK CONTRACT DOCUMENT: contracts/openapi/iam/paths.yaml\nOK CONTRACT DOCUMENT: contracts/openapi/media/paths.yaml\nOK CONTRACT DOCUMENT: contracts/openapi/playback/paths.yaml\nOK CONTRACT DOCUMENT: contracts/openapi/policy/paths.yaml\nOK CONTRACT DOCUMENT: contracts/openapi/search/paths.yaml\nOK CONTRACT DOCUMENT: contracts/openapi/source/paths.yaml\nOK CONTRACT DOCUMENT: contracts/openapi/storage/paths.yaml\nOK CONTRACT DOCUMENT: contracts/openapi/task/paths.yaml\nOK JSON-SCHEMA: contracts/policies/v1/context.schema.yaml\nOK JSON-SCHEMA: contracts/policies/v1/policy.schema.yaml\nOK JSON-SCHEMA: contracts/schemas/deployment-profile.schema.yaml\nOK JSON-SCHEMA: contracts/schemas/plugin-manifest.schema.yaml\nOK JSON-SCHEMA: contracts/workers/v1/protocol.schema.yaml\nOK JSON-SCHEMA: contracts/workflows/v1/activity-options.schema.yaml\nOK CONTRACT DOCUMENT: contracts/workflows/v1/catalog.yaml\nOK JSON-SCHEMA: contracts/workflows/v1/replay.schema.yaml\nOK JSON-SCHEMA: specs/coordination/active-work.schema.yaml\nOK JSON-SCHEMA: specs/coordination/planning-revision.schema.yaml\nOK JSON-SCHEMA: specs/coordination/program-plan.schema.yaml\nOK JSON-SCHEMA: specs/coordination/task-completions.schema.yaml\nOK SCHEMA INSTANCE: specs/coordination/active-work.yaml <- specs/coordination/active-work.schema.yaml\nOK SCHEMA INSTANCE: specs/coordination/program-plan.yaml <- specs/coordination/program-plan.schema.yaml\nOK TASK REGISTRY LINK: OPS-043\nOK FOUNDATION ACTIVATION: OPS-043\nOK TASK REGISTRY LINK: GZ-036\nOK PROGRAM ACTIVATION: GZ-036 <- W2\nOK: Schema, Task Spec, Active Work and Program Plan validation completed\n"
+    },
+    {
+      "check": "readiness",
+      "exitCode": 0,
+      "seconds": 29.083,
+      "sha256": "795c846a9abe58bdffd1be4696788b8dab1869f49b06e2303d649e2dbd8d217f",
+      "argv": [
+        "timeout",
+        "300",
+        "/home/sur/.cache/guize-takeover/python31117-official-runtime-v1/venv/bin/python3.11",
+        "-B",
+        "scripts/check-project-readiness.py"
+      ],
+      "recordText": "{\"status\": \"WARN\", \"message\": \"GitHub main branch protection/Ruleset remains an external blocker\"}\n{\"status\": \"WARN\", \"message\": \"Machine contracts not frozen for 10 requirements\"}\n{\"status\": \"WARN\", \"message\": \"Implementation not verified for 10 requirements\"}\n{\"status\": \"PASS\", \"message\": \"Project readiness indexes and Program Plan are structurally consistent\", \"details\": {\"requirements\": 10, \"modules\": 21, \"contractNamespaces\": 40, \"plannedTasks\": 39, \"pocs\": 10, \"waves\": 17, \"contractGapCount\": 10, \"implementationGapCount\": 10}}\n"
+    },
+    {
+      "check": "markdown",
+      "exitCode": 0,
+      "seconds": 0.141,
+      "sha256": "bd5de55698fd1e4822eb13050c5a6d7fd1889b137aadc90334e509f8226b28f2",
+      "argv": [
+        "timeout",
+        "300",
+        "/home/sur/.cache/guize-takeover/python31117-official-runtime-v1/venv/bin/python3.11",
+        "-B",
+        "scripts/check-markdown.py"
+      ],
+      "recordText": "Checking 1039 Markdown files...\n\nOK: No issues found\n"
+    },
+    {
+      "check": "secrets",
+      "exitCode": 0,
+      "seconds": 19.426,
+      "sha256": "8450f06a27232c7af386fcc1a4d49fb72d6d0f8dc78dd0a53029f58dfecdceae",
+      "argv": [
+        "timeout",
+        "300",
+        "/home/sur/.cache/guize-takeover/python31117-official-runtime-v1/venv/bin/python3.11",
+        "-B",
+        "scripts/check-secrets.py"
+      ],
+      "recordText": "OK: No high-risk secrets detected\n"
+    }
+  ],
+  "mergePreview": {
+    "commit": "0fdd65b5a351e2ce362eaeaa19cca2c69bd18ce0",
+    "parents": [
+      "570cef89f9bd10b420591e398ff26d603e4fc1ee",
+      "9fafbd52faa363b9e6e739c17137c60e80ed6450"
+    ],
+    "tree": "d1f32f5f4584fb40a440fd282a3a92bb90b5b1b2",
+    "commitObjectText": "tree d1f32f5f4584fb40a440fd282a3a92bb90b5b1b2\nparent 570cef89f9bd10b420591e398ff26d603e4fc1ee\nparent 9fafbd52faa363b9e6e739c17137c60e80ed6450\nauthor Su <suruifeng98@gmail.com> 1796291700 +0800\ncommitter Su <suruifeng98@gmail.com> 1796291700 +0800\n\nRehearse the ordinary reservation preview\n",
+    "commitObjectSha256": "fea2ab7663d4e4777928bf6daacdc5589badebc3f3481b9a61104d3a1ae7bd6d",
+    "environment": {
+      "GITHUB_ACTIONS": "true"
+    },
+    "argv": [
+      "/home/sur/.cache/guize-takeover/python31117-official-runtime-v1/venv/bin/python3.11",
+      "-B",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "tests/governance/test_program_plan_transitions.py::TestProgramPlanTransitions::test_current_repository_passes"
+    ],
+    "exitCode": 0,
+    "sha256": "41a6e682a361f24bc52e44cd12997ad47be74f9b998147843228e50ff1039df3",
+    "recordText": ".                                                                        [100%]\n1 passed in 3.94s\n"
+  },
+  "recordEncoding": "UTF-8",
+  "failureLimitations": "Reservation-only, no plugin runtime result."
+}
