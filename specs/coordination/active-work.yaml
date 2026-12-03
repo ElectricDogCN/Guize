@@ -6,46 +6,6 @@ policy:
   bootstrapTasks:
   - GZ-003
 tasks:
-- taskId: GZ-036
-  title: 独立实现 WebDAV 来源发现和读取连接器
-  owner: ElectricDogCN
-  branch: feat/GZ-036-local-webdav
-  programWave: W2
-  exclusivePaths:
-  - plugins/connectors/webdav/**
-  - evidence/GZ-036/**
-  sharedPaths: []
-  lease:
-    acquiredAt: '2026-12-03T09:55:00Z'
-    expiresAt: '2026-12-10T09:55:00Z'
-  issue: 419
-  status: review
-  baseBranch: main
-  baseSha: 20408306aab16e0257cc6c51ad839c44712c48fd
-  programPlan: specs/coordination/program-plan.yaml
-  programTaskId: GZ-036
-  handoffPath: evidence/GZ-036/handoff.md
-  integrationStrategy: merge
-  riskLevel: medium
-  workPackage: WP-M1
-  requirementIds:
-  - REQ-V1-0001
-  - REQ-V1-0008
-  moduleIds:
-  - MOD-CONNECTOR
-  - MOD-SOURCE
-  producesContracts: []
-  consumesContracts:
-  - POC-05-EVIDENCE
-  coordinationGroup: gz-036
-  dependsOn:
-  - POC-005
-  integrationOrder: 1
-  coordinator: /root
-  implementer: /root
-  reviewer: /root/gz022_planning_independent_review
-  integrator: /root
-  agentRole: reviewer
 - taskId: OPS-044
   issue: 451
   title: 保留独立主线 CI 并优化零号分片调度
