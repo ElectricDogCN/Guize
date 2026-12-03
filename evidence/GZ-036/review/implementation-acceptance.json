@@ -1,0 +1,415 @@
+{
+  "taskId": "GZ-036",
+  "reviewBase": "20408306aab16e0257cc6c51ad839c44712c48fd",
+  "implementationPr": 449,
+  "actualImplementation": "e4236cb57ce69b0302d25cad787b8302aa9201fa",
+  "artifactSha256": "0c3254fc1f944cc86022c72a13c298185c5179810af5638eff662fa1eea845bd",
+  "officialActualInventory": {
+    "runId": 47112188270,
+    "runNumber": 1401,
+    "event": "push",
+    "attempt": 1,
+    "source": "e4236cb57ce69b0302d25cad787b8302aa9201fa",
+    "checkout": "e4236cb57ce69b0302d25cad787b8302aa9201fa",
+    "tree": "815027058b4e8a2c9b2a231df03ffc24409b95e0",
+    "orderedParents": [
+      "c7c1c08dbfce17e6d30f47918a537ef2b0deb6c2",
+      "64c458b87f98bf54c479b21deef1ba1975d91c44"
+    ],
+    "caseCount": 1140,
+    "collectionSha256": "1eaad9f3ff53a61dd80d847a5d32448e0acd418bf06edd531f0a31d75fb5d24f",
+    "officialJobDurationsSeconds": {
+      "Governance Controls": 187,
+      "Governance Tests (shard 0)": 642,
+      "Governance Tests (shard 2)": 481,
+      "Governance Tests (shard 1)": 488,
+      "Governance Checks": 5
+    }
+  },
+  "officialInventorySha256": "0d0ef9215d25e130c7e329d17d9672db7d10ce550231f866a906a4e3c056ce5e",
+  "independentAttestation": {
+    "recordType": "public-independent-existing-actual-implementation-attestation",
+    "recordVersion": 1,
+    "taskId": "GZ-036",
+    "reviewer": "/root/gz022_planning_independent_review",
+    "issuedAt": "2026-12-03T13:34:13.449689+00:00",
+    "originalDecisionRecordedAt": "2026-12-03T13:34:13.448713+00:00",
+    "originalPrivateReceiptSha256": "7c0915b85aedc3a8f50e5ae304599098f3df792df74effa38034f66056b569aa",
+    "restatesExistingDecision": true,
+    "attestationMethod": "Named independent reviewer and issue timestamp, not a cryptographic signature. Digest values identify retained bytes only.",
+    "pr": 449,
+    "actualMain": "e4236cb57ce69b0302d25cad787b8302aa9201fa",
+    "source": "64c458b87f98bf54c479b21deef1ba1975d91c44",
+    "base": "c7c1c08dbfce17e6d30f47918a537ef2b0deb6c2",
+    "tree": "815027058b4e8a2c9b2a231df03ffc24409b95e0",
+    "orderedParents": [
+      "c7c1c08dbfce17e6d30f47918a537ef2b0deb6c2",
+      "64c458b87f98bf54c479b21deef1ba1975d91c44"
+    ],
+    "acceptedActualImplementation": true,
+    "actualImplementationMainAccepted": true,
+    "fullMainCiAccepted": true,
+    "actualMainControlsAccepted": true,
+    "normalReviewMayStart": true,
+    "mustFix": [],
+    "officialInventorySha256": "0d0ef9215d25e130c7e329d17d9672db7d10ce550231f866a906a4e3c056ce5e",
+    "nativeResultsSha256": "e9f0aa77b326c072a632545334675750b1c2335c179b4ee5a94b9b8f667176d9",
+    "official": {
+      "repository": "ElectricDogCN/Guize",
+      "runId": 47112188270,
+      "runNumber": 1401,
+      "attempt": 1,
+      "event": "push",
+      "url": "https://github.com/ElectricDogCN/Guize/actions/runs/47112188270",
+      "inventorySha256": "0d0ef9215d25e130c7e329d17d9672db7d10ce550231f866a906a4e3c056ce5e",
+      "fiveJobsSucceeded": true,
+      "threeOfficialApiDigestArtifactsVerified": true,
+      "caseCounts": [
+        289,
+        433,
+        418
+      ],
+      "uniquePassed": 1140,
+      "originalRetained": 1078,
+      "completeIdsEqualAcceptedSource1400": true,
+      "collectionSha256": "1eaad9f3ff53a61dd80d847a5d32448e0acd418bf06edd531f0a31d75fb5d24f",
+      "maximumJobSeconds": 642,
+      "everyJobWithin1800Seconds": true,
+      "jobs": [
+        {
+          "id": 144273552542,
+          "name": "Governance Controls",
+          "seconds": 187,
+          "rawSha256": "99f740147b305aa2a09de9cb87e73997cb259741801aff3a9b8b6a51fc5bbf7a",
+          "exactActualCheckoutAnchor": true
+        },
+        {
+          "id": 144273553351,
+          "name": "Governance Tests (shard 0)",
+          "seconds": 642,
+          "rawSha256": "cafb6fcdfbb21e970b03b4a1a36e5641ee3f566b3744726385fcd5f17e6512b8",
+          "exactActualCheckoutAnchor": true
+        },
+        {
+          "id": 144273553375,
+          "name": "Governance Tests (shard 2)",
+          "seconds": 481,
+          "rawSha256": "0d9fd956df4b2154c2805b4781f429649d0722c184cb95f865349428288c57df",
+          "exactActualCheckoutAnchor": true
+        },
+        {
+          "id": 144273553376,
+          "name": "Governance Tests (shard 1)",
+          "seconds": 488,
+          "rawSha256": "35d590a41a4f98831639be1237badd6e4b3eadd9895e81bf3cdc14716d4e9bed",
+          "exactActualCheckoutAnchor": true
+        },
+        {
+          "id": 144280004767,
+          "name": "Governance Checks",
+          "seconds": 5,
+          "rawSha256": "f386219ceedc6783b17a1945a8bf8ee6e8cef989a3611eb0ef75981ced72c600",
+          "exactActualCheckoutAnchor": true
+        }
+      ],
+      "artifacts": [
+        {
+          "shard": 0,
+          "count": 289,
+          "artifactId": 15721893542,
+          "zipSha256": "0b6b4e6895df07b1f465b8ed7f6dd2f3ef34ea296915a0eda97f6797bd94a191",
+          "officialApiDigestAndRawCasesVerified": true,
+          "idsEqualAcceptedSource1400": true
+        },
+        {
+          "shard": 1,
+          "count": 433,
+          "artifactId": 15723387880,
+          "zipSha256": "4f92e1168e12af3186b5cf02e2bf9702c3e2167a51aa52bed3667cc319ffc951",
+          "officialApiDigestAndRawCasesVerified": true,
+          "idsEqualAcceptedSource1400": true
+        },
+        {
+          "shard": 2,
+          "count": 418,
+          "artifactId": 15724131111,
+          "zipSha256": "40ee5157703d53a5ac11a99b9507e24dd3749bcd76c7175a22b81b84c733ba13",
+          "officialApiDigestAndRawCasesVerified": true,
+          "idsEqualAcceptedSource1400": true
+        }
+      ]
+    },
+    "scope": {
+      "paths": [
+        "evidence/GZ-036/handoff.md",
+        "evidence/GZ-036/test-results/standalone-webdav.json",
+        "evidence/GZ-036/test-results/webdav-review-repair.json",
+        "plugins/connectors/webdav/README.md",
+        "plugins/connectors/webdav/build_package.py",
+        "plugins/connectors/webdav/manifest.yaml",
+        "plugins/connectors/webdav/package/guize_webdav/__init__.py",
+        "plugins/connectors/webdav/package/guize_webdav/capabilities.py",
+        "plugins/connectors/webdav/package/guize_webdav/connector.py",
+        "plugins/connectors/webdav/package/guize_webdav/health.py",
+        "plugins/connectors/webdav/package/guize_webdav/service.py",
+        "plugins/connectors/webdav/package/guize_webdav/transfer.py",
+        "plugins/connectors/webdav/package/guize_webdav/transport.py",
+        "plugins/connectors/webdav/tests/test_connector.py",
+        "specs/coordination/active-work.yaml",
+        "specs/coordination/program-plan.yaml",
+        "specs/tasks/GZ-036.md"
+      ],
+      "pathCount": 17,
+      "actualSameTreeAsReviewedPreviewAndSource": true,
+      "taskStatus": "in_progress",
+      "agentRole": "implementer",
+      "onlyOwnOrdinaryLifecycleAndProductEvidenceChanges": true,
+      "originalLeaseActorsClaimsAndPoc005OnlyDependencyPreserved": true,
+      "retainedOriginalActivationBaseSha": "24324b4f247f18fe54ffff64ef1c18884ba485a3",
+      "ops043CompletedTaskAllEvidenceAndPlanningDeclarationPreserved": true,
+      "originalPoc12RootsCoreContractsGovernanceAndWorkflowUnchanged": true,
+      "pendingPoc007And008TaskRecordsUnchanged": true,
+      "currentActiveTasks": 1,
+      "currentHighRiskTasks": 0,
+      "capacityPolicy": [
+        3,
+        1
+      ],
+      "standaloneArchiveSha256": "0c3254fc1f944cc86022c72a13c298185c5179810af5638eff662fa1eea845bd",
+      "exactArchivePackageMembersMatchActualGit": true,
+      "functionality": "Bounded read-only loopback WebDAV discovery, metadata, strong-ETag version-bound range/full transfer, and truthful bounded readiness capabilities.",
+      "providerStableIdentityAndNativePaginationNotClaimed": true,
+      "gz013AssetAuthorizationAndAtsIntegrationSeparate": true
+    },
+    "originalNativeCommands": {
+      "sha256": "7156e4f0c802aa9a63d743309ee61e0737cfc05990bd90eaa69d06b3d1d61b22",
+      "recordText": "Source Commit: e4236cb57ce69b0302d25cad787b8302aa9201fa\nGITHUB_REPOSITORY=ElectricDogCN/Guize\nGITHUB_REF_NAME=main\nhistory: python3.11 -B scripts/check-program-plan-history.py --base-ref c7c1c08dbfce17e6d30f47918a537ef2b0deb6c2 --head-ref HEAD\nlifecycle: python3.11 -B scripts/check-program-lifecycle-guards.py --base-ref c7c1c08dbfce17e6d30f47918a537ef2b0deb6c2 --head-ref HEAD\ncoordination: python3.11 -B scripts/run-agent-coordination-gate.py --base-ref c7c1c08dbfce17e6d30f47918a537ef2b0deb6c2 --head-ref HEAD\ntask-spec: python3.11 -B scripts/check-task-file.py --task GZ-036\nevidence: python3.11 -B scripts/check-evidence.py --task GZ-036\nplan-integrity: python3.11 -B scripts/check-program-plan-integrity.py --base-ref c7c1c08dbfce17e6d30f47918a537ef2b0deb6c2\ntransitions: python3.11 -B scripts/check-program-plan-transitions.py --base-ref c7c1c08dbfce17e6d30f47918a537ef2b0deb6c2 --head-ref HEAD\nfinalization: python3.11 -B scripts/check-program-plan-finalization.py --base-ref c7c1c08dbfce17e6d30f47918a537ef2b0deb6c2 --head-ref HEAD\nschemas: python3.11 -B scripts/check-schemas.py\nreadiness: python3.11 -B scripts/check-project-readiness.py\nsecrets: python3.11 -B scripts/check-secrets.py\n"
+    },
+    "originalNativeResults": {
+      "sha256": "e9f0aa77b326c072a632545334675750b1c2335c179b4ee5a94b9b8f667176d9",
+      "recordText": "history\t0\t4\nlifecycle\t0\t27\ncoordination\t0\t0\ntask-spec\t0\t0\nevidence\t0\t0\nplan-integrity\t0\t3\ntransitions\t0\t6\nfinalization\t0\t0\nschemas\t0\t7\nreadiness\t0\t27\nsecrets\t0\t18\n"
+    },
+    "nativeSummary": {
+      "checks": 11,
+      "allExitZero": true,
+      "allRawHashesVerified": true,
+      "nativeResultsSha256": "e9f0aa77b326c072a632545334675750b1c2335c179b4ee5a94b9b8f667176d9",
+      "commandRecordSha256": "7156e4f0c802aa9a63d743309ee61e0737cfc05990bd90eaa69d06b3d1d61b22",
+      "identitySha256": "28b664f2ab4454770b040b91f777bc5a9dc2c27573896b340d52ea799d9e897b",
+      "rawOutputSha256": {
+        "history": "96de97770888e5c152b4be87d9516841a77d82c888b0ade8f05170791cebd183",
+        "lifecycle": "29dd35169f63f266e913038cfe386567c3736dd2e2242b66fb6ced0217311503",
+        "coordination": "d8827195bd59db89ac3733507de1cc5a7eee7b4282c8cf3b0fbd07d13db212c2",
+        "task-spec": "78facb6d762a3bb2e05d2e298f3a5bddf37c2d130f56e465719513beaf91ab43",
+        "evidence": "712db6e266dbda25d1dce3736f054da55426f7cedde4d5e7c8000bf75b286a48",
+        "plan-integrity": "34ef58d51127383c154731fd7336d32c784f1fcb4f6881b0e419c596dc49722e",
+        "transitions": "c57f3dcf7f204846536712f66a525bcb8612930161d421cecb30f6c2158aef3b",
+        "finalization": "dc3d516477f413bdc24b2d0093c2ce4b5fa5f4584fd550e35887e7f1cb303568",
+        "schemas": "805c5600bfd93a14690ec932c1be9db811aa18afb61e37e3b5c4a4a4234503a9",
+        "readiness": "795c846a9abe58bdffd1be4696788b8dab1869f49b06e2303d649e2dbd8d217f",
+        "secrets": "8450f06a27232c7af386fcc1a4d49fb72d6d0f8dc78dd0a53029f58dfecdceae"
+      }
+    },
+    "supplementalBootstrapIsolation": {
+      "receiptSha256": "a5b7202281642ad5b66b3712fa633f572cc5b8beee6b2a23640a940d9be27e86",
+      "exactArchiveSha256": "0c3254fc1f944cc86022c72a13c298185c5179810af5638eff662fa1eea845bd",
+      "unmodifiedBootstrapGitObjectsVerified": true,
+      "readyUnavailableReadyWithSameWebdavProcess": true,
+      "coreMayStartAndHealthySiblingFixtureUnchanged": true,
+      "probeBudgetMilliseconds": 1000,
+      "controlledReleaseInventoryFixture": true,
+      "sourceIsRealOwnedLoopbackOpenList": true,
+      "temporaryProcessesAndDataRemoved": true,
+      "scope": "Native bootstrap readiness assessment and its coreMayStart decision with a controlled release inventory/sibling fixture. No JVM-uptime, production, release-signature or distribution claim.",
+      "elapsedIncludesInterpreterStartupAndFixtureAssessmentNotOnlyHealthProbe": true
+    },
+    "sourceAcceptanceSha256": "32d153a194056dcc291c60e483f0e28aa8b7d107eecec135927db9fe84dca60d",
+    "actualControlsReceiptSha256": "6d7b2ed2d45794ad869692b12962cd35f121a794bfff8731c871c9885be41d83",
+    "actualControlsRawSha256": "99f740147b305aa2a09de9cb87e73997cb259741801aff3a9b8b6a51fc5bbf7a",
+    "doesNotClaimNewRunOrNewMeasurement": true,
+    "allowedNextPhase": "Prepare normal GZ036 Review from this accepted actual implementation using current Task/Registry rules, exact retained artifact/evidence and fresh base checks. That Review source and its later actual main need independent acceptance before completion or issue closure.",
+    "formalProductAccepted": false,
+    "actualReviewAccepted": false,
+    "issueClosureApproved": false,
+    "capacityReleaseApproved": false,
+    "branchCleanupApproved": false,
+    "privateHostAccountDeviceAndCredentialValuesExcluded": true,
+    "remoteMutatedByReviewer": false
+  },
+  "bootstrapIsolation": {
+    "source": "64c458b87f98bf54c479b21deef1ba1975d91c44",
+    "archiveSha256": "0c3254fc1f944cc86022c72a13c298185c5179810af5638eff662fa1eea845bd",
+    "bootstrapGitObjects": {
+      "backend/guize-bootstrap/plugin_probe.py": "41511b60e452797fa59b95f8a7995e921d4610ac",
+      "specs/contracts/runtime/fixtures/release-conformance-v1.json": "b66d1f4b529362e73636cd893b3fd85618214890",
+      "poc/POC-06-baidu-cloud/provision_openlist.py": "cca3c2e096a4ba9a7bd6eaff19c83636f40b9854",
+      "specs/contracts/runtime/check_plugin_contract.py": "ef4d767d25aa9519add467203b07e64dcc4126e9",
+      "contracts/schemas/plugin-manifest.schema.yaml": "8a1f09752a1ef4d22ba01e8a6606f12e46098b91"
+    },
+    "ready": {
+      "coreMayStart": true,
+      "plugins": {
+        "media-analysis": {
+          "state": "READY",
+          "capabilities": [
+            "MEDIA_PROBE",
+            "THUMBNAIL"
+          ]
+        },
+        "offline-ocr": {
+          "state": "UNAVAILABLE",
+          "capabilities": []
+        },
+        "av1-worker": {
+          "state": "UNAVAILABLE",
+          "capabilities": []
+        },
+        "source-webdav": {
+          "state": "READY",
+          "capabilities": [
+            "FULL_READ",
+            "LIST",
+            "RANGE_READ",
+            "STAT"
+          ]
+        }
+      },
+      "elapsedMs": 317.203
+    },
+    "sourceStopped": {
+      "coreMayStart": true,
+      "plugins": {
+        "media-analysis": {
+          "state": "READY",
+          "capabilities": [
+            "MEDIA_PROBE",
+            "THUMBNAIL"
+          ]
+        },
+        "offline-ocr": {
+          "state": "UNAVAILABLE",
+          "capabilities": []
+        },
+        "av1-worker": {
+          "state": "UNAVAILABLE",
+          "capabilities": []
+        },
+        "source-webdav": {
+          "state": "UNAVAILABLE",
+          "capabilities": []
+        }
+      },
+      "elapsedMs": 1430.369
+    },
+    "sourceRecovered": {
+      "coreMayStart": true,
+      "plugins": {
+        "media-analysis": {
+          "state": "READY",
+          "capabilities": [
+            "MEDIA_PROBE",
+            "THUMBNAIL"
+          ]
+        },
+        "offline-ocr": {
+          "state": "UNAVAILABLE",
+          "capabilities": []
+        },
+        "av1-worker": {
+          "state": "UNAVAILABLE",
+          "capabilities": []
+        },
+        "source-webdav": {
+          "state": "READY",
+          "capabilities": [
+            "FULL_READ",
+            "LIST",
+            "RANGE_READ",
+            "STAT"
+          ]
+        }
+      },
+      "elapsedMs": 561.045
+    },
+    "sameWebdavProcess": true,
+    "siblingReadinessFixture": true,
+    "controlledReleaseInventoryFixture": true,
+    "releaseSignatureOrDistributionClaim": false,
+    "temporaryProcessesAndDataRemoved": true
+  },
+  "bootstrapIsolationReceiptSha256": "a5b7202281642ad5b66b3712fa633f572cc5b8beee6b2a23640a940d9be27e86",
+  "actualNative": {
+    "commandsText": "Source Commit: e4236cb57ce69b0302d25cad787b8302aa9201fa\nGITHUB_REPOSITORY=ElectricDogCN/Guize\nGITHUB_REF_NAME=main\nhistory: python3.11 -B scripts/check-program-plan-history.py --base-ref c7c1c08dbfce17e6d30f47918a537ef2b0deb6c2 --head-ref HEAD\nlifecycle: python3.11 -B scripts/check-program-lifecycle-guards.py --base-ref c7c1c08dbfce17e6d30f47918a537ef2b0deb6c2 --head-ref HEAD\ncoordination: python3.11 -B scripts/run-agent-coordination-gate.py --base-ref c7c1c08dbfce17e6d30f47918a537ef2b0deb6c2 --head-ref HEAD\ntask-spec: python3.11 -B scripts/check-task-file.py --task GZ-036\nevidence: python3.11 -B scripts/check-evidence.py --task GZ-036\nplan-integrity: python3.11 -B scripts/check-program-plan-integrity.py --base-ref c7c1c08dbfce17e6d30f47918a537ef2b0deb6c2\ntransitions: python3.11 -B scripts/check-program-plan-transitions.py --base-ref c7c1c08dbfce17e6d30f47918a537ef2b0deb6c2 --head-ref HEAD\nfinalization: python3.11 -B scripts/check-program-plan-finalization.py --base-ref c7c1c08dbfce17e6d30f47918a537ef2b0deb6c2 --head-ref HEAD\nschemas: python3.11 -B scripts/check-schemas.py\nreadiness: python3.11 -B scripts/check-project-readiness.py\nsecrets: python3.11 -B scripts/check-secrets.py\n",
+    "resultsText": "history\t0\t4\nlifecycle\t0\t27\ncoordination\t0\t0\ntask-spec\t0\t0\nevidence\t0\t0\nplan-integrity\t0\t3\ntransitions\t0\t6\nfinalization\t0\t0\nschemas\t0\t7\nreadiness\t0\t27\nsecrets\t0\t18\n",
+    "commandsSha256": "7156e4f0c802aa9a63d743309ee61e0737cfc05990bd90eaa69d06b3d1d61b22",
+    "resultsSha256": "e9f0aa77b326c072a632545334675750b1c2335c179b4ee5a94b9b8f667176d9",
+    "outputs": {
+      "history": {
+        "originalSha256": "96de97770888e5c152b4be87d9516841a77d82c888b0ade8f05170791cebd183",
+        "publicSha256": "96de97770888e5c152b4be87d9516841a77d82c888b0ade8f05170791cebd183",
+        "publicText": "{\"status\": \"PASS\", \"message\": \"Program Plan history transitions are valid\", \"details\": {\"baseRef\": \"c7c1c08dbfce17e6d30f47918a537ef2b0deb6c2\", \"headRef\": \"HEAD\", \"completionRecords\": 14, \"auditedOwnerCapacityFailures\": []}}\n",
+        "checkoutPathNormalized": false
+      },
+      "lifecycle": {
+        "originalSha256": "29dd35169f63f266e913038cfe386567c3736dd2e2242b66fb6ced0217311503",
+        "publicSha256": "29dd35169f63f266e913038cfe386567c3736dd2e2242b66fb6ced0217311503",
+        "publicText": "{\"status\": \"PASS\", \"message\": \"Program lifecycle scope, Foundation ownership, rename and Evidence guards passed\", \"details\": {\"affectedTaskIds\": [\"GZ-036\"], \"changedPathCount\": 17, \"baseRef\": \"c7c1c08dbfce17e6d30f47918a537ef2b0deb6c2\"}}\n",
+        "checkoutPathNormalized": false
+      },
+      "coordination": {
+        "originalSha256": "d8827195bd59db89ac3733507de1cc5a7eee7b4282c8cf3b0fbd07d13db212c2",
+        "publicSha256": "d8827195bd59db89ac3733507de1cc5a7eee7b4282c8cf3b0fbd07d13db212c2",
+        "publicText": "{\"status\": \"PASS\", \"message\": \"Agent coordination valid: 1 active tasks, 0 high/critical\", \"details\": {\"activeTaskIds\": [\"GZ-036\"]}}\n",
+        "checkoutPathNormalized": false
+      },
+      "task-spec": {
+        "originalSha256": "78facb6d762a3bb2e05d2e298f3a5bddf37c2d130f56e465719513beaf91ab43",
+        "publicSha256": "ca960dc7a6c1b0a9a28c9f9df9c2c1436eb955b89834b568583ef81b9590c3b1",
+        "publicText": "{\"status\": \"PASS\", \"message\": \"Task file valid: {sandbox}/specs/tasks/GZ-036.md\"}\n",
+        "checkoutPathNormalized": true
+      },
+      "evidence": {
+        "originalSha256": "712db6e266dbda25d1dce3736f054da55426f7cedde4d5e7c8000bf75b286a48",
+        "publicSha256": "712db6e266dbda25d1dce3736f054da55426f7cedde4d5e7c8000bf75b286a48",
+        "publicText": "{\"status\": \"WARN\", \"message\": \"Command evidence may be missing command/exit-code indicators.\"}\n{\"status\": \"PASS\", \"message\": \"Evidence contract passed with warnings for GZ-036.\"}\n",
+        "checkoutPathNormalized": false
+      },
+      "plan-integrity": {
+        "originalSha256": "34ef58d51127383c154731fd7336d32c784f1fcb4f6881b0e419c596dc49722e",
+        "publicSha256": "34ef58d51127383c154731fd7336d32c784f1fcb4f6881b0e419c596dc49722e",
+        "publicText": "{\"status\": \"PASS\", \"message\": \"Program Plan execution and completion integrity passed\", \"details\": {\"foundationTasks\": 38, \"programTasks\": 39, \"activeTasks\": 1, \"completionRecords\": 14, \"baseRef\": \"c7c1c08dbfce17e6d30f47918a537ef2b0deb6c2\"}}\n",
+        "checkoutPathNormalized": false
+      },
+      "transitions": {
+        "originalSha256": "c57f3dcf7f204846536712f66a525bcb8612930161d421cecb30f6c2158aef3b",
+        "publicSha256": "c57f3dcf7f204846536712f66a525bcb8612930161d421cecb30f6c2158aef3b",
+        "publicText": "{\"status\": \"PASS\", \"message\": \"Program reservation scope, wave and lifecycle transitions passed\", \"details\": {\"task\": null, \"activeTasks\": 1, \"completionRecords\": 14}}\n",
+        "checkoutPathNormalized": false
+      },
+      "finalization": {
+        "originalSha256": "dc3d516477f413bdc24b2d0093c2ce4b5fa5f4584fd550e35887e7f1cb303568",
+        "publicSha256": "dc3d516477f413bdc24b2d0093c2ce4b5fa5f4584fd550e35887e7f1cb303568",
+        "publicText": "{\"status\": \"PASS\", \"message\": \"Program finalization invariants passed\", \"details\": {\"activeTasks\": 1, \"completedFoundations\": 37, \"task\": null}}\n",
+        "checkoutPathNormalized": false
+      },
+      "schemas": {
+        "originalSha256": "805c5600bfd93a14690ec932c1be9db811aa18afb61e37e3b5c4a4a4234503a9",
+        "publicSha256": "805c5600bfd93a14690ec932c1be9db811aa18afb61e37e3b5c4a4a4234503a9",
+        "publicText": "OK YAML: .github/workflows/governance-gate.yml\nOK JSON-SCHEMA: contracts/connectors/v1/capability-package.schema.yaml\nOK JSON-SCHEMA: contracts/connectors/v1/release-lock.schema.yaml\nOK JSON-SCHEMA: contracts/events/ai/artifact.published-v1.schema.json\nOK JSON-SCHEMA: contracts/events/asset/asset.created-v1.schema.json\nOK JSON-SCHEMA: contracts/events/asset/asset.version.created-v1.schema.json\nOK CONTRACT DOCUMENT: contracts/events/catalog.json\nOK JSON-SCHEMA: contracts/events/event-envelope.schema.json\nOK JSON-SCHEMA: contracts/events/media/rendition.published-v1.schema.json\nOK JSON-SCHEMA: contracts/events/policy/policy.published-v1.schema.json\nOK JSON-SCHEMA: contracts/events/source/source.object.deleted-v1.schema.json\nOK JSON-SCHEMA: contracts/events/source/source.object.observed-v1.schema.json\nOK JSON-SCHEMA: contracts/events/storage/cache.complete.verified-v1.schema.json\nOK JSON-SCHEMA: contracts/events/storage/replica.verified-v1.schema.json\nOK JSON-SCHEMA: contracts/events/task/task.attempt.cancellation.requested-v1.schema.json\nOK JSON-SCHEMA: contracts/events/task/task.attempt.cancelled-v1.schema.json\nOK JSON-SCHEMA: contracts/events/task/task.attempt.capability.bound-v1.schema.json\nOK JSON-SCHEMA: contracts/events/task/task.attempt.leased-v1.schema.json\nOK JSON-SCHEMA: contracts/events/task/task.attempt.result.accepted-v1.schema.json\nOK JSON-SCHEMA: contracts/events/task/task.plan.accepted-v1.schema.json\nOK JSON-SCHEMA: contracts/events/task/task.resource.released-v1.schema.json\nOK JSON-SCHEMA: contracts/events/task/task.resource.reserved-v1.schema.json\nOK JSON-SCHEMA: contracts/events/task/task.status.changed-v1.schema.json\nOK JSON-SCHEMA: contracts/events/task/task.step.ready-v1.schema.json\nOK CONTRACT DOCUMENT: contracts/openapi/ai/paths.yaml\nOK CONTRACT DOCUMENT: contracts/openapi/asset/paths.yaml\nOK CONTRACT DOCUMENT: contracts/openapi/common/errors.yaml\nOK CONTRACT DOCUMENT: contracts/openapi/common/http-samples.json\nOK CONTRACT DOCUMENT: contracts/openapi/common/openapi.yaml\nOK CONTRACT DOCUMENT: contracts/openapi/common/schemas.yaml\nOK CONTRACT DOCUMENT: contracts/openapi/config/paths.yaml\nOK CONTRACT DOCUMENT: contracts/openapi/iam/paths.yaml\nOK CONTRACT DOCUMENT: contracts/openapi/media/paths.yaml\nOK CONTRACT DOCUMENT: contracts/openapi/playback/paths.yaml\nOK CONTRACT DOCUMENT: contracts/openapi/policy/paths.yaml\nOK CONTRACT DOCUMENT: contracts/openapi/search/paths.yaml\nOK CONTRACT DOCUMENT: contracts/openapi/source/paths.yaml\nOK CONTRACT DOCUMENT: contracts/openapi/storage/paths.yaml\nOK CONTRACT DOCUMENT: contracts/openapi/task/paths.yaml\nOK JSON-SCHEMA: contracts/policies/v1/context.schema.yaml\nOK JSON-SCHEMA: contracts/policies/v1/policy.schema.yaml\nOK JSON-SCHEMA: contracts/schemas/deployment-profile.schema.yaml\nOK JSON-SCHEMA: contracts/schemas/plugin-manifest.schema.yaml\nOK JSON-SCHEMA: contracts/workers/v1/protocol.schema.yaml\nOK JSON-SCHEMA: contracts/workflows/v1/activity-options.schema.yaml\nOK CONTRACT DOCUMENT: contracts/workflows/v1/catalog.yaml\nOK JSON-SCHEMA: contracts/workflows/v1/replay.schema.yaml\nOK JSON-SCHEMA: specs/coordination/active-work.schema.yaml\nOK JSON-SCHEMA: specs/coordination/planning-revision.schema.yaml\nOK JSON-SCHEMA: specs/coordination/program-plan.schema.yaml\nOK JSON-SCHEMA: specs/coordination/task-completions.schema.yaml\nOK SCHEMA INSTANCE: specs/coordination/active-work.yaml <- specs/coordination/active-work.schema.yaml\nOK SCHEMA INSTANCE: specs/coordination/program-plan.yaml <- specs/coordination/program-plan.schema.yaml\nOK TASK REGISTRY LINK: GZ-036\nOK PROGRAM ACTIVATION: GZ-036 <- W2\nOK: Schema, Task Spec, Active Work and Program Plan validation completed\n",
+        "checkoutPathNormalized": false
+      },
+      "readiness": {
+        "originalSha256": "795c846a9abe58bdffd1be4696788b8dab1869f49b06e2303d649e2dbd8d217f",
+        "publicSha256": "795c846a9abe58bdffd1be4696788b8dab1869f49b06e2303d649e2dbd8d217f",
+        "publicText": "{\"status\": \"WARN\", \"message\": \"GitHub main branch protection/Ruleset remains an external blocker\"}\n{\"status\": \"WARN\", \"message\": \"Machine contracts not frozen for 10 requirements\"}\n{\"status\": \"WARN\", \"message\": \"Implementation not verified for 10 requirements\"}\n{\"status\": \"PASS\", \"message\": \"Project readiness indexes and Program Plan are structurally consistent\", \"details\": {\"requirements\": 10, \"modules\": 21, \"contractNamespaces\": 40, \"plannedTasks\": 39, \"pocs\": 10, \"waves\": 17, \"contractGapCount\": 10, \"implementationGapCount\": 10}}\n",
+        "checkoutPathNormalized": false
+      },
+      "secrets": {
+        "originalSha256": "8450f06a27232c7af386fcc1a4d49fb72d6d0f8dc78dd0a53029f58dfecdceae",
+        "publicSha256": "8450f06a27232c7af386fcc1a4d49fb72d6d0f8dc78dd0a53029f58dfecdceae",
+        "publicText": "OK: No high-risk secrets detected\n",
+        "checkoutPathNormalized": false
+      }
+    }
+  }
+}
