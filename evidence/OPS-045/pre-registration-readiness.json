@@ -1,0 +1,18 @@
+{
+  "reservationParent": "3a7d7e64374d1fa36b3e83cea661a1990e946c89",
+  "dependencyMerges": {
+    "GZ-008": "904a2f680fa50ad60b113e99af16181ee8844565",
+    "GZ-031": "79879e47cda6361bdfcfe6edf40ce9a37c5defbb"
+  },
+  "prospectiveClaims": [
+    "services/guize-worker-agent/pyproject.toml",
+    "services/guize-worker-agent/tests/package/**",
+    "evidence/GZ-034/**"
+  ],
+  "productIssue": 392,
+  "scope": "Earlier private proof of feasibility for a fixed cross-platform Wheel; product acceptance is a separate task",
+  "feasibilityIssueRecord": "https://github.com/ElectricDogCN/Guize/issues/359#issuecomment-7384328542",
+  "originalReceiptSha256": "98533bb972502ab66a661dc379a3b8900fe6b0ba8c66ae09031a0e668c050be0",
+  "originalReceiptText": "{\n  \"taskId\": \"GZ-034\",\n  \"baseline\": \"815548cb41e2ec8a73aef694d8a20955bfad5471\",\n  \"priorInputBaseline\": \"f1cc215a8cfef00f87a2739b06bd028ced0c0d69\",\n  \"proposalPathDigests\": {\n    \"services/guize-worker-agent/pyproject.toml\": \"816706510c2f148a32df51a33bee7520b1271b53ab114a8890538bd71f28ebbd\",\n    \"services/guize-worker-agent/tests/package/test_worker_wheel.py\": \"1294fc313543882bec4051ea7226cb458ea8b9f60e6efc9d558d797cfddf297b\"\n  },\n  \"singleBuild\": true,\n  \"buildPlatform\": \"Windows\",\n  \"wheel\": \"guize_worker-0.0.0-py3-none-any.whl\",\n  \"sha256\": {\n    \"guize_worker-0.0.0-py3-none-any.whl\": \"ceef6bd1fa669837ad76da78fcc0f541c6bdac2df6dc2c8952c1ca8034dc42db\",\n    \"worker-sdk-v1.zip\": \"debb66b4a493abd8ba21fdaa5725372aba04e108fe2028d843fa8ffff66f8f04\",\n    \"invalid-sdk.zip\": \"2dd5944ded273a10ca71c3614a43f64f3a7f0cb7f70e0e1964499710c65f213e\"\n  },\n  \"offline\": true,\n  \"outsideRepository\": true,\n  \"platformResults\": {\n    \"Windows\": {\n      \"seconds\": 10.453,\n      \"result\": {\n        \"status\": \"ready\",\n        \"protocolVersion\": \"worker-v1\",\n        \"sdkVersion\": \"1.0.0\",\n        \"sdkSha256\": \"debb66b4a493abd8ba21fdaa5725372aba04e108fe2028d843fa8ffff66f8f04\",\n        \"verifiedCases\": 40\n      },\n      \"invalidExitCode\": 1,\n      \"wheelSha256\": \"ceef6bd1fa669837ad76da78fcc0f541c6bdac2df6dc2c8952c1ca8034dc42db\"\n    },\n    \"Linux WSL\": {\n      \"seconds\": 13.516,\n      \"result\": {\n        \"status\": \"ready\",\n        \"protocolVersion\": \"worker-v1\",\n        \"sdkVersion\": \"1.0.0\",\n        \"sdkSha256\": \"debb66b4a493abd8ba21fdaa5725372aba04e108fe2028d843fa8ffff66f8f04\",\n        \"verifiedCases\": 40\n      },\n      \"invalidExitCode\": 1,\n      \"wheelSha256\": \"ceef6bd1fa669837ad76da78fcc0f541c6bdac2df6dc2c8952c1ca8034dc42db\"\n    }\n  },\n  \"formalReservation\": false,\n  \"formalTaskAcceptance\": false\n}\n",
+  "formalProductAcceptance": false
+}
