@@ -19,7 +19,7 @@ tasks:
   agentRole: coordinator
   branch: chore/OPS-042-v1-webdav-planning
   baseBranch: main
-  baseSha: e734290b6cb89b6747c1987631384d6b5b67de07
+  baseSha: a441aab8bfdb8d36ea53e47142aa9ff3161a9400
   workPackage: WP-M0-01
   programPlan: specs/coordination/program-plan.yaml
   programTaskId: OPS-042
@@ -38,6 +38,10 @@ tasks:
   - OPS-033
   exclusivePaths:
   - specs/coordination/program-plan.yaml
+  - specs/coordination/program-plan.schema.yaml
+  - scripts/check-program-plan-transitions.py
+  - scripts/check-program-plan-history.py
+  - tests/governance/test_program_plan_transitions.py
   sharedPaths: []
   handoffPath: evidence/OPS-042/handoff.md
   integrationStrategy: merge
