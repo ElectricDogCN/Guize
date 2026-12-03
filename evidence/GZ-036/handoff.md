@@ -1,11 +1,19 @@
 # GZ-036
 
-输入为受验主线 `570cef89f9bd10b420591e398ff26d603e4fc1ee`的计划与 POC-005 本地验收。本次提交只处理登记。
+当前阶段为 `in_progress/implementer`，实施基线 `24324b4f247f18fe54ffff64ef1c18884ba485a3`，实际登记 `f7c62b0ea18205547dcbf085af32c5f3431acf23`。本分支先按正常生命周期启用，再交付独立 WebDAV 插件和自身证据。输入为已受验登记、POC-005 本地验收和下列固定传输、双平台运行原件。
 
-## 固定审查与交接
+## 登记阶段的历史记录
 
-Task `GZ-036`，Issue [#419](https://github.com/ElectricDogCN/Guize/issues/419)，分支 `feat/GZ-036-local-webdav`，实际基线 `570cef89f9bd10b420591e398ff26d603e4fc1ee`。已验登记提交 `9fafbd52faa363b9e6e739c17137c60e80ed6450`，树 `d1f32f5f4584fb40a440fd282a3a92bb90b5b1b2`，预览 `0fdd65b5a351e2ce362eaeaa19cca2c69bd18ce0`。绑定 [主线规划复验](https://github.com/ElectricDogCN/Guize/actions/runs/47078147239)。消费 `POC-05-EVIDENCE`，固定结果索引 Git 对象 `64d43dd89ef9ed736d80a7a44febd87ed285d7cd`。独占 WebDAV 产品路径和任务证据，W2 顺序 1，共享写入范围为空。
+Task `GZ-036`，Issue [#419](https://github.com/ElectricDogCN/Guize/issues/419)，分支 `feat/GZ-036-local-webdav`，原登记基线 `570cef89f9bd10b420591e398ff26d603e4fc1ee`。初次登记原生预检提交 `9fafbd52faa363b9e6e739c17137c60e80ed6450`，树 `d1f32f5f4584fb40a440fd282a3a92bb90b5b1b2`，预览 `0fdd65b5a351e2ce362eaeaa19cca2c69bd18ce0`。绑定 [主线规划复验](https://github.com/ElectricDogCN/Guize/actions/runs/47078147239)。消费 `POC-05-EVIDENCE`，固定结果索引 Git 对象 `64d43dd89ef9ed736d80a7a44febd87ed285d7cd`。独占 WebDAV 产品路径和任务证据，W2 顺序 1，共享写入范围为空。
 
-- Owner `ElectricDogCN`，Coordinator `/root`，Implementer `/root`，Reviewer `/root/gz022_planning_independent_review`，Integrator `/root`。登记阶段为 `coordinator`。登记提交的 13 条实际路径、原生命令、退出码及原文记录分别见 [固定输出](test-results/reservation-native-9fafbd52.json) 和 [复现命令](commands.txt)。13 项原生与普通合并预览冒烟均成功。旧头收到一项交接材料缺陷，当前修订补齐原件与交接；以新头官方结果和审查结论为准。
+- Owner `ElectricDogCN`，Coordinator `/root`，Implementer `/root`，Reviewer `/root/gz022_planning_independent_review`，Integrator `/root`。登记阶段为 `coordinator`。登记提交的 13 条实际路径、原生命令、退出码及原文记录分别见 [固定输出](test-results/reservation-native-9fafbd52.json) 和 [复现命令](commands.txt)。13 项原生与普通合并预览冒烟均成功。旧头的交接缺项已在登记修订头 `296e162c84acb87601ae1d2b9f7a60791b2058b9` 补齐，该头通过正式审查并合入实际登记 `f7c62b0ea18205547dcbf085af32c5f3431acf23`。13 项原生和预演的固定来源按原档案保留。
 - 回滚时，未合入的登记可关闭 PR 并保留提交与证据供重建。已合入的登记按现有生命周期提交单独元数据调整，经原生及官方检查后释放本任务租约，保留 POC-005 和已经登记的同伴。
-- Reviewer 在新固定头复核范围、可重建记录和完整源 CI，处理同头审查线程。Integrator 只合并已验的精确头，再按实际主线核对注册和原始官方分片。Coordinator 固定实际主线回执，Implementer 以该实际基线提交本任务的常规启用，再交付插件路径与任务证据。资产、权限和 ATS 仍由 GZ-013 联验。
+- 登记阶段的 Reviewer 在修订固定头复核范围、可重建记录和完整源 CI，处理同头审查线程。Integrator 只合并已验的精确头，再按实际主线核对注册和原始官方分片。Coordinator 固定实际主线回执，Implementer 以该实际基线提交本任务的常规启用，再交付插件路径与任务证据。资产、权限和 ATS 仍由 GZ-013 联验。
+
+## 实施
+
+交付独立 WebDAV 包、清单、按实际能力应答的健康入口、版本绑定读取及完整传输回归。原 OpenList 六段读取采用与产品内相同的传输 Git 对象，固定工程记录与双平台制品回执一并保留。
+
+实际登记 `f7c62b0ea18205547dcbf085af32c5f3431acf23`，启用基线 `24324b4f247f18fe54ffff64ef1c18884ba485a3`，启用提交 `d92d3655c7b4aac5c9f5b958b996da95d4013bf6`。确切产品文件、原生输出、命令和退出码，以及实际登记的独立决定全文、官方清单和原始检查回执见 [独立运行回执](test-results/standalone-webdav.json)。端到端资产、授权和 ATS 联验属于 GZ-013。
+
+Reviewer 复核完整官方源和脱离仓库启动的制品资料。Integrator 精确合并后复验实际主线，再进入常规审查与结项。若运行时不可用，先停用自己的插件并保留原件，按来源插件生命周期重新部署上一个受验制品。
