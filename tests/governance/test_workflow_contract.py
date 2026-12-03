@@ -90,7 +90,11 @@ class TestGovernanceWorkflowContract(unittest.TestCase):
     def test_stale_runs_are_cancelled(self):
         concurrency = self.workflow.get("concurrency", {})
         self.assertTrue(concurrency.get("cancel-in-progress"))
-        self.assertIn("github.event.pull_request.number", str(concurrency.get("group")))
+        self.assertEqual(
+            concurrency.get("group"),
+            "governance-${{ github.workflow }}-"
+            "${{ github.event.pull_request.number || (github.event_name == 'push' && github.sha) || github.ref }}",
+        )
 
     def test_governance_tests_run_after_earlier_validation_failure(self):
         # The tests are independent of the controls job and run even if it fails.

@@ -19,7 +19,7 @@ tasks:
   agentRole: implementer
   branch: chore/OPS-044-ci-scheduler-contract-scope
   baseBranch: main
-  baseSha: ac5b8b2c33856054d86337cb637ac1b37f88adb6
+  baseSha: a81f2b7938a344bffa12958a23db31e335fd0650
   workPackage: WP-M0-01
   programPlan: specs/coordination/program-plan.yaml
   programTaskId: OPS-044
