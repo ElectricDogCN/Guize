@@ -1,0 +1,22 @@
+{
+  "source": "35d7ff4ad67fb80a4ed41d0833478bbeecaec9b1",
+  "checkout": "925cd2fd231094c3f0bd618d17a04bbc115fce36",
+  "activationMain": "796b15c7b41116b328534472dced210d7780b526",
+  "edgeAccepted": true,
+  "edges": [
+    [
+      "796b15c7b41116b328534472dced210d7780b526",
+      "35d7ff4ad67fb80a4ed41d0833478bbeecaec9b1"
+    ],
+    [
+      "796b15c7b41116b328534472dced210d7780b526",
+      "925cd2fd231094c3f0bd618d17a04bbc115fce36"
+    ]
+  ],
+  "verifiedRecordsByScope": {
+    "POC-03": 4,
+    "POC-05": 4,
+    "POC-06": 4
+  },
+  "runtimeReplicated": false
+}

@@ -62,3 +62,11 @@ python scripts/run-task-scope-gate.py --task OPS-040 --base d7bf95d424ba73b12cd6
 以真实激活主线 `796b15c7b41116b328534472dced210d7780b526` 为基线，按六条独占治理路径实施。协调和范围继续分别执行与报告，只在一个进程内复用同一固定 Git 视图的成功历史检查。租约可能在本作业内到期时执行原生检查。Scope 保留原 main 基线；其余实时检查、每作业 30 分钟和既有测试继续适用。
 
 原 #428 固定源上的隔离诊断与补丁绑定见 [诊断摘要](ci-history-dedup-rehearsal-summary.json)。本次实际代码的正式性能与结论以自己的完整官方源和实际主线回执为准。
+
+## PR #431 实施验收
+
+实际主线 `925cd2fd231094c3f0bd618d17a04bbc115fce36` 已通过完整源和主线官方检查、原生复验及独立接受。两个原生门禁继续各自判定，收集 1,135 项并保留原始 1,078 项。当前步骤只提交 Review 元数据和固定回执。官方、独立接受与实际原生回执的 `recordText` 保存原字节，可按 UTF-8 恢复后核对 `rawSha256`。
+
+[实际独立接受](review/ci-history-dedup-pr431/acceptance.json) · [源官方](review/ci-history-dedup-pr431/source-official.json) · [实际官方](review/ci-history-dedup-pr431/actual-official.json)
+
+保留 #428 已公开归档的原字节，记录 #427 合入时的正式 POC 资格。[原资格记录](review/ci-history-dedup-pr431/historical-pr428-proof.json)

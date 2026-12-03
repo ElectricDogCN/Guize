@@ -1,0 +1,5 @@
+{
+  "recordEncoding": "utf-8",
+  "rawSha256": "f7b68c3f99a24d4cd19186747a04e0110ae6f692569b4249c80d66fec22445ac",
+  "recordText": "{\r\n  \"runId\": 46998365382,\r\n  \"attempt\": 1,\r\n  \"checkout\": \"6402c5de1db04b845e8d4676a920fee51035a594\",\r\n  \"jobId\": 143883855905,\r\n  \"inventorySha256\": \"2ade54ffe97e7073bd43db38c035b8e54c301433644be9740bb84d18511c6857\",\r\n  \"controlsSha256\": \"9a3d52a425acb3c88159f1dc69ed848f9e7807f9a16e7849fbb68422c63d018b\",\r\n  \"jobsSha256\": \"0ccdc92f7af2f968b425a02db56ac37ee953ecf6cf2112b82410bcfe9627d376\",\r\n  \"nativeCoordinationPass\": true,\r\n  \"nativeScopePass\": true,\r\n  \"bothConsumedByOfficialSummary\": true\r\n}\r\n"
+}
