@@ -1,0 +1,5 @@
+OPS-044 登记
+原两臂测量、选集摘要与上一版登记的 13 项原生命令、退出码和预演原件，见 test-results/pre-registration-ci.json。两臂是历史固定基线的提案对照。
+Command: python -B -m pytest -q -p no:cacheprovider tests/governance/test_workflow_contract.py
+Exit Code: 0
+Result: PASS
