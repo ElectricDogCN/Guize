@@ -29,3 +29,8 @@ GITHUB_ACTIONS=true /home/sur/.cache/guize-takeover/python31117-official-runtime
 ```
 
 每项原始 stdout 与 stderr 的合并字节、退出码与摘要见同一归档。
+
+Command: python3.11 -B scripts/check-evidence.py --task GZ-036
+Exit Code: 0
+Result: PASS
+The actual implementation commands and results are retained in review/implementation-acceptance.json.

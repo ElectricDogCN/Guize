@@ -1,5 +1,15 @@
 # GZ-036
 
+## 当前审查
+
+阶段 `review/reviewer`，实际基线 `20408306aab16e0257cc6c51ad839c44712c48fd`，工作分支 `feat/GZ-036-local-webdav`，Issue [#419](https://github.com/ElectricDogCN/Guize/issues/419)。正式实施 [#449](https://github.com/ElectricDogCN/Guize/pull/449)，实际完整 [#1401](https://github.com/ElectricDogCN/Guize/actions/runs/47112188270)。 [实际实施回执](review/implementation-acceptance.json) 包含 11 项原生的执行、退出与公开可取输出，仅 Task Spec 行的临时检出路径归一，保留原摘要。同一回执固定官方 1,140 项、独立决定与同一制品的启动隔离证据。
+
+Owner ElectricDogCN，Coordinator、Implementer 和 Integrator 为 /root，Reviewer 为 `/root/gz022_planning_independent_review`。本轮只写任务生命周期和自身证据。Reviewer 核对当前准确头的范围和完整官方源，Integrator 合入后复验实际主线。实际审查受验后按正常结项流程释放席位。
+
+## 实施修订的历史记录
+
+以下保留实施时的交接原文和原件引用。
+
 当前阶段为 `in_progress/implementer`，修订基线为 `c7c1c08dbfce17e6d30f47918a537ef2b0deb6c2`。本次修复配置目录的逐段编码和健康探测的整体截止时间。新制品 SHA-256 `0c3254fc1f944cc86022c72a13c298185c5179810af5638eff662fa1eea845bd`。新原生测试、独立启动与本地真实 OpenList 回执见 [审核修订原件](test-results/webdav-review-repair.json)。
 
 Reviewer 核对修订头、两个原线程及完整官方源。Integrator 精确合并后按实际主线复验。若运行时不可用，停用本插件并保留原件，按正常生命周期处置。
