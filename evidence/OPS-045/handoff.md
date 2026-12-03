@@ -1,3 +1,13 @@
+# OPS-045 Worker 规划实施交接
+
+Task OPS-045，Issue [#462](https://github.com/ElectricDogCN/Guize/issues/462)，阶段 `in_progress/implementer`，工作分支 `chore/OPS-045-v1-worker-planning`，基线 `7bf2e15d7f53471004057177cc97b284121386e0`。Owner ElectricDogCN，Coordinator、Implementer、Integrator 为 `/root`，Reviewer 为 `/root/gz022_planning_independent_review`。Foundation 集成序号 36。[实际登记 #1420](https://github.com/ElectricDogCN/Guize/actions/runs/47178224563)
+
+启用提交 `16250f5dce0b03d9a1543c9cb01e8ff5a4997d69`。共享 Program 的声明将 GZ-034 增至 W5，保留 GZ-012 原范围与 GZ-020 的完整依赖。Worker 消费 `WORKER-CONTRACT-V1` 和 `WORKFLOW-CONTRACT-V1`，单独产品 Issue [#392](https://github.com/ElectricDogCN/Guize/issues/392)。原始声明持续由本任务持有，声明中的输入与范围可从 Git 恢复。共享写范围为空。
+
+Reviewer 核对准确源、实际文件、现行原生和完整官方 CI；Integrator 普通合入并独立核对实际主线。需要回滚时按正常治理撤销该规划变更。后续产品登记只消费已验收的实际计划。精确源与用例回执附在该头的 PR。
+
+## 登记阶段交接
+
 # OPS-045 Worker 独立规划登记交接
 
 Task OPS-045，Issue [#462](https://github.com/ElectricDogCN/Guize/issues/462)，阶段 `reserved/coordinator`。基线 `3a7d7e64374d1fa36b3e83cea661a1990e946c89`，工作分支 `chore/OPS-045-v1-worker-planning`，Foundation 集成序号 36，租约至 `2026-12-09T18:19:45Z`。Owner ElectricDogCN，Coordinator、Implementer、Integrator 为 `/root`，Reviewer 为 `/root/gz022_planning_independent_review`。

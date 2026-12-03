@@ -1068,6 +1068,7 @@ tasks:
     - POC-008
     - GZ-031
     - GZ-032
+    - GZ-034
     requirementIds:
     - REQ-V1-0001
     - REQ-V1-0002
@@ -2194,7 +2195,41 @@ tasks:
     issue: null
     branchPattern: feat/GZ-036-*
     exitGate: 用本地 OpenList 固定样本验证探测、有界目录发现、元数据和有限字节读取，区分定位符、版本校验值和已验证的提供方身份。普通 WebDAV 不声明提供方稳定 ID 或原生分页；来源无稳定 ID 时由上层使用内部标识及路径历史。资产、访问授权和 ATS 播放由 GZ-013 联验。
+  - taskId: GZ-034
+    title: 建立可独立打包和安装的 Python Worker 启动入口
+    kind: scaffold
+    status: planned
+    workPackage: WP-M0-06
+    riskLevel: medium
+    ownerRole: task-owner-agent
+    reviewerRole: independent-review-agent
+    coordinationGroup: gz-034
+    wave: W5
+    integrationOrder: 1
+    dependsOn:
+    - GZ-008
+    - GZ-031
+    requirementIds:
+    - REQ-V1-0007
+    - REQ-V1-0010
+    moduleIds:
+    - MOD-WORKER
+    outputPaths:
+    - services/guize-worker-agent/pyproject.toml
+    - services/guize-worker-agent/tests/package/**
+    - evidence/GZ-034/**
+    sharedPaths: []
+    producesContracts: []
+    consumesContracts:
+    - WORKER-CONTRACT-V1
+    - WORKFLOW-CONTRACT-V1
+    acceptanceIds: []
+    pocIds: []
+    issue: null
+    branchPattern: chore/GZ-034-*
+    exitGate: 同一份 Wheel 在 Windows 与 Linux 独立离线安装，调用既有 Worker 启动代码并通过固定 40 项协议向量，无效合成 SDK 保持退出 1。
 v1ImplementationSplits:
+  GZ-034: GZ-012
   GZ-031: GZ-012
   GZ-032: GZ-012
   GZ-036: GZ-013
