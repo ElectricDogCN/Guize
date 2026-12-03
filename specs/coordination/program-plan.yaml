@@ -212,7 +212,7 @@ foundationTasks:
     mergeCommit: null
   - taskId: OPS-043
     title: 登记更正版 GZ-036 WebDAV 插件独立交付
-    status: in_progress
+    status: review
     completionRef: ISSUE-441
     mergeCommit: null
 waves:

@@ -1,0 +1,91 @@
+{
+  "taskId": "OPS-043",
+  "reviewBase": "f7c62b0ea18205547dcbf085af32c5f3431acf23",
+  "acceptedPlanningImplementation": "570cef89f9bd10b420591e398ff26d603e4fc1ee",
+  "implementationSource": "780c8508ea904533032077133a91712f0a0b59e2",
+  "officialPushRun": 47078147239,
+  "officialInventorySha256": "7efc86228affc4159cddf4195eb9a78e5ee5536547c9f14e2993894ae705a2e9",
+  "independentImplementationReviewSha256": "89a9c9634e2b54575bfcda8a370ccd6448a871b369b423724f165ec6021d2fe6",
+  "publicIndependentPlanningAttestation": {
+    "sha256": "522df1d10a65f54bcb983fcac7b657994fd565056f5b54f9fc8b66022d67a84f",
+    "recordText": "{\r\n  \"recordType\": \"independent-existing-planning-decision-restatement\",\r\n  \"recordVersion\": 1,\r\n  \"taskId\": \"OPS-043\",\r\n  \"reviewer\": \"/root/gz022_planning_independent_review\",\r\n  \"issuedAt\": \"2026-12-03T10:52:57.021527Z\",\r\n  \"attestationMethod\": \"Named independent reviewer and issue timestamp; this is not a cryptographic signature. SHA-256 values identify preserved bytes only.\",\r\n  \"restatesExistingDecision\": true,\r\n  \"originalDecisionRecordedAt\": \"2026-12-03T09:54:13.125579Z\",\r\n  \"originalPrivateReceiptSha256\": \"89a9c9634e2b54575bfcda8a370ccd6448a871b369b423724f165ec6021d2fe6\",\r\n  \"subject\": \"Existing accepted v1 implementation-split planning decision for OPS-043 PR443; no product runtime decision.\",\r\n  \"prNumber\": 443,\r\n  \"actualMain\": \"570cef89f9bd10b420591e398ff26d603e4fc1ee\",\r\n  \"base\": \"96426dbec882e088815814ecea5c4e0873ac2625\",\r\n  \"source\": \"780c8508ea904533032077133a91712f0a0b59e2\",\r\n  \"tree\": \"a1470443d9a9eca4256eecf904ce5762e4b7a844\",\r\n  \"orderedParents\": [\r\n    \"96426dbec882e088815814ecea5c4e0873ac2625\",\r\n    \"780c8508ea904533032077133a91712f0a0b59e2\"\r\n  ],\r\n  \"acceptedActualPlanningImplementation\": true,\r\n  \"fullMainCiAccepted\": true,\r\n  \"actualMainControlsAccepted\": true,\r\n  \"mustFix\": [],\r\n  \"officialInventorySha256\": \"7efc86228affc4159cddf4195eb9a78e5ee5536547c9f14e2993894ae705a2e9\",\r\n  \"official\": {\r\n    \"repository\": \"ElectricDogCN/Guize\",\r\n    \"runId\": 47078147239,\r\n    \"runNumber\": 1391,\r\n    \"attempt\": 1,\r\n    \"event\": \"push\",\r\n    \"url\": \"https://github.com/ElectricDogCN/Guize/actions/runs/47078147239\",\r\n    \"fiveJobsSucceeded\": true,\r\n    \"threeOfficialArtifactsVerified\": true,\r\n    \"caseCounts\": [\r\n      289,\r\n      433,\r\n      418\r\n    ],\r\n    \"uniquePassed\": 1140,\r\n    \"originalRetained\": 1078,\r\n    \"collectionSha256\": \"1eaad9f3ff53a61dd80d847a5d32448e0acd418bf06edd531f0a31d75fb5d24f\",\r\n    \"maximumJobSeconds\": 612,\r\n    \"completeIdsEqualAcceptedSource1390\": true,\r\n    \"nativeProgramAndCoordinationPassed\": true,\r\n    \"originalPushConditionalSkipsOnly\": true\r\n  },\r\n  \"native\": {\r\n    \"checks\": 11,\r\n    \"allExitZero\": true,\r\n    \"nativeResultsSha256\": \"22e0367ef9515d4693ccde7ce6bfe25189f8ba7799394ef34d101109e01b85f7\",\r\n    \"commandRecordSha256\": \"be63bc9041cbb0788a19021478aba9fd2a6871a8b305177e8943d132896d0031\",\r\n    \"rawOutputSha256\": {\r\n      \"history\": \"78c48f36668a0bf361ee2ba9298d09edb20d65cdd829f57bf461f0f9fddecf20\",\r\n      \"lifecycle\": \"227bac6ebf91c3b34cb360d06c0436f899486799147f8518148e4c7088e4d84b\",\r\n      \"coordination\": \"c3b53212cd3257a8baae1d7bf299a4b732fef974ebffa8dcb1574920b27a9e2f\",\r\n      \"task-spec\": \"bfeefae0fe8165133bab1ed085ed33a6d72cc533e162c2bdfe1bd27e627f8c85\",\r\n      \"evidence\": \"ac197e9c5679e53278dcc24c2af67c905375af08698f4107a1fab461b5f0919f\",\r\n      \"plan-integrity\": \"300fc2f3148e1978970c5fc9371167874e937ca7b1483ad37e46c2d49f4c2c9a\",\r\n      \"transitions\": \"c57f3dcf7f204846536712f66a525bcb8612930161d421cecb30f6c2158aef3b\",\r\n      \"finalization\": \"f0e2408a757215582c1c2de2cfbe0b8110e8bfbcf148dbe738813ad75cece49b\",\r\n      \"schemas\": \"f390b8d5e74638e8d3e44777eeb2303d2798e1e27feddbb37cecc637518ffcf8\",\r\n      \"readiness\": \"795c846a9abe58bdffd1be4696788b8dab1869f49b06e2303d649e2dbd8d217f\",\r\n      \"secrets\": \"8450f06a27232c7af386fcc1a4d49fb72d6d0f8dc78dd0a53029f58dfecdceae\"\r\n    }\r\n  },\r\n  \"planningDecisionScope\": {\r\n    \"originalDeclarationPath\": \"evidence/OPS-043/v1-implementation-split.json\",\r\n    \"originalDeclarationSha256\": \"fb7e1d97b02dc0e1712db0bea8052331f8f9b0ab3b1ef11bdb095c7c520a6abf\",\r\n    \"sourceChanges\": 5,\r\n    \"exactRetainedProgramPatchBytes\": 1884,\r\n    \"programPatchSha256\": \"2286b20cab59d98f079d3deb16edb4f6b8d882206f230d7abb4ffd64764585ea\",\r\n    \"productTaskAtSubjectMain\": \"GZ-036 planned and unregistered, W2/medium, depends only POC-005 and consumes POC-05-EVIDENCE.\",\r\n    \"parentChange\": \"Only one GZ-013 dependency on GZ-036 and split ownership; remaining GZ-013 definition and acceptance preserved.\",\r\n    \"finalAcceptanceClosure\": \"GZ-020 retained full dependency closure including GZ-036.\",\r\n    \"ops043SubjectState\": \"in_progress/implementer with original roles, lease, claims and capacity policy preserved.\",\r\n    \"fixedPocRecords\": 12,\r\n    \"fixedPocMaterialRootsPreserved\": true,\r\n    \"codeWorkflowsContractsTestsCompletionLedgerAndCancelledOps042Preserved\": true,\r\n    \"productImplementationOrPocQualificationApproved\": false\r\n  },\r\n  \"provenanceAndLimits\": [\r\n    \"This new public-safe record restates the existing decision represented by the unchanged original private receipt digest above. Its issue time is current; it does not backdate or rewrite that original decision.\",\r\n    \"No services, tests, CI, POC workloads, measurements or assessments were run for this documentary restatement. Original CI/native records and warnings remain authoritative and unchanged.\",\r\n    \"This is not a new actual-main acceptance, nor an acceptance of GZ-036 PR447 actual registration or run1394, nor approval of a later OPS-043 Review candidate. Those require their own exact checks and independent decisions.\",\r\n    \"Original normal Review preparation permission remains limited to the original OPS-043 planning scope. No Issue closure, Completion, capacity release, branch cleanup, product operation or qualification authority is added.\",\r\n    \"The public record omits private filesystem, authentication, device and private network details without modifying any original archived evidence.\"\r\n  ]\r\n}\r\n"
+  },
+  "manifestSha256": "fb7e1d97b02dc0e1712db0bea8052331f8f9b0ab3b1ef11bdb095c7c520a6abf",
+  "caseCount": 1140,
+  "fixedPocRecords": 12,
+  "scope": "WebDAV task planning only",
+  "roles": {
+    "taskOwner": "ElectricDogCN",
+    "coordinator": "/root",
+    "implementer": "/root",
+    "reviewer": "/root/gz022_planning_independent_review",
+    "integrator": "/root"
+  },
+  "validatedPaths": [
+    "evidence/OPS-043/changed-files.md",
+    "evidence/OPS-043/handoff.md",
+    "specs/coordination/active-work.yaml",
+    "specs/coordination/program-plan.yaml",
+    "specs/tasks/OPS-043.md"
+  ],
+  "originalOfficialInventory": {
+    "sha256": "7efc86228affc4159cddf4195eb9a78e5ee5536547c9f14e2993894ae705a2e9",
+    "recordText": "{\r\n  \"runId\": 47078147239,\r\n  \"runNumber\": 1391,\r\n  \"event\": \"push\",\r\n  \"attempt\": 1,\r\n  \"source\": \"570cef89f9bd10b420591e398ff26d603e4fc1ee\",\r\n  \"checkout\": \"570cef89f9bd10b420591e398ff26d603e4fc1ee\",\r\n  \"tree\": \"a1470443d9a9eca4256eecf904ce5762e4b7a844\",\r\n  \"orderedParents\": [\r\n    \"96426dbec882e088815814ecea5c4e0873ac2625\",\r\n    \"780c8508ea904533032077133a91712f0a0b59e2\"\r\n  ],\r\n  \"caseCount\": 1140,\r\n  \"collectionSha256\": \"1eaad9f3ff53a61dd80d847a5d32448e0acd418bf06edd531f0a31d75fb5d24f\",\r\n  \"officialJobDurationsSeconds\": {\r\n    \"Governance Tests (shard 1)\": 543,\r\n    \"Governance Tests (shard 0)\": 612,\r\n    \"Governance Tests (shard 2)\": 458,\r\n    \"Governance Controls\": 180,\r\n    \"Governance Checks\": 7\r\n  }\r\n}\r\n"
+  },
+  "originalNative": {
+    "commands": {
+      "sha256": "be63bc9041cbb0788a19021478aba9fd2a6871a8b305177e8943d132896d0031",
+      "recordText": "Source Commit: 570cef89f9bd10b420591e398ff26d603e4fc1ee\nGITHUB_REPOSITORY=ElectricDogCN/Guize\nGITHUB_REF_NAME=main\nhistory: python3.11 -B scripts/check-program-plan-history.py --base-ref 96426dbec882e088815814ecea5c4e0873ac2625 --head-ref HEAD\nlifecycle: python3.11 -B scripts/check-program-lifecycle-guards.py --base-ref 96426dbec882e088815814ecea5c4e0873ac2625 --head-ref HEAD\ncoordination: python3.11 -B scripts/run-agent-coordination-gate.py --base-ref 96426dbec882e088815814ecea5c4e0873ac2625 --head-ref HEAD\ntask-spec: python3.11 -B scripts/check-task-file.py --task OPS-043\nevidence: python3.11 -B scripts/check-evidence.py --task OPS-043\nplan-integrity: python3.11 -B scripts/check-program-plan-integrity.py --base-ref 96426dbec882e088815814ecea5c4e0873ac2625\ntransitions: python3.11 -B scripts/check-program-plan-transitions.py --base-ref 96426dbec882e088815814ecea5c4e0873ac2625 --head-ref HEAD\nfinalization: python3.11 -B scripts/check-program-plan-finalization.py --base-ref 96426dbec882e088815814ecea5c4e0873ac2625 --head-ref HEAD\nschemas: python3.11 -B scripts/check-schemas.py\nreadiness: python3.11 -B scripts/check-project-readiness.py\nsecrets: python3.11 -B scripts/check-secrets.py\n"
+    },
+    "status": {
+      "sha256": "22e0367ef9515d4693ccde7ce6bfe25189f8ba7799394ef34d101109e01b85f7",
+      "recordText": "history\t0\t7\nlifecycle\t0\t26\ncoordination\t0\t1\ntask-spec\t0\t1\nevidence\t0\t0\nplan-integrity\t0\t5\ntransitions\t0\t10\nfinalization\t0\t1\nschemas\t0\t11\nreadiness\t0\t35\nsecrets\t0\t24\n"
+    },
+    "outputs": {
+      "history": {
+        "sha256": "78c48f36668a0bf361ee2ba9298d09edb20d65cdd829f57bf461f0f9fddecf20",
+        "recordText": "{\"status\": \"PASS\", \"message\": \"Program Plan history transitions are valid\", \"details\": {\"baseRef\": \"96426dbec882e088815814ecea5c4e0873ac2625\", \"headRef\": \"HEAD\", \"completionRecords\": 14, \"auditedOwnerCapacityFailures\": []}}\n"
+      },
+      "lifecycle": {
+        "sha256": "227bac6ebf91c3b34cb360d06c0436f899486799147f8518148e4c7088e4d84b",
+        "recordText": "{\"status\": \"PASS\", \"message\": \"Program lifecycle scope, Foundation ownership, rename and Evidence guards passed\", \"details\": {\"affectedTaskIds\": [\"OPS-043\"], \"changedPathCount\": 5, \"baseRef\": \"96426dbec882e088815814ecea5c4e0873ac2625\"}}\n"
+      },
+      "coordination": {
+        "sha256": "c3b53212cd3257a8baae1d7bf299a4b732fef974ebffa8dcb1574920b27a9e2f",
+        "recordText": "{\"status\": \"PASS\", \"message\": \"Agent coordination valid: 1 active tasks, 1 high/critical\", \"details\": {\"activeTaskIds\": [\"OPS-043\"]}}\n"
+      },
+      "task-spec": {
+        "sha256": "bfeefae0fe8165133bab1ed085ed33a6d72cc533e162c2bdfe1bd27e627f8c85",
+        "recordText": "{\"status\": \"PASS\", \"message\": \"Task file valid: /tmp/guize-ops043-corrected-planning-sgg3tqjt/specs/tasks/OPS-043.md\"}\n"
+      },
+      "evidence": {
+        "sha256": "ac197e9c5679e53278dcc24c2af67c905375af08698f4107a1fab461b5f0919f",
+        "recordText": "{\"status\": \"PASS\", \"message\": \"Evidence contract passed for OPS-043.\"}\n"
+      },
+      "plan-integrity": {
+        "sha256": "300fc2f3148e1978970c5fc9371167874e937ca7b1483ad37e46c2d49f4c2c9a",
+        "recordText": "{\"status\": \"PASS\", \"message\": \"Program Plan execution and completion integrity passed\", \"details\": {\"foundationTasks\": 38, \"programTasks\": 39, \"activeTasks\": 1, \"completionRecords\": 14, \"baseRef\": \"96426dbec882e088815814ecea5c4e0873ac2625\"}}\n"
+      },
+      "transitions": {
+        "sha256": "c57f3dcf7f204846536712f66a525bcb8612930161d421cecb30f6c2158aef3b",
+        "recordText": "{\"status\": \"PASS\", \"message\": \"Program reservation scope, wave and lifecycle transitions passed\", \"details\": {\"task\": null, \"activeTasks\": 1, \"completionRecords\": 14}}\n"
+      },
+      "finalization": {
+        "sha256": "f0e2408a757215582c1c2de2cfbe0b8110e8bfbcf148dbe738813ad75cece49b",
+        "recordText": "{\"status\": \"PASS\", \"message\": \"Program finalization invariants passed\", \"details\": {\"activeTasks\": 1, \"completedFoundations\": 36, \"task\": null}}\n"
+      },
+      "schemas": {
+        "sha256": "f390b8d5e74638e8d3e44777eeb2303d2798e1e27feddbb37cecc637518ffcf8",
+        "recordText": "OK YAML: .github/workflows/governance-gate.yml\nOK JSON-SCHEMA: contracts/connectors/v1/capability-package.schema.yaml\nOK JSON-SCHEMA: contracts/connectors/v1/release-lock.schema.yaml\nOK JSON-SCHEMA: contracts/events/ai/artifact.published-v1.schema.json\nOK JSON-SCHEMA: contracts/events/asset/asset.created-v1.schema.json\nOK JSON-SCHEMA: contracts/events/asset/asset.version.created-v1.schema.json\nOK CONTRACT DOCUMENT: contracts/events/catalog.json\nOK JSON-SCHEMA: contracts/events/event-envelope.schema.json\nOK JSON-SCHEMA: contracts/events/media/rendition.published-v1.schema.json\nOK JSON-SCHEMA: contracts/events/policy/policy.published-v1.schema.json\nOK JSON-SCHEMA: contracts/events/source/source.object.deleted-v1.schema.json\nOK JSON-SCHEMA: contracts/events/source/source.object.observed-v1.schema.json\nOK JSON-SCHEMA: contracts/events/storage/cache.complete.verified-v1.schema.json\nOK JSON-SCHEMA: contracts/events/storage/replica.verified-v1.schema.json\nOK JSON-SCHEMA: contracts/events/task/task.attempt.cancellation.requested-v1.schema.json\nOK JSON-SCHEMA: contracts/events/task/task.attempt.cancelled-v1.schema.json\nOK JSON-SCHEMA: contracts/events/task/task.attempt.capability.bound-v1.schema.json\nOK JSON-SCHEMA: contracts/events/task/task.attempt.leased-v1.schema.json\nOK JSON-SCHEMA: contracts/events/task/task.attempt.result.accepted-v1.schema.json\nOK JSON-SCHEMA: contracts/events/task/task.plan.accepted-v1.schema.json\nOK JSON-SCHEMA: contracts/events/task/task.resource.released-v1.schema.json\nOK JSON-SCHEMA: contracts/events/task/task.resource.reserved-v1.schema.json\nOK JSON-SCHEMA: contracts/events/task/task.status.changed-v1.schema.json\nOK JSON-SCHEMA: contracts/events/task/task.step.ready-v1.schema.json\nOK CONTRACT DOCUMENT: contracts/openapi/ai/paths.yaml\nOK CONTRACT DOCUMENT: contracts/openapi/asset/paths.yaml\nOK CONTRACT DOCUMENT: contracts/openapi/common/errors.yaml\nOK CONTRACT DOCUMENT: contracts/openapi/common/http-samples.json\nOK CONTRACT DOCUMENT: contracts/openapi/common/openapi.yaml\nOK CONTRACT DOCUMENT: contracts/openapi/common/schemas.yaml\nOK CONTRACT DOCUMENT: contracts/openapi/config/paths.yaml\nOK CONTRACT DOCUMENT: contracts/openapi/iam/paths.yaml\nOK CONTRACT DOCUMENT: contracts/openapi/media/paths.yaml\nOK CONTRACT DOCUMENT: contracts/openapi/playback/paths.yaml\nOK CONTRACT DOCUMENT: contracts/openapi/policy/paths.yaml\nOK CONTRACT DOCUMENT: contracts/openapi/search/paths.yaml\nOK CONTRACT DOCUMENT: contracts/openapi/source/paths.yaml\nOK CONTRACT DOCUMENT: contracts/openapi/storage/paths.yaml\nOK CONTRACT DOCUMENT: contracts/openapi/task/paths.yaml\nOK JSON-SCHEMA: contracts/policies/v1/context.schema.yaml\nOK JSON-SCHEMA: contracts/policies/v1/policy.schema.yaml\nOK JSON-SCHEMA: contracts/schemas/deployment-profile.schema.yaml\nOK JSON-SCHEMA: contracts/schemas/plugin-manifest.schema.yaml\nOK JSON-SCHEMA: contracts/workers/v1/protocol.schema.yaml\nOK JSON-SCHEMA: contracts/workflows/v1/activity-options.schema.yaml\nOK CONTRACT DOCUMENT: contracts/workflows/v1/catalog.yaml\nOK JSON-SCHEMA: contracts/workflows/v1/replay.schema.yaml\nOK JSON-SCHEMA: specs/coordination/active-work.schema.yaml\nOK JSON-SCHEMA: specs/coordination/planning-revision.schema.yaml\nOK JSON-SCHEMA: specs/coordination/program-plan.schema.yaml\nOK JSON-SCHEMA: specs/coordination/task-completions.schema.yaml\nOK SCHEMA INSTANCE: specs/coordination/active-work.yaml <- specs/coordination/active-work.schema.yaml\nOK SCHEMA INSTANCE: specs/coordination/program-plan.yaml <- specs/coordination/program-plan.schema.yaml\nOK TASK REGISTRY LINK: OPS-043\nOK FOUNDATION ACTIVATION: OPS-043\nOK: Schema, Task Spec, Active Work and Program Plan validation completed\n"
+      },
+      "readiness": {
+        "sha256": "795c846a9abe58bdffd1be4696788b8dab1869f49b06e2303d649e2dbd8d217f",
+        "recordText": "{\"status\": \"WARN\", \"message\": \"GitHub main branch protection/Ruleset remains an external blocker\"}\n{\"status\": \"WARN\", \"message\": \"Machine contracts not frozen for 10 requirements\"}\n{\"status\": \"WARN\", \"message\": \"Implementation not verified for 10 requirements\"}\n{\"status\": \"PASS\", \"message\": \"Project readiness indexes and Program Plan are structurally consistent\", \"details\": {\"requirements\": 10, \"modules\": 21, \"contractNamespaces\": 40, \"plannedTasks\": 39, \"pocs\": 10, \"waves\": 17, \"contractGapCount\": 10, \"implementationGapCount\": 10}}\n"
+      },
+      "secrets": {
+        "sha256": "8450f06a27232c7af386fcc1a4d49fb72d6d0f8dc78dd0a53029f58dfecdceae",
+        "recordText": "OK: No high-risk secrets detected\n"
+      }
+    }
+  }
+}

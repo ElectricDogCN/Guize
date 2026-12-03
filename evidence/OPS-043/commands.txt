@@ -9,3 +9,5 @@ python scripts/check-evidence.py --task OPS-043
 python scripts/check-markdown.py
 
 固定源运行保存真实退出码。
+
+Actual implementation verification commands and exit codes are retained in review/planning-implementation-acceptance.json.
