@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "taskId": "OPS-042",
+  "issue": 434,
+  "amendmentParent": "a441aab8bfdb8d36ea53e47142aa9ff3161a9400",
+  "unchangedOriginalManifestSha256": "a130a55d368062eccb64a418f8d80d9fd17c0b68363b740fe15d223adf982638",
+  "failedPlanningSource": "ba0993e95ac1e11aeb3f3b9545d333085a66a11e",
+  "failedPlanningResultSha256": "748e87fcd459f373c24894938149da3d49a2055e9fdcee96b0b4143f501e6fe3",
+  "correctedPrivateProjection": "b24168795fc53fa346384486c9e97d9561a7b8b4",
+  "correctedProjectionResultSha256": "77e3a0fb24ebf4990b23ee356cc2a27c94c6866781fa5cef4f3a67f9bd6a1325",
+  "scope": "Add a checked Foundation cancellation lifecycle. Keep task ownership, other registrations, and historical intent.",
+  "additionalGovernancePaths": {
+    "specs/coordination/program-plan.schema.yaml": "a433c95cbb67d1b626d9285b0571cc3b4f153d18",
+    "scripts/check-program-plan-transitions.py": "41eb45fd84805bd108bb8c1185c41cc5f8563ef0",
+    "scripts/check-program-plan-history.py": "3d186a3d205ae34a03041e6eaf2117c28db0ab5d",
+    "tests/governance/test_program_plan_transitions.py": "0c95f498f7c6bd247e7c63a2b7feee0569688b21"
+  },
+  "maximumActiveTasks": 3,
+  "maximumHighRiskTasks": 1,
+  "requiresFullOfficialCi": true,
+  "preservedLease": {
+    "acquiredAt": "2026-12-03T03:04:19Z",
+    "expiresAt": "2026-12-09T03:04:19Z"
+  }
+}
