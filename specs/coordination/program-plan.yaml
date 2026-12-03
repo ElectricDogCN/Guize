@@ -212,7 +212,7 @@ foundationTasks:
     mergeCommit: null
   - taskId: OPS-043
     title: 登记更正版 GZ-036 WebDAV 插件独立交付
-    status: reserved
+    status: in_progress
     completionRef: ISSUE-441
     mergeCommit: null
 waves:
@@ -1132,6 +1132,7 @@ tasks:
     - POC-003
     - POC-005
     - POC-007
+    - GZ-036
     requirementIds:
     - REQ-V1-0001
     - REQ-V1-0002
@@ -2152,9 +2153,41 @@ tasks:
     issue: null
     branchPattern: chore/GZ-032-*
     exitGate: 固定 Go 工具链，独立构建和执行单元测试，验证版本与帮助入口及退出码，留存可复现命令和制品摘要；部署和回滚实现按后续对应任务验收。
+  - taskId: GZ-036
+    title: 独立实现 WebDAV 来源发现和读取连接器
+    kind: vertical-slice
+    status: planned
+    workPackage: WP-M1
+    riskLevel: medium
+    ownerRole: task-owner-agent
+    reviewerRole: independent-review-agent
+    coordinationGroup: gz-036
+    wave: W2
+    integrationOrder: 1
+    dependsOn:
+    - POC-005
+    requirementIds:
+    - REQ-V1-0001
+    - REQ-V1-0008
+    moduleIds:
+    - MOD-CONNECTOR
+    - MOD-SOURCE
+    outputPaths:
+    - plugins/connectors/webdav/**
+    - evidence/GZ-036/**
+    sharedPaths: []
+    producesContracts: []
+    consumesContracts:
+    - POC-05-EVIDENCE
+    acceptanceIds: []
+    pocIds: []
+    issue: null
+    branchPattern: feat/GZ-036-*
+    exitGate: 用本地 OpenList 固定样本验证探测、有界目录发现、元数据和有限字节读取，区分定位符、版本校验值和已验证的提供方身份。普通 WebDAV 不声明提供方稳定 ID 或原生分页；来源无稳定 ID 时由上层使用内部标识及路径历史。资产、访问授权和 ATS 播放由 GZ-013 联验。
 v1ImplementationSplits:
   GZ-031: GZ-012
   GZ-032: GZ-012
+  GZ-036: GZ-013
 planningBaselines:
   - id: BASELINE-GZ-021
     taskId: GZ-021
