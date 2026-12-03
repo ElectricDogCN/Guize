@@ -43,3 +43,11 @@ Exit Code: 0
 Result: PASS (15 cases, 51.864 seconds)
 Log SHA-256: 83a3cea479811f44a6c4a1c920cd149974f038bf31a6a2467eae164a0f7fb945
 Evidence: implementation/wait-checkpoint-boundary-validation.json
+
+OPS-040 正常结项依据
+Implementation Merge: 925cd2fd231094c3f0bd618d17a04bbc115fce36
+Source Commit: 6850a8f4b40c93345260785979e090c817a5aff2
+Command: python3.11 -B scripts/check-evidence.py --task OPS-040
+Exit Code: 0
+Result: PASS
+Evidence: completion/normal-review-receipts.json
