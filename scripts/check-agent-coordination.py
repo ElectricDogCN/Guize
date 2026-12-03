@@ -36,7 +36,7 @@ CANONICAL_COMPLETIONS = "specs/coordination/task-completions.yaml"
 CANONICAL_ACTIVE_WORK = "specs/coordination/active-work.yaml"
 
 
-def parse_args() -> argparse.Namespace:
+def parse_args(argv=None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Validate active multi-agent reservations")
     parser.add_argument("--repo-root", default=".")
     parser.add_argument("--registry", default=CANONICAL_ACTIVE_WORK)
@@ -46,7 +46,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--base-ref", default="", help="Current integration base ref, e.g. origin/main")
     parser.add_argument("--head-ref", default="", help="Actual PR head ref, e.g. HEAD")
     parser.add_argument("--branch-name", default="", help="Actual PR branch name without origin/")
-    return parser.parse_args()
+    return parser.parse_args(argv)
 
 
 def report(status: str, message: str, details: Any | None = None) -> None:
@@ -376,7 +376,7 @@ def is_coordination_metadata(
 
 def validated_active_metadata_paths(
     root: str, task_id: str, task_path: str, base_ref: str, head_ref: str,
-    branch_name: str, errors: list[str],
+    branch_name: str, errors: list[str], *, history_runner=None,
 ) -> set[str]:
     """Permit own metadata only after the existing exact lifecycle gates pass.
 
@@ -415,8 +415,9 @@ def validated_active_metadata_paths(
     ]
     valid = True
     for script, arguments in checks:
-        result = subprocess.run([sys.executable, os.path.join(directory, script), *arguments],
-                                cwd=root, capture_output=True, text=True)
+        executor = history_runner if script == "check-program-plan-history.py" and history_runner else subprocess.run
+        result = executor([sys.executable, os.path.join(directory, script), *arguments],
+                          cwd=root, capture_output=True, text=True)
         if result.returncode:
             valid = False
             errors.append(f"Task {task_id} metadata rejected by {script}: "
@@ -501,6 +502,7 @@ def validate_task_context(
     head_ref: str = "",
     branch_name: str = "",
     validated_metadata: set[str] | None = None,
+    *, history_runner=None,
 ) -> None:
     task_path = find_task_file(root, task_id)
     if not task_path:
@@ -646,7 +648,8 @@ def validate_task_context(
                     and not any(match_pattern(CANONICAL_PLAN, pattern) for pattern in claims)
                     and validated_metadata is None):
                 validated_metadata = validated_active_metadata_paths(
-                    root, task_id, task_path, base_ref, head_ref, branch_name, errors
+                    root, task_id, task_path, base_ref, head_ref, branch_name, errors,
+                    history_runner=history_runner,
                 )
             unclaimed: list[str] = []
             for filepath in files:
@@ -677,8 +680,8 @@ def validate_task_context(
                     )
 
 
-def main() -> int:
-    args = parse_args()
+def main(argv=None, *, history_runner=None) -> int:
+    args = parse_args(argv)
     root = os.path.abspath(args.repo_root)
     registry_path = os.path.join(root, args.registry)
     schema_path = os.path.join(root, args.schema)
@@ -824,6 +827,7 @@ def main() -> int:
                 args.base_ref.strip(),
                 args.head_ref.strip(),
                 args.branch_name.strip(),
+                history_runner=history_runner,
             )
 
     for error in errors:

@@ -19,7 +19,7 @@ tasks:
   agentRole: implementer
   branch: chore/OPS-040-ci-history-dedup-implementation
   baseBranch: main
-  baseSha: a56c98d0ac86befff8ea90b2d145ca9c60c2a4ca
+  baseSha: 796b15c7b41116b328534472dced210d7780b526
   workPackage: WP-M0-01
   programPlan: specs/coordination/program-plan.yaml
   programTaskId: OPS-040

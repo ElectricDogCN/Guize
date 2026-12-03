@@ -229,3 +229,102 @@ def test_no_task_global_coordination_keeps_real_capacity_limit(candidate):
                             cwd=root, capture_output=True, text=True)
     assert result.returncode != 0
     assert "High/critical active task count 2 exceeds limit 1" in result.stdout
+
+
+@pytest.fixture
+def paired_dispatcher():
+    import importlib.util
+
+    path = REPO / "scripts/run-agent-coordination-gate.py"
+    spec = importlib.util.spec_from_file_location("guize_test_paired_dispatcher", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+@pytest.mark.parametrize(("coordination", "scope", "expected"), [(0, 0, 0), (1, 0, 1), (0, 2, 2), (1, 2, 1)])
+def test_paired_gate_runs_and_reports_both_checks(paired_dispatcher, tmp_path, monkeypatch, coordination, scope, expected):
+    from types import SimpleNamespace
+
+    events = []
+
+    def coordinator(_arguments, _executor):
+        events.append("coordination")
+        return coordination
+
+    def scope_gate(arguments, *, scope_executor):
+        assert arguments[-2:] == ["--base", "origin/main"]
+        events.append("scope")
+        return scope
+
+    monkeypatch.setattr(paired_dispatcher, "run_coordination", coordinator)
+    monkeypatch.setattr(paired_dispatcher, "native_executor", lambda _name, _history: object())
+    monkeypatch.setattr(paired_dispatcher, "load_sibling", lambda _name: SimpleNamespace(main=scope_gate))
+    output = tmp_path / "outcomes"
+    arguments = SimpleNamespace(repo_root=str(tmp_path), task=TASK, paired_scope_base="origin/main",
+                                paired_outcomes_file=output)
+    assert paired_dispatcher.paired_checks(arguments) == expected
+    assert events == ["coordination", "scope"]
+    assert output.read_text(encoding="utf-8").splitlines() == [
+        f"native_coordination={'success' if coordination == 0 else 'failure'}",
+        f"native_scope={'success' if scope == 0 else 'failure'}",
+    ]
+
+
+@pytest.mark.parametrize("index_flag", ["assume-unchanged", "skip-worktree"])
+def test_paired_history_rechecks_hidden_worktree_state(paired_dispatcher, tmp_path, monkeypatch, index_flag):
+    # Use standard Git configuration for a new isolated fixture.
+    monkeypatch.delenv("GIT_CONFIG_COUNT", raising=False)
+    git(tmp_path, "init", "-b", "main")
+    git(tmp_path, "config", "user.name", "History fixture")
+    git(tmp_path, "config", "user.email", "fixture@example.invalid")
+    (tmp_path / "tracked.txt").write_text("fixed", encoding="utf-8")
+    registry = tmp_path / "specs/coordination/active-work.yaml"
+    registry.parent.mkdir(parents=True)
+    registry.write_text("tasks: []\n", encoding="utf-8")
+    commit(tmp_path, "Initialize immutable-history fixture")
+    history = paired_dispatcher.ImmutableHistory()
+    command = [sys.executable, "-c", "print('isolated history fixture')"]
+    first = history.run(command, cwd=str(tmp_path), capture_output=True, text=True)
+    assert first.returncode == 0
+    assert history.run(command, cwd=str(tmp_path), capture_output=True, text=True) is first
+    git(tmp_path, "update-index", "--" + index_flag, "--", "tracked.txt")
+    (tmp_path / "tracked.txt").write_text("changed", encoding="utf-8")
+    assert not git(tmp_path, "status", "--porcelain")
+    assert history.run(command, cwd=str(tmp_path), capture_output=True, text=True) is not first
+
+
+def test_pull_request_scope_keeps_the_existing_main_base():
+    workflow = yaml.safe_load((REPO / ".github/workflows/governance-gate.yml").read_text(encoding="utf-8"))
+    steps = {step.get("id"): step for step in workflow["jobs"]["governance-controls"]["steps"]}
+    assert '--paired-scope-base "origin/main"' in steps["agent-coordination"]["run"]
+    assert "--base origin/main" in steps["scope-check"]["run"]
+
+
+@pytest.mark.parametrize(("minutes_left", "reuse"), [(45, True), (15, False)])
+def test_paired_history_rechecks_live_lease_window(paired_dispatcher, tmp_path, monkeypatch, minutes_left, reuse):
+    from datetime import datetime, timedelta, timezone
+
+    class FixedDateTime(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return cls(2026, 1, 1, tzinfo=timezone.utc)
+
+    monkeypatch.delenv("GIT_CONFIG_COUNT", raising=False)
+    monkeypatch.setattr(paired_dispatcher, "datetime", FixedDateTime)
+    git(tmp_path, "init", "-b", "main")
+    git(tmp_path, "config", "user.name", "History fixture")
+    git(tmp_path, "config", "user.email", "fixture@example.invalid")
+    now = FixedDateTime.now(timezone.utc)
+    lease = {"acquiredAt": (now - timedelta(minutes=10)).isoformat(),
+             "expiresAt": (now + timedelta(minutes=minutes_left)).isoformat()}
+    registry = tmp_path / "specs/coordination/active-work.yaml"
+    registry.parent.mkdir(parents=True)
+    registry.write_text(yaml.safe_dump({"tasks": [{"lease": lease}]}), encoding="utf-8")
+    commit(tmp_path, "Initialize live lease fixture")
+    history = paired_dispatcher.ImmutableHistory()
+    command = [sys.executable, "-c", "print('isolated lease fixture')"]
+    first = history.run(command, cwd=str(tmp_path), capture_output=True, text=True)
+    second = history.run(command, cwd=str(tmp_path), capture_output=True, text=True)
+    assert first.returncode == second.returncode == 0
+    assert (first is second) == reuse
