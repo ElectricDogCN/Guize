@@ -76,8 +76,9 @@ AUDITED_OWNER_CAPACITY_FAILURES: dict[str, dict[str, Any]] = {}
 VALIDATED_TASK_SNAPSHOTS: set[tuple[str, str, str, str]] = set()
 PR_REF_RE = re.compile(r"^PR-([0-9]+)$")
 _HISTORY_BLOB_READER: ContextVar[Any] = ContextVar("guize_history_blob_reader", default=None)
-_PROGRAM_SCHEMA_TEXT_SHA256 = "dab4ab80bfed3caf5ab87629880ba54831d90271fad1c274a45b0e649b7d0c72"
+_PROGRAM_SCHEMA_TEXT_SHA256 = "d427ada11f64427dcb4d219b585960b3ce25dd1a32254e9229496c599c2f71be"
 _LEGACY_PROGRAM_SCHEMA_TEXT_SHA256 = {
+    "dab4ab80bfed3caf5ab87629880ba54831d90271fad1c274a45b0e649b7d0c72",
     "82255c831c74aa51b98ebc5209c4430d75144d9b5ca97737c9dd7eb9710fe26f",
     "06778d02cf0be4abb4edd2aa382df3056c863e7be31b0589573ddc9792116c6f",
 }

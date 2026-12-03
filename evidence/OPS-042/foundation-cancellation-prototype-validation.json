@@ -27,5 +27,15 @@
     "check-program-plan-transitions.py": 0,
     "check-program-plan-history.py": 0,
     "check-program-lifecycle-guards.py": 0
+  },
+  "officialSourceCompatibility": {
+    "priorSource": "8aae7f3e83581c2a974fae8801decb85c88b7579",
+    "failedRun": 47041946163,
+    "failedJob": 144032199559,
+    "oldSchemaSha256Retained": "dab4ab80bfed3caf5ab87629880ba54831d90271fad1c274a45b0e649b7d0c72",
+    "currentSchemaSha256": "d427ada11f64427dcb4d219b585960b3ce25dd1a32254e9229496c599c2f71be",
+    "currentHistorySha256": "2f92d5373f89c9add439098497cdbc39ea234d2e104e49aab02aee83bd38b4c0",
+    "focusedCasesPassed": 71,
+    "focusedJunitSha256": "d06e922748a80b0088f2b072e73a7c66a0b9390bc2fcd9ba8bd78af0bbd7964f"
   }
 }
