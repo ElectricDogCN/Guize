@@ -217,7 +217,7 @@ foundationTasks:
     mergeCommit: 570cef89f9bd10b420591e398ff26d603e4fc1ee
   - taskId: OPS-044
     title: 保留独立主线 CI 并优化零号分片调度
-    status: reserved
+    status: in_progress
     completionRef: ISSUE-451
     mergeCommit: null
 waves:
