@@ -7,3 +7,5 @@ Result: PASS
 Command: python3.11 -B -m pytest -q -p no:cacheprovider tests/governance/test_workflow_contract.py tests/governance/test_ci_parallel_execution.py
 Exit Code: 0
 Result: PASS
+
+Actual CI commands, tool outcomes, and scheduler log digests are retained in review/ci-implementation-acceptance.json.
