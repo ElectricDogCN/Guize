@@ -20,3 +20,8 @@ React/Vue 原实际执行复现
 node framework-smoke.mjs "<deps>"
 
 脚本使用构建出的相同组件，对 React/Vue 分别检查挂载、排队、卸载及请求取消，输出 framework-smoke-result.json。
+
+Command: python3.11 -B scripts/check-evidence.py --task GZ-037
+Exit Code: 0
+Result: PASS
+实际命令与原文见 review/implementation-acceptance.json。

@@ -2237,7 +2237,7 @@ tasks:
   - taskId: GZ-037
     title: 独立构建播放器 Web Component 骨架
     kind: scaffold
-    status: in_progress
+    status: review
     workPackage: WP-M0-06
     riskLevel: medium
     ownerRole: task-owner-agent
