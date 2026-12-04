@@ -6,48 +6,6 @@ policy:
   bootstrapTasks:
   - GZ-003
 tasks:
-- taskId: GZ-037
-  title: 独立构建播放器 Web Component 骨架
-  owner: ElectricDogCN
-  branch: chore/GZ-037-player-web-component
-  programWave: W5
-  exclusivePaths:
-  - player/package.json
-  - player/package-lock.json
-  - player/src/**
-  - player/test/**
-  - player/README.md
-  - evidence/GZ-037/**
-  sharedPaths: []
-  lease:
-    acquiredAt: '2026-12-04T06:32:20Z'
-    expiresAt: '2026-12-10T06:32:20Z'
-  issue: 445
-  status: review
-  baseBranch: main
-  baseSha: 5d16fa41de21ae71db225abb5c0bf7737f7559ca
-  programPlan: specs/coordination/program-plan.yaml
-  programTaskId: GZ-037
-  handoffPath: evidence/GZ-037/handoff.md
-  integrationStrategy: merge
-  riskLevel: medium
-  workPackage: WP-M0-06
-  requirementIds:
-  - REQ-V1-0003
-  moduleIds:
-  - MOD-PLAYER
-  producesContracts: []
-  consumesContracts:
-  - OPENAPI-V1
-  coordinationGroup: gz-037
-  dependsOn:
-  - GZ-005
-  integrationOrder: 2
-  coordinator: /root
-  implementer: /root
-  reviewer: /root/gz022_planning_independent_review
-  integrator: /root
-  agentRole: reviewer
 - taskId: OPS-047
   issue: 479
   title: 准入 POC-004 的 HTTP 416 证据口径修复

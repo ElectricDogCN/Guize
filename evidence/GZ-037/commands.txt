@@ -25,3 +25,13 @@ Command: python3.11 -B scripts/check-evidence.py --task GZ-037
 Exit Code: 0
 Result: PASS
 实际命令与原文见 review/implementation-acceptance.json。
+
+GZ-037 原实施合入 `033417a913718814a8140e868a2dd0baad2db355`。
+
+正式完成检查
+
+Command: python3.11 -B scripts/check-evidence.py --task GZ-037
+Exit Code: 0
+Result: PASS
+Status: COMPLETED
+结项审查原件见 completion/review-acceptance.json。

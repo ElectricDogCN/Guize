@@ -1,5 +1,31 @@
 # GZ-037 播放器 实施审查交接
 
+## 当前结项
+
+阶段 `completed/integrator`，工作分支 `chore/GZ-037-player-web-component`，基线 `75098247729016a76e87311fc668bc692a4db4ba`。Issue [#445](https://github.com/ElectricDogCN/Guize/issues/445) 已按 completed 关闭。已受验正常 Review 为 `f00f90d4cda625de683627ea5ceb6c29d6e0280e`，原实施 [#476](https://github.com/ElectricDogCN/Guize/pull/476) 合入 `033417a913718814a8140e868a2dd0baad2db355`。 [结项回执](completion/review-acceptance.json) 固定官方和原生复验。
+
+Status: COMPLETED
+
+Owner ElectricDogCN，Coordinator、Implementer 和 Integrator 为 /root，Reviewer 为 `/root/gz022_planning_independent_review`。Reviewer 核对精确结项源，Integrator 合入后完整复验，仅释放 GZ-037 登记。实际主线完整官方 CI、原生检查与独立验收都通过后，按精确头清理结束分支。
+
+候选若未合入，Coordinator 可关闭当前候选 PR，保留准确源、原始输出和已验证的 Issue 状态。若已合入而实际复验失败，Integrator 暂停确认释放和远端清理，保留实际提交、原件和失败回执，再走正常后继纠正及独立源、实际复验。
+
+### 本次结项实际文件
+
+- `evidence/GZ-037/commands.txt`
+- `evidence/GZ-037/completion/review-acceptance.json`
+- `evidence/GZ-037/handoff.md`
+- `evidence/GZ-037/summary.md`
+- `evidence/GZ-037/test-results/README.md`
+- `specs/coordination/active-work.yaml`
+- `specs/coordination/program-plan.yaml`
+- `specs/coordination/task-completions.yaml`
+- `specs/tasks/GZ-037.md`
+
+## 历史交接
+
+以下保留审查及此前阶段的交接原文。
+
 Task GZ-037，Issue [#445](https://github.com/ElectricDogCN/Guize/issues/445)，阶段 `review/reviewer`，准确基线 `5d16fa41de21ae71db225abb5c0bf7737f7559ca`，工作分支 `chore/GZ-037-player-web-component`。Owner ElectricDogCN，Coordinator、Implementer、Integrator 为 /root，Reviewer 为 `/root/gz022_planning_independent_review`。W5 顺序 2，共享范围为空。
 
 产品实施 [#476](https://github.com/ElectricDogCN/Guize/pull/476) 实际合入 `033417a913718814a8140e868a2dd0baad2db355`。[正式实施验收](review/implementation-acceptance.json) 可恢复实际独立决定、[完整官方 CI](https://github.com/ElectricDogCN/Guize/actions/runs/47295841693) 的 1,140 项库存、实际原生命令、退出与 11 份输出。[固定回执](test-results/fixed-player-package-and-browser.json) 保留实际 npm 包、离线安装、合成 AV1/HLS 和浏览器结果。[框架执行清单](test-results/framework-host-smoke/execution.json) 绑定 React/Vue 测试原件和依赖锁。
