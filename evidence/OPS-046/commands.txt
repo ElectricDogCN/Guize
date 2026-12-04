@@ -17,3 +17,5 @@ readiness: timeout 300 python3.11 -B scripts/check-project-readiness.py → exit
 markdown: timeout 300 python3.11 -B scripts/check-markdown.py → exit 0
 secrets: timeout 300 python3.11 -B scripts/check-secrets.py → exit 0
 原始输出 test-results/private-registration-rehearsal-14b15dcf.json，SHA-256 5d4ed40d2e736a3748883c9640bb96b634511e373f285120f0716d4b0eede4ac
+
+实际实施复验命令、真实退出码和原文见 review/planning-implementation-acceptance.json。

@@ -1,3 +1,24 @@
+# OPS-046 正常审查交接
+
+Task OPS-046，Issue [#466](https://github.com/ElectricDogCN/Guize/issues/466)，阶段 `review/reviewer`，工作分支 `chore/OPS-046-v1-player-planning`，本轮基线 `00218efce22a5f556ad3c483581c1ce4ea093030`。Owner ElectricDogCN，Coordinator、Implementer、Integrator 为 `/root`，Reviewer 为 `/root/gz022_planning_independent_review`。Foundation 集成序号 37，共享写范围为空。
+
+原规划已在 `1b3f98029b40d258c172e12cdb44055404482236` 完整验收。播放器按自己的 GZ-037 范围开展。固定声明、该规划的准确路径、原生命令、退出码和原始输出见 [实际规划回执](review/planning-implementation-acceptance.json)。[完整官方实际运行](https://github.com/ElectricDogCN/Guize/actions/runs/47279637348) · [公开独立验收](https://github.com/ElectricDogCN/Guize/issues/466#issuecomment-7403571456)
+
+## 本轮净变更
+
+- `evidence/OPS-046/commands.txt`
+- `evidence/OPS-046/handoff.md`
+- `evidence/OPS-046/review/planning-implementation-acceptance.json`
+- `specs/coordination/active-work.yaml`
+- `specs/coordination/program-plan.yaml`
+- `specs/tasks/OPS-046.md`
+
+## 审查与回退
+
+Reviewer 核对准确源、公开 PR 的本头原生命令及退出记录、完整官方源 CI。Integrator 同头普通合入并复验实际审查，随后按正常结项流程办理。未合入的候选如需撤回，在审查 PR 留存准确头及失败回执后关闭 PR，并保持 Issue #466 当前状态。真实主线若已合入审查却需要返修，在 #466 保留实际 SHA 与复验原文，按当前 Program、Registry 和 Task 状态提交后继正常审查修订或取消，再复验实际主线。GZ-037 按自身任务状态另行推进。
+
+## 已验收规划及登记交接
+
 # OPS-046 播放器 规划实施交接
 
 Task OPS-046，Issue [#466](https://github.com/ElectricDogCN/Guize/issues/466)，阶段 `in_progress/implementer`，工作分支 `chore/OPS-046-v1-player-planning`，基线 `d6330b9f3d4e8b5958e2f9504cd59b101635e47f`。Owner ElectricDogCN，Coordinator、Implementer、Integrator 为 `/root`，Reviewer 为 `/root/gz022_planning_independent_review`。Foundation 集成序号 37。[实际登记 #1435](https://github.com/ElectricDogCN/Guize/actions/runs/47271998541)

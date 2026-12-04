@@ -9,17 +9,17 @@ tasks:
 - taskId: OPS-046
   issue: 466
   title: 登记 GZ-037 播放器独立交付
-  status: in_progress
+  status: review
   riskLevel: high
   owner: ElectricDogCN
   coordinator: /root
   implementer: /root
   reviewer: /root/gz022_planning_independent_review
   integrator: /root
-  agentRole: implementer
+  agentRole: reviewer
   branch: chore/OPS-046-v1-player-planning
   baseBranch: main
-  baseSha: d6330b9f3d4e8b5958e2f9504cd59b101635e47f
+  baseSha: 00218efce22a5f556ad3c483581c1ce4ea093030
   workPackage: WP-M0-01
   programPlan: specs/coordination/program-plan.yaml
   programTaskId: OPS-046
