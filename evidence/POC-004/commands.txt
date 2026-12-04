@@ -1,0 +1,5 @@
+POC-004 reserved source validation, base c423119488b68d6e4c017a3c05262c519cc0f357
+python3.11 -B scripts/check-task-file.py --task POC-004
+python3.11 -B scripts/check-evidence.py --task POC-004
+python3.11 -B scripts/run-task-scope-gate.py --task POC-004 --base c423119488b68d6e4c017a3c05262c519cc0f357
+Accurate source execution and exit codes are available from the reservation PR.
