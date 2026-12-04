@@ -1,4 +1,17 @@
-# OPS-047 实施变更
+# OPS-047 正常审查变更
+
+基线 `faf77ea80e4eef14e64595faa19f725711c8b412`。本次八条实际路径。
+
+- `evidence/OPS-047/changed-files.md`
+- `evidence/OPS-047/commands.txt`
+- `evidence/OPS-047/handoff.md`
+- `evidence/OPS-047/review/implementation-acceptance.json`
+- `evidence/OPS-047/test-results/README.md`
+- `specs/coordination/active-work.yaml`
+- `specs/coordination/program-plan.yaml`
+- `specs/tasks/OPS-047.md`
+
+## 历史实施路径
 
 基线 `99d14dea071cad373a428c0fd98cd5cfe69018f9`。本阶段实际 17 条路径。
 

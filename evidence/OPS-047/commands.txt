@@ -1,3 +1,10 @@
+OPS-047 正常审查验证，固定基线 faf77ea80e4eef14e64595faa19f725711c8b412
+python3.11 -B scripts/check-task-file.py --task OPS-047
+python3.11 -B scripts/check-evidence.py --task OPS-047
+python3.11 -B scripts/run-task-scope-gate.py --task OPS-047 --base faf77ea80e4eef14e64595faa19f725711c8b412
+原实际实施的 11 项原始输出及退出码见 review/implementation-acceptance.json。
+
+以前阶段命令
 OPS-047 实施验证，固定基线 99d14dea071cad373a428c0fd98cd5cfe69018f9
 python3.11 -B scripts/check-task-file.py --task OPS-047
 python3.11 -B scripts/check-evidence.py --task OPS-047
