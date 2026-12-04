@@ -48,3 +48,45 @@ tasks:
   reviewer: /root/gz022_planning_independent_review
   integrator: /root
   agentRole: reviewer
+- taskId: OPS-047
+  issue: 479
+  title: 准入 POC-004 的 HTTP 416 证据口径修复
+  status: reserved
+  riskLevel: high
+  owner: ElectricDogCN
+  coordinator: /root
+  implementer: /root
+  reviewer: /root/gz022_planning_independent_review
+  integrator: /root
+  agentRole: coordinator
+  branch: chore/OPS-047-poc004-range-admission
+  baseBranch: main
+  baseSha: f00f90d4cda625de683627ea5ceb6c29d6e0280e
+  workPackage: WP-M0-01
+  programPlan: specs/coordination/program-plan.yaml
+  programTaskId: OPS-047
+  programWave: FOUNDATION
+  requirementIds:
+  - REQ-V1-0010
+  moduleIds:
+  - MOD-GOV
+  producesContracts: []
+  consumesContracts:
+  - CONTRACT-PROGRAM-PLAN
+  - CONTRACT-TASK-SPEC
+  - CONTRACT-ACTIVE-WORK
+  coordinationGroup: poc004-range-evidence
+  dependsOn:
+  - GZ-003
+  exclusivePaths:
+  - AGENTS.md
+  - scripts/poc-contract-repair-admission.py
+  - scripts/check-program-lifecycle-guards.py
+  - tests/governance/test_poc_contract_repair_admission.py
+  sharedPaths: []
+  handoffPath: evidence/OPS-047/handoff.md
+  integrationStrategy: merge
+  integrationOrder: 38
+  lease:
+    acquiredAt: '2026-12-04T09:10:26Z'
+    expiresAt: '2026-12-10T09:10:26Z'

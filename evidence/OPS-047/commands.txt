@@ -1,0 +1,4 @@
+python scripts/check-task-file.py --task OPS-047
+python scripts/check-evidence.py --task OPS-047
+python scripts/check-project-readiness.py
+python scripts/run-task-scope-gate.py --task OPS-047 --base f00f90d4cda625de683627ea5ceb6c29d6e0280e
