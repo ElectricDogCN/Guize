@@ -5,3 +5,5 @@ python scripts/run-task-scope-gate.py --task OPS-049 --base 7b0d2e2d525371c27d63
 
 python -B -m pytest -q -p no:cacheprovider tests/governance/test_poc_contract_repair_admission.py::TestSourceDependencyRepairAdmission tests/governance/test_program_lifecycle_guards.py
 python scripts/run-task-scope-gate.py --task OPS-049 --base cd9feafa9ce67201113aafe909b0bfbd94615a29
+
+python3.11 -B scripts/run-task-scope-gate.py --task OPS-049 --base 3f435bf4059f7c561f708982368e7057b6e040d5

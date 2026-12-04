@@ -1,3 +1,13 @@
+# OPS-049 正常 Review 变更
+
+- `evidence/OPS-049/changed-files.md`
+- `evidence/OPS-049/commands.txt`
+- `evidence/OPS-049/handoff.md`
+- `evidence/OPS-049/review/actual-implementation-acceptance.json`
+- `specs/coordination/active-work.yaml`
+- `specs/coordination/program-plan.yaml`
+- `specs/tasks/OPS-049.md`
+
 # OPS-049 实施变更
 
 - `AGENTS.md`
