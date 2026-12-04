@@ -9,3 +9,8 @@ python -m pytest -q services/guize-worker-agent/tests/package/test_worker_wheel.
 将 GUIZE_WORKER_TEST_WHEELHOUSE 指向仅含当前平台与通用依赖的本地 Wheel 目录。
 
 准确私有源 22c9e868bdc5ae7d366f17d676fd8fb126ca2cf4 的 13 条原生命令、退出码、双父预览及输出见 test-results/private-worker-rehearsal-22c9e868.json。
+
+Command: python3.11 -B scripts/check-evidence.py --task GZ-034
+Exit Code: 0
+Result: PASS
+实际命令与原文见 review/implementation-acceptance.json。
