@@ -6,45 +6,6 @@ policy:
   bootstrapTasks:
   - GZ-003
 tasks:
-- taskId: OPS-046
-  issue: 466
-  title: 登记 GZ-037 播放器独立交付
-  status: review
-  riskLevel: high
-  owner: ElectricDogCN
-  coordinator: /root
-  implementer: /root
-  reviewer: /root/gz022_planning_independent_review
-  integrator: /root
-  agentRole: reviewer
-  branch: chore/OPS-046-v1-player-planning
-  baseBranch: main
-  baseSha: 00218efce22a5f556ad3c483581c1ce4ea093030
-  workPackage: WP-M0-01
-  programPlan: specs/coordination/program-plan.yaml
-  programTaskId: OPS-046
-  programWave: FOUNDATION
-  requirementIds:
-  - REQ-V1-0010
-  moduleIds:
-  - MOD-GOV
-  producesContracts: []
-  consumesContracts:
-  - CONTRACT-PROGRAM-PLAN
-  - CONTRACT-TASK-SPEC
-  - CONTRACT-ACTIVE-WORK
-  coordinationGroup: v1-player-split-planning
-  dependsOn:
-  - OPS-033
-  exclusivePaths:
-  - specs/coordination/program-plan.yaml
-  sharedPaths: []
-  handoffPath: evidence/OPS-046/handoff.md
-  integrationStrategy: merge
-  integrationOrder: 37
-  lease:
-    acquiredAt: '2026-12-04T04:50:01Z'
-    expiresAt: '2026-12-10T04:50:01Z'
 - taskId: GZ-037
   title: 独立构建播放器 Web Component 骨架
   owner: ElectricDogCN
