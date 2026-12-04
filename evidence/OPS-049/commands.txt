@@ -1,0 +1,4 @@
+python scripts/check-task-file.py --task OPS-049
+python scripts/check-evidence.py --task OPS-049
+python scripts/check-project-readiness.py
+python scripts/run-task-scope-gate.py --task OPS-049 --base 7b0d2e2d525371c27d63a1259ccb89dd06309cf1

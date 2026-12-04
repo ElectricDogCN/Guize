@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "kind": "poc004_retained_storage_clock_admission",
+  "authorityTaskId": "OPS-049",
+  "successorTaskId": "OPS-050",
+  "reservationParent": "7b0d2e2d525371c27d63a1259ccb89dd06309cf1",
+  "issue": 498,
+  "repairIssue": 496,
+  "sourceMeasurementIssue": 444,
+  "authorityClaims": [
+    "AGENTS.md",
+    "scripts/poc-contract-repair-admission.py",
+    "scripts/check-program-lifecycle-guards.py",
+    "tests/governance/test_poc_contract_repair_admission.py"
+  ],
+  "repairPaths": [
+    "specs/poc/check_program.py",
+    "specs/poc/test_program.py"
+  ],
+  "targetParentBindings": {
+    "specs/poc/check_program.py": {
+      "object": "bc22457a4f47de594fbb2ac84efe2a30a55100db",
+      "sha256": "34404590e122a75538adac490f6b8ecfd2316d045d133cedec9917b468576333"
+    },
+    "specs/poc/test_program.py": {
+      "object": "2c1ad86154f651253f39fad5a7bf4c16c66eba76",
+      "sha256": "d4778c3b8708984b3ffda32104dfa3004c0b1799c8037b4d11a2d3423c2eeafb"
+    },
+    "specs/poc/program.schema.yaml": {
+      "object": "73b3d1e2a9be7c8e3a2b6b6b1f11d718cd3e44f9",
+      "sha256": "6bcce1ee895767ccea64c3641c696b3b71f89843f4808ffb5e85cf5fa83312d8"
+    },
+    "specs/poc/plans/POC-004.yaml": {
+      "object": "d743c7d99b229b214a014fd984cc5681076a1b7c",
+      "sha256": "63dbe2b7591c9e0a48411882b644f14ea88cd63cf532fd3b3aed92e2f75a390e"
+    }
+  },
+  "testedCommit": "975352361c3d094437153f07d3642b342aac56a1",
+  "testedModuleTree": "e993b1a47a9a00a8774b31bb976109cc84e26899",
+  "receiptSha256": {
+    "joint-window-topology-draft-37f86ff3d771.json": "37f86ff3d771f118d8c07b1fb5483624551f76891f26c6bc468eedbd1110778b",
+    "field-approval-independent.json": "c46d677afe79980214ef62c80ed5f5c69b00f95849d2ee7d58a4d3e6864b60d4",
+    "field-launch-observation.json": "fe28376f81feb3919b8be4c677bbacef43133ea4b38a3160b19e2e2bc75d3594",
+    "field-component-inventory.json": "4343c56d6d70ae7a2e7fc5db7e866fd3d4ef91475e3081efa9ad587f1f2294e8",
+    "execution-candidate-restricted-archive.json": "b9827d3733d8045a7b2ab04f10a2dcec381cedd8ecd58e8574d88f3f2c8af809",
+    "clock-domains-originals-diagnostic.json": "838163a442b7a2a677543d426588676f36d2c0dcb848014ded8eee99133b52d5",
+    "clock-domain-prototype-scope.json": "983045ece53b20846bac0019af088b0c27fc4a1250f6c3ad2b7e11391b41b01d",
+    "private-catalog-archive-custody.json": "5552ad016f9daa500fd4d96a8bf616c509fe1277acbec02062faf4de9f8d862b"
+  },
+  "limits": {
+    "existingOfficialCasesRetained": 1140,
+    "originalMinimumOfficial": 1078,
+    "perJobMinutes": 30
+  },
+  "measurementCount": 17,
+  "credentialScannerUnchanged": true,
+  "requireIndependentAuthorityCompletion": true,
+  "requireSuccessorRegistration": true
+}
