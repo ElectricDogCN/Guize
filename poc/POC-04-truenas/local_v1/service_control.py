@@ -11,11 +11,18 @@ import socket
 from socketserver import StreamRequestHandler, UnixStreamServer
 import subprocess
 from threading import Thread
-from urllib.parse import urlsplit
+from urllib.parse import quote, urlsplit
 
 from file_actions import fixture_path
 from http_capture import check_fixture_url
 from native_capture import ActionTiming, digest
+
+
+def fixture_dav_path(volume: Path, mount: Path, live_path: str) -> str:
+    live = fixture_path(volume, live_path, must_exist=True)
+    if not live.is_file() or not live.is_relative_to(mount):
+        raise ValueError("The approved live fixture must be a file inside the served source directory")
+    return "/dav/" + quote(live.relative_to(mount).as_posix(), safe="/")
 
 
 class FixtureService:
@@ -33,8 +40,8 @@ class FixtureService:
         if not self.mount.is_relative_to(volume) or self.mount == volume:
             raise ValueError("Only the source directory inside the bounded volume may be served")
         self.mount_path = settings["mountPath"]
-        if not origin.path.startswith(f"/dav{self.mount_path}/"):
-            raise ValueError("The fixture object must belong to the approved OpenList mount")
+        if origin.path != fixture_dav_path(volume, self.mount, settings["livePath"]):
+            raise ValueError("The URL must be the fixture path relative to the approved WebDAV reader root")
         binary = Path(settings["openListBinary"]).resolve(strict=True)
         self.build = settings["openListBuild"]
         if digest(binary) != self.build:
