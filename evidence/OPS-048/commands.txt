@@ -1,3 +1,5 @@
 python3.11 -B scripts/check-task-file.py --task OPS-048
 python3.11 -B scripts/check-evidence.py --task OPS-048
 python3.11 -B scripts/run-task-scope-gate.py --task OPS-048 --base 87010bda3ed1f3407cab811a134b51e9abdd22f1
+
+原准确登记源 9eb5b3c42e780fc6cd8250f8744a9a6fd3e4781f 的 13 项原生命令、输出和退出 0 以及普通双父冒烟见 test-results/reservation-source-9eb5b3c4.json。更新交接后的准确头另在登记 PR 复验完整官方检查。
