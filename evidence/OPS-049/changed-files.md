@@ -11,6 +11,7 @@
 - `evidence/OPS-049/scope.md`
 - `evidence/OPS-049/summary.md`
 - `evidence/OPS-049/test-results/README.md`
+- `evidence/OPS-049/test-results/reservation-source-111c3985.json`
 - `specs/coordination/active-work.yaml`
 - `specs/coordination/program-plan.yaml`
 - `specs/tasks/OPS-049.md`
