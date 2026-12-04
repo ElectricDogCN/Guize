@@ -235,6 +235,11 @@ foundationTasks:
     status: completed
     completionRef: PR-482
     mergeCommit: faf77ea80e4eef14e64595faa19f725711c8b412
+  - taskId: OPS-048
+    title: 修正 POC-004 本地 HTTP 416 诊断计量
+    status: reserved
+    completionRef: ISSUE-485
+    mergeCommit: null
 waves:
   - {id: W1, order: 1, name: "需求与 POC 计划", maxConcurrent: 2, maxHighRisk: 1}
   - {id: W2, order: 2, name: "OpenAPI + 独立 POC", maxConcurrent: 3, maxHighRisk: 1}
