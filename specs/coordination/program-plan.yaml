@@ -222,9 +222,9 @@ foundationTasks:
     mergeCommit: 3fab25f7c83435c1a59695b70696a3adbe26a6b0
   - taskId: OPS-045
     title: 登记 GZ-034 Worker 独立交付
-    status: review
-    completionRef: ISSUE-462
-    mergeCommit: null
+    status: completed
+    completionRef: PR-464
+    mergeCommit: a509cb5f19417d25ba80dd335b0ee90b75687f53
 waves:
   - {id: W1, order: 1, name: "需求与 POC 计划", maxConcurrent: 2, maxHighRisk: 1}
   - {id: W2, order: 2, name: "OpenAPI + 独立 POC", maxConcurrent: 3, maxHighRisk: 1}
