@@ -1,0 +1,7 @@
+{
+  "taskId": "POC-004",
+  "sourceCommit": "975352361c3d094437153f07d3642b342aac56a1",
+  "priorStatus": "in_progress",
+  "reason": "The completed local window and its independently checked original observations remain under custody. Formal qualification awaits the archive clock interpretation repair in issue #496.",
+  "resumeWhen": "After the archive repair is accepted, reserve from current main with a fresh lease and validate the unchanged attempt-003 originals. Repeat a field measurement only if the retained observation cannot establish it."
+}
