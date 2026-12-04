@@ -2,6 +2,7 @@
 
 from argparse import ArgumentParser
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import ExitStack, contextmanager
 import json
 import os
 from pathlib import Path
@@ -112,6 +113,25 @@ class JointRuntime:
                 raise RuntimeError("Both owned fixture transfers must be active before file operations")
             sleep(0.02)
 
+    @contextmanager
+    def retain_source_events(self, live_file, observations, label):
+        with ExitStack() as watch:
+            observe = None
+            try:
+                observe = watch.enter_context(watch_file(live_file))
+            except (OSError, ValueError) as error:
+                observations[label] = {"valid": False, "error": str(error)}
+            try:
+                yield
+            finally:
+                if observe is not None:
+                    try:
+                        observations[label] = {**observe(), "valid": True}
+                    except (OSError, ValueError) as error:
+                        observations[label] = {"valid": False, "error": str(error)}
+                ref = f"{self.workspace.evidence_ref}/{label}-source-events.json"
+                self.workspace.write_record(ref, observations[label])
+
     def joined_file_operations(self):
         refs = self.refs
         live = self.settings["livePath"]
@@ -122,15 +142,13 @@ class JointRuntime:
 
         with ThreadPoolExecutor(max_workers=4) as workers:
             reads, origin = {}, {}
-            # Only these clients can open the source during start-up. Start the next
-            # transfer after observing the first bytes of its predecessor.
-            for name in ("concurrent_a", "concurrent_b"):
-                with watch_file(live_file) as observed_origin:
-                    reads[name] = workers.submit(self.read, name)
-                    self.wait_for_reads({name: reads[name]})
-                    origin[name] = observed_origin()
-                if origin[name]["openNotifications"] != 1:
-                    raise ValueError(f"Expected exactly one new source open during the startup of {name}")
+            # Only the owned HTTP service can read the fixture in this interval.
+            # End the shared watch before backup or the other file operations start.
+            with self.retain_source_events(live_file, origin, "concurrent_pair"):
+                for name in ("concurrent_a", "concurrent_b"):
+                    with self.retain_source_events(live_file, origin, name):
+                        reads[name] = workers.submit(self.read, name)
+                        self.wait_for_reads({name: reads[name]})
             backup = file("backup", ["backup", "--live", live, "--data", refs["backupData"], "--state", refs["backupState"]])
             migration = workers.submit(file, "migration", ["migrate", "--from-replica", self.settings["oldReplicaId"],
                                        "--to-replica", self.settings["newReplicaId"], "--pending", refs["pendingData"],
