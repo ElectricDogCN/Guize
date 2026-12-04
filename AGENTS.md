@@ -399,6 +399,8 @@ OPS-027 在 `3388d765e6d7de8f8f54c8744cd872c596e9cbf3` 的实际冻结主线上�
 
 POC-004 本地 HTTP 416 证据口径修复绑定 OPS-047 在实际主线 `75098247729016a76e87311fc668bc692a4db4ba` 登记的 [原始授权](evidence/OPS-047/storage-range-admission-intent.json)。四条治理路径经正常实施、独立审查、实际结项和容量释放后，仅 OPS-048 可另行预留 `specs/poc/check_program.py`、`specs/poc/program.schema.yaml` 和 `specs/poc/test_program.py`。保留 Program active、GZ-021 完成记录、固定的 POC-004 计划和全部 17 项阈值。只有固定 OpenList 构建的本地样本可使用该口径。HTTP 416 的诊断正文单独计量，越界请求的来源文件内容读取仍为零。不重新绑定历史执行或批准。关联合成验证已固定的输入继续复用，首次完整存储验收在一个受控窗口完成并保留原件。其他模块继续各自交付，官方完整测试和 30 分钟上限照常执行。
 
+POC-004 联合存储实测的归档资格修订绑定 OPS-049 在实际主线 `cd9feafa9ce67201113aafe909b0bfbd94615a29` 登记的[原始授权](evidence/OPS-049/clock-archive-admission-intent.json)。四条治理路径完成正常实施、独立审查、正式结项及容量释放后，仅 OPS-050 可另行预留 `specs/poc/check_program.py` 与 `specs/poc/test_program.py`。后继只处理固定实测 `975352361c3d094437153f07d3642b342aac56a1` 的归档资格，保持实际采集源、OpenList 构建、样本、Schema、计划和 17 项指标。校验各自时钟域内的真实顺序，用原进程输出和摘要关联跨域记录。原字节、批准、凭据扫描、完成记录和其他 POC 的资格保持。Program 继续按 active 处理，正式公开索引独立受验。全部官方用例、原 1,078 项及 30 分钟作业上限继续执行。
+
 OPS-027 的历史实现认证修正依据 [#257 的负责人决定](https://github.com/ElectricDogCN/Guize/issues/257#issuecomment-7130671341)、[后继范围决定](https://github.com/ElectricDogCN/Guize/issues/257#issuecomment-7132289566) 和 `evidence/OPS-027/ci-completion-binding-intent-v1.json`。只允许在已通过正式审查的实际主线 `26525880ab05799ea4bf88c888fe52f0e0e93b46` 使用该决定。先单独登记、进入 integration 并保留原角色分工、租约与 3/1 容量，再于固定的五条治理路径修正历史认证。对经过认证的合入分别验证真实第一父提交的登记、来源提交的先登记后修改及精确无冲突合并。结项必须引用最新审查通过的自身实现。实际主线接受后单独仅以元数据恢复原两路径，维护权限到此结束。原两次维护决定、五个冻结对象、全部原 1,078 项测试和每作业 30 分钟上限继续生效，完整官方源与实际主线 CI 和独立审查均必需。
 
 [#257 的耗时修正决定](https://github.com/ElectricDogCN/Guize/issues/257#issuecomment-7133397588) 在同一五文件范围内允许对已测两份 OPS-026 历史快照复用四输入检出。仅固定提交、固定树及实际四项输入字节均匹配时适用。保留完整 Git 历史、原校验器和原稠密检出回退。

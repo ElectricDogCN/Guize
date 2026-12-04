@@ -1,0 +1,40 @@
+{
+  "taskId": "OPS-049",
+  "registrationPr": "https://github.com/ElectricDogCN/Guize/pull/499",
+  "registrationMain": "cd9feafa9ce67201113aafe909b0bfbd94615a29",
+  "registrationOfficialRun": "https://github.com/ElectricDogCN/Guize/actions/runs/47440001293",
+  "registrationOfficialCount": 1140,
+  "registrationMaxJobSeconds": 842,
+  "registrationActualNativeChecks": 11,
+  "registrationPrivateReceiptSha256": {
+    "independent": "7f85ce3295b82de7aabcbacae846b048b4f43213a8b119a467e6089056eae255",
+    "officialInventory": "7a70bb05141615df7fe3c3b87a1ab02ecd9dc36e37c9d4a9dce8fe7f2ef69a76",
+    "native": "df2e579474fefa62d5925496b7f5127aec94a20a65ca1580910cc61a0b1cdc96",
+    "officialControls": "7c61aef72f80118e62017892322c790e2f3011ba2d2179b56a4d60f818aff4a9",
+    "officialScheduler": "13019ec49dfe3fab0b821763c658fdf6869b563cd2a51376bc5b4e1e4b92a53f"
+  },
+  "activationCommit": "acba3b1c442a90f63f72b7797f30ea6b4d737854",
+  "implementationCommit": "493dd88976c18428a9f29419fc81d6466236b8d5",
+  "implementationTree": "af1276dae132c3155c3cfd7387f12d9332834310",
+  "implementationPaths": [
+    "AGENTS.md",
+    "scripts/check-program-lifecycle-guards.py",
+    "scripts/poc-contract-repair-admission.py",
+    "tests/governance/test_poc_contract_repair_admission.py"
+  ],
+  "retainedInputs": {
+    "specs/poc": "861e7a7a4d7c51158fc5e5674f2c1cfcdf09119f",
+    "poc": "528cb12ae12c6b8bfe30787b31336fbbbfc45ba9",
+    "data/migrations": "83826eacc77b132aaf0d8d54de0c812c6563e53b",
+    ".github/workflows": "4a03c7af8996d75eba1f8d89b3376137e9cc8bb7",
+    "evidence/POC-004": "dd7a0e3b74a2d7dc8ab87232d1d0337a674c5c83",
+    "evidence/OPS-049/clock-archive-admission-intent.json": "7c564c3e4c3615d44d58dab6f0e9633f95d79870"
+  },
+  "validation": {
+    "command": "python -B -m pytest -q -p no:cacheprovider tests/governance/test_poc_contract_repair_admission.py::TestSourceDependencyRepairAdmission tests/governance/test_program_lifecycle_guards.py",
+    "pythonVersion": "3.11.17",
+    "exitCode": 0,
+    "originalOutput": "...................                                                      [100%]\n19 passed in 5.89s\n",
+    "originalOutputSha256": "b692dabc37e9c2fae4880c899133cfa904efae0b3fa025e64964e627e15cfcf4"
+  }
+}

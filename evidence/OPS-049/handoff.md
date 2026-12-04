@@ -1,4 +1,17 @@
-# OPS-049 登记交接
+# OPS-049 实施交接
+
+Task OPS-049，Issue [#498](https://github.com/ElectricDogCN/Guize/issues/498)，分支 `chore/OPS-049-poc004-archive-admission`，当前实际基线 `cd9feafa9ce67201113aafe909b0bfbd94615a29`。角色为 `in_progress/implementer`。Foundation 集成序号 40，无共享写入。Owner 为 ElectricDogCN，Coordinator、Implementer 和 Integrator 为 /root，Reviewer 为 /root/gz022_planning_independent_review。租约见 [Task Spec](../../specs/tasks/OPS-049.md)。
+
+[登记 PR #499](https://github.com/ElectricDogCN/Guize/pull/499) 普通合入受验基线。[实际 CI #1483](https://github.com/ElectricDogCN/Guize/actions/runs/47440001293) 的五个作业和 1,140 项测试通过，最长 842 秒。11 项实际原生检查通过。[可恢复的登记原件](test-results/actual-registration-portable.json)附独立决定原文、官方测试库存和原生检查的命令、退出码与逐条摘要。独立登记验收的 SHA-256 为 `7f85ce3295b82de7aabcbacae846b048b4f43213a8b119a467e6089056eae255`。
+
+启用提交 `acba3b1c442a90f63f72b7797f30ea6b4d737854` 只改本任务的 Task、Program 和 Registry。实施提交 `493dd88976c18428a9f29419fc81d6466236b8d5` 只改授权的四条治理路径。现阶段消费 CONTRACT-PROGRAM-PLAN、CONTRACT-TASK-SPEC、CONTRACT-ACTIVE-WORK 与版本 1 的[归档准入意向](clock-archive-admission-intent.json)。精确实施、受保护对象、测试命令与原输出见[实施检查](test-results/implementation-fixed-source.json)。定向回归 19 项通过，退出码为 0。实际路径见[文件清单](changed-files.md)。
+
+本次允许后继按完整历史证明单独申请资格修订。受测模块、样本和原始批准保持固定，POC-004 仍等待正式验收。后继必须等本任务完成独立 Review、正式结项并释放租约，再另行登记两条校验器路径。
+
+Reviewer 对最终准确候选、实际变更范围、不可变意向、定向回归和完整官方源 CI 做独立审查。Integrator 以同一源头普通合入，再复验准确实际主线及完整 CI。实施实际受验后，办理本任务的正式 Review 与结项。合入前可撤回或修订候选，合入后的任何失败按当前范围记录并修复。实施提交不直接修改资格索引或关闭存储问题。
+
+<details>
+<summary>固定登记阶段的交接原文</summary>
 
 Task OPS-049，Issue [#498](https://github.com/ElectricDogCN/Guize/issues/498)，分支 `chore/OPS-049-poc004-archive-admission`，实际基线 `7b0d2e2d525371c27d63a1259ccb89dd06309cf1`。阶段为 `reserved/coordinator`，Foundation 集成序号 40，共享写入路径为空。Owner 为 ElectricDogCN，Coordinator、Implementer 和 Integrator 为 /root，Reviewer 为 /root/gz022_planning_independent_review。租约见 [Task Spec](../../specs/tasks/OPS-049.md) 与 [登记](../../specs/coordination/active-work.yaml)。
 
@@ -9,3 +22,5 @@ Task OPS-049，Issue [#498](https://github.com/ElectricDogCN/Guize/issues/498)�
 Reviewer 核对本阶段范围、准确头、每项命令和第一轮完整官方源 CI。Integrator 仅普通合并同头并复验实际主线。实际登记独立受验后，Coordinator 核对 #498 开放及当前租约，办理独立的 `reserved/coordinator` 到 `in_progress/implementer` 启用。后继 OPS-050 在本任务正常完成并释放后另行登记。
 
 合入前保留准确候选及原始输出，按审查意见在该范围返修或撤回候选，回读实际主线。若合入后的验证失败，保留实际失败及回执，在新的实际主线上按正常生命周期修复并完整复验。后继路径、原实验和其他任务不随登记撤回而改写。
+
+</details>

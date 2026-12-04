@@ -2,3 +2,6 @@ python scripts/check-task-file.py --task OPS-049
 python scripts/check-evidence.py --task OPS-049
 python scripts/check-project-readiness.py
 python scripts/run-task-scope-gate.py --task OPS-049 --base 7b0d2e2d525371c27d63a1259ccb89dd06309cf1
+
+python -B -m pytest -q -p no:cacheprovider tests/governance/test_poc_contract_repair_admission.py::TestSourceDependencyRepairAdmission tests/governance/test_program_lifecycle_guards.py
+python scripts/run-task-scope-gate.py --task OPS-049 --base cd9feafa9ce67201113aafe909b0bfbd94615a29
