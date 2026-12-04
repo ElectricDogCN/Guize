@@ -227,7 +227,7 @@ foundationTasks:
     mergeCommit: a509cb5f19417d25ba80dd335b0ee90b75687f53
   - taskId: OPS-046
     title: 登记 GZ-037 播放器独立交付
-    status: reserved
+    status: in_progress
     completionRef: ISSUE-466
     mergeCommit: null
 waves:
@@ -1074,6 +1074,7 @@ tasks:
     - GZ-031
     - GZ-032
     - GZ-034
+    - GZ-037
     requirementIds:
     - REQ-V1-0001
     - REQ-V1-0002
@@ -2233,7 +2234,41 @@ tasks:
     issue: null
     branchPattern: chore/GZ-034-*
     exitGate: 同一份 Wheel 在 Windows 与 Linux 独立离线安装，调用既有 Worker 启动代码并通过固定 40 项协议向量，无效合成 SDK 保持退出 1。
+  - taskId: GZ-037
+    title: 独立构建播放器 Web Component 骨架
+    kind: scaffold
+    status: planned
+    workPackage: WP-M0-06
+    riskLevel: medium
+    ownerRole: task-owner-agent
+    reviewerRole: independent-review-agent
+    coordinationGroup: gz-037
+    wave: W5
+    integrationOrder: 2
+    dependsOn:
+    - GZ-005
+    requirementIds:
+    - REQ-V1-0003
+    moduleIds:
+    - MOD-PLAYER
+    outputPaths:
+    - player/package.json
+    - player/package-lock.json
+    - player/src/**
+    - player/test/**
+    - player/README.md
+    - evidence/GZ-037/**
+    sharedPaths: []
+    producesContracts: []
+    consumesContracts:
+    - OPENAPI-V1
+    acceptanceIds: []
+    pocIds: []
+    issue: null
+    branchPattern: chore/GZ-037-*
+    exitGate: 独立打包播放器 Web Component，固定播放计划的 OpenAPI 接口以及合成媒体的加载、状态和卸载行为。管理端框架接入与整套语言 CI 由 GZ-012 联验。
 v1ImplementationSplits:
+  GZ-037: GZ-012
   GZ-034: GZ-012
   GZ-031: GZ-012
   GZ-032: GZ-012
