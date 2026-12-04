@@ -13419,6 +13419,13 @@ $defs:
       openlistBuild:
         type: string
         minLength: 1
+      unsatisfiableRangeDiagnostic:
+        type: object
+        additionalProperties: false
+        required: [byteCount, sha256]
+        properties:
+          byteCount: {type: integer, minimum: 1, maximum: 256}
+          sha256: {type: string, pattern: '^sha256:[0-9a-f]{64}$'}
       authorizedAuthRef:
         type: string
         pattern: ^secretref_[A-Za-z0-9_-]{1,64}$

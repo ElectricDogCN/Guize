@@ -4106,7 +4106,18 @@ def validate_qualified_local_storage(root,plan,execution,prefix,status,window,de
                 if request['statusCode'] not in (401,403) or request['originByteCount']!=0 or info['size']!=0:errors.append(f'{label}: missing or invalid credentials must expose no object bytes')
                 continue
             if kind=='unsatisfiable':
-                if request['requestRange']!=f'bytes={total}-' or request['statusCode']!=416 or request['contentRange']!=f'bytes */{total}' or info['size']!=0:errors.append(f'{label}: unsatisfiable Range status/header/body mismatch')
+                diagnostic = policy.get('unsatisfiableRangeDiagnostic')
+                matches_diagnostic = diagnostic is not None and (
+                    info['size'], info['sha256']
+                ) == (diagnostic['byteCount'], diagnostic['sha256'])
+                if (
+                    request['requestRange'] != f'bytes={total}-'
+                    or request['statusCode'] != 416
+                    or request['contentRange'] != f'bytes */{total}'
+                    or request['originByteCount'] != 0
+                    or (info['size'] != 0 and not matches_diagnostic)
+                ):
+                    errors.append(f'{label}: unsatisfiable Range status/header/body mismatch')
                 continue
             first,last=(0,7) if kind=='bounded' else (total-4,total-1) if kind=='suffix' else (0,total-1);request_range='bytes=0-7' if kind=='bounded' else 'bytes=-4' if kind=='suffix' else None;partial=kind in ('bounded','suffix');expected_range=f'bytes {first}-{last}/{total}' if partial else None
             observed=inspect_artifact(source,cache,byte_range=(first,last));digest=observed['rangeHashes'].get((first,last))

@@ -9,17 +9,17 @@ tasks:
 - taskId: OPS-048
   issue: 485
   title: 修正 POC-004 本地 HTTP 416 诊断计量
-  status: reserved
+  status: in_progress
   riskLevel: high
   owner: ElectricDogCN
   coordinator: /root
   implementer: /root
   reviewer: /root/gz022_planning_independent_review
   integrator: /root
-  agentRole: coordinator
+  agentRole: implementer
   branch: chore/OPS-048-poc004-local-range-evidence
   baseBranch: main
-  baseSha: 87010bda3ed1f3407cab811a134b51e9abdd22f1
+  baseSha: 20c114b32ca03c9e0aaf9a830ecf77eb644b1d61
   workPackage: WP-M0-01
   programPlan: specs/coordination/program-plan.yaml
   programTaskId: OPS-048
