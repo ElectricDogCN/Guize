@@ -232,7 +232,7 @@ foundationTasks:
     mergeCommit: 1b3f98029b40d258c172e12cdb44055404482236
   - taskId: OPS-047
     title: 准入 POC-004 的 HTTP 416 证据口径修复
-    status: in_progress
+    status: review
     completionRef: ISSUE-479
     mergeCommit: null
 waves:
