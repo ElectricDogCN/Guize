@@ -1,3 +1,15 @@
+# GZ-034 Worker 打包实施交接
+
+Task GZ-034，Issue [#392](https://github.com/ElectricDogCN/Guize/issues/392)，阶段 `in_progress/implementer`。准确基线 `a7dbdf65e1b8ab767baa563379a5b3240a0130d1`，受验登记 `0f0af745d9f0e8bcd36d35fd957081d4d484e1c1`，工作分支 `chore/GZ-034-worker-wheel`。Owner ElectricDogCN，Coordinator、Implementer、Integrator 为 `/root`，Reviewer 为 `/root/gz022_planning_independent_review`。W5 序号 1，租约至 `2026-12-09T19:44:40Z`。共享范围为空。
+
+启用提交 `8ee610093ee90cc89864b79e327232f9cc0e4622`。本轮安装既有 `worker-v1` 启动入口并加入不继承宿主 Python 包的离线安装回归。核心运行时、工作流契约、播放和设备适配由原任务承接。[文件清单](changed-files.md)、[执行命令](commands.txt) 和 [双平台原始回执](test-results/isolated-worker-wheel-inputs.json) 均可恢复。固定同 Wheel 和 SDK、分发依赖版本、安装证明及准确源码摘要均由同一记录绑定。本轮官方源和原生命令按正式 PR 的准确头公布。
+
+私有预演源 `22c9e868bdc5ae7d366f17d676fd8fb126ca2cf4` 的 [13 条实际命令、退出码、双父预览和原文](test-results/private-worker-rehearsal-22c9e868.json) 可逐字恢复，SHA-256 `378b65a02a0a5a9821c2db68f428a955af245cfb4886a54159a12415634f987a`。正式修订按当前 PR 的准确提交与同头原始结果交接。
+
+Reviewer 核对两平台一次性受测范围、版本适用性、准确头和完整官方源。Integrator 普通合入并以真实主线复验。候选撤回时保留准确头和受验原件。已合入需调整时通过正式任务修订，待新产物和实际主线复验后办理。
+
+## 登记交接
+
 # GZ-034 独立 Worker 登记交接
 
 Task GZ-034，Issue [#392](https://github.com/ElectricDogCN/Guize/issues/392)，PR [#465](https://github.com/ElectricDogCN/Guize/pull/465)，阶段 `reserved/coordinator`，准确登记基线 `a509cb5f19417d25ba80dd335b0ee90b75687f53`，工作分支 `chore/GZ-034-worker-wheel`。Owner ElectricDogCN，Coordinator、Implementer、Integrator 为 `/root`，Reviewer 为 `/root/gz022_planning_independent_review`，W5 集成序号 1，租约至 `2026-12-09T19:44:40Z`。独占范围是 Worker 的 Python 打包配置、安装回归和自身 Evidence。共享写范围为空。输入契约是 `WORKER-CONTRACT-V1` 和 `WORKFLOW-CONTRACT-V1`，提供任务为已结项的 GZ-008 与 GZ-031。

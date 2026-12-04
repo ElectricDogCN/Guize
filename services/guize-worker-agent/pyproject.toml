@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "guize-worker"
+version = "0.0.0"
+requires-python = ">=3.11"
+dynamic = ["dependencies"]
+
+[project.scripts]
+guize-worker = "guize_worker.bootstrap:main"
+
+[tool.setuptools]
+packages = ["guize_worker"]
+
+[tool.setuptools.package-dir]
+guize_worker = "bootstrap"
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["bootstrap/requirements.txt"]}
