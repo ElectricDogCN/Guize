@@ -6,6 +6,8 @@ Task OPS-047，Issue [#479](https://github.com/ElectricDogCN/Guize/issues/479)�
 
 实施仅修改四条已独占的治理代码和自身生命周期、证据。保持 Program active、GZ-021 已完成记录、POC-004 计划及其他模块权限。固定 OpenList 构建的本地 HTTP 416 诊断正文与来源文件读取计量分开。原始实测继续保留，三个 POC 校验器原件和完整的联合实测阶段留给后继单独准入。
 
+[实施事实变更](changed-files.md) 与 [当前命令](commands.txt) 对应上述基线。[固定实施演练](test-results/implementation-source-b0b1b1b2.json) 保存 `b0b1b1b2b7ab31cadc5e1c1a16f947082b9e3644` 的 13 项原生、27 项定向回归、普通双父预览、命令、输出与退出码。交接修订保持代码、计划和登记原件。更新交接后的准确源与实际复验见实施 PR。
+
 ## 下一阶段
 
 Reviewer 按准确源验收四路径证明、原始对象、正常角色与租约、定向回归、完整官方 CI 和独立范围。Integrator 在终审后以准确头普通合入，核验实际完整官方 CI、11 项原生检查和独立实际验收。随后办理正常 Review、Issue 关闭及 Completion。只有本任务完成并释放容量后才可独立登记 OPS-048。
