@@ -1,19 +1,14 @@
-# GZ-034 登记实际文件清单
+# GZ-034 实施实际文件
 
-主线基线 `a509cb5f19417d25ba80dd335b0ee90b75687f53`，原登记源 `dc6b73b16f26657b8ef7088737c53f2a5a6a35a2`。原生原件见 [受测源回执](test-results/reservation-source-dc6b73b1.json)。
+准确集成基线 `a7dbdf65e1b8ab767baa563379a5b3240a0130d1`，登记受验提交 `0f0af745d9f0e8bcd36d35fd957081d4d484e1c1`。
 
-- `evidence/GZ-034/EVIDENCE-STRUCTURE.md`
-- `evidence/GZ-034/assumptions.md`
 - `evidence/GZ-034/changed-files.md`
 - `evidence/GZ-034/commands.txt`
-- `evidence/GZ-034/follow-ups.md`
 - `evidence/GZ-034/handoff.md`
-- `evidence/GZ-034/pre-registration-feasibility.json`
-- `evidence/GZ-034/risks.md`
-- `evidence/GZ-034/scope.md`
-- `evidence/GZ-034/summary.md`
-- `evidence/GZ-034/test-results/README.md`
-- `evidence/GZ-034/test-results/reservation-source-dc6b73b1.json`
+- `evidence/GZ-034/test-results/isolated-worker-wheel-inputs.json`
+- `evidence/GZ-034/test-results/private-worker-rehearsal-22c9e868.json`
+- `services/guize-worker-agent/pyproject.toml`
+- `services/guize-worker-agent/tests/package/test_worker_wheel.py`
 - `specs/coordination/active-work.yaml`
 - `specs/coordination/program-plan.yaml`
 - `specs/tasks/GZ-034.md`
