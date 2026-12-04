@@ -1,4 +1,17 @@
-# OPS-048 当前实施实际路径
+# OPS-048 正常审查变更
+
+基线 `2c13e1aaa958b25c68cf38f64d8509191534ef83`。本次八条实际路径。
+
+- `evidence/OPS-048/changed-files.md`
+- `evidence/OPS-048/commands.txt`
+- `evidence/OPS-048/handoff.md`
+- `evidence/OPS-048/review/implementation-acceptance.json`
+- `evidence/OPS-048/test-results/README.md`
+- `specs/coordination/active-work.yaml`
+- `specs/coordination/program-plan.yaml`
+- `specs/tasks/OPS-048.md`
+
+## 历史实施路径
 
 基线 `20c114b32ca03c9e0aaf9a830ecf77eb644b1d61`，本阶段 15 条。
 
