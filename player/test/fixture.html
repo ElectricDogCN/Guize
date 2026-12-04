@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>Guize 播放器测试</title>
+<guize-player></guize-player>
+<script type="module">
+import { registerGuizePlayer } from "../src/player.js";
+
+registerGuizePlayer();
+registerGuizePlayer();
+const player = document.querySelector("guize-player");
+const request = {
+  assetId: "ast_example01",
+  assetVersionId: "ver_example01",
+  supportedCodecs: ["AV1", "H264"],
+  protocols: ["RANGE"],
+  allowTemporaryTranscode: true,
+};
+
+window.fixture = {
+  player,
+  request,
+  events: [],
+  tracks: [],
+  signals: [],
+  ready(readyPlan) {
+    return { status: 201, body: readyPlan };
+  },
+  attach(video, plan, { signal }) {
+    if (plan.assetVersionId !== request.assetVersionId) throw new Error("Wrong fixture version");
+    const canvas = document.createElement("canvas");
+    canvas.width = canvas.height = 16;
+    const stream = canvas.captureStream(0);
+    const track = stream.getVideoTracks()[0];
+    this.tracks.push(track);
+    this.signals.push(signal);
+    signal.addEventListener("abort", () => track.stop(), { once: true });
+    video.muted = true;
+    video.srcObject = stream;
+    const draw = () => {
+      if (signal.aborted) return;
+      const context = canvas.getContext("2d");
+      context.fillStyle = "#258983";
+      context.fillRect(0, 0, 16, 16);
+      track.requestFrame();
+    };
+    const timer = setInterval(draw, 25);
+    signal.addEventListener("abort", () => clearInterval(timer), { once: true });
+  },
+};
+player.addEventListener("guize-playback-queued", (event) => window.fixture.events.push(event.detail));
+</script>
+</html>

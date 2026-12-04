@@ -1,0 +1,50 @@
+{
+  "taskId": "GZ-037",
+  "checkedOn": "144a3d09cf4765e01e296a6e69c4a990076df7a1",
+  "fixedOpenApiGitBlobs": {
+    "contracts/openapi/playback/paths.yaml": "d154a9491470bb89b5dea1b728891a0492ce499c",
+    "contracts/openapi/common/schemas.yaml": "5906ea301939b3665482f96e11dfa07f304f8163"
+  },
+  "sourceSha256": {
+    "player/package-lock.json": "2d6bc555e50d5bcd03d9aae6fb22cf0c5a0869920fe7e3daad72ea19cdad1bdd",
+    "player/package.json": "1cb774a9679d64aff9e9276a66c7fc8491873a516a9bf1ce5c466f6ca44faa87",
+    "player/README.md": "d19179c449dc9fe2fb40b56d858339f5b93a76024208d8c3d5d5f6c885cdec6a",
+    "player/src/player.js": "afec234c9e0cbad3fcf345ad72d33dd9293eb7ad773aa325cfdc6640daf7f091",
+    "player/test/browser.py": "21e4d1c86daa36b31bb49905f01d3c36705c35a6d6b675750ec97b8e91dd1fd9",
+    "player/test/fixture.html": "c6c107ddadd157f7ce509da0c62c7f9bd036003d085b7c778a47ddf8841bf176",
+    "player/test/hls_browser.py": "82bdc9276fbeef65c99fd371f0c4862c85f6b098bec2d1ecd7bce43124c4697d"
+  },
+  "scope": "Standalone package, OpenAPI, component lifecycle and synthetic local HLS",
+  "qualification": {
+    "browser-result.json": {
+      "recordText": "{\r\n  \"browser\": \"151.0.7922.34\",\r\n  \"passed\": [\r\n    \"202 queues and emits the OpenAPI task identity without attaching media\",\r\n    \"201 waits for actual media data before showing ready\",\r\n    \"version mismatch, expired plan and unsupported response clear old media\",\r\n    \"late result after asset change cannot attach or change state\",\r\n    \"unmount stops media tracks and aborts and removes the active adapter\"\r\n  ]\r\n}\r\n",
+      "sha256": "cf684640962273f8c0e6084b1a2276634c5d59fea654a602918d81555eceaac7",
+      "originalEncoding": "utf-8"
+    },
+    "browser-retained-av1-result.json": {
+      "recordText": "{\r\n  \"browser\": \"151.0.7922.34\",\r\n  \"passed\": [\r\n    \"202 queues and emits the OpenAPI task identity without attaching media\",\r\n    \"201 waits for actual media data before showing ready\",\r\n    \"version mismatch, expired plan and unsupported response clear old media\",\r\n    \"late result after asset change cannot attach or change state\",\r\n    \"unmount stops media tracks and aborts and removes the active adapter\",\r\n    {\r\n      \"retainedSyntheticAv1\": {\r\n        \"before\": 3.75,\r\n        \"after\": 4.25,\r\n        \"duration\": 8,\r\n        \"width\": 320,\r\n        \"height\": 180,\r\n        \"ready\": 4,\r\n        \"decoded\": 108\r\n      },\r\n      \"originalInputSha256\": \"8fd1e9a37e234a80eab286d76bd7bbc93e543d660831bc785fe9143764db3b16\",\r\n      \"originalFragmentHashesVerified\": true\r\n    }\r\n  ]\r\n}\r\n",
+      "sha256": "59358d2d9263a844873057f37f8954c3513c6fc79343a8bd2742fa8558da2d3e",
+      "originalEncoding": "utf-8"
+    },
+    "package-result.json": {
+      "recordText": "[\r\n  {\r\n    \"id\": \"@guize/player@0.1.0\",\r\n    \"name\": \"@guize/player\",\r\n    \"version\": \"0.1.0\",\r\n    \"size\": 2258,\r\n    \"unpackedSize\": 4538,\r\n    \"shasum\": \"b740658ee736d95ac4ebe91c20a15413a65b82e6\",\r\n    \"integrity\": \"sha512-8XX9ioWHl9BmVs/ze1KWfToTELxMVmat2SvNL1ojLbum1xvTblhMAuTklS46Kh2iMVVAC1FZ9vlcie1N6W/1sw==\",\r\n    \"filename\": \"guize-player-0.1.0.tgz\",\r\n    \"files\": [\r\n      {\r\n        \"path\": \"README.md\",\r\n        \"size\": 1012,\r\n        \"mode\": 420\r\n      },\r\n      {\r\n        \"path\": \"package.json\",\r\n        \"size\": 124,\r\n        \"mode\": 420\r\n      },\r\n      {\r\n        \"path\": \"src/player.js\",\r\n        \"size\": 3402,\r\n        \"mode\": 420\r\n      }\r\n    ],\r\n    \"entryCount\": 3,\r\n    \"bundled\": []\r\n  }\r\n]\r\n",
+      "sha256": "527ca890b41a31f26dfd3e1287ab80f7a817d430cf9e00c50d194a4e94488be8",
+      "originalEncoding": "utf-8"
+    },
+    "framework-smoke-result.json": {
+      "recordText": "{\r\n  \"versions\": {\r\n    \"react\": \"19.3.1\",\r\n    \"react-dom\": \"19.3.1\",\r\n    \"vue\": \"3.5.46\",\r\n    \"vite\": \"6.4.2\"\r\n  },\r\n  \"browser\": \"151.0.7922.34\",\r\n  \"passed\": [\r\n    \"React mount and cleanup\",\r\n    \"Vue mount and cleanup\"\r\n  ]\r\n}\r\n",
+      "sha256": "91012ae2da151ca18fef42086fab953284a8294047c86cc47bbe23c48adf3a3c",
+      "originalEncoding": "utf-8"
+    },
+    "browser-retained-hls-result.json": {
+      "recordText": "{\r\n  \"browser\": \"151.0.7922.34\",\r\n  \"syntheticInputSha256\": \"8fd1e9a37e234a80eab286d76bd7bbc93e543d660831bc785fe9143764db3b16\",\r\n  \"fixtureFiles\": {\r\n    \"play.m3u8\": \"f394599d4268f2119d78445616249147ab83fd76a4f55edcb922723b22190dd8\",\r\n    \"init.mp4\": \"78ef3bfcacccfdf0dfb8bfb40fa0af1812b273a79026e87041efbed81d196f6b\",\r\n    \"segment_000.m4s\": \"ef944f85f1ef6bbe0a98b44bb408a49850f92120f1b6edf3d492c3a3de17929e\",\r\n    \"segment_001.m4s\": \"1affe621f97d1ad4f16d3fb2479571e3833c5856c07490fc3a03040074ba6f15\"\r\n  },\r\n  \"httpRequestOrder\": [\r\n    \"play.m3u8\",\r\n    \"init.mp4\",\r\n    \"segment_000.m4s\",\r\n    \"segment_001.m4s\"\r\n  ],\r\n  \"playback\": {\r\n    \"before\": 3.75,\r\n    \"after\": 4.25,\r\n    \"duration\": 7.999999,\r\n    \"width\": 320,\r\n    \"height\": 180,\r\n    \"bufferedEnd\": 7.999999,\r\n    \"decoded\": 8\r\n  },\r\n  \"removedAdapterOnUnmount\": true,\r\n  \"unexpectedRequests\": [],\r\n  \"browserErrors\": []\r\n}\r\n",
+      "sha256": "3458ec4f9db548688d6de6f5e07c6ec7df4d74531311fcd41fb1b41a77a4e8a8",
+      "originalEncoding": "utf-8"
+    },
+    "npm-offline-package-install.json": {
+      "recordText": "{\r\n  \"name\": \"@guize/player\",\r\n  \"version\": \"0.1.0\",\r\n  \"npmVersion\": \"10.9.2\",\r\n  \"nodeVersion\": \"v22.14.0\",\r\n  \"packageSha256\": \"346e7e51d0c061a24bfbb8d9347def2e343221c498173cc39248429a232a58c1\",\r\n  \"packageBytes\": 2258,\r\n  \"publishedFileSha256\": {\r\n    \"README.md\": \"d19179c449dc9fe2fb40b56d858339f5b93a76024208d8c3d5d5f6c885cdec6a\",\r\n    \"package.json\": \"1cb774a9679d64aff9e9276a66c7fc8491873a516a9bf1ce5c466f6ca44faa87\",\r\n    \"src/player.js\": \"afec234c9e0cbad3fcf345ad72d33dd9293eb7ad773aa325cfdc6640daf7f091\"\r\n  },\r\n  \"installedFileSha256\": {\r\n    \"package.json\": \"1cb774a9679d64aff9e9276a66c7fc8491873a516a9bf1ce5c466f6ca44faa87\",\r\n    \"README.md\": \"d19179c449dc9fe2fb40b56d858339f5b93a76024208d8c3d5d5f6c885cdec6a\",\r\n    \"src/player.js\": \"afec234c9e0cbad3fcf345ad72d33dd9293eb7ad773aa325cfdc6640daf7f091\"\r\n  },\r\n  \"resolvedEntry\": \"node_modules/@guize/player/src/player.js\",\r\n  \"offlineInstall\": true,\r\n  \"dependencies\": [],\r\n  \"sameBrowserQualifiedPlayerBytes\": true\r\n}\r\n",
+      "sha256": "384642d17feb8b86a1e00662db752f87697f2cefdd299f0494594022ec880d40",
+      "originalEncoding": "utf-8"
+    }
+  }
+}

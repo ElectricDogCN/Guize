@@ -1,3 +1,12 @@
 python scripts/check-task-file.py --task GZ-037
 python scripts/check-evidence.py --task GZ-037
 python scripts/check-project-readiness.py
+
+播放器独立产品验收
+
+npm pack --offline --ignore-scripts --json ./player
+npm install --offline --ignore-scripts --no-audit --no-fund <实际本地 tgz>
+python player/test/browser.py . <原合成素材目录>
+python player/test/hls_browser.py . <原合成素材目录>
+React/Vue 调用以及浏览器、独立包和分段回执见 test-results/fixed-player-package-and-browser.json。
+实际登记的独立审查、官方 CI 及原生命令见 test-results/actual-registration-acceptance.json。
