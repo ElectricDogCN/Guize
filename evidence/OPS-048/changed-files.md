@@ -1,3 +1,19 @@
+# OPS-048 正常结项变更
+
+基线 `b6fa9689e76bc9ba376676db5818116070f4699d`。本阶段 9 条实际路径。
+
+- `evidence/OPS-048/changed-files.md`
+- `evidence/OPS-048/commands.txt`
+- `evidence/OPS-048/completion/normal-review-receipts.json`
+- `evidence/OPS-048/handoff.md`
+- `evidence/OPS-048/summary.md`
+- `evidence/OPS-048/test-results/README.md`
+- `specs/coordination/active-work.yaml`
+- `specs/coordination/program-plan.yaml`
+- `specs/tasks/OPS-048.md`
+
+## 历史路径
+
 # OPS-048 正常审查变更
 
 基线 `2c13e1aaa958b25c68cf38f64d8509191534ef83`。本次八条实际路径。

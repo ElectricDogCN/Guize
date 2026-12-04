@@ -17,3 +17,18 @@ python3.11 -B scripts/run-task-scope-gate.py --task OPS-048 --base 87010bda3ed1f
 原准确登记源 9eb5b3c42e780fc6cd8250f8744a9a6fd3e4781f 的 13 项原生命令、输出和退出 0 以及普通双父冒烟见 test-results/reservation-source-9eb5b3c4.json。更新交接后的准确头另在登记 PR 复验完整官方检查。
 
 原准确实施源 eca1fab1a318a8a79406591675a6b13796469e75 的 13 项原生命令、输出和退出 0 以及普通双父冒烟见 test-results/implementation-source-eca1fab1.json。更新交接后的准确头另在实施 PR 复验完整官方检查。
+
+## OPS-048 正常结项
+
+本地 Range 计量修订 PR #487 合入 `2c13e1aaa958b25c68cf38f64d8509191534ef83`。正常 Review PR #488 合入 `b6fa9689e76bc9ba376676db5818116070f4699d`，源与实际各 1,140 项及 11 项实际原生通过。Issue #485 的 completed 已回读。结项只释放本任务登记。按完整官方源和实际主线验证后清理结束分支，保留 POC-004、固定计划、指标及 POC 原始证据。
+
+在当前结项基线上执行范围检查。
+python3.11 -B scripts/run-task-scope-gate.py --task OPS-048 --base b6fa9689e76bc9ba376676db5818116070f4699d
+本头的完整原生记录见结项 PR。以下为实际 Review 的证据检查。
+
+Command: python3.11 -B scripts/check-evidence.py --task OPS-048
+Exit Code: 0
+Result: PASS
+Status: COMPLETED
+
+[确切审核及原生原件](completion/normal-review-receipts.json)
