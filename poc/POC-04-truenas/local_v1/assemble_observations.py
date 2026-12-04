@@ -7,6 +7,7 @@ from pathlib import Path
 
 from fixture_workspace import FixtureWorkspace
 from native_capture import digest
+from origin_read_observer import IN_CLOSE_NOWRITE
 
 
 def load(scene, ref):
@@ -64,9 +65,42 @@ def verify_catalogs(scene, support, backup_restore, migration):
         raise ValueError("The original dump and actual restore must bind the source, fresh target and same archive bytes")
 
 
+def qualify_concurrent_origin(scene, support, operations):
+    names = ("concurrent_a", "concurrent_b")
+    origin = support["concurrentOriginNotifications"]
+    first, second, pair = (origin[name] for name in (*names, "concurrent_pair"))
+    if not all(window["valid"] for window in (first, second, pair)):
+        raise ValueError("The concurrent source-file observation is unavailable")
+    if len({(window["device"], window["inode"]) for window in (first, second, pair)}) != 1:
+        raise ValueError("Concurrent origin observations must bind one immutable source inode")
+    operations_pair = [operations[name] for name in names]
+    reads = [op for op, _ in operations_pair]
+    details = [result for _, result in operations_pair]
+    if (len({op["processId"] for op in reads}) != 2 or details[0]["serverProcessId"] != details[1]["serverProcessId"]
+            or not details[0]["serverProcessId"]):
+        raise ValueError("Concurrent reads must be distinct clients of the same source service")
+    if any((row["statusCode"], row["responseBytes"], row["responseSha256"]) != (200, scene.byte_count, scene.checksum)
+           for row in details):
+        raise ValueError("Both clients must receive verified complete immutable bytes")
+    if not (pair["watchStartedMonotonicNs"] <= first["watchStartedMonotonicNs"] <= reads[0]["startedMonotonicNs"]
+            < first["watchReadMonotonicNs"] <= second["watchStartedMonotonicNs"] <= reads[1]["startedMonotonicNs"]
+            < second["watchReadMonotonicNs"] <= pair["watchReadMonotonicNs"]
+            < min(op["finishedMonotonicNs"] for op in reads)):
+        raise ValueError("The two exclusive startup observations must fit the live overlapping transfers")
+    if first["openNotifications"] < 1 or min(first["readNotifications"], second["readNotifications"], pair["readNotifications"]) < 1:
+        raise ValueError("The held reads did not observe the origin open and protected reads")
+    if second["openNotifications"] == 0 and (
+            pair["openNotifications"] != 1 or any(mask & IN_CLOSE_NOWRITE for mask in pair["eventMasks"])):
+        raise ValueError("The second read lacks its own open or an observed still-open shared source")
+
+
 def requests(scene, object_row, support, operations):
     ids = {key: object_row[key] for key in ("objectURL", "assetId", "versionId")}
     checks = support["httpControls"]
+    for name in ("concurrent_a", "concurrent_b", "concurrent_pair"):
+        if load(scene, f"{scene.evidence_ref}/{name}-source-events.json") != support["concurrentOriginNotifications"][name]:
+            raise ValueError(f"The retained startup observation changed for {name}")
+    qualify_concurrent_origin(scene, support, operations)
     result = []
     for case in ("full", "bounded", "suffix", "unsatisfiable", "missing_auth", "invalid_auth", "concurrent_a", "concurrent_b"):
         if case in operations:
@@ -89,19 +123,17 @@ def requests(scene, object_row, support, operations):
                      "requestRange": ranges.get(case), "statusCode": details["statusCode"],
                      "startedAt": op["startedAt"], "finishedAt": op["finishedAt"]}
         returned_source = details["statusCode"] in (200, 206)
+        origin_requests = events["openNotifications"]
         reads = events["readNotifications"]
-        if case.startswith("concurrent_") and returned_source:
-            # The sole new open and complete returned bytes establish at least one
-            # logical read. Never reuse coalesced ACCESS events to count this read.
-            if not (events["openNotifications"] == 1 and payload.stat().st_size == scene.byte_count
-                    and details["responseSha256"] == scene.checksum
-                    and events["watchStartedMonotonicNs"] <= op["startedMonotonicNs"] < events["watchReadMonotonicNs"]):
-                raise ValueError("The concurrent response does not bind its own observed source-file open")
+        if case.startswith("concurrent_"):
+            # The pinned OpenList Local link can retain one source handle across two
+            # WebDAV requests. Count each verified logical read, not kernel opens.
+            origin_requests = 1
             reads = 1
         origin_ref = save(scene, f"{scene.evidence_ref}/{case}-origin.json", {
             "schemaVersion": 1, "kind": "local_storage_origin_access_observation", **scene.context, **authentic,
             "sourceId": object_row["sourceId"], "objectId": object_row["objectId"],
-            "originRequestCount": events["openNotifications"], "objectReadCount": reads,
+            "originRequestCount": origin_requests, "objectReadCount": reads,
         })
         result.append({**authentic, "contentRange": headers.get("Content-Range"),
                        "responseRef": details["responseRef"], "responseSha256": details["responseSha256"],
