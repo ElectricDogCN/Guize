@@ -1,3 +1,21 @@
+# GZ-034 Worker 实施审查交接
+
+Task GZ-034，Issue [#392](https://github.com/ElectricDogCN/Guize/issues/392)，阶段 `review/reviewer`，准确基线 `debaa1ac84a7304b300f147153308cbee7351d36`，工作分支 `chore/GZ-034-worker-wheel`。Owner ElectricDogCN，Coordinator、Implementer、Integrator 为 /root，Reviewer 为 `/root/gz022_planning_independent_review`。W5 顺序 1，共享范围为空。
+
+产品实施 [#469](https://github.com/ElectricDogCN/Guize/pull/469) 实际合入 `debaa1ac84a7304b300f147153308cbee7351d36`，实际官方 [#1431](https://github.com/ElectricDogCN/Guize/actions/runs/47264059496)。[正式实施验收](review/implementation-acceptance.json) 可恢复实际独立决定、完整 1,140 项库存、实际原生命令、退出与 11 份输出。[双平台回执](test-results/isolated-worker-wheel-inputs.json) 保留同一 Worker Wheel、40 条固定协议向量、无效 SDK 及受测源码。
+
+- `evidence/GZ-034/changed-files.md`
+- `evidence/GZ-034/commands.txt`
+- `evidence/GZ-034/handoff.md`
+- `evidence/GZ-034/review/implementation-acceptance.json`
+- `specs/coordination/active-work.yaml`
+- `specs/coordination/program-plan.yaml`
+- `specs/tasks/GZ-034.md`
+
+Reviewer 核对本头及当前 PR 的完整原生与官方源，Integrator 按准确头合入并验证实际主线。实际验证通过后办理 Issue 关闭与单独正式 Completion。若候选或实际验证失败，保留源码和原件，按当前阶段修订。
+
+## 历史实施交接
+
 # GZ-034 Worker 打包实施交接
 
 Task GZ-034，Issue [#392](https://github.com/ElectricDogCN/Guize/issues/392)，阶段 `in_progress/implementer`。准确基线 `a7dbdf65e1b8ab767baa563379a5b3240a0130d1`，受验登记 `0f0af745d9f0e8bcd36d35fd957081d4d484e1c1`，工作分支 `chore/GZ-034-worker-wheel`。Owner ElectricDogCN，Coordinator、Implementer、Integrator 为 `/root`，Reviewer 为 `/root/gz022_planning_independent_review`。W5 序号 1，租约至 `2026-12-09T19:44:40Z`。共享范围为空。

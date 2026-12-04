@@ -20,9 +20,9 @@ tasks:
     acquiredAt: '2026-12-03T19:44:40Z'
     expiresAt: '2026-12-09T19:44:40Z'
   issue: 392
-  status: in_progress
+  status: review
   baseBranch: main
-  baseSha: a7dbdf65e1b8ab767baa563379a5b3240a0130d1
+  baseSha: debaa1ac84a7304b300f147153308cbee7351d36
   programPlan: specs/coordination/program-plan.yaml
   programTaskId: GZ-034
   handoffPath: evidence/GZ-034/handoff.md
@@ -47,4 +47,4 @@ tasks:
   implementer: /root
   reviewer: /root/gz022_planning_independent_review
   integrator: /root
-  agentRole: implementer
+  agentRole: reviewer
