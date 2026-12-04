@@ -1,0 +1,19 @@
+python scripts/check-task-file.py --task OPS-046
+python scripts/check-evidence.py --task OPS-046
+python scripts/run-task-scope-gate.py --task OPS-046 --base 3266eaf72b03f8367a5cd5a509b6f65a26c026c0
+
+准确预演源 14b15dcfd404ff328ea2253c1701bcb4c1e28093 的实际执行和退出码：
+task: timeout 300 python3.11 -B scripts/check-task-file.py --task OPS-046 → exit 0
+evidence: timeout 300 python3.11 -B scripts/check-evidence.py --task OPS-046 → exit 0
+scope: timeout 300 python3.11 -B scripts/run-task-scope-gate.py --task OPS-046 --base a7dbdf65e1b8ab767baa563379a5b3240a0130d1 → exit 0
+coordination: timeout 300 python3.11 -B scripts/run-agent-coordination-gate.py --base-ref a7dbdf65e1b8ab767baa563379a5b3240a0130d1 --head-ref HEAD --task OPS-046 --branch-name chore/OPS-046-v1-player-planning → exit 0
+lifecycle: timeout 300 python3.11 -B scripts/run-program-lifecycle-gate.py --base-ref a7dbdf65e1b8ab767baa563379a5b3240a0130d1 --head-ref HEAD --task OPS-046 --branch-name chore/OPS-046-v1-player-planning → exit 0
+history: timeout 300 python3.11 -B scripts/check-program-plan-history.py --base-ref a7dbdf65e1b8ab767baa563379a5b3240a0130d1 --head-ref HEAD --task OPS-046 --branch-name chore/OPS-046-v1-player-planning → exit 0
+transitions: timeout 300 python3.11 -B scripts/check-program-plan-transitions.py --base-ref a7dbdf65e1b8ab767baa563379a5b3240a0130d1 --head-ref HEAD --task OPS-046 --branch-name chore/OPS-046-v1-player-planning → exit 0
+integrity: timeout 300 python3.11 -B scripts/check-program-plan-integrity.py --base-ref a7dbdf65e1b8ab767baa563379a5b3240a0130d1 → exit 0
+finalization: timeout 300 python3.11 -B scripts/check-program-plan-finalization.py --base-ref a7dbdf65e1b8ab767baa563379a5b3240a0130d1 --head-ref HEAD --task OPS-046 → exit 0
+schema: timeout 300 python3.11 -B scripts/check-schemas.py → exit 0
+readiness: timeout 300 python3.11 -B scripts/check-project-readiness.py → exit 0
+markdown: timeout 300 python3.11 -B scripts/check-markdown.py → exit 0
+secrets: timeout 300 python3.11 -B scripts/check-secrets.py → exit 0
+原始输出 test-results/private-registration-rehearsal-14b15dcf.json，SHA-256 5d4ed40d2e736a3748883c9640bb96b634511e373f285120f0716d4b0eede4ac
