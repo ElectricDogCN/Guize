@@ -1,0 +1,28 @@
+{
+  "scope": "isolated four-path governance implementation",
+  "codeUnderTest": "4d78174d454468091f72e4c82bcc945a3c12f031",
+  "sourceGitObjects": {
+    "AGENTS.md": "dfa2f8cc1e48639f311c65973049a0e8f164142f",
+    "scripts/check-program-lifecycle-guards.py": "11f23d2e1efc355354fbeb7a7cc8787bf3b01cfc",
+    "scripts/poc-contract-repair-admission.py": "06623bd71f89209c50cbe3f85f90db1d75e57b82",
+    "tests/governance/test_poc_contract_repair_admission.py": "2917e70dad44c990ae1bab114e8ed688bce95a6a"
+  },
+  "command": [
+    "python3.11",
+    "-B",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "tests/governance/test_poc_contract_repair_admission.py::TestSourceDependencyRepairAdmission",
+    "tests/governance/test_program_lifecycle_guards.py",
+    "tests/governance/test_remaining_lifecycle_guards.py",
+    "-k",
+    "not test_current_repository_passes"
+  ],
+  "exitCode": 0,
+  "casesPassed": 26,
+  "rawOutput": "..........................                                               [100%]\n26 passed, 1 deselected in 3.85s\n",
+  "rawSha256": "81c8578a779706735212338144c04714eadc2d76d12f7c15c849183d4b9a52d7"
+}

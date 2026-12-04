@@ -9,17 +9,17 @@ tasks:
 - taskId: OPS-047
   issue: 479
   title: 准入 POC-004 的 HTTP 416 证据口径修复
-  status: reserved
+  status: in_progress
   riskLevel: high
   owner: ElectricDogCN
   coordinator: /root
   implementer: /root
   reviewer: /root/gz022_planning_independent_review
   integrator: /root
-  agentRole: coordinator
+  agentRole: implementer
   branch: chore/OPS-047-poc004-range-admission
   baseBranch: main
-  baseSha: f00f90d4cda625de683627ea5ceb6c29d6e0280e
+  baseSha: 99d14dea071cad373a428c0fd98cd5cfe69018f9
   workPackage: WP-M0-01
   programPlan: specs/coordination/program-plan.yaml
   programTaskId: OPS-047

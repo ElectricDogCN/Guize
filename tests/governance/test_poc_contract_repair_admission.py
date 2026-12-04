@@ -1740,6 +1740,73 @@ class TestSourceDependencyRepairAdmission(unittest.TestCase):
               mock.patch.object(PROOF, 'parent', return_value=event_parent)):
             self.assertTrue(changed(self.root, preceding, actual, {'docs/peer.md'}))
 
+        with self.subTest(authorization='local POC-004 storage range'):
+            self.check_local_storage_range_admission()
+
+    def check_local_storage_range_admission(self):
+        selected = PROOF.LOCAL_STORAGE_RANGE
+        actual = PROOF.LOCAL_STORAGE_RANGE_REGISTRATION
+        preceding = PROOF.parent(self.root, actual)
+        raw = PROOF.blob(self.root, actual, selected.intent)
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), selected.digest)
+        intent = json.loads(raw)
+        self.assertEqual(PROOF.contract('OPS-048'), selected)
+        records = PROOF.approved_paths(self.root, preceding, intent, selected)
+        self.assertEqual({item['path'] for item in records}, PROOF.LOCAL_STORAGE_RANGE_PINS)
+        self.assertEqual(PROOF.LOCAL_STORAGE_RANGE_PINS - selected.paths, {PROOF.LOCAL_STORAGE_RANGE_PLAN})
+        for field, invalid, message in (
+            ('reservationParent', '0' * 40, 'parent-bound'),
+            ('repairPaths', sorted(PROOF.LOCAL_STORAGE_RANGE_PINS), 'different exact paths'),
+            ('respectsActualSourceContentReadCount', False, 'different release obligations'),
+            ('appliesOnlyToFixedQualifiedOpenListBuild', False, 'different release obligations'),
+            ('historicalExecutionRebindingAllowed', True, 'different release obligations'),
+            ('repairRequiresIndependentReservation', False, 'different release obligations'),
+            ('frozenLocalMeasurements', intent['frozenLocalMeasurements'][:-1], '17 fixed local measurements'),
+        ):
+            with self.subTest(field=field):
+                with self.assertRaisesRegex(PROOF.AdmissionError, message):
+                    PROOF.approved_paths(self.root, preceding, dict(intent, **{field: invalid}), selected)
+        changed = copy.deepcopy(intent)
+        changed['targetParentBindings'][PROOF.LOCAL_STORAGE_RANGE_PLAN]['gitObject'] = '0' * 40
+        with self.assertRaisesRegex(PROOF.AdmissionError, 'actual regular Git blob'):
+            PROOF.approved_paths(self.root, preceding, changed, selected)
+        changed = copy.deepcopy(intent)
+        changed['targetParentBindings'][PROOF.LOCAL_STORAGE_RANGE_PLAN]['sha256'] = '0' * 64
+        with self.assertRaisesRegex(PROOF.AdmissionError, 'original target digest differs'):
+            PROOF.approved_paths(self.root, preceding, changed, selected)
+
+        PROOF.audit_source_authority_intent(self.root, preceding, actual, selected=selected)
+        with self.assertRaisesRegex(PROOF.AdmissionError, 'original actual main registration'):
+            PROOF.authority(self.root, PROOF.resolve(self.root, f'{actual}^2'), successor=selected.successor)
+        with self.assertRaisesRegex(PROOF.AdmissionError, 'not normally completed and released capacity'):
+            PROOF.authority(self.root, actual, successor=selected.successor)
+        errors = []
+        PROOF.history_module().RECOVERY.validate_bound_repair_changes(
+            self.root, preceding, actual, selected.successor, selected.paths, errors)
+        self.assertEqual(len(errors), 1)
+        self.assertIn('no original canonical reservation', errors[0])
+
+        active = {'status': 'active', 'tasks': [{'taskId': 'GZ-021', 'status': 'completed'}]}
+        for invalid, message in (
+            (dict(active, status='frozen'), 'stable active Program'),
+            (dict(active, tasks=[]), 'preserve the completed producer'),
+        ):
+            with self.assertRaisesRegex(PROOF.AdmissionError, message):
+                PROOF.validate_active_recorded_qualification_write(
+                    self.root, preceding, actual, active, invalid, selected=selected)
+        work = {'taskId': selected.successor, 'status': 'in_progress'}
+        with (mock.patch.object(PROOF, 'entry_at', return_value=work),
+              mock.patch.object(PROOF, 'prove_claims') as claims):
+            PROOF.validate_active_recorded_qualification_write(
+                self.root, preceding, actual, active, active, selected=selected)
+        claims.assert_called_once_with(self.root, selected.successor, work, preceding, observed_ref=actual)
+        with (mock.patch.object(PROOF, 'git', return_value=b''),
+              mock.patch.object(PROOF, 'entry_at', return_value=work)):
+            self.assertFalse(PROOF.recorded_qualification_scope_changed(
+                self.root, preceding, actual, {'docs/peer.md'}, selected=selected))
+            self.assertTrue(PROOF.recorded_qualification_scope_changed(
+                self.root, preceding, actual, {PROOF.LOCAL_STORAGE_RANGE_PLAN}, selected=selected))
+
     def test_pins_require_unchanged_and_unique_real_git_objects(self):
         for field, invalid, expected in (
             ('path','specs/poc/check_program.py','unique original target'),

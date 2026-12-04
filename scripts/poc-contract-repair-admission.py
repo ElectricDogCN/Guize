@@ -82,9 +82,17 @@ RECORDED_QUALIFICATION = RepairContract(
     'a9e7ae62b95f8095362979f454e2b8f87f3d70407895b66f4911a3d4e0b15927',
     SOURCE_DEPENDENCY.claims, SOURCE_DEPENDENCY.paths)
 RECORDED_QUALIFICATION_REGISTRATION = 'd5619fc661991ccc8431d9841f3126962c914d32'
+LOCAL_STORAGE_RANGE = RepairContract(
+    'OPS-047', 'OPS-048', 'evidence/OPS-047/storage-range-admission-intent.json',
+    '233caa9ea75747d77cde89a6d9915ec6d1e5847786ec2b7ba58c7bf8e5f6af40',
+    SOURCE_DEPENDENCY.claims, SOURCE_DEPENDENCY.paths | {'specs/poc/program.schema.yaml'})
+LOCAL_STORAGE_RANGE_REGISTRATION = '75098247729016a76e87311fc668bc692a4db4ba'
+LOCAL_STORAGE_RANGE_PLAN = 'specs/poc/plans/POC-004.yaml'
+LOCAL_STORAGE_RANGE_PINS = LOCAL_STORAGE_RANGE.paths | {LOCAL_STORAGE_RANGE_PLAN}
 
 BOUND_SOURCE_REPAIRS = frozenset({SOURCE_COMPATIBILITY.successor, PERFORMANCE.successor,
-                                  SOURCE_DEPENDENCY.successor, RECORDED_QUALIFICATION.successor})
+                                  SOURCE_DEPENDENCY.successor, RECORDED_QUALIFICATION.successor,
+                                  LOCAL_STORAGE_RANGE.successor})
 SOURCE_AUDIT_CACHE_REPAIRS = frozenset({SOURCE_COMPATIBILITY.successor, SOURCE_DEPENDENCY.successor})
 
 PERFORMANCE_SEMANTICS = (
@@ -347,6 +355,8 @@ def contract(task_id: str) -> RepairContract:
         return SOURCE_DEPENDENCY
     if task_id == RECORDED_QUALIFICATION.successor:
         return RECORDED_QUALIFICATION
+    if task_id == LOCAL_STORAGE_RANGE.successor:
+        return LOCAL_STORAGE_RANGE
     raise AdmissionError('No declared repair for this identity')
 
 
@@ -371,8 +381,49 @@ def _explicit_parent_records(root: str, preceding: str, bindings: Any,
     return records
 
 
+def _local_storage_range_records(root: str, preceding: str, intent: dict[str, Any]) -> list[dict[str, Any]]:
+    selected = LOCAL_STORAGE_RANGE
+    require(type(intent.get('schemaVersion')) is int and intent['schemaVersion'] == 1
+            and intent.get('kind') == 'local_poc004_range_evidence_scope_authorization'
+            and intent.get('authorityTaskId') == selected.authority
+            and intent.get('successorTaskId') == selected.successor
+            and intent.get('reservationParent') == preceding
+            and intent.get('issue') == 479 and intent.get('sourceMeasurementIssue') == 444,
+            'Local storage range intent is not parent-bound')
+    for field, expected in (('authorityClaims', selected.claims), ('repairPaths', selected.paths)):
+        value = intent.get(field)
+        require(isinstance(value, list) and len(value) == len(expected)
+                and all(isinstance(path, str) for path in value) and set(value) == expected,
+                'Local storage range intent has different exact paths')
+    require(all(intent.get(field) is True for field in (
+                'respectsActualSourceContentReadCount', 'appliesOnlyToFixedQualifiedOpenListBuild',
+                'repairRequiresIndependentReservation', 'repairRequiresActualValidatedAuthorityCompletion',
+                'testAndTimeoutPolicyUnchanged'))
+            and intent.get('historicalExecutionRebindingAllowed') is False,
+            'Local storage range intent has different release obligations')
+    bindings = intent.get('targetParentBindings')
+    require(isinstance(bindings, dict) and set(bindings) == LOCAL_STORAGE_RANGE_PINS
+            and all(isinstance(item, dict) and set(item) == {'gitObject', 'sha256'}
+                    for item in bindings.values()),
+            'Local storage range repair requires exact, unique original target bindings')
+    records = _explicit_parent_records(root, preceding, [
+        {'path': path, 'gitBlob': item['gitObject'], 'sha256': item['sha256']}
+        for path, item in bindings.items()
+    ], LOCAL_STORAGE_RANGE_PINS, 'Local storage range repair')
+    work = document(root, preceding, LOCAL_STORAGE_RANGE_PLAN)
+    profile = work['localValidation']
+    metrics = [row['id'] for row in profile['protocol']['measurements']]
+    require(work.get('taskId') == 'POC-004' and len(metrics) == 17
+            and intent.get('frozenLocalMeasurements') == metrics
+            and profile.get('resourceIds') == ['RES-OPENLIST-LOCAL'],
+            'Local storage range repair must preserve the 17 fixed local measurements')
+    return records
+
+
 def approved_paths(root: str, preceding: str, intent: dict[str, Any],
                    selected: RepairContract) -> list[dict[str, Any]]:
+    if selected.successor == LOCAL_STORAGE_RANGE.successor:
+        return _local_storage_range_records(root, preceding, intent)
     if selected.successor == SUCCESSOR:
         successor = intent['successor']
         require(successor['taskId'] == selected.successor
@@ -829,6 +880,8 @@ def source_protected_ref(root: str, base: str, observation: str,
         fixed |= set(GOVERNANCE_PATHS) | {GOVERNANCE_MANIFEST}
     elif selected.successor in {SOURCE_DEPENDENCY.successor, RECORDED_QUALIFICATION.successor}:
         fixed.update(SOURCE_DEPENDENCY_PINS)
+    elif selected.successor == LOCAL_STORAGE_RANGE.successor:
+        fixed.update(LOCAL_STORAGE_RANGE_PINS)
     for node in git(root,'rev-list','--reverse',base+'..'+observation).decode().split():
         previous = parent(root,node)
         paths = changed(root,previous,node)
@@ -1500,6 +1553,9 @@ def _authority(root: str, base: str, *, protected_through: str | None = None,
     if SUCCESSOR == RECORDED_QUALIFICATION.successor:
         require(registration == RECORDED_QUALIFICATION_REGISTRATION,
                 'Recorded qualification repair requires its original actual main registration')
+    if SUCCESSOR == LOCAL_STORAGE_RANGE.successor:
+        require(registration == LOCAL_STORAGE_RANGE_REGISTRATION,
+                'Local storage range repair requires its original actual main registration')
     preceding = parent(root, registration)
     raw = blob(root, registration, INTENT)
     require(hashlib.sha256(raw).hexdigest() == INTENT_SHA256, 'Original authorization intent differs')
@@ -1632,6 +1688,9 @@ def _authority(root: str, base: str, *, protected_through: str | None = None,
     elif SUCCESSOR == RECORDED_QUALIFICATION.successor:
         _audit_original_target_history(root, preceding, base, SOURCE_DEPENDENCY_PINS,
                                        'Recorded qualification repair')
+    elif SUCCESSOR == LOCAL_STORAGE_RANGE.successor:
+        _audit_original_target_history(root, preceding, base, LOCAL_STORAGE_RANGE_PINS,
+                                       'Local storage range repair')
     return intent, registration
 
 
@@ -1776,11 +1835,13 @@ def authenticated_claims(root: str | None, task_id: str, entry: dict[str, Any], 
         return set()
 
 
-def recorded_qualification_scope_changed(root: str, before: str, after: str, paths: set[str]) -> bool:
+def recorded_qualification_scope_changed(root: str, before: str, after: str, paths: set[str],
+                                         *, selected: RepairContract = RECORDED_QUALIFICATION) -> bool:
     """Check the affected history when peers share the active Registry."""
-    task = RECORDED_QUALIFICATION.successor
+    task = selected.successor
     evidence = f'evidence/{task}/'
-    watched = SOURCE_DEPENDENCY_PINS | {RECORDED_QUALIFICATION.intent, f'specs/tasks/{task}.md'}
+    targets = LOCAL_STORAGE_RANGE_PINS if selected == LOCAL_STORAGE_RANGE else SOURCE_DEPENDENCY_PINS
+    watched = targets | {selected.intent, f'specs/tasks/{task}.md'}
     left, right = entry_at(root, before, task), entry_at(root, after, task)
     if left and set(left.get('exclusivePaths') or []) == RECORDED_CI_PATHS:
         watched |= RECORDED_CI_PATHS
@@ -1798,24 +1859,27 @@ def recorded_qualification_scope_changed(root: str, before: str, after: str, pat
 
 
 def validate_active_recorded_qualification_write(root: str, before: str, after: str,
-                                                 left: dict[str, Any], right: dict[str, Any]) -> None:
+                                                 left: dict[str, Any], right: dict[str, Any],
+                                                 *, selected: RepairContract = RECORDED_QUALIFICATION) -> None:
     """Validate the registered evidence-validator change within its active scope."""
+    is_storage = selected == LOCAL_STORAGE_RANGE
+    label = 'Local storage range repair' if is_storage else 'Recorded qualification repair'
     require(left.get('status') == right.get('status') == 'active'
             and left.get('recovery') == right.get('recovery'),
-            'Recorded qualification repair requires a stable active Program')
+            label + ' requires a stable active Program')
     producer = rows(left.get('tasks')).get('GZ-021')
     require(isinstance(producer, dict) and producer.get('status') == 'completed'
             and producer == rows(right.get('tasks')).get('GZ-021'),
-            'Recorded qualification repair must preserve the completed producer')
-    _audit_original_target_history(
-        root, resolve(root, before), resolve(root, after),
-        SOURCE_DEPENDENCY_PINS - RECORDED_QUALIFICATION.paths,
-        'Recorded qualification repair')
-    task = RECORDED_QUALIFICATION.successor
+            label + ' must preserve the completed producer')
+    if not is_storage:
+        _audit_original_target_history(
+            root, resolve(root, before), resolve(root, after),
+            SOURCE_DEPENDENCY_PINS - selected.paths, label)
+    task = selected.successor
     work = entry_at(root, after, task)
     require(work is not None and work.get('status') in {'in_progress', 'review', 'integration'},
-            'Recorded qualification edits require a separately registered working repair')
-    if git(root, 'ls-tree', before, '--', RECORDED_CI_INTENT):
+            label + ' edits require a separately registered working repair')
+    if not is_storage and git(root, 'ls-tree', before, '--', RECORDED_CI_INTENT):
         _, _, restored = recorded_ci_maintenance(root, before)
         require(restored is not None, 'Recorded CI maintenance must be restored on actual main before POC writes')
     prove_claims(root, task, work, before, observed_ref=after)
@@ -1846,8 +1910,8 @@ def validate_repair_changes(root: str, before: str, after: str, task_id: str,
         try:
             observation = resolve(root, after)
             admitted = resolve(root,before)
-            if task_id == RECORDED_QUALIFICATION.successor and not recorded_qualification_scope_changed(
-                root, admitted, observation, paths
+            if selected in {RECORDED_QUALIFICATION, LOCAL_STORAGE_RANGE} and not recorded_qualification_scope_changed(
+                root, admitted, observation, paths, selected=selected
             ):
                 return
             original = introduction(root, chain(root, admitted), task_id)
@@ -1864,6 +1928,9 @@ def validate_repair_changes(root: str, before: str, after: str, task_id: str,
             elif task_id == RECORDED_QUALIFICATION.successor:
                 validate_recorded_ci_edge(root, admitted, observation, paths)
             authority(root, parent(root, original[0]), protected_through=protected, successor=task_id)
+            if selected == LOCAL_STORAGE_RANGE:
+                _audit_original_target_history(root, admitted, observation, LOCAL_STORAGE_RANGE_PINS - selected.paths,
+                                               'Local storage range repair')
         except (AdmissionError,KeyError,TypeError,ValueError,OSError,yaml.YAMLError) as exc:
             errors.append('Bound POC contract authority audit rejected: '+str(exc))
             return
@@ -1871,8 +1938,8 @@ def validate_repair_changes(root: str, before: str, after: str, task_id: str,
         return
     try:
         left, right = document(root,before,PLAN), document(root,after,PLAN)
-        if task_id == RECORDED_QUALIFICATION.successor:
-            validate_active_recorded_qualification_write(root, before, after, left, right)
+        if selected in {RECORDED_QUALIFICATION, LOCAL_STORAGE_RANGE}:
+            validate_active_recorded_qualification_write(root, before, after, left, right, selected=selected)
             return
         recovery = left.get('recovery')
         require(left.get('status') == right.get('status') == 'frozen'
