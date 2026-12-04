@@ -89,10 +89,23 @@ LOCAL_STORAGE_RANGE = RepairContract(
 LOCAL_STORAGE_RANGE_REGISTRATION = '75098247729016a76e87311fc668bc692a4db4ba'
 LOCAL_STORAGE_RANGE_PLAN = 'specs/poc/plans/POC-004.yaml'
 LOCAL_STORAGE_RANGE_PINS = LOCAL_STORAGE_RANGE.paths | {LOCAL_STORAGE_RANGE_PLAN}
+LOCAL_STORAGE_ARCHIVE = RepairContract(
+    'OPS-049', 'OPS-050', 'evidence/OPS-049/clock-archive-admission-intent.json',
+    '0dc6587818ab14bae6709cc4702f98cfa7df14b225d9eeabde5017a9a714be41',
+    SOURCE_DEPENDENCY.claims, SOURCE_DEPENDENCY.paths)
+LOCAL_STORAGE_ARCHIVE_REGISTRATION = 'cd9feafa9ce67201113aafe909b0bfbd94615a29'
+LOCAL_STORAGE_ARCHIVE_TESTED = '975352361c3d094437153f07d3642b342aac56a1'
+LOCAL_STORAGE_ARCHIVE_MODULE = 'poc/POC-04-truenas/local_v1'
+LOCAL_STORAGE_ARCHIVE_TREE = 'e993b1a47a9a00a8774b31bb976109cc84e26899'
+STORAGE_REPAIR_PINS = {
+    LOCAL_STORAGE_RANGE: LOCAL_STORAGE_RANGE_PINS,
+    LOCAL_STORAGE_ARCHIVE: LOCAL_STORAGE_RANGE_PINS | {LOCAL_STORAGE_ARCHIVE_MODULE},
+}
+ACTIVE_QUALIFICATION_REPAIRS = STORAGE_REPAIR_PINS.keys() | {RECORDED_QUALIFICATION}
 
 BOUND_SOURCE_REPAIRS = frozenset({SOURCE_COMPATIBILITY.successor, PERFORMANCE.successor,
                                   SOURCE_DEPENDENCY.successor, RECORDED_QUALIFICATION.successor,
-                                  LOCAL_STORAGE_RANGE.successor})
+                                  LOCAL_STORAGE_RANGE.successor, LOCAL_STORAGE_ARCHIVE.successor})
 SOURCE_AUDIT_CACHE_REPAIRS = frozenset({SOURCE_COMPATIBILITY.successor, SOURCE_DEPENDENCY.successor})
 
 PERFORMANCE_SEMANTICS = (
@@ -355,8 +368,9 @@ def contract(task_id: str) -> RepairContract:
         return SOURCE_DEPENDENCY
     if task_id == RECORDED_QUALIFICATION.successor:
         return RECORDED_QUALIFICATION
-    if task_id == LOCAL_STORAGE_RANGE.successor:
-        return LOCAL_STORAGE_RANGE
+    for selected in STORAGE_REPAIR_PINS:
+        if task_id == selected.successor:
+            return selected
     raise AdmissionError('No declared repair for this identity')
 
 
@@ -420,10 +434,61 @@ def _local_storage_range_records(root: str, preceding: str, intent: dict[str, An
     return records
 
 
+def storage_repair_label(selected: RepairContract) -> str:
+    if selected == LOCAL_STORAGE_ARCHIVE:
+        return 'Local storage archive repair'
+    return 'Local storage range repair'
+
+
+def _local_storage_archive_records(root: str, preceding: str, intent: dict[str, Any]) -> list[dict[str, Any]]:
+    selected = LOCAL_STORAGE_ARCHIVE
+    identity = {'schemaVersion': 1, 'kind': 'poc004_retained_storage_clock_admission',
+                'authorityTaskId': selected.authority, 'successorTaskId': selected.successor,
+                'reservationParent': preceding, 'issue': 498, 'repairIssue': 496,
+                'sourceMeasurementIssue': 444, 'testedCommit': LOCAL_STORAGE_ARCHIVE_TESTED,
+                'testedModuleTree': LOCAL_STORAGE_ARCHIVE_TREE}
+    require(all(intent.get(key) == expected for key, expected in identity.items())
+            and type(intent.get('schemaVersion')) is int
+            and parent(root, preceding) == LOCAL_STORAGE_ARCHIVE_TESTED,
+            'Local storage archive intent is not bound to its actual reservation and tested source')
+    require(git(root, 'ls-tree', LOCAL_STORAGE_ARCHIVE_TESTED, '--', LOCAL_STORAGE_ARCHIVE_MODULE)
+            == git(root, 'ls-tree', preceding, '--', LOCAL_STORAGE_ARCHIVE_MODULE)
+            == f'040000 tree {LOCAL_STORAGE_ARCHIVE_TREE}\t{LOCAL_STORAGE_ARCHIVE_MODULE}\n'.encode(),
+            'Local storage archive tested module tree differs')
+    for field, expected in (('authorityClaims', selected.claims), ('repairPaths', selected.paths)):
+        value = intent.get(field)
+        require(isinstance(value, list) and len(value) == len(expected)
+                and all(isinstance(path, str) for path in value) and set(value) == expected,
+                'Local storage archive intent has different exact paths')
+    require(intent.get('limits') == {'existingOfficialCasesRetained': 1140,
+                                    'originalMinimumOfficial': 1078, 'perJobMinutes': 30}
+            and all(intent.get(field) is True for field in (
+                'credentialScannerUnchanged', 'requireIndependentAuthorityCompletion',
+                'requireSuccessorRegistration')),
+            'Local storage archive intent has different release obligations')
+    bindings = intent.get('targetParentBindings')
+    require(isinstance(bindings, dict) and set(bindings) == LOCAL_STORAGE_RANGE_PINS
+            and all(isinstance(item, dict) and set(item) == {'object', 'sha256'}
+                    for item in bindings.values()),
+            'Local storage archive repair requires exact original target bindings')
+    records = _explicit_parent_records(root, preceding, [
+        {'path': path, 'gitBlob': item['object'], 'sha256': item['sha256']}
+        for path, item in bindings.items()
+    ], LOCAL_STORAGE_RANGE_PINS, 'Local storage archive repair')
+    work = document(root, preceding, LOCAL_STORAGE_RANGE_PLAN)
+    local = work['localValidation']
+    require(work.get('taskId') == 'POC-004' and local.get('resourceIds') == ['RES-OPENLIST-LOCAL']
+            and intent.get('measurementCount') == len(local['protocol']['measurements']) == 17,
+            'Local storage archive repair must preserve the 17 fixed local measurements')
+    return records
+
+
 def approved_paths(root: str, preceding: str, intent: dict[str, Any],
                    selected: RepairContract) -> list[dict[str, Any]]:
     if selected.successor == LOCAL_STORAGE_RANGE.successor:
         return _local_storage_range_records(root, preceding, intent)
+    if selected == LOCAL_STORAGE_ARCHIVE:
+        return _local_storage_archive_records(root, preceding, intent)
     if selected.successor == SUCCESSOR:
         successor = intent['successor']
         require(successor['taskId'] == selected.successor
@@ -880,8 +945,8 @@ def source_protected_ref(root: str, base: str, observation: str,
         fixed |= set(GOVERNANCE_PATHS) | {GOVERNANCE_MANIFEST}
     elif selected.successor in {SOURCE_DEPENDENCY.successor, RECORDED_QUALIFICATION.successor}:
         fixed.update(SOURCE_DEPENDENCY_PINS)
-    elif selected.successor == LOCAL_STORAGE_RANGE.successor:
-        fixed.update(LOCAL_STORAGE_RANGE_PINS)
+    elif selected in STORAGE_REPAIR_PINS:
+        fixed.update(STORAGE_REPAIR_PINS[selected])
     for node in git(root,'rev-list','--reverse',base+'..'+observation).decode().split():
         previous = parent(root,node)
         paths = changed(root,previous,node)
@@ -1556,6 +1621,9 @@ def _authority(root: str, base: str, *, protected_through: str | None = None,
     if SUCCESSOR == LOCAL_STORAGE_RANGE.successor:
         require(registration == LOCAL_STORAGE_RANGE_REGISTRATION,
                 'Local storage range repair requires its original actual main registration')
+    if selected == LOCAL_STORAGE_ARCHIVE:
+        require(registration == LOCAL_STORAGE_ARCHIVE_REGISTRATION,
+                'Local storage archive repair requires its original actual main registration')
     preceding = parent(root, registration)
     raw = blob(root, registration, INTENT)
     require(hashlib.sha256(raw).hexdigest() == INTENT_SHA256, 'Original authorization intent differs')
@@ -1688,9 +1756,10 @@ def _authority(root: str, base: str, *, protected_through: str | None = None,
     elif SUCCESSOR == RECORDED_QUALIFICATION.successor:
         _audit_original_target_history(root, preceding, base, SOURCE_DEPENDENCY_PINS,
                                        'Recorded qualification repair')
-    elif SUCCESSOR == LOCAL_STORAGE_RANGE.successor:
-        _audit_original_target_history(root, preceding, base, LOCAL_STORAGE_RANGE_PINS,
-                                       'Local storage range repair')
+    elif selected in STORAGE_REPAIR_PINS:
+        target_base = LOCAL_STORAGE_ARCHIVE_TESTED if selected == LOCAL_STORAGE_ARCHIVE else preceding
+        _audit_original_target_history(root, target_base, base, STORAGE_REPAIR_PINS[selected],
+                                       storage_repair_label(selected))
     return intent, registration
 
 
@@ -1840,7 +1909,7 @@ def recorded_qualification_scope_changed(root: str, before: str, after: str, pat
     """Check the affected history when peers share the active Registry."""
     task = selected.successor
     evidence = f'evidence/{task}/'
-    targets = LOCAL_STORAGE_RANGE_PINS if selected == LOCAL_STORAGE_RANGE else SOURCE_DEPENDENCY_PINS
+    targets = STORAGE_REPAIR_PINS.get(selected, SOURCE_DEPENDENCY_PINS)
     watched = targets | {selected.intent, f'specs/tasks/{task}.md'}
     left, right = entry_at(root, before, task), entry_at(root, after, task)
     if left and set(left.get('exclusivePaths') or []) == RECORDED_CI_PATHS:
@@ -1862,8 +1931,8 @@ def validate_active_recorded_qualification_write(root: str, before: str, after: 
                                                  left: dict[str, Any], right: dict[str, Any],
                                                  *, selected: RepairContract = RECORDED_QUALIFICATION) -> None:
     """Validate the registered evidence-validator change within its active scope."""
-    is_storage = selected == LOCAL_STORAGE_RANGE
-    label = 'Local storage range repair' if is_storage else 'Recorded qualification repair'
+    is_storage = selected in STORAGE_REPAIR_PINS
+    label = storage_repair_label(selected) if is_storage else 'Recorded qualification repair'
     require(left.get('status') == right.get('status') == 'active'
             and left.get('recovery') == right.get('recovery'),
             label + ' requires a stable active Program')
@@ -1910,7 +1979,7 @@ def validate_repair_changes(root: str, before: str, after: str, task_id: str,
         try:
             observation = resolve(root, after)
             admitted = resolve(root,before)
-            if selected in {RECORDED_QUALIFICATION, LOCAL_STORAGE_RANGE} and not recorded_qualification_scope_changed(
+            if selected in ACTIVE_QUALIFICATION_REPAIRS and not recorded_qualification_scope_changed(
                 root, admitted, observation, paths, selected=selected
             ):
                 return
@@ -1928,9 +1997,10 @@ def validate_repair_changes(root: str, before: str, after: str, task_id: str,
             elif task_id == RECORDED_QUALIFICATION.successor:
                 validate_recorded_ci_edge(root, admitted, observation, paths)
             authority(root, parent(root, original[0]), protected_through=protected, successor=task_id)
-            if selected == LOCAL_STORAGE_RANGE:
-                _audit_original_target_history(root, admitted, observation, LOCAL_STORAGE_RANGE_PINS - selected.paths,
-                                               'Local storage range repair')
+            if selected in STORAGE_REPAIR_PINS:
+                _audit_original_target_history(root, admitted, observation,
+                                               STORAGE_REPAIR_PINS[selected] - selected.paths,
+                                               storage_repair_label(selected))
         except (AdmissionError,KeyError,TypeError,ValueError,OSError,yaml.YAMLError) as exc:
             errors.append('Bound POC contract authority audit rejected: '+str(exc))
             return
@@ -1938,7 +2008,7 @@ def validate_repair_changes(root: str, before: str, after: str, task_id: str,
         return
     try:
         left, right = document(root,before,PLAN), document(root,after,PLAN)
-        if selected in {RECORDED_QUALIFICATION, LOCAL_STORAGE_RANGE}:
+        if selected in ACTIVE_QUALIFICATION_REPAIRS:
             validate_active_recorded_qualification_write(root, before, after, left, right, selected=selected)
             return
         recovery = left.get('recovery')

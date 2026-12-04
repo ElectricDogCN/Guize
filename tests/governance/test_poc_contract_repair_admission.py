@@ -1742,6 +1742,8 @@ class TestSourceDependencyRepairAdmission(unittest.TestCase):
 
         with self.subTest(authorization='local POC-004 storage range'):
             self.check_local_storage_range_admission()
+        with self.subTest(authorization='retained POC-004 storage window'):
+            self.check_local_storage_archive_admission()
 
     def check_local_storage_range_admission(self):
         selected = PROOF.LOCAL_STORAGE_RANGE
@@ -1806,6 +1808,46 @@ class TestSourceDependencyRepairAdmission(unittest.TestCase):
                 self.root, preceding, actual, {'docs/peer.md'}, selected=selected))
             self.assertTrue(PROOF.recorded_qualification_scope_changed(
                 self.root, preceding, actual, {PROOF.LOCAL_STORAGE_RANGE_PLAN}, selected=selected))
+
+    def check_local_storage_archive_admission(self):
+        selected = PROOF.LOCAL_STORAGE_ARCHIVE
+        actual = PROOF.LOCAL_STORAGE_ARCHIVE_REGISTRATION
+        preceding = PROOF.parent(self.root, actual)
+        raw = PROOF.blob(self.root, actual, selected.intent)
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), selected.digest)
+        intent = json.loads(raw)
+        self.assertEqual(PROOF.contract('OPS-050'), selected)
+        records = PROOF.approved_paths(self.root, preceding, intent, selected)
+        self.assertEqual({record['path'] for record in records}, PROOF.LOCAL_STORAGE_RANGE_PINS)
+        self.assertEqual(PROOF.STORAGE_REPAIR_PINS[selected] - selected.paths,
+                         {PROOF.LOCAL_STORAGE_ARCHIVE_MODULE, PROOF.LOCAL_STORAGE_RANGE_PLAN,
+                          'specs/poc/program.schema.yaml'})
+        for field, invalid, message in (
+            ('testedCommit', preceding, 'bound to its actual reservation and tested source'),
+            ('testedModuleTree', '0' * 40, 'bound to its actual reservation and tested source'),
+            ('repairPaths', sorted(PROOF.LOCAL_STORAGE_RANGE_PINS), 'different exact paths'),
+            ('requireIndependentAuthorityCompletion', False, 'different release obligations'),
+            ('credentialScannerUnchanged', False, 'different release obligations'),
+            ('measurementCount', 16, '17 fixed local measurements'),
+        ):
+            with self.subTest(field=field):
+                with self.assertRaisesRegex(PROOF.AdmissionError, message):
+                    PROOF.approved_paths(self.root, preceding, dict(intent, **{field: invalid}), selected)
+        altered = copy.deepcopy(intent)
+        altered['targetParentBindings'][PROOF.LOCAL_STORAGE_RANGE_PLAN]['object'] = '0' * 40
+        with self.assertRaisesRegex(PROOF.AdmissionError, 'actual regular Git blob'):
+            PROOF.approved_paths(self.root, preceding, altered, selected)
+
+        PROOF.audit_source_authority_intent(self.root, preceding, actual, selected=selected)
+        with self.assertRaisesRegex(PROOF.AdmissionError, 'original actual main registration'):
+            PROOF.authority(self.root, PROOF.resolve(self.root, f'{actual}^2'), successor=selected.successor)
+        with self.assertRaisesRegex(PROOF.AdmissionError, 'not normally completed and released capacity'):
+            PROOF.authority(self.root, actual, successor=selected.successor)
+        errors = []
+        PROOF.history_module().RECOVERY.validate_bound_repair_changes(
+            self.root, preceding, actual, selected.successor, selected.paths, errors)
+        self.assertEqual(len(errors), 1)
+        self.assertIn('no original canonical reservation', errors[0])
 
     def test_pins_require_unchanged_and_unique_real_git_objects(self):
         for field, invalid, expected in (
