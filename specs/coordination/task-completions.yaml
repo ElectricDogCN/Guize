@@ -138,3 +138,12 @@ records:
     taskSpec: specs/tasks/GZ-034.md
     evidencePath: evidence/GZ-034
     handoffPath: evidence/GZ-034/handoff.md
+
+  - taskId: GZ-037
+    reservationRef: PR-474
+    reservationCommit: 00218efce22a5f556ad3c483581c1ce4ea093030
+    completionRef: PR-476
+    mergeCommit: 033417a913718814a8140e868a2dd0baad2db355
+    taskSpec: specs/tasks/GZ-037.md
+    evidencePath: evidence/GZ-037
+    handoffPath: evidence/GZ-037/handoff.md
