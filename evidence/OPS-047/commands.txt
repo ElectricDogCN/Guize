@@ -22,3 +22,18 @@ python scripts/run-task-scope-gate.py --task OPS-047 --base f00f90d4cda625de6836
 
 原执行源 0ddc54a78cb073014cfaf299bfd6a58e80ca70be 的 13 条命令、退出 0、输出和预览冒烟见 test-results/reservation-source-0ddc54a7.json。
 正式登记修订的执行原件见 PR #480。
+
+## OPS-047 正常结项
+
+存储准入实施 PR #482 合入 `faf77ea80e4eef14e64595faa19f725711c8b412`。正常 Review PR #483 合入 `7285059be5392056d1ec5dfb0403092c17c1e4a5`，源与实际各 1,140 项及 11 项实际原生通过。Issue #479 的 completed 已回读。结项只释放本任务登记。按完整官方源和实际主线验证后清理结束分支，保留 POC-004、固定计划及 POC 原始证据。
+
+在当前结项基线上执行范围检查。
+python3.11 -B scripts/run-task-scope-gate.py --task OPS-047 --base 7285059be5392056d1ec5dfb0403092c17c1e4a5
+本头的完整原生记录见结项 PR。以下为实际 Review 的证据检查。
+
+Command: python3.11 -B scripts/check-evidence.py --task OPS-047
+Exit Code: 0
+Result: PASS
+Status: COMPLETED
+
+[确切审核及原生原件](completion/normal-review-receipts.json)
