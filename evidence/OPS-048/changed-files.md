@@ -1,3 +1,25 @@
+# OPS-048 当前实施实际路径
+
+基线 `20c114b32ca03c9e0aaf9a830ecf77eb644b1d61`，本阶段 15 条。
+
+- `evidence/OPS-048/changed-files.md`
+- `evidence/OPS-048/commands.txt`
+- `evidence/OPS-048/handoff.md`
+- `evidence/OPS-048/summary.md`
+- `evidence/OPS-048/test-results/README.md`
+- `evidence/OPS-048/test-results/actual-registration-acceptance.json`
+- `evidence/OPS-048/test-results/implementation-source-eca1fab1.json`
+- `evidence/OPS-048/test-results/range-diagnostic-canary.json`
+- `evidence/OPS-048/test-results/run-range-diagnostic-canary.py`
+- `specs/coordination/active-work.yaml`
+- `specs/coordination/program-plan.yaml`
+- `specs/poc/check_program.py`
+- `specs/poc/program.schema.yaml`
+- `specs/poc/test_program.py`
+- `specs/tasks/OPS-048.md`
+
+## 原路径记录
+
 # OPS-048 实施实际路径
 
 基线 `20c114b32ca03c9e0aaf9a830ecf77eb644b1d61`，本轮 14 条。
