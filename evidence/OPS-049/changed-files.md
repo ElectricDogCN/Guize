@@ -4,6 +4,7 @@
 - `evidence/OPS-049/changed-files.md`
 - `evidence/OPS-049/commands.txt`
 - `evidence/OPS-049/handoff.md`
+- `evidence/OPS-049/test-results/actual-registration-portable.json`
 - `evidence/OPS-049/test-results/implementation-fixed-source.json`
 - `scripts/check-program-lifecycle-guards.py`
 - `scripts/poc-contract-repair-admission.py`

@@ -2,7 +2,7 @@
 
 Task OPS-049，Issue [#498](https://github.com/ElectricDogCN/Guize/issues/498)，分支 `chore/OPS-049-poc004-archive-admission`，当前实际基线 `cd9feafa9ce67201113aafe909b0bfbd94615a29`。角色为 `in_progress/implementer`。Foundation 集成序号 40，无共享写入。Owner 为 ElectricDogCN，Coordinator、Implementer 和 Integrator 为 /root，Reviewer 为 /root/gz022_planning_independent_review。租约见 [Task Spec](../../specs/tasks/OPS-049.md)。
 
-[登记 PR #499](https://github.com/ElectricDogCN/Guize/pull/499) 普通合入受验基线。[实际 CI #1483](https://github.com/ElectricDogCN/Guize/actions/runs/47440001293) 的五个作业和 1,140 项测试通过，最长 842 秒。11 项实际原生检查通过，独立登记验收的 SHA-256 为 `7f85ce3295b82de7aabcbacae846b048b4f43213a8b119a467e6089056eae255`。
+[登记 PR #499](https://github.com/ElectricDogCN/Guize/pull/499) 普通合入受验基线。[实际 CI #1483](https://github.com/ElectricDogCN/Guize/actions/runs/47440001293) 的五个作业和 1,140 项测试通过，最长 842 秒。11 项实际原生检查通过。[可恢复的登记原件](test-results/actual-registration-portable.json)附独立决定原文、官方测试库存和原生检查的命令、退出码与逐条摘要。独立登记验收的 SHA-256 为 `7f85ce3295b82de7aabcbacae846b048b4f43213a8b119a467e6089056eae255`。
 
 启用提交 `acba3b1c442a90f63f72b7797f30ea6b4d737854` 只改本任务的 Task、Program 和 Registry。实施提交 `493dd88976c18428a9f29419fc81d6466236b8d5` 只改授权的四条治理路径。现阶段消费 CONTRACT-PROGRAM-PLAN、CONTRACT-TASK-SPEC、CONTRACT-ACTIVE-WORK 与版本 1 的[归档准入意向](clock-archive-admission-intent.json)。精确实施、受保护对象、测试命令与原输出见[实施检查](test-results/implementation-fixed-source.json)。定向回归 19 项通过，退出码为 0。实际路径见[文件清单](changed-files.md)。
 

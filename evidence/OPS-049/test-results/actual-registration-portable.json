@@ -1,0 +1,187 @@
+{
+  "taskId": "OPS-049",
+  "actualMain": "cd9feafa9ce67201113aafe909b0bfbd94615a29",
+  "registrationIndependentDecision": {
+    "recordText": "{\n  \"taskId\": \"OPS-049\",\n  \"pr\": 499,\n  \"actualMain\": \"cd9feafa9ce67201113aafe909b0bfbd94615a29\",\n  \"source\": \"04435ed6e081079805e58421a7ad39a0aef356fa\",\n  \"base\": \"7b0d2e2d525371c27d63a1259ccb89dd06309cf1\",\n  \"orderedParents\": [\n    \"7b0d2e2d525371c27d63a1259ccb89dd06309cf1\",\n    \"04435ed6e081079805e58421a7ad39a0aef356fa\"\n  ],\n  \"tree\": \"e63bb420b6d6a1db863dda3b606766dea8425e0d\",\n  \"reviewer\": \"/root/gz022_planning_independent_review\",\n  \"issuedAt\": \"2026-12-04T22:55:18Z\",\n  \"acceptedActualRegistration\": true,\n  \"fullMainCiAccepted\": true,\n  \"actualMainControlsAccepted\": true,\n  \"normalActivationMayStart\": true,\n  \"normalImplementationPreparationApproved\": true,\n  \"mustFix\": [],\n  \"acceptanceScope\": \"Exact actual reserved/coordinator registration only. It permits preparation of the next governed activation and scoped implementation candidate; no implementation, successor validator admission or POC qualification is accepted here.\",\n  \"nextPhaseProtocol\": {\n    \"startFromAcceptedActual\": \"cd9feafa9ce67201113aafe909b0bfbd94615a29\",\n    \"ownTaskRegistryBaseRefreshRequired\": true,\n    \"activationMetadataMustPrecedeGovernanceCodeChanges\": true,\n    \"orderedActivationAndImplementationCommitsMayShareOneOrdinaryPr\": true,\n    \"separateActivationOnlyPrAndMainCiPairNotMandatedByAgents17_3\": true,\n    \"finalSourceFullOfficialCiAndIndependentPrepublicationAndFinalReviewRequired\": true,\n    \"subsequentActualMainFullOfficialCiAndIndependentImplementationAcceptanceRequired\": true,\n    \"reason\": \"AGENTS.md17.3 requires registration before implementation and use of latest actual main. The Handoff calls for a separately reviewable activation, not a mandatory separate activation-only integration. This clarifies the prior receipt wording without weakening per-edge history, role, lease, ownership or CI checks.\"\n  },\n  \"changedPathCount\": 15,\n  \"changedPaths\": [\n    \"evidence/OPS-049/EVIDENCE-STRUCTURE.md\",\n    \"evidence/OPS-049/assumptions.md\",\n    \"evidence/OPS-049/changed-files.md\",\n    \"evidence/OPS-049/clock-archive-admission-intent.json\",\n    \"evidence/OPS-049/commands.txt\",\n    \"evidence/OPS-049/follow-ups.md\",\n    \"evidence/OPS-049/handoff.md\",\n    \"evidence/OPS-049/risks.md\",\n    \"evidence/OPS-049/scope.md\",\n    \"evidence/OPS-049/summary.md\",\n    \"evidence/OPS-049/test-results/README.md\",\n    \"evidence/OPS-049/test-results/reservation-source-111c3985.json\",\n    \"specs/coordination/active-work.yaml\",\n    \"specs/coordination/program-plan.yaml\",\n    \"specs/tasks/OPS-049.md\"\n  ],\n  \"actualCheckoutCleanAndExact\": true,\n  \"sourceTreeEqualsActualTree\": true,\n  \"actualFixedMaterialsSha256\": \"0ffbc43bd7614caec10caf40c71849c0ab3f01e45bc9be334384373c36719de6\",\n  \"protectedGitObjectsUnchanged\": {\n    \"specs/poc/plans/POC-004.yaml\": \"d743c7d99b229b214a014fd984cc5681076a1b7c\",\n    \"specs/poc/check_program.py\": \"bc22457a4f47de594fbb2ac84efe2a30a55100db\",\n    \"specs/poc/program.schema.yaml\": \"73b3d1e2a9be7c8e3a2b6b6b1f11d718cd3e44f9\",\n    \"data/migrations\": \"83826eacc77b132aaf0d8d54de0c812c6563e53b\",\n    \".github/workflows\": \"4a03c7af8996d75eba1f8d89b3376137e9cc8bb7\",\n    \"specs/poc/resources.yaml\": \"f6fa6a953b25de525fba5b13e448e22583d35474\",\n    \"specs/poc/samples.yaml\": \"acddc93dedfa3c0756b45e9a3b5e41f25bbebecd\",\n    \"AGENTS.md\": \"dfa2f8cc1e48639f311c65973049a0e8f164142f\",\n    \"scripts\": \"7175f12526875cc676289c23e52f1d65725ccf94\",\n    \"tests\": \"6734bde027f48141beb1c54db68c2be258286e6a\",\n    \"poc\": \"528cb12ae12c6b8bfe30787b31336fbbbfc45ba9\",\n    \"specs/poc\": \"861e7a7a4d7c51158fc5e5674f2c1cfcdf09119f\",\n    \"specs/tasks/POC-004.md\": \"fcfb612549c4d3b266d6cd32dd0ff27948ec8b8f\",\n    \"specs/coordination/task-completions.yaml\": \"62c6ce5219705e0cb07689611112f168b92b5005\",\n    \"evidence/POC-004\": \"dd7a0e3b74a2d7dc8ab87232d1d0337a674c5c83\"\n  },\n  \"immutableIntentSha256\": \"0dc6587818ab14bae6709cc4702f98cfa7df14b225d9eeabde5017a9a714be41\",\n  \"originalFourTargetBindingsAndEightRetainedEvidenceDigestsUnchanged\": true,\n  \"sourceIndependentReceiptSha256\": \"7ac95b875f28ebf60dedb5bd7ea5af3f9feb0685392230306502318cecbaf6da\",\n  \"sameHeadTechnicalReview\": {\n    \"id\": 6197851460,\n    \"state\": \"COMMENTED\",\n    \"commit\": \"04435ed6e081079805e58421a7ad39a0aef356fa\",\n    \"submittedAt\": \"2026-12-04T22:38:36Z\"\n  },\n  \"actualNativeSha256\": \"df2e579474fefa62d5925496b7f5127aec94a20a65ca1580910cc61a0b1cdc96\",\n  \"nativePass\": true,\n  \"nativeCheckCount\": 11,\n  \"maximumNativeSeconds\": 31.849,\n  \"nativeChecks\": [\n    {\n      \"check\": \"history\",\n      \"exitCode\": 0,\n      \"seconds\": 1.777,\n      \"stdoutSha256\": \"7a2a01fe7b9435be3b5a13fe1ebfaf96f005f3039020da3f21d24a1a65b80c19\"\n    },\n    {\n      \"check\": \"lifecycle\",\n      \"exitCode\": 0,\n      \"seconds\": 16.072,\n      \"stdoutSha256\": \"2320abb4ce2b7e27aea8afb7d64d03b85fa3ba26ab7c20fb335d5a18a1fac3b5\"\n    },\n    {\n      \"check\": \"coordination\",\n      \"exitCode\": 0,\n      \"seconds\": 0.571,\n      \"stdoutSha256\": \"0e5f153358d2763753b86c377a90978ba1709bcba31f126c376d1690aec977f8\"\n    },\n    {\n      \"check\": \"task-spec\",\n      \"exitCode\": 0,\n      \"seconds\": 0.129,\n      \"stdoutSha256\": \"9d906e2e44d2ad70e21395b7763cdf13406569cc65c39e302134e7cb700ce3a3\"\n    },\n    {\n      \"check\": \"evidence\",\n      \"exitCode\": 0,\n      \"seconds\": 0.07,\n      \"stdoutSha256\": \"99ad0de9ba14af1fa471572ddd79dc1835325106f06281397d42b3339f725ff4\"\n    },\n    {\n      \"check\": \"plan-integrity\",\n      \"exitCode\": 0,\n      \"seconds\": 2.423,\n      \"stdoutSha256\": \"3d9e0ea8847113f943ab04e188b7c428def8aeed2f60b726f6b6eeb97e053e81\"\n    },\n    {\n      \"check\": \"transitions\",\n      \"exitCode\": 0,\n      \"seconds\": 3.928,\n      \"stdoutSha256\": \"b61261076e01bb06dacfd24c069f512abe3a37a9104482ea43aa1b360a8a008c\"\n    },\n    {\n      \"check\": \"finalization\",\n      \"exitCode\": 0,\n      \"seconds\": 0.321,\n      \"stdoutSha256\": \"4c8c9691cd8d72d77638c7858d853279442c202516465dd38ed6c2ed4b02f756\"\n    },\n    {\n      \"check\": \"schemas\",\n      \"exitCode\": 0,\n      \"seconds\": 6.598,\n      \"stdoutSha256\": \"8d90030a5385b8f826bdaa8c8f899f3c82e9e2de112a4a05aedeeef17c4e693a\"\n    },\n    {\n      \"check\": \"readiness\",\n      \"exitCode\": 0,\n      \"seconds\": 31.849,\n      \"stdoutSha256\": \"85bb38e3b151f1873eb4d413c17e2de4c5705c2d8c1827378c12decec52ecd7c\"\n    },\n    {\n      \"check\": \"secrets\",\n      \"exitCode\": 0,\n      \"seconds\": 19.361,\n      \"stdoutSha256\": \"6faf5722af4040b4a57c9a4379ac78ea960e58b15ec3c9077160c75a30c95a14\"\n    }\n  ],\n  \"officialRun\": {\n    \"id\": 47440001293,\n    \"number\": 1483,\n    \"attempt\": 1,\n    \"event\": \"push\",\n    \"status\": \"completed\",\n    \"conclusion\": \"success\",\n    \"jobCount\": 5,\n    \"allJobStepsTerminal\": true,\n    \"maximumJobSeconds\": 842,\n    \"maximumAllowedSeconds\": 1800,\n    \"durationsSeconds\": {\n      \"Governance Tests (shard 2)\": 534,\n      \"Governance Tests (shard 0)\": 842,\n      \"Governance Controls\": 159,\n      \"Governance Tests (shard 1)\": 438,\n      \"Governance Checks\": 13\n    }\n  },\n  \"officialJobs\": [\n    {\n      \"id\": 145414949876,\n      \"name\": \"Governance Tests (shard 2)\",\n      \"status\": \"completed\",\n      \"conclusion\": \"success\"\n    },\n    {\n      \"id\": 145414950214,\n      \"name\": \"Governance Tests (shard 0)\",\n      \"status\": \"completed\",\n      \"conclusion\": \"success\"\n    },\n    {\n      \"id\": 145414950273,\n      \"name\": \"Governance Controls\",\n      \"status\": \"completed\",\n      \"conclusion\": \"success\"\n    },\n    {\n      \"id\": 145414950287,\n      \"name\": \"Governance Tests (shard 1)\",\n      \"status\": \"completed\",\n      \"conclusion\": \"success\"\n    },\n    {\n      \"id\": 145422049608,\n      \"name\": \"Governance Checks\",\n      \"status\": \"completed\",\n      \"conclusion\": \"success\"\n    }\n  ],\n  \"officialInventorySha256\": \"7a70bb05141615df7fe3c3b87a1ab02ecd9dc36e37c9d4a9dce8fe7f2ef69a76\",\n  \"officialCaseCount\": 1140,\n  \"collectionSha256\": \"1eaad9f3ff53a61dd80d847a5d32448e0acd418bf06edd531f0a31d75fb5d24f\",\n  \"originalCaseCount\": 1078,\n  \"allOriginalCasesRetained\": true,\n  \"all1140PassedExactlyOnce\": true,\n  \"originalInventorySha256\": \"078b6e9eacb5dae424dd26f9f5d270409038051667fea753b6dda25c9bca687d\",\n  \"officialArchives\": [\n    {\n      \"shard\": 0,\n      \"artifactId\": 15896968202,\n      \"apiAndLocalArchiveSha256\": \"649d117e27ba8e0f31a1c0588bce585058ac3daa0e73cd101c4700571e06e25d\",\n      \"caseCount\": 289\n    },\n    {\n      \"shard\": 1,\n      \"artifactId\": 15898685379,\n      \"apiAndLocalArchiveSha256\": \"7cbe2ea426fe0a879e384f67769c7320ca88c6c2ec297cf7a391d09983b41c45\",\n      \"caseCount\": 433\n    },\n    {\n      \"shard\": 2,\n      \"artifactId\": 15897796374,\n      \"apiAndLocalArchiveSha256\": \"05384dc9852700144203949e6aa7d66fcd1a804416ae0c429b0d9bf2f7edaa7b\",\n      \"caseCount\": 418\n    }\n  ],\n  \"officialActualControlsSha256\": \"7c61aef72f80118e62017892322c790e2f3011ba2d2179b56a4d60f818aff4a9\",\n  \"officialControlsRawSha256\": \"3646a52dba0a3d064f93a2103d08302b732962cddd017d23f42ff9aa1b2af4cd\",\n  \"officialJobsSha256\": \"44dc444c748a44b64c15eaa93cd7b6ce54ffa10b1fb83efe53a192f3aea85c95\",\n  \"originalPushNativeSequencePassed\": true,\n  \"onlyOriginalPushSkips\": [\n    \"Evidence check\",\n    \"Evidence integrity check\",\n    \"Scope check\",\n    \"Task file validation\",\n    \"Task-branch linkage check\"\n  ],\n  \"officialSchedulerModesSha256\": \"13019ec49dfe3fab0b821763c658fdf6869b563cd2a51376bc5b4e1e4b92a53f\",\n  \"officialSchedulerEvidence\": {\n    \"Governance Tests (shard 2)\": {\n      \"jobId\": 145414949876,\n      \"mode\": \"loadfile\",\n      \"scheduler\": \"LoadFileScheduling\",\n      \"exactPassCount\": 418,\n      \"rawLog\": \"official-scheduler-job-145414949876.log\",\n      \"rawSha256\": \"f272ab183712da7a40e27b8d8505e5810ce2786aac792f6437247625ea0281de\"\n    },\n    \"Governance Tests (shard 0)\": {\n      \"jobId\": 145414950214,\n      \"mode\": \"loadscope\",\n      \"scheduler\": \"LoadScopeScheduling\",\n      \"exactPassCount\": 289,\n      \"rawLog\": \"official-scheduler-job-145414950214.log\",\n      \"rawSha256\": \"552900a5368030b42010d1d87cb9b4eecc1b5d5f7e1a134ec415064d56b8546f\"\n    },\n    \"Governance Tests (shard 1)\": {\n      \"jobId\": 145414950287,\n      \"mode\": \"loadfile\",\n      \"scheduler\": \"LoadFileScheduling\",\n      \"exactPassCount\": 433,\n      \"rawLog\": \"official-scheduler-job-145414950287.log\",\n      \"rawSha256\": \"100a8a607381396b51795507aacbcd26073f9d3b0e8faff3e61d70efdc0677a5\"\n    }\n  },\n  \"eachRawPassedIdSetEqualsItsArtifact\": true,\n  \"rawTestFailuresErrorsSkips\": 0,\n  \"aggregateRawSha256\": \"f3b0befdb8150ae198cf6ecff21dff103c5996f48dabfa77d3626142ceebb412\",\n  \"reportedLocalEvidenceToolingCorrection\": \"The private Controls helper initially lacked the OPS-049 Issue mapping. Its mapping was corrected and the same official run reprocessed. Acceptance uses the unchanged official raw logs and default original push sequence/skips; no CI rerun, repository change or check exception is relied upon.\",\n  \"currentGovernance\": {\n    \"soleActiveTask\": \"OPS-049\",\n    \"status\": \"reserved\",\n    \"role\": \"coordinator\",\n    \"risk\": \"high\",\n    \"activeCount\": 1,\n    \"highCriticalCount\": 1,\n    \"leaseUnchanged\": true,\n    \"leaseAcquiredAt\": \"2026-12-04T22:17:50Z\",\n    \"leaseExpiresAt\": \"2026-12-10T22:17:50Z\",\n    \"POC-004Status\": \"blocked\",\n    \"issue498\": \"open\",\n    \"issue444\": \"open\",\n    \"issue496\": \"open\",\n    \"workBranch\": \"chore/OPS-049-poc004-archive-admission\",\n    \"workBranchHead\": \"04435ed6e081079805e58421a7ad39a0aef356fa\",\n    \"main\": \"cd9feafa9ce67201113aafe909b0bfbd94615a29\"\n  },\n  \"limitations\": [\n    \"OPS-049 must follow the registered four governance paths and normal ordered activation/implementation history. Its current registration does not authorize the two OPS-050 validator paths.\",\n    \"OPS-050 remains gated on genuine authority implementation, independent normal Review/Completion/release, its own registration and applicable freeze/admission rules.\",\n    \"Preserve all original POC-004 field/raw clocks, private archive, fixed sample/plan17, credential scanning,1140 including original1078 cases and30-minute caps. No field or production result is accepted or rebound.\"\n  ],\n  \"implementationApproved\": false,\n  \"successorAdmissionApproved\": false,\n  \"fieldQualificationAccepted\": false,\n  \"fieldExecutionApproved\": false,\n  \"issueClosureApproved\": false,\n  \"capacityReleaseApproved\": false,\n  \"mayCleanupEndedWorkBranch\": false,\n  \"attribution\": \"Independent reviewer identity and SHA-256 binding; no cryptographic signature is claimed.\"\n}\n",
+    "encoding": "utf-8",
+    "sha256": "7f85ce3295b82de7aabcbacae846b048b4f43213a8b119a467e6089056eae255"
+  },
+  "officialInventory": {
+    "recordText": "{\r\n  \"runId\": 47440001293,\r\n  \"runNumber\": 1483,\r\n  \"event\": \"push\",\r\n  \"attempt\": 1,\r\n  \"source\": \"cd9feafa9ce67201113aafe909b0bfbd94615a29\",\r\n  \"checkout\": \"cd9feafa9ce67201113aafe909b0bfbd94615a29\",\r\n  \"tree\": \"e63bb420b6d6a1db863dda3b606766dea8425e0d\",\r\n  \"orderedParents\": [\r\n    \"7b0d2e2d525371c27d63a1259ccb89dd06309cf1\",\r\n    \"04435ed6e081079805e58421a7ad39a0aef356fa\"\r\n  ],\r\n  \"caseCount\": 1140,\r\n  \"collectionSha256\": \"1eaad9f3ff53a61dd80d847a5d32448e0acd418bf06edd531f0a31d75fb5d24f\",\r\n  \"officialJobDurationsSeconds\": {\r\n    \"Governance Tests (shard 2)\": 534,\r\n    \"Governance Tests (shard 0)\": 842,\r\n    \"Governance Controls\": 159,\r\n    \"Governance Tests (shard 1)\": 438,\r\n    \"Governance Checks\": 13\r\n  }\r\n}\r\n",
+    "encoding": "utf-8",
+    "sha256": "7a70bb05141615df7fe3c3b87a1ab02ecd9dc36e37c9d4a9dce8fe7f2ef69a76"
+  },
+  "nativeOriginalManifestSha256": "df2e579474fefa62d5925496b7f5127aec94a20a65ca1580910cc61a0b1cdc96",
+  "nativePathProjection": "The Python executable is given by its command name, and task paths are relative to the repository. Command arguments beyond the interpreter, check output content and exit codes are preserved.",
+  "nativeChecks": [
+    {
+      "check": "history",
+      "argv": [
+        "python3.11",
+        "-B",
+        "scripts/check-program-plan-history.py",
+        "--base-ref",
+        "7b0d2e2d525371c27d63a1259ccb89dd06309cf1",
+        "--head-ref",
+        "HEAD"
+      ],
+      "exitCode": 0,
+      "seconds": 1.777,
+      "originalOutputSha256": "7a2a01fe7b9435be3b5a13fe1ebfaf96f005f3039020da3f21d24a1a65b80c19",
+      "publicOutput": "Source Commit: cd9feafa9ce67201113aafe909b0bfbd94615a29\nCommand: python3.11 -B scripts/check-program-plan-history.py --base-ref 7b0d2e2d525371c27d63a1259ccb89dd06309cf1 --head-ref HEAD\n{\"status\": \"PASS\", \"message\": \"Program Plan history transitions are valid\", \"details\": {\"baseRef\": \"7b0d2e2d525371c27d63a1259ccb89dd06309cf1\", \"headRef\": \"HEAD\", \"completionRecords\": 17, \"auditedOwnerCapacityFailures\": []}}\n\nExit Code: 0\n",
+      "publicOutputSha256": "bc6d388abd4f917e82a13887c360e71fd2de10617565f68b0301af6d302074fd"
+    },
+    {
+      "check": "lifecycle",
+      "argv": [
+        "python3.11",
+        "-B",
+        "scripts/check-program-lifecycle-guards.py",
+        "--base-ref",
+        "7b0d2e2d525371c27d63a1259ccb89dd06309cf1",
+        "--head-ref",
+        "HEAD"
+      ],
+      "exitCode": 0,
+      "seconds": 16.072,
+      "originalOutputSha256": "2320abb4ce2b7e27aea8afb7d64d03b85fa3ba26ab7c20fb335d5a18a1fac3b5",
+      "publicOutput": "Source Commit: cd9feafa9ce67201113aafe909b0bfbd94615a29\nCommand: python3.11 -B scripts/check-program-lifecycle-guards.py --base-ref 7b0d2e2d525371c27d63a1259ccb89dd06309cf1 --head-ref HEAD\n{\"status\": \"PASS\", \"message\": \"Program lifecycle scope, Foundation ownership, rename and Evidence guards passed\", \"details\": {\"affectedTaskIds\": [\"OPS-049\"], \"changedPathCount\": 15, \"baseRef\": \"7b0d2e2d525371c27d63a1259ccb89dd06309cf1\"}}\n\nExit Code: 0\n",
+      "publicOutputSha256": "020a9fbfd2cd40afb947d06c09f229056272111162497d59bdfa551a873b20b8"
+    },
+    {
+      "check": "coordination",
+      "argv": [
+        "python3.11",
+        "-B",
+        "scripts/run-agent-coordination-gate.py",
+        "--base-ref",
+        "7b0d2e2d525371c27d63a1259ccb89dd06309cf1",
+        "--head-ref",
+        "HEAD"
+      ],
+      "exitCode": 0,
+      "seconds": 0.571,
+      "originalOutputSha256": "0e5f153358d2763753b86c377a90978ba1709bcba31f126c376d1690aec977f8",
+      "publicOutput": "Source Commit: cd9feafa9ce67201113aafe909b0bfbd94615a29\nCommand: python3.11 -B scripts/run-agent-coordination-gate.py --base-ref 7b0d2e2d525371c27d63a1259ccb89dd06309cf1 --head-ref HEAD\n{\"status\": \"PASS\", \"message\": \"Agent coordination valid: 1 active tasks, 1 high/critical\", \"details\": {\"activeTaskIds\": [\"OPS-049\"]}}\n\nExit Code: 0\n",
+      "publicOutputSha256": "463ccb980a0b40f088bb85649ec82d737f5a313ee9558a37735f170b3f2b090f"
+    },
+    {
+      "check": "task-spec",
+      "argv": [
+        "python3.11",
+        "-B",
+        "scripts/check-task-file.py",
+        "--task",
+        "OPS-049"
+      ],
+      "exitCode": 0,
+      "seconds": 0.129,
+      "originalOutputSha256": "9d906e2e44d2ad70e21395b7763cdf13406569cc65c39e302134e7cb700ce3a3",
+      "publicOutput": "Source Commit: cd9feafa9ce67201113aafe909b0bfbd94615a29\nCommand: python3.11 -B scripts/check-task-file.py --task OPS-049\n{\"status\": \"PASS\", \"message\": \"Task file valid: specs/tasks/OPS-049.md\"}\n\nExit Code: 0\n",
+      "publicOutputSha256": "6ae9a8e1a4f9ca3de3c2d38f7c8ea9e7fce61401fdc8ebd922c6a58525db4aa5"
+    },
+    {
+      "check": "evidence",
+      "argv": [
+        "python3.11",
+        "-B",
+        "scripts/check-evidence.py",
+        "--task",
+        "OPS-049"
+      ],
+      "exitCode": 0,
+      "seconds": 0.07,
+      "originalOutputSha256": "99ad0de9ba14af1fa471572ddd79dc1835325106f06281397d42b3339f725ff4",
+      "publicOutput": "Source Commit: cd9feafa9ce67201113aafe909b0bfbd94615a29\nCommand: python3.11 -B scripts/check-evidence.py --task OPS-049\n{\"status\": \"WARN\", \"message\": \"Command evidence may be missing command/exit-code indicators.\"}\n{\"status\": \"PASS\", \"message\": \"Evidence contract passed with warnings for OPS-049.\"}\n\nExit Code: 0\n",
+      "publicOutputSha256": "894289c718bae687a05bfd47357e79944964dd073e65be6a3612af6b814815dd"
+    },
+    {
+      "check": "plan-integrity",
+      "argv": [
+        "python3.11",
+        "-B",
+        "scripts/check-program-plan-integrity.py",
+        "--base-ref",
+        "7b0d2e2d525371c27d63a1259ccb89dd06309cf1"
+      ],
+      "exitCode": 0,
+      "seconds": 2.423,
+      "originalOutputSha256": "3d9e0ea8847113f943ab04e188b7c428def8aeed2f60b726f6b6eeb97e053e81",
+      "publicOutput": "Source Commit: cd9feafa9ce67201113aafe909b0bfbd94615a29\nCommand: python3.11 -B scripts/check-program-plan-integrity.py --base-ref 7b0d2e2d525371c27d63a1259ccb89dd06309cf1\n{\"status\": \"PASS\", \"message\": \"Program Plan execution and completion integrity passed\", \"details\": {\"foundationTasks\": 44, \"programTasks\": 41, \"activeTasks\": 1, \"completionRecords\": 17, \"baseRef\": \"7b0d2e2d525371c27d63a1259ccb89dd06309cf1\"}}\n\nExit Code: 0\n",
+      "publicOutputSha256": "9b4c076227d13bf4fd3a1a6f2fe7bbbd767d6db8f70a2a6ca7a8f9fca561812a"
+    },
+    {
+      "check": "transitions",
+      "argv": [
+        "python3.11",
+        "-B",
+        "scripts/check-program-plan-transitions.py",
+        "--base-ref",
+        "7b0d2e2d525371c27d63a1259ccb89dd06309cf1",
+        "--head-ref",
+        "HEAD"
+      ],
+      "exitCode": 0,
+      "seconds": 3.928,
+      "originalOutputSha256": "b61261076e01bb06dacfd24c069f512abe3a37a9104482ea43aa1b360a8a008c",
+      "publicOutput": "Source Commit: cd9feafa9ce67201113aafe909b0bfbd94615a29\nCommand: python3.11 -B scripts/check-program-plan-transitions.py --base-ref 7b0d2e2d525371c27d63a1259ccb89dd06309cf1 --head-ref HEAD\n{\"status\": \"PASS\", \"message\": \"Program reservation scope, wave and lifecycle transitions passed\", \"details\": {\"task\": null, \"activeTasks\": 1, \"completionRecords\": 17}}\n\nExit Code: 0\n",
+      "publicOutputSha256": "8d8e3d098d8f50424034f4f2d764c6f4067bf828be0c9e7aeec00b7238c67093"
+    },
+    {
+      "check": "finalization",
+      "argv": [
+        "python3.11",
+        "-B",
+        "scripts/check-program-plan-finalization.py",
+        "--base-ref",
+        "7b0d2e2d525371c27d63a1259ccb89dd06309cf1",
+        "--head-ref",
+        "HEAD"
+      ],
+      "exitCode": 0,
+      "seconds": 0.321,
+      "originalOutputSha256": "4c8c9691cd8d72d77638c7858d853279442c202516465dd38ed6c2ed4b02f756",
+      "publicOutput": "Source Commit: cd9feafa9ce67201113aafe909b0bfbd94615a29\nCommand: python3.11 -B scripts/check-program-plan-finalization.py --base-ref 7b0d2e2d525371c27d63a1259ccb89dd06309cf1 --head-ref HEAD\n{\"status\": \"PASS\", \"message\": \"Program finalization invariants passed\", \"details\": {\"activeTasks\": 1, \"completedFoundations\": 42, \"task\": null}}\n\nExit Code: 0\n",
+      "publicOutputSha256": "3ec67229d862eb089aae295406e8717fab7a99e85cfd573470205070c9620d9b"
+    },
+    {
+      "check": "schemas",
+      "argv": [
+        "python3.11",
+        "-B",
+        "scripts/check-schemas.py"
+      ],
+      "exitCode": 0,
+      "seconds": 6.598,
+      "originalOutputSha256": "8d90030a5385b8f826bdaa8c8f899f3c82e9e2de112a4a05aedeeef17c4e693a",
+      "publicOutput": "Source Commit: cd9feafa9ce67201113aafe909b0bfbd94615a29\nCommand: python3.11 -B scripts/check-schemas.py\nOK YAML: .github/workflows/governance-gate.yml\nOK JSON-SCHEMA: contracts/connectors/v1/capability-package.schema.yaml\nOK JSON-SCHEMA: contracts/connectors/v1/release-lock.schema.yaml\nOK JSON-SCHEMA: contracts/events/ai/artifact.published-v1.schema.json\nOK JSON-SCHEMA: contracts/events/asset/asset.created-v1.schema.json\nOK JSON-SCHEMA: contracts/events/asset/asset.version.created-v1.schema.json\nOK CONTRACT DOCUMENT: contracts/events/catalog.json\nOK JSON-SCHEMA: contracts/events/event-envelope.schema.json\nOK JSON-SCHEMA: contracts/events/media/rendition.published-v1.schema.json\nOK JSON-SCHEMA: contracts/events/policy/policy.published-v1.schema.json\nOK JSON-SCHEMA: contracts/events/source/source.object.deleted-v1.schema.json\nOK JSON-SCHEMA: contracts/events/source/source.object.observed-v1.schema.json\nOK JSON-SCHEMA: contracts/events/storage/cache.complete.verified-v1.schema.json\nOK JSON-SCHEMA: contracts/events/storage/replica.verified-v1.schema.json\nOK JSON-SCHEMA: contracts/events/task/task.attempt.cancellation.requested-v1.schema.json\nOK JSON-SCHEMA: contracts/events/task/task.attempt.cancelled-v1.schema.json\nOK JSON-SCHEMA: contracts/events/task/task.attempt.capability.bound-v1.schema.json\nOK JSON-SCHEMA: contracts/events/task/task.attempt.leased-v1.schema.json\nOK JSON-SCHEMA: contracts/events/task/task.attempt.result.accepted-v1.schema.json\nOK JSON-SCHEMA: contracts/events/task/task.plan.accepted-v1.schema.json\nOK JSON-SCHEMA: contracts/events/task/task.resource.released-v1.schema.json\nOK JSON-SCHEMA: contracts/events/task/task.resource.reserved-v1.schema.json\nOK JSON-SCHEMA: contracts/events/task/task.status.changed-v1.schema.json\nOK JSON-SCHEMA: contracts/events/task/task.step.ready-v1.schema.json\nOK CONTRACT DOCUMENT: contracts/openapi/ai/paths.yaml\nOK CONTRACT DOCUMENT: contracts/openapi/asset/paths.yaml\nOK CONTRACT DOCUMENT: contracts/openapi/common/errors.yaml\nOK CONTRACT DOCUMENT: contracts/openapi/common/http-samples.json\nOK CONTRACT DOCUMENT: contracts/openapi/common/openapi.yaml\nOK CONTRACT DOCUMENT: contracts/openapi/common/schemas.yaml\nOK CONTRACT DOCUMENT: contracts/openapi/config/paths.yaml\nOK CONTRACT DOCUMENT: contracts/openapi/iam/paths.yaml\nOK CONTRACT DOCUMENT: contracts/openapi/media/paths.yaml\nOK CONTRACT DOCUMENT: contracts/openapi/playback/paths.yaml\nOK CONTRACT DOCUMENT: contracts/openapi/policy/paths.yaml\nOK CONTRACT DOCUMENT: contracts/openapi/search/paths.yaml\nOK CONTRACT DOCUMENT: contracts/openapi/source/paths.yaml\nOK CONTRACT DOCUMENT: contracts/openapi/storage/paths.yaml\nOK CONTRACT DOCUMENT: contracts/openapi/task/paths.yaml\nOK JSON-SCHEMA: contracts/policies/v1/context.schema.yaml\nOK JSON-SCHEMA: contracts/policies/v1/policy.schema.yaml\nOK JSON-SCHEMA: contracts/schemas/deployment-profile.schema.yaml\nOK JSON-SCHEMA: contracts/schemas/plugin-manifest.schema.yaml\nOK JSON-SCHEMA: contracts/workers/v1/protocol.schema.yaml\nOK JSON-SCHEMA: contracts/workflows/v1/activity-options.schema.yaml\nOK CONTRACT DOCUMENT: contracts/workflows/v1/catalog.yaml\nOK JSON-SCHEMA: contracts/workflows/v1/replay.schema.yaml\nOK JSON-SCHEMA: specs/coordination/active-work.schema.yaml\nOK JSON-SCHEMA: specs/coordination/planning-revision.schema.yaml\nOK JSON-SCHEMA: specs/coordination/program-plan.schema.yaml\nOK JSON-SCHEMA: specs/coordination/task-completions.schema.yaml\nOK SCHEMA INSTANCE: specs/coordination/active-work.yaml <- specs/coordination/active-work.schema.yaml\nOK SCHEMA INSTANCE: specs/coordination/program-plan.yaml <- specs/coordination/program-plan.schema.yaml\nOK TASK REGISTRY LINK: OPS-049\nOK FOUNDATION ACTIVATION: OPS-049\nOK: Schema, Task Spec, Active Work and Program Plan validation completed\n\nExit Code: 0\n",
+      "publicOutputSha256": "fde3036e2e39352bf4ff2b43c6e84802e01aecc4f55cce31d72a89d8e2eb9cf3"
+    },
+    {
+      "check": "readiness",
+      "argv": [
+        "python3.11",
+        "-B",
+        "scripts/check-project-readiness.py"
+      ],
+      "exitCode": 0,
+      "seconds": 31.849,
+      "originalOutputSha256": "85bb38e3b151f1873eb4d413c17e2de4c5705c2d8c1827378c12decec52ecd7c",
+      "publicOutput": "Source Commit: cd9feafa9ce67201113aafe909b0bfbd94615a29\nCommand: python3.11 -B scripts/check-project-readiness.py\n{\"status\": \"WARN\", \"message\": \"GitHub main branch protection/Ruleset remains an external blocker\"}\n{\"status\": \"WARN\", \"message\": \"Machine contracts not frozen for 10 requirements\"}\n{\"status\": \"WARN\", \"message\": \"Implementation not verified for 10 requirements\"}\n{\"status\": \"PASS\", \"message\": \"Project readiness indexes and Program Plan are structurally consistent\", \"details\": {\"requirements\": 10, \"modules\": 21, \"contractNamespaces\": 40, \"plannedTasks\": 41, \"pocs\": 10, \"waves\": 17, \"contractGapCount\": 10, \"implementationGapCount\": 10}}\n\nExit Code: 0\n",
+      "publicOutputSha256": "e51d1ac1efb4b42e3bebcd5dea3db840529d297dbd3f83ada3febb67350aac7a"
+    },
+    {
+      "check": "secrets",
+      "argv": [
+        "python3.11",
+        "-B",
+        "scripts/check-secrets.py"
+      ],
+      "exitCode": 0,
+      "seconds": 19.361,
+      "originalOutputSha256": "6faf5722af4040b4a57c9a4379ac78ea960e58b15ec3c9077160c75a30c95a14",
+      "publicOutput": "Source Commit: cd9feafa9ce67201113aafe909b0bfbd94615a29\nCommand: python3.11 -B scripts/check-secrets.py\nOK: No high-risk secrets detected\n\nExit Code: 0\n",
+      "publicOutputSha256": "2cc7c3a2776b19094e5bfb09dc318b1742cda9c2a6efa4a81cf6e9a036d0b3b5"
+    }
+  ]
+}
