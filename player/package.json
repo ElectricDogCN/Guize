@@ -1,0 +1,7 @@
+{
+  "name": "@guize/player",
+  "version": "0.1.0",
+  "type": "module",
+  "exports": "./src/player.js",
+  "files": ["src"]
+}

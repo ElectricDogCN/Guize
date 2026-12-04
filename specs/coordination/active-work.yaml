@@ -62,9 +62,9 @@ tasks:
     acquiredAt: '2026-12-04T06:32:20Z'
     expiresAt: '2026-12-10T06:32:20Z'
   issue: 445
-  status: reserved
+  status: in_progress
   baseBranch: main
-  baseSha: 1b3f98029b40d258c172e12cdb44055404482236
+  baseSha: 144a3d09cf4765e01e296a6e69c4a990076df7a1
   programPlan: specs/coordination/program-plan.yaml
   programTaskId: GZ-037
   handoffPath: evidence/GZ-037/handoff.md
@@ -86,4 +86,4 @@ tasks:
   implementer: /root
   reviewer: /root/gz022_planning_independent_review
   integrator: /root
-  agentRole: coordinator
+  agentRole: implementer

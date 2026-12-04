@@ -1,3 +1,21 @@
+# GZ-037 产品交接补充
+
+已公开 [原 Vite 与框架挂载脚本](test-results/framework-host-smoke/framework-smoke.mjs)、[Playwright 生命周期断言](test-results/framework-host-smoke/framework-smoke.py) 和 [执行清单](test-results/framework-host-smoke/execution.json)。清单绑定原输出、实际源码及固定依赖清单，用 [命令](commands.txt) 可复现。两套原框架均覆盖挂载、202 排队、卸载及挂起请求取消。旧准确产品源 `076d8ab4880cf8a3de0f25198727e59c5c701fa7` 的源码、安装及浏览器原件继续适用。当前净变更见 [文件清单](changed-files.md)。
+
+# GZ-037 播放器独立包实施交接
+
+Task GZ-037，Issue [#445](https://github.com/ElectricDogCN/Guize/issues/445)，阶段 `in_progress/implementer`。准确基线 `144a3d09cf4765e01e296a6e69c4a990076df7a1`，受验登记 `00218efce22a5f556ad3c483581c1ce4ea093030`，实施启用 `0df148436b8145878678def5214883baa2da0bd1`，分支 `chore/GZ-037-player-web-component`。Owner ElectricDogCN，Coordinator、Implementer、Integrator 为 /root，Reviewer 为 /root/gz022_planning_independent_review。W5 序号 2，租约至 2026-12-10T06:32:20Z，直接依赖 GZ-005，共享范围为空。
+
+独立 npm 包导出播放器组件。宿主负责播放计划调用与媒体适配。合成测试使用保留的 AV1 文件和 HLS 清单，分别读取初始化和两个分段，验证跨段跳转、就绪和卸载。实际缓存授权、分布式编码和管理端框架由各自集成任务接续。
+
+[文件清单](changed-files.md)、[命令](commands.txt) 与 [固定回执](test-results/fixed-player-package-and-browser.json) 对应 SHA-256 `813dc97020f84c02e188c02b35098bc5e6da210ae270f03c54509b9a56442d38`。回执含发布源、OpenAPI Git 对象、原浏览器和包装记录、HLS 请求顺序与媒体摘要。当前准确源的治理原生校验及官方 CI 按正式 PR 记录。
+
+[受验实际登记原件](test-results/actual-registration-acceptance.json) 包含独立结论、官方清单、11 项实际原生命令、退出码和原始输出，归档 SHA-256 `87d592511412a5816102595951b12ddf692e106cd317df19cf05b196523587d3`。Task Spec 输出中的临时检出路径已归一，保留原始摘要。
+
+Reviewer 核对源码与证据摘要、范围及官方源 CI，Integrator 普通合入后以实际主线复验。撤回时保留准确提交和受验原件。
+
+## 登记交接
+
 # GZ-037 交接
 
 Task GZ-037，Issue [#445](https://github.com/ElectricDogCN/Guize/issues/445)，阶段 `reserved/coordinator`。准确基线 `1b3f98029b40d258c172e12cdb44055404482236`，工作分支 `chore/GZ-037-player-web-component`。Owner ElectricDogCN，Coordinator、Implementer、Integrator 为 `/root`，Reviewer 为 `/root/gz022_planning_independent_review`。W5 集成序号 2，租约至 `2026-12-10T06:32:20Z`。
