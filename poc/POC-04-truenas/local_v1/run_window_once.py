@@ -13,7 +13,7 @@ import sys
 import yaml
 
 from assemble_observations import assemble
-from capture_window import capture_collector
+from capture_window import capture_collector, reap_owned_process
 from file_actions import copy_verified
 from fixture_workspace import FixtureWorkspace
 from native_capture import digest
@@ -72,6 +72,19 @@ def seed_payloads(args, scene_settings, root, records):
         copy_verified(root, fixture_input.relative_to(root).as_posix(), destination.relative_to(root).as_posix(),
                       expected_checksum=expected_hash, expected_bytes=expected_size)
     return fixture_input
+
+
+def initialize_database(command, timeout):
+    completed = False
+    with subprocess.Popen(command, start_new_session=True) as child:
+        try:
+            code = child.wait(timeout=timeout)
+            if code != 0:
+                raise subprocess.CalledProcessError(code, command)
+            completed = True
+        finally:
+            if not completed:
+                reap_owned_process(child)
 
 
 def main():
@@ -149,8 +162,8 @@ def main():
         (root / "changed-control.bin").write_bytes(b"Guize POC-004 synthetic mutation control\n")
         write_json(cfg, settings)
         write_json(root / "capacity-context.json", {**settings["stateContext"], "openlistBuild": settings["openListBuild"]})
-        subprocess.run(["/usr/bin/bash", str(args.bootstrap), str(project / "data/migrations"), str(instance), str(logs),
-                        approved_commit], check=True, timeout=time_left(expires, 160))
+        initialize_database(["/usr/bin/bash", str(args.bootstrap), str(project / "data/migrations"), str(instance), str(logs),
+                             approved_commit], time_left(expires, 160))
         scene = FixtureWorkspace(cfg)
         os.environ["LD_LIBRARY_PATH"] = pg_env["LD_LIBRARY_PATH"]
         socket_directory = instance / "socket"

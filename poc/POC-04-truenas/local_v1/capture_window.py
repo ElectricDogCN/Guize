@@ -30,6 +30,16 @@ def stop_owned_group(group: int) -> None:
     raise RuntimeError("A process remains in the collector's private process group")
 
 
+def reap_owned_process(child: subprocess.Popen) -> None:
+    if child.poll() is None:
+        try:
+            os.killpg(child.pid, SIGKILL)
+        except ProcessLookupError:
+            pass
+        child.wait(timeout=5)
+    stop_owned_group(child.pid)
+
+
 def capture_collector(scene: FixtureWorkspace, configuration: Path, *, timeout: float = 300) -> dict:
     settings, context = scene.settings, scene.settings["runtimeContext"]
     observer = settings["runtimeObserver"]
@@ -51,10 +61,7 @@ def capture_collector(scene: FixtureWorkspace, configuration: Path, *, timeout: 
             try:
                 code = child.wait(timeout=timeout)
             finally:
-                if child.poll() is None:
-                    os.killpg(child.pid, SIGKILL)
-                    child.wait(timeout=5)
-                stop_owned_group(child.pid)
+                reap_owned_process(child)
             end = monotonic_ns()
             if code != 0:
                 raise RuntimeError(f"The native collector exited with status {code}")
