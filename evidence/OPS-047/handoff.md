@@ -1,13 +1,17 @@
-# OPS-047 登记交接
+# OPS-047 实施交接
 
-Task OPS-047，Issue [#479](https://github.com/ElectricDogCN/Guize/issues/479)，阶段 `reserved/coordinator`。基线 `f00f90d4cda625de683627ea5ceb6c29d6e0280e`，分支 `chore/OPS-047-poc004-range-admission`。Owner ElectricDogCN，Coordinator、Implementer、Integrator 为 /root，Reviewer 为 /root/gz022_planning_independent_review。租约和范围以当前 Task Spec 与 Registry 的固定记录为准。
+Task OPS-047，Issue [#479](https://github.com/ElectricDogCN/Guize/issues/479)，阶段 `in_progress/implementer`。基线 `99d14dea071cad373a428c0fd98cd5cfe69018f9`，分支 `chore/OPS-047-poc004-range-admission`。Reviewer 为 /root/gz022_planning_independent_review，Integrator 为 /root。租约、角色及独占范围以现行 Task Spec 和 Registry 为准。
 
-本任务只登记针对 POC-004 的治理准备。[固定范围声明](storage-range-admission-intent.json) 保存四条治理申领、后继三条受保护文件、原 Git 输入和一次联合测量的边界。[原准确源 `0ddc54a78cb073014cfaf299bfd6a58e80ca70be` 的执行归档](test-results/reservation-source-0ddc54a7.json) 保存 13 项原生及普通双父预览的命令、原文、退出 0 与摘要，归档 SHA-256 `22dd702b56b60b5abe55e4fad2aa24232110cd6cb8064aa2d838d621081e0d71`。当前准确修订的源、原生及正式 CI 记录在 [PR #480](https://github.com/ElectricDogCN/Guize/pull/480)。[本轮实际文件](changed-files.md) 与 [命令](commands.txt) 用于交接。
+[实际登记独立接受](test-results/actual-registration-acceptance.json) 和 [首轮官方清单](test-results/actual-registration-inventory.json) 保存 PR #480 的登记原件。[原登记源执行归档](test-results/reservation-source-0ddc54a7.json) 保留 13 项原生和普通双父预览原文、退出与摘要。[固定授权](storage-range-admission-intent.json) 绑定后继身份、三条精确写范围、原父四个 Git 对象及本地 17 项指标。[26 项四路径定向回归](test-results/range-authority-regression.json) 保存源 Git 对象、命令、原始输出和退出 0。需要注册状态的当前仓库检查在实施候选上单独执行。
+
+实施仅修改四条已独占的治理代码和自身生命周期、证据。保持 Program active、GZ-021 已完成记录、POC-004 计划及其他模块权限。固定 OpenList 构建的本地 HTTP 416 诊断正文与来源文件读取计量分开。原始实测继续保留，三个 POC 校验器原件和完整的联合实测阶段留给后继单独准入。
+
+[实施事实变更](changed-files.md) 与 [当前命令](commands.txt) 对应上述基线。[固定实施演练](test-results/implementation-source-b0b1b1b2.json) 保存 `b0b1b1b2b7ab31cadc5e1c1a16f947082b9e3644` 的 13 项原生、27 项定向回归、普通双父预览、命令、输出与退出码。交接修订保持代码、计划和登记原件。更新交接后的准确源与实际复验见实施 PR。
 
 ## 下一阶段
 
-Reviewer 核对 PR #480 当前准确头的完整官方源、作用域、原始输出和固定声明。Integrator 按独立结论以准确头普通合入，复验实际主线的完整官方 CI 与实际登记。登记独立接受后，Coordinator 才在同一声明范围启动正常实施。后继校验器和现场测量各按自己的正式准入。
+Reviewer 按准确源验收四路径证明、原始对象、正常角色与租约、定向回归、完整官方 CI 和独立范围。Integrator 在终审后以准确头普通合入，核验实际完整官方 CI、11 项原生检查和独立实际验收。随后办理正常 Review、Issue 关闭及 Completion。只有本任务完成并释放容量后才可独立登记 OPS-048。
 
 ## 撤回与返修
 
-若候选尚未合入，Coordinator 保留准确头与测试原件，在 PR #480 记录问题并按普通审查修订或关闭候选，同时回读主线未出现本登记。若已合入需停止，Integrator 在当前实际主线上核对本任务仍有的租约、Scope 与依赖，提独立仅元数据的正常取消或后继修复，按准确源、真实主线和独立审查复验后释放自身登记。台账与原始 POC 结果保留。
+若源候选未合入，保留准确头和回执，在本任务 PR 记录失败并按正常审查修订，回读实际主线仍保留原四条治理路径。若已合入，冻结后继准入，保持其他任务推进。在最新实际主线提交范围仅限本任务的返修并保留原证据和历史，走完整官方源、实际主线和独立审查。原始 POC 结果与已有批准始终保留。

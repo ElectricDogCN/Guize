@@ -1,0 +1,5 @@
+{
+  "recordText": "{\r\n  \"runId\": 47311348278,\r\n  \"runNumber\": 1453,\r\n  \"event\": \"push\",\r\n  \"attempt\": 1,\r\n  \"source\": \"75098247729016a76e87311fc668bc692a4db4ba\",\r\n  \"checkout\": \"75098247729016a76e87311fc668bc692a4db4ba\",\r\n  \"tree\": \"709b594cafb0b2dec660011a23016de45d4d3a6a\",\r\n  \"orderedParents\": [\r\n    \"f00f90d4cda625de683627ea5ceb6c29d6e0280e\",\r\n    \"ef17602c37f28b0e95d997e0aaaa18abb7ed3e5e\"\r\n  ],\r\n  \"caseCount\": 1140,\r\n  \"collectionSha256\": \"1eaad9f3ff53a61dd80d847a5d32448e0acd418bf06edd531f0a31d75fb5d24f\",\r\n  \"officialJobDurationsSeconds\": {\r\n    \"Governance Controls\": 169,\r\n    \"Governance Tests (shard 2)\": 518,\r\n    \"Governance Tests (shard 1)\": 549,\r\n    \"Governance Tests (shard 0)\": 779,\r\n    \"Governance Checks\": 5\r\n  }\r\n}\r\n",
+  "sha256": "a81890e009a1abee25a8e62ae07125168e0683ce759ca883ba340fe529b494ab",
+  "originalEncoding": "utf-8"
+}
