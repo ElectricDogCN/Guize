@@ -232,9 +232,9 @@ foundationTasks:
     mergeCommit: 1b3f98029b40d258c172e12cdb44055404482236
   - taskId: OPS-047
     title: 准入 POC-004 的 HTTP 416 证据口径修复
-    status: review
-    completionRef: ISSUE-479
-    mergeCommit: null
+    status: completed
+    completionRef: PR-482
+    mergeCommit: faf77ea80e4eef14e64595faa19f725711c8b412
 waves:
   - {id: W1, order: 1, name: "需求与 POC 计划", maxConcurrent: 2, maxHighRisk: 1}
   - {id: W2, order: 2, name: "OpenAPI + 独立 POC", maxConcurrent: 3, maxHighRisk: 1}
