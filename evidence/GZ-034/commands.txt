@@ -14,3 +14,12 @@ Command: python3.11 -B scripts/check-evidence.py --task GZ-034
 Exit Code: 0
 Result: PASS
 实际命令与原文见 review/implementation-acceptance.json。
+
+GZ-034 原实施合入 `debaa1ac84a7304b300f147153308cbee7351d36`。
+
+正式完成检查
+
+Command: python3.11 -B scripts/check-evidence.py --task GZ-034
+Exit Code: 0
+Result: PASS
+结项审查原件见 completion/review-acceptance.json。

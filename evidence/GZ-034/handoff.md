@@ -1,5 +1,29 @@
 # GZ-034 Worker 实施审查交接
 
+## 当前结项
+
+阶段 `completed/integrator`，工作分支 `chore/GZ-034-worker-wheel`，基线 `3ba8cf94a6ed35c976e2770889c0b9c413f2247a`。Issue [#392](https://github.com/ElectricDogCN/Guize/issues/392) 已按 completed 关闭。已受验正常 Review 为 `3266eaf72b03f8367a5cd5a509b6f65a26c026c0`，原实施 [#469](https://github.com/ElectricDogCN/Guize/pull/469) 合入 `debaa1ac84a7304b300f147153308cbee7351d36`。 [结项回执](completion/review-acceptance.json) 固定官方和原生复验。
+
+Status: COMPLETED
+
+Owner ElectricDogCN，Coordinator、Implementer 和 Integrator 为 /root，Reviewer 为 `/root/gz022_planning_independent_review`。Reviewer 核对精确结项源，Integrator 合入后完整复验，仅释放 GZ-034 登记。核实实际结项后按精确头清理结束分支。插件和跨模块真实联验继续使用现有证据与各任务范围。
+
+### 本次结项实际文件
+
+- `evidence/GZ-034/commands.txt`
+- `evidence/GZ-034/completion/review-acceptance.json`
+- `evidence/GZ-034/handoff.md`
+- `evidence/GZ-034/summary.md`
+- `evidence/GZ-034/test-results/README.md`
+- `specs/coordination/active-work.yaml`
+- `specs/coordination/program-plan.yaml`
+- `specs/coordination/task-completions.yaml`
+- `specs/tasks/GZ-034.md`
+
+## 历史交接
+
+以下保留审查及此前阶段的交接原文。
+
 Task GZ-034，Issue [#392](https://github.com/ElectricDogCN/Guize/issues/392)，阶段 `review/reviewer`，准确基线 `debaa1ac84a7304b300f147153308cbee7351d36`，工作分支 `chore/GZ-034-worker-wheel`。Owner ElectricDogCN，Coordinator、Implementer、Integrator 为 /root，Reviewer 为 `/root/gz022_planning_independent_review`。W5 顺序 1，共享范围为空。
 
 产品实施 [#469](https://github.com/ElectricDogCN/Guize/pull/469) 实际合入 `debaa1ac84a7304b300f147153308cbee7351d36`，实际官方 [#1431](https://github.com/ElectricDogCN/Guize/actions/runs/47264059496)。[正式实施验收](review/implementation-acceptance.json) 可恢复实际独立决定、完整 1,140 项库存、实际原生命令、退出与 11 份输出。[双平台回执](test-results/isolated-worker-wheel-inputs.json) 保留同一 Worker Wheel、40 条固定协议向量、无效 SDK 及受测源码。
