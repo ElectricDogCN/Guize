@@ -7,13 +7,30 @@ from pathlib import Path
 from signal import SIGKILL, SIGTERM
 import subprocess
 import sys
-from time import monotonic_ns
+from time import monotonic, monotonic_ns, sleep
 
 from fixture_workspace import FixtureWorkspace
 from native_capture import CaptureClock, digest
 
 
-def capture_collector(scene: FixtureWorkspace, configuration: Path) -> dict:
+def stop_owned_group(group: int) -> None:
+    """Reap any remaining processes in the collector's private session."""
+    for signal in (SIGTERM, SIGKILL):
+        try:
+            os.killpg(group, signal)
+        except ProcessLookupError:
+            return
+        deadline = monotonic() + 5
+        while monotonic() < deadline:
+            try:
+                os.killpg(group, 0)
+            except ProcessLookupError:
+                return
+            sleep(0.05)
+    raise RuntimeError("A process remains in the collector's private process group")
+
+
+def capture_collector(scene: FixtureWorkspace, configuration: Path, *, timeout: float = 300) -> dict:
     settings, context = scene.settings, scene.settings["runtimeContext"]
     observer = settings["runtimeObserver"]
     program = Path(__file__).with_name("joint_runtime.py").resolve(strict=True)
@@ -32,16 +49,12 @@ def capture_collector(scene: FixtureWorkspace, configuration: Path) -> dict:
         with subprocess.Popen(args, cwd=scene.retained, env=env, stdin=subprocess.DEVNULL, stdout=out, stderr=err,
                               start_new_session=True) as child:
             try:
-                code = child.wait(timeout=300)
-            except (subprocess.TimeoutExpired, KeyboardInterrupt):
+                code = child.wait(timeout=timeout)
+            finally:
                 if child.poll() is None:
-                    os.killpg(child.pid, SIGTERM)
-                    try:
-                        child.wait(timeout=15)
-                    except subprocess.TimeoutExpired:
-                        os.killpg(child.pid, SIGKILL)
-                        child.wait(timeout=5)
-                raise
+                    os.killpg(child.pid, SIGKILL)
+                    child.wait(timeout=5)
+                stop_owned_group(child.pid)
             end = monotonic_ns()
             if code != 0:
                 raise RuntimeError(f"The native collector exited with status {code}")

@@ -19,6 +19,14 @@ from fixture_workspace import FixtureWorkspace
 from native_capture import digest
 
 
+def time_left(expires, operation_limit):
+    cleanup_budget = 60
+    remaining = (expires - datetime.now(timezone.utc)).total_seconds() - cleanup_budget
+    if remaining <= 0:
+        raise TimeoutError("The approved window has no remaining time for this phase and cleanup")
+    return min(remaining, operation_limit)
+
+
 def write_json(path, value):
     with path.open("x", encoding="utf-8") as stream:
         json.dump(value, stream, indent=2, sort_keys=True)
@@ -54,14 +62,14 @@ def read_approved_inputs(args, draft, reviewer):
 def seed_payloads(args, scene_settings, root, records):
     expected_size = scene_settings["sampleBytes"]
     expected_hash = scene_settings["sampleChecksum"]
-    fixture_input = root / "approved-input.bin"
+    fixture_input = records / scene_settings["inputArtifactRef"]
     with args.sample.open("rb") as original, fixture_input.open("xb") as retained:
         shutil.copyfileobj(original, retained)
     payloads = scene_settings["baselinePayloads"].values()
     physical_paths = [records / ref for ref in payloads]
     physical_paths += [root / "volume" / scene_settings["livePath"], root / "volume" / scene_settings["capacity"]["liveCachePath"]]
     for destination in physical_paths:
-        copy_verified(root, fixture_input.name, destination.relative_to(root).as_posix(),
+        copy_verified(root, fixture_input.relative_to(root).as_posix(), destination.relative_to(root).as_posix(),
                       expected_checksum=expected_hash, expected_bytes=expected_size)
     return fixture_input
 
@@ -111,10 +119,11 @@ def main():
     parent_namespace = int(os.environ["GUIZE_POC004_PARENT_MOUNT_NAMESPACE"])
     if Path("/proc/self/ns/mnt").stat().st_ino == parent_namespace or os.getuid() == 0:
         raise ValueError("Use a private mount namespace for the disposable storage volume")
-    subprocess.run(["/usr/sbin/ip", "link", "set", "lo", "up"], check=True, timeout=10)
+    subprocess.run(["/usr/sbin/ip", "link", "set", "lo", "up"], check=True, timeout=time_left(expires, 10))
 
     os.umask(0o077)
     args.output.mkdir(mode=0o700)
+    started = datetime.now(timezone.utc)
     root.mkdir(mode=0o700)
     records, volume, instance = (root / name for name in ("records", "volume", "database"))
     records.mkdir()
@@ -128,10 +137,11 @@ def main():
     lib = pg.parents[2] / "x86_64-linux-gnu"
     pg_env["LD_LIBRARY_PATH"] = str(lib) + ":" + pg_env.get("LD_LIBRARY_PATH", "")
     mounted = False
+    capture_complete = False
     try:
         subprocess.run(["/usr/bin/mount", "-t", "tmpfs", "-o",
                         f"size={settings['capacity']['watermarks']['capacityBytes']},mode=0700,nosuid,nodev,noexec",
-                        "guize-poc004-fixture", str(volume)], check=True, timeout=10)
+                        "guize-poc004-fixture", str(volume)], check=True, timeout=time_left(expires, 10))
         mounted = True
         for folder in ("source", "capacity"):
             (volume / folder).mkdir()
@@ -140,7 +150,7 @@ def main():
         write_json(cfg, settings)
         write_json(root / "capacity-context.json", {**settings["stateContext"], "openlistBuild": settings["openListBuild"]})
         subprocess.run(["/usr/bin/bash", str(args.bootstrap), str(project / "data/migrations"), str(instance), str(logs),
-                        approved_commit], check=True, timeout=160)
+                        approved_commit], check=True, timeout=time_left(expires, 160))
         scene = FixtureWorkspace(cfg)
         os.environ["LD_LIBRARY_PATH"] = pg_env["LD_LIBRARY_PATH"]
         socket_directory = instance / "socket"
@@ -148,17 +158,21 @@ def main():
         for case, catalog in catalogs.items():
             template = "template0" if case == "restored" else "poc006_trial_template"
             subprocess.run([str(pg / "createdb"), "-h", str(socket_directory), "--template", template, catalog],
-                           check=True, timeout=20)
+                           check=True, timeout=time_left(expires, 20))
             if case != "restored":
-                scene.database(case).seed(fixture_input)
-        receipt = capture_collector(scene, cfg)
+                database = scene.database(case)
+                database.seed(fixture_input, timeout=time_left(expires, 30))
+        receipt = capture_collector(scene, cfg, timeout=time_left(expires, 300))
         write_json(scene.record(settings["nativeArtifacts"]["runtimeExecution"]), receipt)
         report_ref = assemble(scene)
         if datetime.now(timezone.utc) >= expires:
             raise TimeoutError("Observation exceeded the approved field window")
         write_json(evidence / "case-topology.json", {"catalogs": catalogs, "sha256": settings["sampleChecksum"],
                                                     "schemaBootstrapRef": "schema-bootstrap/resource.json",
+                                                    "schemaBootstrapUse": "Reuse the pinned schema initializer only",
+                                                    "inputArtifactRef": settings["inputArtifactRef"],
                                                     "nativeResultRef": report_ref, "casesAreIndependent": True})
+        capture_complete = True
     finally:
         stopped = False
         exported = False
@@ -184,6 +198,12 @@ def main():
             raise RuntimeError("The exact disposable root did not fully detach")
         if stopped and exported:
             shutil.rmtree(root)
+        ended = datetime.now(timezone.utc)
+        write_json(args.output / "field-window.json", {"startedAt": started.isoformat(), "finishedAt": ended.isoformat(),
+                     "resourceValidUntil": expires.isoformat(), "withinApprovedWindow": ended <= expires,
+                     "privateRootCleaned": not root.exists(), "captureCompleted": capture_complete})
+    if ended > expires:
+        raise TimeoutError("The complete field setup, capture and cleanup crossed the approved window")
 
 
 if __name__ == "__main__":

@@ -59,10 +59,10 @@ class FixtureDatabase:
     def query(self, *arguments: str) -> str:
         return self.psql(*arguments).stdout.strip()
 
-    def psql(self, *arguments: str):
+    def psql(self, *arguments: str, timeout: float = 30):
         return subprocess.run(
             [*self.command, *arguments], cwd=self.cwd, env=self.environment,
-            capture_output=True, check=True, text=True, encoding="utf-8", timeout=30,
+            capture_output=True, check=True, text=True, encoding="utf-8", timeout=timeout,
         )
 
     def identity(self) -> dict:
@@ -73,10 +73,11 @@ class FixtureDatabase:
                          "'tcpListenAddresses', current_setting('listen_addresses'))")
         return json.loads(raw)
 
-    def seed(self, sample: Path) -> None:
+    def seed(self, sample: Path, *, timeout: float = 30) -> None:
         source = Path(__file__).with_name("fixture_seed.sql")
         sample_hash = digest(sample).removeprefix("sha256:")
-        self.query("-v", f"sample_size={sample.stat().st_size}", "-v", f"sample_sha={sample_hash}", "-f", str(source))
+        self.psql("-v", f"sample_size={sample.stat().st_size}", "-v", f"sample_sha={sample_hash}", "-f", str(source),
+                  timeout=timeout)
 
     def backup(self, archive: Path) -> dict:
         source = self.identity()
