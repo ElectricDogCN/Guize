@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "kind": "local_poc004_range_evidence_scope_authorization",
+  "authorityTaskId": "OPS-047",
+  "successorTaskId": "OPS-048",
+  "reservationParent": "f00f90d4cda625de683627ea5ceb6c29d6e0280e",
+  "issue": 479,
+  "sourceMeasurementIssue": 444,
+  "authorityClaims": [
+    "AGENTS.md",
+    "scripts/poc-contract-repair-admission.py",
+    "scripts/check-program-lifecycle-guards.py",
+    "tests/governance/test_poc_contract_repair_admission.py"
+  ],
+  "repairPaths": [
+    "specs/poc/check_program.py",
+    "specs/poc/program.schema.yaml",
+    "specs/poc/test_program.py"
+  ],
+  "targetParentBindings": {
+    "specs/poc/check_program.py": {
+      "gitObject": "a9758d43db80290d2d7baf55ab5a97854293093d",
+      "sha256": "31f3443a01dc17448a43df9dd2bea48464e7e08632a0d9b1503f6d556cfc7e66"
+    },
+    "specs/poc/program.schema.yaml": {
+      "gitObject": "81071def6615928ef484cd94949341696c4922aa",
+      "sha256": "74b5218c3e8b126727ddb15b9830240e9ee0b5a1eb73558c2f6ae138e70934d7"
+    },
+    "specs/poc/test_program.py": {
+      "gitObject": "ac4521fecb48092769fd096f5df0c04205ba6282",
+      "sha256": "75e3d01556dcba870bf6ed65c8f0f840b14f7c037a23e69990bc352769c81d80"
+    },
+    "specs/poc/plans/POC-004.yaml": {
+      "gitObject": "d743c7d99b229b214a014fd984cc5681076a1b7c",
+      "sha256": "63dbe2b7591c9e0a48411882b644f14ea88cd63cf532fd3b3aed92e2f75a390e"
+    }
+  },
+  "frozenLocalMeasurements": [
+    "sequential_throughput",
+    "io_latency",
+    "watermark_behavior",
+    "concurrent_workload_stability",
+    "failure_recovery",
+    "incomplete_replica_rejected",
+    "hash_mismatch_replica_rejected",
+    "cache_eviction_preserves_authoritative_state",
+    "replica_migration_preserves_old_valid_copy",
+    "local_authenticated_reads",
+    "local_range_correctness",
+    "local_read_hash_verified",
+    "local_capacity_reservations_preserved",
+    "openlist_disconnect_recovery",
+    "local_backup_restore_verified",
+    "local_minimum_free_bytes",
+    "local_maximum_reserved_bytes"
+  ],
+  "respectsActualSourceContentReadCount": true,
+  "appliesOnlyToFixedQualifiedOpenListBuild": true,
+  "previousFixtureObservations": "https://github.com/ElectricDogCN/Guize/issues/444#issuecomment-7384036358",
+  "formalJointWindow": {
+    "resource": "RES-OPENLIST-LOCAL",
+    "sample": "SAMPLE-STORAGE-FIXTURE",
+    "physicalScope": "disposable OpenList, bounded storage and Unix-socket PostgreSQL",
+    "entryRequirements": [
+      "Prospective normal approval of the local HTTP 416 contract and fixed compatible OpenList build",
+      "Bind one approved immutable input, exact client/observer binaries and governed PostgreSQL baseline"
+    ],
+    "sameWindowSequence": [
+      "Capture baseline capacity and DB projection, then full and bounded authenticated reads",
+      "Exercise incomplete and bad-checksum copy decisions without changing the old authoritative state",
+      "Capture partial read, real service restart and verified recovery with distinct native PIDs",
+      "Overlap two native reads, verified migration and backup/restore in one positive interval",
+      "Capture ordered fill, pause, cache eviction, and resume with kernel free bytes and active reservations",
+      "Verify raw output, actual timings and all 17 frozen thresholds against one approved window"
+    ]
+  },
+  "repairRequiresIndependentReservation": true,
+  "repairRequiresActualValidatedAuthorityCompletion": true,
+  "historicalExecutionRebindingAllowed": false,
+  "testAndTimeoutPolicyUnchanged": true
+}
