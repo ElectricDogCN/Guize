@@ -10,3 +10,13 @@ python player/test/browser.py . <原合成素材目录>
 python player/test/hls_browser.py . <原合成素材目录>
 React/Vue 调用以及浏览器、独立包和分段回执见 test-results/fixed-player-package-and-browser.json。
 实际登记的独立审查、官方 CI 及原生命令见 test-results/actual-registration-acceptance.json。
+
+React/Vue 原实际执行复现
+
+使用 execution.json 给出的 Git 对象恢复 POC-08 package.json 和 package-lock.json，在独立依赖目录用 npm ci 安装这些固定依赖。将该目录的 node_modules 绝对路径记为 deps。
+
+在一个空测试目录中，按相对路径放置 player/src/player.js。将框架脚本 framework-smoke.mjs 和 framework-smoke.py 放在该测试目录根部。使用含 Playwright 和 Chromium 的 Python 环境，从该目录执行：
+
+node framework-smoke.mjs "<deps>"
+
+脚本使用构建出的相同组件，对 React/Vue 分别检查挂载、排队、卸载及请求取消，输出 framework-smoke-result.json。

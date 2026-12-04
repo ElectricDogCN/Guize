@@ -1,0 +1,37 @@
+{
+  "taskId": "GZ-037",
+  "fixedSource": {
+    "player/src/player.js": "afec234c9e0cbad3fcf345ad72d33dd9293eb7ad773aa325cfdc6640daf7f091"
+  },
+  "harnessSourceSha256": {
+    "framework-smoke.py": "e68ac54b569500fb1947a49f5bb80e7673541670bb5a58c411ec247333258d16",
+    "framework-smoke.mjs": "7a926d2ceedc481b49d4d066f0f88709171527c969371b1c6767cb84d8909cce"
+  },
+  "fixedDependencyInputs": {
+    "poc/POC-08-frontend-framework/package.json": "da5ba45cc9ce4c7e74817a7ca1ec685ff1a02a6c",
+    "poc/POC-08-frontend-framework/package-lock.json": "3fce9d77b242f830ca586f1008f09df29d9a964c"
+  },
+  "browserReceipt": {
+    "path": "evidence/GZ-037/test-results/fixed-player-package-and-browser.json",
+    "key": "framework-smoke-result.json",
+    "sha256": "91012ae2da151ca18fef42086fab953284a8294047c86cc47bbe23c48adf3a3c"
+  },
+  "historicalCommand": [
+    "node",
+    "framework-smoke.mjs",
+    "<absolute locked node_modules directory>"
+  ],
+  "versions": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "vue": "3.5.46",
+    "vite": "6.4.2"
+  },
+  "browser": "151.0.7922.34",
+  "tested": [
+    "mount",
+    "202 queued without media",
+    "unmount",
+    "pending request abort"
+  ]
+}
