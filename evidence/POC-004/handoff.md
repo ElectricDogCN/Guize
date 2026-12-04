@@ -1,3 +1,19 @@
+# POC-004 正常激活交接
+
+Issue [#444](https://github.com/ElectricDogCN/Guize/issues/444)。准确基线 `a14a04acb7beb49cd3777e6a8c5cfb791daebabb`，工作分支 `chore/POC-004-local-openlist-validation`，阶段 `in_progress/implementer`。独立审核人为 /root/gz022_planning_independent_review，使用原登记的共享、独占范围与租约。
+
+受验 [登记 PR #490](https://github.com/ElectricDogCN/Guize/pull/490) 和 [实际源 CI](https://github.com/ElectricDogCN/Guize/actions/runs/47381881063) 的独立结论、库存和 11 项原始输出见 [登记原件](activation/actual-reservation-acceptance.json)。本轮八条路径列于[清单](changed-files.md)， [命令](commands.txt)和[验证索引](test-results/README.md)记录当前入口。
+
+## 下一阶段
+
+先复核准确源与实际主线的完整 CI 和独立审查，再准备样本、资源、观察器的前瞻批准。本轮只推进任务角色。联合测量须在其固定窗口内执行，并绑定同一合成输入、OpenList 构建、容量配置和数据库初态。
+
+## 撤回与返修
+
+合入前保留准确候选和原命令，按实际审查修订。合入后若需返修，在当前主线上恢复准确登记状态，保留原实验与审批记录并重新核验准确主线。
+
+## 历史交接
+
 # POC-004 本地 OpenList 验收交接
 
 Issue [#444](https://github.com/ElectricDogCN/Guize/issues/444)。本轮为 `reserved/coordinator`，基线 `c423119488b68d6e4c017a3c05262c519cc0f357`，登记分支 `chore/POC-004-local-openlist-validation-reservation`，工作分支 `chore/POC-004-local-openlist-validation`。独立审核人为 /root/gz022_planning_independent_review，租约以 Task Spec 和 Registry 为准。
