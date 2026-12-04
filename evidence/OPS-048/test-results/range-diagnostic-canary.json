@@ -1,0 +1,21 @@
+{
+  "exactPatchSha256": "459a70db43bab7ab0ca2eb4adb15903627bb4572e3ba976398431c1cf70baca3",
+  "baselineMain": "20c114b32ca03c9e0aaf9a830ecf77eb644b1d61",
+  "exitCode": 0,
+  "portableArgv": [
+    "python3.11",
+    "-B",
+    "evidence/OPS-048/test-results/run-range-diagnostic-canary.py"
+  ],
+  "fixedCases": 5,
+  "output": {
+    "recordText": "PASS: empty legacy response and four exact diagnostic cases via validate_repository\n",
+    "sha256": "556e1c2985db6dd2271f0085193e57267eb12f2c4289a83b0368e1a06e8c9c7f",
+    "originalEncoding": "utf-8"
+  },
+  "sourceGitObjects": {
+    "specs/poc/check_program.py": "bc22457a4f47de594fbb2ac84efe2a30a55100db",
+    "specs/poc/program.schema.yaml": "73b3d1e2a9be7c8e3a2b6b6b1f11d718cd3e44f9",
+    "specs/poc/test_program.py": "2c1ad86154f651253f39fad5a7bf4c16c66eba76"
+  }
+}

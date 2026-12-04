@@ -1,3 +1,8 @@
+python3.11 -B scripts/run-task-scope-gate.py --task OPS-048 --base 20c114b32ca03c9e0aaf9a830ecf77eb644b1d61
+python3.11 -B evidence/OPS-048/test-results/run-range-diagnostic-canary.py
+定向命令的退出码和输出见 test-results/range-diagnostic-canary.json。
+
+历史登记命令
 python3.11 -B scripts/check-task-file.py --task OPS-048
 python3.11 -B scripts/check-evidence.py --task OPS-048
 python3.11 -B scripts/run-task-scope-gate.py --task OPS-048 --base 87010bda3ed1f3407cab811a134b51e9abdd22f1

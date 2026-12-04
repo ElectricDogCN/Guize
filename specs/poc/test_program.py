@@ -7390,6 +7390,31 @@ class TestPocProgram(unittest.TestCase):
             for file,raw in files.items():file.write_bytes(raw)
             data=copy.deepcopy(original);request=next(r for r in report_original['objects'][0]['requests'] if r['case']=='unsatisfiable');location=root/request['originAccessRef'];origin=load_yaml(location);origin['objectReadCount']=1;write_yaml(location,origin)
             self.assertIn('qualified local storage POC-004: unsatisfiable Range must not read protected object bytes',validate(data))
+            diagnostic = b'invalid range: failed to overlap\n'
+            approved_diagnostic = dict(byteCount=len(diagnostic), sha256='sha256:'+hashlib.sha256(diagnostic).hexdigest())
+            for purpose, policy_value, body, file_bytes, allowed in (
+                ('approved diagnostic', approved_diagnostic, diagnostic, 0, True),
+                ('unapproved diagnostic', None, diagnostic, 0, False),
+                ('different diagnostic bytes', approved_diagnostic, b'X'+diagnostic[1:], 0, False),
+                ('object bytes with approved diagnostic', approved_diagnostic, diagnostic, 1, False),
+            ):
+                for file,raw in files.items():
+                    file.write_bytes(raw)
+                data=copy.deepcopy(original)
+                report=copy.deepcopy(report_original)
+                config=copy.deepcopy(config_original)
+                if policy_value is not None:
+                    config['configuration']['localStoragePolicy']['unsatisfiableRangeDiagnostic']=policy_value
+                request=next(row for row in report['objects'][0]['requests'] if row['case']=='unsatisfiable')
+                (root/request['responseRef']).write_bytes(body)
+                request.update(responseSha256='sha256:'+hashlib.sha256(body).hexdigest(),originByteCount=file_bytes)
+                write_yaml(report_path,report)
+                write_yaml(config_path,config)
+                errors=validate(data)
+                if allowed:
+                    self.assertEqual(errors,[],purpose)
+                else:
+                    self.assertIn('qualified local storage POC-004: unsatisfiable Range status/header/body mismatch',errors,purpose)
             # Counts need not equal one; an unsatisfiable request may fail before any origin call.
             for case,counts in (('full',(2,3)),('unsatisfiable',(0,0))):
                 for file,raw in files.items():file.write_bytes(raw)
