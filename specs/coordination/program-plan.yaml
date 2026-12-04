@@ -222,7 +222,7 @@ foundationTasks:
     mergeCommit: 3fab25f7c83435c1a59695b70696a3adbe26a6b0
   - taskId: OPS-045
     title: 登记 GZ-034 Worker 独立交付
-    status: in_progress
+    status: review
     completionRef: ISSUE-462
     mergeCommit: null
 waves:
