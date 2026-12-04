@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 2,
+  "kind": "v1-implementation-split",
+  "taskId": "OPS-046",
+  "issue": 466,
+  "reservationParent": "3266eaf72b03f8367a5cd5a509b6f65a26c026c0",
+  "parentTaskId": "GZ-012",
+  "originalParentSha256": "4aa317a5fdeac1a40eab69071a5fe068f3ffa9d3afc3f62053340c3bff282495",
+  "child": {
+    "taskId": "GZ-037",
+    "title": "独立构建播放器 Web Component 骨架",
+    "kind": "scaffold",
+    "status": "planned",
+    "workPackage": "WP-M0-06",
+    "riskLevel": "medium",
+    "ownerRole": "task-owner-agent",
+    "reviewerRole": "independent-review-agent",
+    "coordinationGroup": "gz-037",
+    "wave": "W5",
+    "integrationOrder": 2,
+    "dependsOn": [
+      "GZ-005"
+    ],
+    "requirementIds": [
+      "REQ-V1-0003"
+    ],
+    "moduleIds": [
+      "MOD-PLAYER"
+    ],
+    "outputPaths": [
+      "player/package.json",
+      "player/package-lock.json",
+      "player/src/**",
+      "player/test/**",
+      "player/README.md",
+      "evidence/GZ-037/**"
+    ],
+    "sharedPaths": [],
+    "producesContracts": [],
+    "consumesContracts": [
+      "OPENAPI-V1"
+    ],
+    "acceptanceIds": [],
+    "pocIds": [],
+    "issue": null,
+    "branchPattern": "chore/GZ-037-*",
+    "exitGate": "独立打包播放器 Web Component，固定播放计划的 OpenAPI 接口以及合成媒体的加载、状态和卸载行为。管理端框架接入与整套语言 CI 由 GZ-012 联验。"
+  }
+}
