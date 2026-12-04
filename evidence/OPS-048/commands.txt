@@ -1,3 +1,10 @@
+OPS-048 正常审查验证，固定基线 2c13e1aaa958b25c68cf38f64d8509191534ef83
+python3.11 -B scripts/check-task-file.py --task OPS-048
+python3.11 -B scripts/check-evidence.py --task OPS-048
+python3.11 -B scripts/run-task-scope-gate.py --task OPS-048 --base 2c13e1aaa958b25c68cf38f64d8509191534ef83
+原实际实施的 11 项原始输出及退出码见 review/implementation-acceptance.json。
+
+以前阶段命令
 python3.11 -B scripts/run-task-scope-gate.py --task OPS-048 --base 20c114b32ca03c9e0aaf9a830ecf77eb644b1d61
 python3.11 -B evidence/OPS-048/test-results/run-range-diagnostic-canary.py
 定向命令的退出码和输出见 test-results/range-diagnostic-canary.json。
