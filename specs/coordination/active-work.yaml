@@ -6,45 +6,6 @@ policy:
   bootstrapTasks:
   - GZ-003
 tasks:
-- taskId: OPS-045
-  issue: 462
-  title: 登记 GZ-034 Worker 独立交付
-  status: review
-  riskLevel: high
-  owner: ElectricDogCN
-  coordinator: /root
-  implementer: /root
-  reviewer: /root/gz022_planning_independent_review
-  integrator: /root
-  agentRole: reviewer
-  branch: chore/OPS-045-v1-worker-planning
-  baseBranch: main
-  baseSha: 0f0af745d9f0e8bcd36d35fd957081d4d484e1c1
-  workPackage: WP-M0-01
-  programPlan: specs/coordination/program-plan.yaml
-  programTaskId: OPS-045
-  programWave: FOUNDATION
-  requirementIds:
-  - REQ-V1-0010
-  moduleIds:
-  - MOD-GOV
-  producesContracts: []
-  consumesContracts:
-  - CONTRACT-PROGRAM-PLAN
-  - CONTRACT-TASK-SPEC
-  - CONTRACT-ACTIVE-WORK
-  coordinationGroup: v1-worker-split-planning
-  dependsOn:
-  - OPS-033
-  exclusivePaths:
-  - specs/coordination/program-plan.yaml
-  sharedPaths: []
-  handoffPath: evidence/OPS-045/handoff.md
-  integrationStrategy: merge
-  integrationOrder: 36
-  lease:
-    acquiredAt: '2026-12-03T18:19:45Z'
-    expiresAt: '2026-12-09T18:19:45Z'
 - taskId: GZ-034
   title: 建立可独立打包和安装的 Python Worker 启动入口
   owner: ElectricDogCN

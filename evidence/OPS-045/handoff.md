@@ -1,3 +1,30 @@
+# OPS-045 正常结项交接
+
+status: COMPLETED
+
+Task OPS-045，Issue [#462](https://github.com/ElectricDogCN/Guize/issues/462)，阶段 `completed/integrator`，准确集成基线 `7f0d8fcd8f1113c3859e460a1f87308412050701`，工作分支 `chore/OPS-045-v1-worker-planning`。Owner ElectricDogCN，Coordinator、Implementer、Integrator 为 `/root`，Reviewer 为 `/root/gz022_planning_independent_review`。Foundation 集成顺序为 36，共享写范围为空。
+
+Worker 规划由 [#464](https://github.com/ElectricDogCN/Guize/pull/464) 真实合入 `a509cb5f19417d25ba80dd335b0ee90b75687f53`。正常 [Review #467](https://github.com/ElectricDogCN/Guize/pull/467) 经独立审核后实际合入 `7f0d8fcd8f1113c3859e460a1f87308412050701`。从[受验审查原件](completion/normal-review-receipts.json) 可以逐字恢复实际 Review 的独立决定、官方源与实际 1,140 项、11 条实际原生命令和输出，以及 Issue #462 实际 `closed/completed` 回读。
+
+## 本轮净变更
+
+- `evidence/OPS-045/commands.txt`
+- `evidence/OPS-045/completion/normal-review-receipts.json`
+- `evidence/OPS-045/handoff.md`
+- `evidence/OPS-045/summary.md`
+- `evidence/OPS-045/test-results/README.md`
+- `specs/coordination/active-work.yaml`
+- `specs/coordination/program-plan.yaml`
+- `specs/tasks/OPS-045.md`
+
+## 验收与回退
+
+Reviewer 核对准确 Completion 源、真实 Issue、完整官方源及当前 PR 上同头的原生命令、输出和退出码。Integrator 以准确源常规合入，再从实际主线上核对自身完成记录和容量释放、其他活动项以及完整官方 CI。仅在实际独立签收后按准确 Git lease 清理本任务结束的远端工作分支。GZ-034 继续按自己的范围和状态验收。
+
+若 Completion 候选未合入，保留准确源、原始失败日志和 PR，按普通流程修订或关闭。若实际主线复验失败，保留实际 SHA 和完整证据，回读 Issue 和活动记录，通过正规后继修订恢复正确状态，再执行完整官方与独立审查。
+
+## 旧阶段交接
+
 # OPS-045 正常审查交接
 
 Task OPS-045，Issue [#462](https://github.com/ElectricDogCN/Guize/issues/462)，阶段 `review/reviewer`，工作分支 `chore/OPS-045-v1-worker-planning`，本轮基线 `0f0af745d9f0e8bcd36d35fd957081d4d484e1c1`。Owner ElectricDogCN，Coordinator、Implementer、Integrator 为 `/root`，Reviewer 为 `/root/gz022_planning_independent_review`。Foundation 集成序号 36，共享写范围为空。
