@@ -242,7 +242,7 @@ foundationTasks:
     mergeCommit: 2c13e1aaa958b25c68cf38f64d8509191534ef83
   - taskId: OPS-049
     title: 准入 POC-004 固定实测归档校验修复
-    status: reserved
+    status: in_progress
     completionRef: ISSUE-498
     mergeCommit: null
 waves:
