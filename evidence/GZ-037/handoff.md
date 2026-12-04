@@ -1,3 +1,21 @@
+# GZ-037 播放器 实施审查交接
+
+Task GZ-037，Issue [#445](https://github.com/ElectricDogCN/Guize/issues/445)，阶段 `review/reviewer`，准确基线 `5d16fa41de21ae71db225abb5c0bf7737f7559ca`，工作分支 `chore/GZ-037-player-web-component`。Owner ElectricDogCN，Coordinator、Implementer、Integrator 为 /root，Reviewer 为 `/root/gz022_planning_independent_review`。W5 顺序 2，共享范围为空。
+
+产品实施 [#476](https://github.com/ElectricDogCN/Guize/pull/476) 实际合入 `033417a913718814a8140e868a2dd0baad2db355`。[正式实施验收](review/implementation-acceptance.json) 可恢复实际独立决定、[完整官方 CI](https://github.com/ElectricDogCN/Guize/actions/runs/47295841693) 的 1,140 项库存、实际原生命令、退出与 11 份输出。[固定回执](test-results/fixed-player-package-and-browser.json) 保留实际 npm 包、离线安装、合成 AV1/HLS 和浏览器结果。[框架执行清单](test-results/framework-host-smoke/execution.json) 绑定 React/Vue 测试原件和依赖锁。
+
+- `evidence/GZ-037/changed-files.md`
+- `evidence/GZ-037/commands.txt`
+- `evidence/GZ-037/handoff.md`
+- `evidence/GZ-037/review/implementation-acceptance.json`
+- `specs/coordination/active-work.yaml`
+- `specs/coordination/program-plan.yaml`
+- `specs/tasks/GZ-037.md`
+
+Reviewer 核对本头及当前 PR 的完整原生与官方源，Integrator 按准确头合入并验证实际主线。实际验证通过后办理 Issue 关闭与单独正式 Completion。若候选或实际验证失败，保留源码和原件，按当前阶段修订。
+
+## 历史实施交接
+
 # GZ-037 产品交接补充
 
 已公开 [原 Vite 与框架挂载脚本](test-results/framework-host-smoke/framework-smoke.mjs)、[Playwright 生命周期断言](test-results/framework-host-smoke/framework-smoke.py) 和 [执行清单](test-results/framework-host-smoke/execution.json)。清单绑定原输出、实际源码及固定依赖清单，用 [命令](commands.txt) 可复现。两套原框架均覆盖挂载、202 排队、卸载及挂起请求取消。旧准确产品源 `076d8ab4880cf8a3de0f25198727e59c5c701fa7` 的源码、安装及浏览器原件继续适用。当前净变更见 [文件清单](changed-files.md)。
