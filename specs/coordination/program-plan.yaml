@@ -242,9 +242,9 @@ foundationTasks:
     mergeCommit: 2c13e1aaa958b25c68cf38f64d8509191534ef83
   - taskId: OPS-049
     title: 准入 POC-004 固定实测归档校验修复
-    status: review
-    completionRef: ISSUE-498
-    mergeCommit: null
+    status: completed
+    completionRef: PR-500
+    mergeCommit: 3f435bf4059f7c561f708982368e7057b6e040d5
 waves:
   - {id: W1, order: 1, name: "需求与 POC 计划", maxConcurrent: 2, maxHighRisk: 1}
   - {id: W2, order: 2, name: "OpenAPI + 独立 POC", maxConcurrent: 3, maxHighRisk: 1}

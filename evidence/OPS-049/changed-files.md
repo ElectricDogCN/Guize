@@ -1,3 +1,19 @@
+# OPS-049 正常结项变更
+
+基线 `358cba4af47cfabd52207d42b8de0b795950d3cd`。本阶段 9 条实际路径。
+
+- `evidence/OPS-049/changed-files.md`
+- `evidence/OPS-049/commands.txt`
+- `evidence/OPS-049/completion/normal-review-receipts.json`
+- `evidence/OPS-049/handoff.md`
+- `evidence/OPS-049/summary.md`
+- `evidence/OPS-049/test-results/README.md`
+- `specs/coordination/active-work.yaml`
+- `specs/coordination/program-plan.yaml`
+- `specs/tasks/OPS-049.md`
+
+## 历史路径
+
 # OPS-049 正常 Review 变更
 
 - `evidence/OPS-049/changed-files.md`
