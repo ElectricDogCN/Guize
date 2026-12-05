@@ -1,0 +1,13 @@
+{
+  "taskId": "POC-004",
+  "scope": "reserved/coordinator",
+  "acceptedArchiveValidatorMain": "e361fb8334493ae66ae016b83d05fe979557cb5c",
+  "acceptedArchiveValidatorCompletionSha256": "7b9a18ef73db014afdf35da759fed481c619b75a122dfd3adaf6c7c893aea6c9",
+  "officialMainInventorySha256": "c1ff3c5fe98f964836d208b47a397b4fef5ac850b2eaa06bbf8c9ecb892262b7",
+  "retainedFieldSource": "975352361c3d094437153f07d3642b342aac56a1",
+  "retainedWaitCheckpointSha256": "e95dbe874c6971d03fdb495478aec85a54eeba146c90b94efe1b44129ca58082",
+  "retainedProjectionFileSha256": "b9827d3733d8045a7b2ab04f10a2dcec381cedd8ecd58e8574d88f3f2c8af809",
+  "retainedProjectionRawReferences": 130,
+  "existingMeasurements": 17,
+  "fieldRepeatRequested": false
+}

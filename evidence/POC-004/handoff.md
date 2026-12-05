@@ -1,3 +1,13 @@
+# POC-004 恢复登记交接
+
+Task POC-004，Issue [#444](https://github.com/ElectricDogCN/Guize/issues/444)，分支 `chore/POC-004-local-openlist-validation`，基线 `e361fb8334493ae66ae016b83d05fe979557cb5c`。当前为 `reserved/coordinator`，仅恢复原声明范围与本任务的租约。Coordinator、Implementer、Integrator 为 /root，Reviewer 为 /root/gz022_planning_independent_review。依赖 GZ-010，继续消费 POC-PROTOCOL-V1。
+
+OPS-050 的校验器已独立结项。[结项 PR #506](https://github.com/ElectricDogCN/Guize/pull/506) 与[实际 CI #1497](https://github.com/ElectricDogCN/Guize/actions/runs/47483970669) 均完成。保留 [等待检查点](wait-checkpoints/975352361c3d094437153f07d3642b342aac56a1.json) 和[复用原件记录](test-results/resume-from-accepted-archive-validator.json)。原合成样本的 130 个公开投影制品引用与 17 项测试原指标沿用。正式归档仍须以实际已验收的登记和启用为起点。
+
+Reviewer 核对原任务角色、声明、租约、实际状态和保留的等待检查点，完整官方源通过后准同头普通合入。Integrator 复验实际主线和完整官方 CI。实际登记受验后，按原任务边界启用并办归档。若登记验收失败，保留候选及失败输出，从真实主线修正或撤回新登记。
+
+## 原交接
+
 # POC-004 正常激活交接
 
 Issue [#444](https://github.com/ElectricDogCN/Guize/issues/444)。准确基线 `a14a04acb7beb49cd3777e6a8c5cfb791daebabb`，工作分支 `chore/POC-004-local-openlist-validation`，阶段 `in_progress/implementer`。独立审核人为 /root/gz022_planning_independent_review，使用原登记的共享、独占范围与租约。
