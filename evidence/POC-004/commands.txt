@@ -1,3 +1,63 @@
+# POC-004 恢复登记复验
+
+Source Commit: ebb42393b6e4534e3fb25598fb93fc47cf8cf304
+
+task
+Command: timeout 360 python3.11 -B scripts/check-task-file.py --task POC-004
+Exit Code: 0
+
+evidence
+Command: timeout 360 python3.11 -B scripts/check-evidence.py --task POC-004
+Exit Code: 0
+
+scope
+Command: timeout 1200 python3.11 -B scripts/run-agent-coordination-gate.py --task POC-004 --base-ref e361fb8334493ae66ae016b83d05fe979557cb5c --head-ref HEAD --branch-name chore/POC-004-local-openlist-validation --paired-scope-base e361fb8334493ae66ae016b83d05fe979557cb5c --paired-outcomes-file paired-outcomes.txt
+Exit Code: 0
+
+coordination
+Command: timeout 1200 python3.11 -B scripts/run-agent-coordination-gate.py --task POC-004 --base-ref e361fb8334493ae66ae016b83d05fe979557cb5c --head-ref HEAD --branch-name chore/POC-004-local-openlist-validation --paired-scope-base e361fb8334493ae66ae016b83d05fe979557cb5c --paired-outcomes-file paired-outcomes.txt
+Exit Code: 0
+
+lifecycle
+Command: timeout 360 python3.11 -B scripts/run-program-lifecycle-gate.py --base-ref e361fb8334493ae66ae016b83d05fe979557cb5c --head-ref HEAD --task POC-004 --branch-name chore/POC-004-local-openlist-validation
+Exit Code: 0
+
+history
+Command: timeout 900 python3.11 -B scripts/check-program-plan-history.py --base-ref e361fb8334493ae66ae016b83d05fe979557cb5c --head-ref HEAD --task POC-004 --branch-name chore/POC-004-local-openlist-validation
+Exit Code: 0
+
+transitions
+Command: timeout 360 python3.11 -B scripts/check-program-plan-transitions.py --base-ref e361fb8334493ae66ae016b83d05fe979557cb5c --head-ref HEAD --task POC-004 --branch-name chore/POC-004-local-openlist-validation
+Exit Code: 0
+
+integrity
+Command: timeout 360 python3.11 -B scripts/check-program-plan-integrity.py --base-ref e361fb8334493ae66ae016b83d05fe979557cb5c
+Exit Code: 0
+
+finalization
+Command: timeout 360 python3.11 -B scripts/check-program-plan-finalization.py --base-ref e361fb8334493ae66ae016b83d05fe979557cb5c --head-ref HEAD --task POC-004
+Exit Code: 0
+
+schema
+Command: timeout 360 python3.11 -B scripts/check-schemas.py
+Exit Code: 0
+
+readiness
+Command: timeout 360 python3.11 -B scripts/check-project-readiness.py
+Exit Code: 0
+
+markdown
+Command: timeout 360 python3.11 -B scripts/check-markdown.py
+Exit Code: 0
+
+secrets
+Command: timeout 360 python3.11 -B scripts/check-secrets.py
+Exit Code: 0
+
+首版逐条原文见 test-results/resume-from-accepted-archive-validator.json。
+
+python3.11 -B scripts/run-task-scope-gate.py --task POC-004 --base e361fb8334493ae66ae016b83d05fe979557cb5c
+
 # POC-004 激活验证
 
 python3.11 -B scripts/run-task-scope-gate.py --task POC-004 --base a14a04acb7beb49cd3777e6a8c5cfb791daebabb
