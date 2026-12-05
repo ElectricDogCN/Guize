@@ -1,3 +1,16 @@
+# OPS-049 正常 Review 交接
+
+Task OPS-049，Issue [#498](https://github.com/ElectricDogCN/Guize/issues/498)，分支 `chore/OPS-049-poc004-archive-admission`，实际基线 `3f435bf4059f7c561f708982368e7057b6e040d5`。当前阶段 `review/reviewer`，保留原独立角色、租约、Foundation 集成序号 40 和独占范围，无共享写入。Reviewer 为 /root/gz022_planning_independent_review。
+
+[实施 PR #500](https://github.com/ElectricDogCN/Guize/pull/500) 已普通合入实际基线。[实际官方 CI](https://github.com/ElectricDogCN/Guize/actions/runs/47447651268) 保留原 1,078 项在内的 1,140 项。独立受验及全部 11 条实际原生命令、退出码和输出摘要在[可恢复的实际实施回执](review/actual-implementation-acceptance.json)。四个受审实施对象、原存储源码和原意向均有固定 Git 对象。
+
+当前 Review 的准确行文和变更见[命令](commands.txt)与[文件清单](changed-files.md)。Reviewer 核对原受验实施、完整官方源和现行范围，再由 Integrator 普通合入并复验实际主线。实际 Review 通过后办理 Issue #498 结项，随后完成正常 Completion 和容量释放。OPS-050 再单独登记。POC-004 继续使用固定现场原件办理归档资格。
+
+合入前可按原范围撤回或修订。若合入后复验失败，保留实际原件并在当前阶段处理。原授权和受测范围以已有记录为准。
+
+<details>
+<summary>实施阶段交接</summary>
+
 # OPS-049 实施交接
 
 Task OPS-049，Issue [#498](https://github.com/ElectricDogCN/Guize/issues/498)，分支 `chore/OPS-049-poc004-archive-admission`，当前实际基线 `cd9feafa9ce67201113aafe909b0bfbd94615a29`。角色为 `in_progress/implementer`。Foundation 集成序号 40，无共享写入。Owner 为 ElectricDogCN，Coordinator、Implementer 和 Integrator 为 /root，Reviewer 为 /root/gz022_planning_independent_review。租约见 [Task Spec](../../specs/tasks/OPS-049.md)。
@@ -22,5 +35,7 @@ Task OPS-049，Issue [#498](https://github.com/ElectricDogCN/Guize/issues/498)�
 Reviewer 核对本阶段范围、准确头、每项命令和第一轮完整官方源 CI。Integrator 仅普通合并同头并复验实际主线。实际登记独立受验后，Coordinator 核对 #498 开放及当前租约，办理独立的 `reserved/coordinator` 到 `in_progress/implementer` 启用。后继 OPS-050 在本任务正常完成并释放后另行登记。
 
 合入前保留准确候选及原始输出，按审查意见在该范围返修或撤回候选，回读实际主线。若合入后的验证失败，保留实际失败及回执，在新的实际主线上按正常生命周期修复并完整复验。后继路径、原实验和其他任务不随登记撤回而改写。
+
+</details>
 
 </details>
