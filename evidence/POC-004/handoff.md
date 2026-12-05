@@ -1,3 +1,24 @@
+# POC-004 恢复登记交接
+
+Task POC-004，Issue [#444](https://github.com/ElectricDogCN/Guize/issues/444)，分支 `chore/POC-004-local-openlist-validation`，实际基线 `e361fb8334493ae66ae016b83d05fe979557cb5c`。当前阶段为 `reserved/coordinator`，允许范围及共享写入见 [Task Spec](../../specs/tasks/POC-004.md)。Coordinator、Implementer、Integrator 为 /root，Reviewer 为 /root/gz022_planning_independent_review。依赖 GZ-010，继续消费 POC-PROTOCOL-V1。
+
+[本轮准确文件清单](changed-files.md) 记录七条自身路径。[命令和退出](commands.txt)及[可恢复前置与复验](test-results/resume-from-accepted-archive-validator.json)含 OPS-050 实际结项独立签收原文、其完整官方库存、11 项实际原生检查命令与输出，以及首版恢复源准确 13 项和预览原件。首版 `ebb42393b6e4534e3fb25598fb93fc47cf8cf304` 的检查通过，独立预审指出交接原件应可从 Git 恢复，随后只补自身交接。修订版自身准确复验继续由对应 PR 绑定。
+
+Coordinator 在登记实际主线通过完整官方 CI 和独立签收后，从该实际主线刷新本任务基线、进入 `in_progress/implementer`，再以等待检查点绑定的固定实测原件准备正式本地归档。使用既有批准、17 项固定指标及 130 个公开投影引用。若登记本身的源或实际复验失败，保留相应准确失败并按正常状态转换返修。
+
+<details>
+<summary>首版恢复交接</summary>
+
+# POC-004 恢复登记交接
+
+Task POC-004，Issue [#444](https://github.com/ElectricDogCN/Guize/issues/444)，分支 `chore/POC-004-local-openlist-validation`，基线 `e361fb8334493ae66ae016b83d05fe979557cb5c`。当前为 `reserved/coordinator`，仅恢复原声明范围与本任务的租约。Coordinator、Implementer、Integrator 为 /root，Reviewer 为 /root/gz022_planning_independent_review。依赖 GZ-010，继续消费 POC-PROTOCOL-V1。
+
+OPS-050 的校验器已独立结项。[结项 PR #506](https://github.com/ElectricDogCN/Guize/pull/506) 与[实际 CI #1497](https://github.com/ElectricDogCN/Guize/actions/runs/47483970669) 均完成。保留 [等待检查点](wait-checkpoints/975352361c3d094437153f07d3642b342aac56a1.json) 和[复用原件记录](test-results/resume-from-accepted-archive-validator.json)。原合成样本的 130 个公开投影制品引用与 17 项测试原指标沿用。正式归档仍须以实际已验收的登记和启用为起点。
+
+Reviewer 核对原任务角色、声明、租约、实际状态和保留的等待检查点，完整官方源通过后准同头普通合入。Integrator 复验实际主线和完整官方 CI。实际登记受验后，按原任务边界启用并办归档。若登记验收失败，保留候选及失败输出，从真实主线修正或撤回新登记。
+
+## 原交接
+
 # POC-004 正常激活交接
 
 Issue [#444](https://github.com/ElectricDogCN/Guize/issues/444)。准确基线 `a14a04acb7beb49cd3777e6a8c5cfb791daebabb`，工作分支 `chore/POC-004-local-openlist-validation`，阶段 `in_progress/implementer`。独立审核人为 /root/gz022_planning_independent_review，使用原登记的共享、独占范围与租约。
@@ -27,3 +48,5 @@ Reviewer 核对准确源、登记、完整 CI 和原证据边界。Integrator �
 ## 撤回与返修
 
 合入前按审核结果修订或撤回当前候选。合入后按正常生命周期取消自身登记或在新基线上修订，保留原批准、失败和测量记录，恢复后复验准确源和实际主线。
+
+</details>
