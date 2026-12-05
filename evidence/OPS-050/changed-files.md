@@ -11,6 +11,7 @@
 - `evidence/OPS-050/summary.md`
 - `evidence/OPS-050/test-results/README.md`
 - `evidence/OPS-050/test-results/accepted-authority-completion.json`
+- `evidence/OPS-050/test-results/registration-source-7c4b6fa5.json`
 - `specs/coordination/active-work.yaml`
 - `specs/coordination/program-plan.yaml`
 - `specs/tasks/OPS-050.md`
