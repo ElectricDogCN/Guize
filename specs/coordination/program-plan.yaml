@@ -247,7 +247,7 @@ foundationTasks:
     mergeCommit: 3f435bf4059f7c561f708982368e7057b6e040d5
   - taskId: OPS-050
     title: 修复 POC-004 固定实测的归档资格
-    status: reserved
+    status: in_progress
     completionRef: ISSUE-496
     mergeCommit: null
 waves:

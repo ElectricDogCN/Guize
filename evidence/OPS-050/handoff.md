@@ -1,3 +1,18 @@
+# OPS-050 实施交接
+
+Task OPS-050，Issue [#496](https://github.com/ElectricDogCN/Guize/issues/496)，分支 `chore/OPS-050-poc004-clock-archive-validation`，本轮基线 `998092381ce13d4e79d8e0ae9ba466feebd21efc`，阶段 `in_progress/implementer`。集成序号 41。Owner 为 ElectricDogCN，Coordinator、Implementer 和 Integrator 为 /root，Reviewer 为 /root/gz022_planning_independent_review。租约与写入范围见 [Task Spec](../../specs/tasks/OPS-050.md)，共享写入为空。
+
+[登记 PR #503](https://github.com/ElectricDogCN/Guize/pull/503) 普通合入准确实际基线。[实际 CI #1491](https://github.com/ElectricDogCN/Guize/actions/runs/47464246972) 的五个作业、1,140 项和原有 1,078 项全部通过，最长 742 秒。[登记回执](test-results/actual-registration-portable.json)含独立决定、官方测试库存及 11 项实际原生命令和结果。
+
+启用提交 `dbf4462a28bd066aa9ed870a30af541599fc80c7` 修改本任务三份元数据。实施提交 `cae2c6b78cbed849c1cc880f142274ea378fa87f` 修改两条获准的 POC 校验器路径。继续消费 CONTRACT-PROGRAM-PLAN、CONTRACT-TASK-SPEC、CONTRACT-ACTIVE-WORK 与版本 1 的[授权意向](../OPS-049/clock-archive-admission-intent.json)。[实施记录](test-results/implementation-fixed-source.json)含固定实测原件的专项校验、错误时钟顺序和时区拒绝、六项输入的真实来源正负对照、两项当前历史回归和首版三项定向回归。实际路径见[文件清单](changed-files.md)。
+
+此实现把原始 PG 墙钟和进程单调时钟各自排序，以固定执行摘要、原生记录和校验和绑定。首次预审发现 Schema 对象号少两个字符，原候选 `9465d87c` 保留。修订用真实来源入口复验。完整历史到已受验 `99809238` 固定成可重放回执，从锚之后继续审核所有新可达的真实父边，包括从锚之前分出的侧支。继续使用原 POC-004 计划、17 项阈值、批准和凭据扫描。本任务只交接校验器。
+
+Reviewer 对最终准确候选、两条路径、固定执行归档和完整官方源 CI 独立审查。Integrator 以同一源头普通合入，再复验准确实际主线和完整官方 CI。实施实际受验后，再办正常 Review 与结项，随后由 POC-004 的独立范围处理正式归档。若合入前失败，保留准确头和失败证据，并在本范围修订。若合入后复验失败，在实际主线留档并按生命周期修复。
+
+<details>
+<summary>登记阶段交接原文</summary>
+
 # OPS-050 登记交接
 
 Task OPS-050，Issue [#496](https://github.com/ElectricDogCN/Guize/issues/496)，分支 `chore/OPS-050-poc004-clock-archive-validation`，基线 `4af2fc71d16b83df06479da8e3719fb484cf100f`，阶段 `reserved/coordinator`。集成序号 41。Coordinator、Implementer 和 Integrator 为 /root，Reviewer 为 /root/gz022_planning_independent_review。租约见当前 Task 与 Registry，声明无共享写入。
@@ -7,3 +22,5 @@ Task OPS-050，Issue [#496](https://github.com/ElectricDogCN/Guize/issues/496)�
 Reviewer 核对固定范围、实际授权来源、准确头和完整官方源门禁。Integrator 普通合入并复验实际主线。实际登记独立受验后，Coordinator 核对 Issue #496 仍开放、租约有效、实际 main 为受验基线。从该 main 准备实施分支，先仅修改本任务 Task、Program 与 Registry，将 reserved/coordinator 切为 in_progress/implementer 并刷新基线。Implementer 再提交精确两条校验器的修订与固定原件离线回归，执行完整官方源及实际主线验收。该任务继续消费原 Task、Program 和 Registry 合同与版本 1 的授权意向。
 
 合入前保留准确头、日志和失败记录，关闭候选或按同范围返修，再回读实际 main 没有 OPS-050 登记。合入后如果实际复验失败，保持 reserved，记录失败实际提交，按现行范围从真实主线返修或办理正常取消。17 项原始实测、原凭据规则及 POC-004 等待状态保持到本线验收。
+
+</details>

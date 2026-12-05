@@ -1,0 +1,171 @@
+{
+  "taskId": "OPS-050",
+  "implementation": "cae2c6b78cbed849c1cc880f142274ea378fa87f",
+  "implementationTree": "b8cf6c29f95e502210cf8b19a34a0d2ae3a0c3e4",
+  "activation": "dbf4462a28bd066aa9ed870a30af541599fc80c7",
+  "base": "998092381ce13d4e79d8e0ae9ba466feebd21efc",
+  "implementationPaths": [
+    "specs/poc/check_program.py",
+    "specs/poc/test_program.py"
+  ],
+  "fixedGitObjects": {
+    "poc/POC-04-truenas/local_v1": "e993b1a47a9a00a8774b31bb976109cc84e26899",
+    "specs/poc/plans/POC-004.yaml": "d743c7d99b229b214a014fd984cc5681076a1b7c",
+    "specs/poc/program.schema.yaml": "73b3d1e2a9be7c8e3a2b6b6b1f11d718cd3e44f9",
+    "specs/poc/samples.yaml": "acddc93dedfa3c0756b45e9a3b5e41f25bbebecd",
+    "specs/poc/resources.yaml": "f6fa6a953b25de525fba5b13e448e22583d35474",
+    "data/migrations": "83826eacc77b132aaf0d8d54de0c812c6563e53b",
+    ".github/workflows": "4a03c7af8996d75eba1f8d89b3376137e9cc8bb7",
+    "AGENTS.md": "d7b69236378b42bf280278cbcad95683dbea8fdf",
+    "scripts": "a355e1cfd6245ffc2bc809dce66d0959e47ac126",
+    "tests": "4e7bf8511425d62679c434ddc4eb295c1ea3e1c3",
+    "evidence/POC-004": "dd7a0e3b74a2d7dc8ab87232d1d0337a674c5c83",
+    "specs/tasks/POC-004.md": "fcfb612549c4d3b266d6cd32dd0ff27948ec8b8f"
+  },
+  "qualifiedStorageReplay": {
+    "head": "8a855341a79c7ffe5ccc43eaae16a9e218744702",
+    "original": "975352361c3d094437153f07d3642b342aac56a1",
+    "validatorBlob": "e9ad11b5c1f5d8bc2cd898e548fd18090a24bf70",
+    "elapsedSeconds": 28.956,
+    "fixedPublicProjectionMatched": true,
+    "rawManifestEntries": 130,
+    "physicalTrialRepeated": false,
+    "invalidOffsetRejected": true,
+    "errors": []
+  },
+  "wrongDatabaseOrderReplay": {
+    "validatorBlob": "e9ad11b5c1f5d8bc2cd898e548fd18090a24bf70",
+    "rejectedWrongOrder": true,
+    "fixture": "read-only replay with in-memory database timestamp substitution",
+    "physicalTrialRepeated": false,
+    "errors": [
+      "qualified local storage POC-004: cache_eviction_preserves_authoritative_state must derive actual returned bytes and governed state transitions",
+      "qualified local storage POC-004: captured backup/restore state clocks must bind the actual backup operation",
+      "qualified local storage POC-004: concurrent_workload_stability must derive actual returned bytes and governed state transitions",
+      "qualified local storage POC-004: failure_recovery must derive actual returned bytes and governed state transitions",
+      "qualified local storage POC-004: hash_mismatch_replica_rejected must derive actual returned bytes and governed state transitions",
+      "qualified local storage POC-004: incomplete_replica_rejected must derive actual returned bytes and governed state transitions",
+      "qualified local storage POC-004: local_authenticated_reads must derive actual returned bytes and governed state transitions",
+      "qualified local storage POC-004: local_backup_restore_verified must derive actual returned bytes and governed state transitions",
+      "qualified local storage POC-004: local_capacity_reservations_preserved must derive actual returned bytes and governed state transitions",
+      "qualified local storage POC-004: local_range_correctness must derive actual returned bytes and governed state transitions",
+      "qualified local storage POC-004: local_read_hash_verified must derive actual returned bytes and governed state transitions",
+      "qualified local storage POC-004: openlist_disconnect_recovery must derive actual returned bytes and governed state transitions",
+      "qualified local storage POC-004: replica_migration_preserves_old_valid_copy must derive actual returned bytes and governed state transitions",
+      "qualified local storage POC-004: watermark_behavior must derive actual returned bytes and governed state transitions"
+    ]
+  },
+  "exactSourceQualificationReplay": {
+    "taskId": "OPS-050",
+    "sourceCheckHead": "cae2c6b78cbed849c1cc880f142274ea378fa87f",
+    "testedSource": {
+      "commit": "975352361c3d094437153f07d3642b342aac56a1",
+      "tree": "601363c56c5fbb7542b9564d9986c537e5ffc0f7"
+    },
+    "checkerBlob": "393cb4b070bb65578604789d86783cea2efe8c3c",
+    "executionFileSha256": "b9827d3733d8045a7b2ab04f10a2dcec381cedd8ecd58e8574d88f3f2c8af809",
+    "historyAnchor": "998092381ce13d4e79d8e0ae9ba466feebd21efc",
+    "missingMainAndCandidateAnchorRejected": true,
+    "fullQualifiedSourceEntryPointPassed": true,
+    "rejectedWrongSlot": true,
+    "fixedInputs": {
+      "poc/POC-04-truenas/local_v1": {
+        "testedObject": "e993b1a47a9a00a8774b31bb976109cc84e26899",
+        "currentObject": "e993b1a47a9a00a8774b31bb976109cc84e26899",
+        "changedObjectRejected": true
+      },
+      "specs/poc/plans/POC-004.yaml": {
+        "testedObject": "d743c7d99b229b214a014fd984cc5681076a1b7c",
+        "currentObject": "d743c7d99b229b214a014fd984cc5681076a1b7c",
+        "changedObjectRejected": true
+      },
+      "specs/poc/program.schema.yaml": {
+        "testedObject": "73b3d1e2a9be7c8e3a2b6b6b1f11d718cd3e44f9",
+        "currentObject": "73b3d1e2a9be7c8e3a2b6b6b1f11d718cd3e44f9",
+        "changedObjectRejected": true
+      },
+      "specs/poc/samples.yaml": {
+        "testedObject": "acddc93dedfa3c0756b45e9a3b5e41f25bbebecd",
+        "currentObject": "acddc93dedfa3c0756b45e9a3b5e41f25bbebecd",
+        "changedObjectRejected": true
+      },
+      "specs/poc/resources.yaml": {
+        "testedObject": "f6fa6a953b25de525fba5b13e448e22583d35474",
+        "currentObject": "f6fa6a953b25de525fba5b13e448e22583d35474",
+        "changedObjectRejected": true
+      },
+      "data/migrations": {
+        "testedObject": "83826eacc77b132aaf0d8d54de0c812c6563e53b",
+        "currentObject": "83826eacc77b132aaf0d8d54de0c812c6563e53b",
+        "changedObjectRejected": true
+      }
+    },
+    "elapsedSeconds": 2.134,
+    "fieldTrialRepeated": false,
+    "errors": []
+  },
+  "storageReplayFunctionsSha256": "bef0524beb9c69521fd9a697baa10acdf161ed25aa5a316ef4b3b0bf876879b3",
+  "candidateHistoryRegressions": {
+    "argv": [
+      "python3.11",
+      "-B",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "specs/poc/test_program.py",
+      "-k",
+      "test_recorded_candidate_reuses_only_landings_on_actual_main or test_recorded_scope_audits_side_history_when_merge_has_no_metadata_delta"
+    ],
+    "preparedSource": "cae2c6b78cbed849c1cc880f142274ea378fa87f",
+    "exitCode": 0,
+    "rawOutput": {
+      "recordText": "..                                                                       [100%]\n2 passed, 242 deselected in 67.60s (0:01:07)\n",
+      "encoding": "utf-8",
+      "sha256": "d32a381bf4352760395a590fd9610ba95f43c3a59921af5c280dcab64a877b6a"
+    }
+  },
+  "fixedSourceHistory": {
+    "rawResult": {
+      "recordText": "{\n  \"testedSource\": \"975352361c3d094437153f07d3642b342aac56a1\",\n  \"observedActualGit\": \"998092381ce13d4e79d8e0ae9ba466feebd21efc\",\n  \"fixedInputObjects\": {\n    \"poc/POC-04-truenas/local_v1\": \"e993b1a47a9a00a8774b31bb976109cc84e26899\",\n    \"specs/poc/plans/POC-004.yaml\": \"d743c7d99b229b214a014fd984cc5681076a1b7c\",\n    \"specs/poc/program.schema.yaml\": \"73b3d1e2a9be7c8e3a2b6b6b1f11d718cd3e44f9\",\n    \"specs/poc/samples.yaml\": \"acddc93dedfa3c0756b45e9a3b5e41f25bbebecd\",\n    \"specs/poc/resources.yaml\": \"f6fa6a953b25de525fba5b13e448e22583d35474\",\n    \"data/migrations\": \"83826eacc77b132aaf0d8d54de0c812c6563e53b\"\n  },\n  \"existingHistoryAuditErrors\": [],\n  \"seconds\": 466.976,\n  \"fieldReexecuted\": false,\n  \"checkerChanged\": false,\n  \"newFormalQualificationGranted\": false\n}\n",
+      "encoding": "utf-8",
+      "sha256": "25126d9e11b04f3379657f7fa1b1778cca5687f94b5bcd090741e289487a2451"
+    },
+    "auditorCommit": "998092381ce13d4e79d8e0ae9ba466feebd21efc",
+    "auditorBlob": "bc22457a4f47de594fbb2ac84efe2a30a55100db",
+    "pythonVersion": "3.11.17",
+    "reproduction": {
+      "recordText": "\"\"\"Reproduce the fixed source-to-actual history audit from OPS-050.\"\"\"\nimport importlib.util\nimport json\nfrom pathlib import Path\nimport subprocess\nimport sys\nfrom time import monotonic\n\n\nroot = Path(sys.argv[1]).resolve(strict=True)\ntested = \"975352361c3d094437153f07d3642b342aac56a1\"\nactual = \"998092381ce13d4e79d8e0ae9ba466feebd21efc\"\n\n\ndef git(*args):\n    text = subprocess.check_output([\"git\", *args], cwd=root, text=True, encoding=\"utf-8\", stderr=subprocess.PIPE)\n    return text if args[0] == \"show\" and len(args) == 2 else text.strip()\n\n\nassert git(\"rev-parse\", \"HEAD\", \"origin/main\").splitlines() == [actual, actual]\nassert not git(\"status\", \"--porcelain\")\nassert git(\"rev-parse\", f\"{actual}:specs/poc/check_program.py\") == \"bc22457a4f47de594fbb2ac84efe2a30a55100db\"\ngit(\"merge-base\", \"--is-ancestor\", tested, actual)\nfiles = (\"poc/POC-04-truenas/local_v1\", \"specs/poc/plans/POC-004.yaml\", \"specs/poc/program.schema.yaml\",\n         \"specs/poc/samples.yaml\", \"specs/poc/resources.yaml\", \"data/migrations\")\nfixed = {ref: git(\"rev-parse\", f\"{tested}:{ref}\") for ref in files}\nassert all(git(\"rev-parse\", f\"{actual}:{ref}\") == oid for ref, oid in fixed.items())\nscope = root / \"specs/poc\"\nmodule = importlib.util.spec_from_file_location(\"guize_poc_history_original\", scope / \"check_program.py\")\ncheck = importlib.util.module_from_spec(module)\nsys.path.insert(0, str(scope))\nsys.modules[module.name] = check\nmodule.loader.exec_module(check)\nstarted = monotonic()\nwith check.qualified_history_library().RECOVERY.repair_module().audit_session():\n    check.validate_recorded_scope_history(root, tested, actual, git)\nprint(json.dumps({\"testedSource\": tested, \"observedActualGit\": actual,\n                  \"fixedInputObjects\": fixed, \"existingHistoryAuditErrors\": [],\n                  \"seconds\": round(monotonic() - started, 3), \"fieldReexecuted\": False,\n                  \"checkerChanged\": False, \"newFormalQualificationGranted\": False}, indent=2))\n\n",
+      "encoding": "utf-8",
+      "sha256": "818ef12d76dbd7f253dffcb13063883d628c553d6d2cbb68ec1bedb37ba04465"
+    },
+    "argv": [
+      "python3.11",
+      "-B",
+      "evidence-replay.py",
+      "."
+    ]
+  },
+  "previousFocusedValidation": {
+    "preparedSource": "605e83536cb937a14c49fb61567e73e596cf7325",
+    "pythonVersion": "3.11.17",
+    "argv": [
+      "python3.11",
+      "-B",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "specs/poc/test_program.py",
+      "-k",
+      "test_186_local_storage_binds_reads_integrity_state_and_safe_lifecycle or test_recorded_candidate_reuses_only_landings_on_actual_main or test_recorded_scope_audits_side_history_when_merge_has_no_metadata_delta"
+    ],
+    "exitCode": 0,
+    "output": "...                                                                      [100%]\n3 passed, 241 deselected in 525.74s (0:08:45)\n",
+    "outputSha256": "f501026c869cc1626d76cef6c804a7b9c67a15e6094274301563d5121b481ae6"
+  },
+  "fieldTrialRepeated": false,
+  "formalResultPublished": false
+}
