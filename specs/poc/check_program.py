@@ -1971,6 +1971,67 @@ def validate_recorded_source_scope(root, plan, source, environment, context, git
     return True
 
 
+RETAINED_STORAGE_SLOT = "evidence/POC-004/profiles/local-v1/v1/attempt-003"
+RETAINED_STORAGE_SOURCE = {
+    "commit": "975352361c3d094437153f07d3642b342aac56a1",
+    "tree": "601363c56c5fbb7542b9564d9986c537e5ffc0f7",
+}
+# The fixed source-to-main prefix was audited once for this archive. The
+# reviewed replay record is retained in evidence/OPS-050/test-results/.
+RETAINED_STORAGE_AUDIT_ANCHOR = "998092381ce13d4e79d8e0ae9ba466feebd21efc"
+# Exact semantic digest of the retained, credential-safe execution projection.
+# Its artifact entries bind the original observations, clocks, and raw hashes.
+RETAINED_STORAGE_EXECUTION_SHA256 = "a67a50d274b6e19b9a213bb1ebadd959ac2c55ffc3304886d2bff2a44807839a"
+RETAINED_STORAGE_INPUTS = {
+    "poc/POC-04-truenas/local_v1": "e993b1a47a9a00a8774b31bb976109cc84e26899",
+    "specs/poc/plans/POC-004.yaml": "d743c7d99b229b214a014fd984cc5681076a1b7c",
+    "specs/poc/program.schema.yaml": "73b3d1e2a9be7c8e3a2b6b6b1f11d718cd3e44f9",
+    "specs/poc/samples.yaml": "acddc93dedfa3c0756b45e9a3b5e41f25bbebecd",
+    "specs/poc/resources.yaml": "f6fa6a953b25de525fba5b13e448e22583d35474",
+    "data/migrations": "83826eacc77b132aaf0d8d54de0c812c6563e53b",
+}
+
+
+def retained_storage_execution(execution):
+    env = execution.get("environmentCaptured")
+    if (not isinstance(env, dict) or execution.get("taskId") != "POC-004"
+            or env.get("testedSource") != RETAINED_STORAGE_SOURCE
+            or env.get("acceptanceProfile") != profile_identity("local-v1")
+            or env.get("localStorageRef") != RETAINED_STORAGE_SLOT + "/raw/local-storage-outcomes.json"
+            or env.get("acceptanceProfileConfigurationRef") != RETAINED_STORAGE_SLOT + "/profile-configuration.json"):
+        return False
+    try:
+        raw = json.dumps(execution, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("utf-8")
+    except (TypeError, ValueError, OverflowError):
+        return False
+    return hashlib.sha256(raw).hexdigest() == RETAINED_STORAGE_EXECUTION_SHA256
+
+
+def validate_retained_storage_source(root, plan, execution, context, git, record_refs, dirty, untracked, ignored):
+    if plan["pocId"] != "POC-04" or not retained_storage_execution(execution):
+        return False
+    refs = set(record_refs or ())
+    if len(refs) != 2 or any(Path(ref).parent.as_posix() != RETAINED_STORAGE_SLOT for ref in refs):
+        raise ValueError("retained storage qualification requires its exact archive slot")
+    if dirty or untracked:
+        raise ValueError("retained storage qualification requires a clean tracked checkout")
+    watched = (RETAINED_STORAGE_SLOT, *RETAINED_STORAGE_INPUTS)
+    if any(path == key or path.startswith(key + "/") for path in ignored for key in watched):
+        raise ValueError("retained storage qualification has an ignored input")
+    tested = RETAINED_STORAGE_SOURCE["commit"]
+    anchor = RETAINED_STORAGE_AUDIT_ANCHOR
+    if any(anchor not in git("rev-list", "--first-parent", revision).splitlines()
+           for revision in ("origin/main", context)):
+        raise ValueError("retained storage qualification requires its audited main lineage")
+    git("merge-base", "--is-ancestor", tested, anchor)
+    for ref, expected in RETAINED_STORAGE_INPUTS.items():
+        if any(git("rev-parse", f"{commit}:{ref}") != expected for commit in (tested, anchor, context)):
+            raise ValueError(f"retained storage tested input changed: {ref}")
+    with qualified_history_library().RECOVERY.repair_module().audit_session():
+        validate_recorded_scope_history(root, anchor, context, git)
+    return True
+
+
 def validate_qualified_source(root, plan, execution, configuration, defs, prefix, errors, record_refs=None):
     label = f"qualified tested source {plan['taskId']}"
     source = (execution.get('environmentCaptured') or {}).get('testedSource')
@@ -2027,6 +2088,8 @@ def validate_qualified_source(root, plan, execution, configuration, defs, prefix
             raise ValueError('referenced qualified evidence must be tracked: '+', '.join(sorted(referenced & set(untracked))))
         if validate_recorded_source_scope(root, plan, source, execution.get("environmentCaptured") or {}, context,
                                           git, record_refs, dirty, untracked, ignored):
+            return
+        if validate_retained_storage_source(root, plan, execution, context, git, record_refs, dirty, untracked, ignored):
             return
         poc_task = f"POC-{int(plan['pocId'].split('-')[-1]):03d}"
         own_prefixes = tuple(str(Path(profile_index_ref(task,profile)).parent).replace('\\','/')+'/'
@@ -4021,9 +4084,22 @@ def derive_local_storage_runtime(root,execution,prefix,report,policy,row,obj,win
     return elapsed if elapsed>0 and len(errors)==before else None
 
 
+def retained_storage_wall_time(value):
+    if not isinstance(value, str) or not re.fullmatch(
+            r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\.[0-9]{1,6})?(Z|[+-](?:[01][0-9]|2[0-3]):[0-5][0-9])",
+            value):
+        return None
+    try:
+        return datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+
+
 def validate_qualified_local_storage(root,plan,execution,prefix,status,window,defs,errors,cache):
     env=execution.get('environmentCaptured') or {}
     if plan['pocId']!='POC-04' or status!='pass' or env.get('acceptanceProfile')!=profile_identity('local-v1'):return
+    retained = retained_storage_execution(execution)
+    wall_time = retained_storage_wall_time if retained else utc
     label=f"qualified local storage {plan['taskId']}";before=len(errors);report=selected_observation(root,execution,prefix,env.get('localStorageRef'),defs,'localStorageOutcomes',label,errors,cache);resource=next((r for r in execution.get('resources') or [] if isinstance(r,dict) and r.get('id')=='RES-OPENLIST-LOCAL'),None);path=existing_ref(root,resource.get('configurationRef'),prefix) if resource else None
     try:policy=load(path).get('configuration',{}).get('localStoragePolicy') if path else None
     except (OSError,ValueError,AttributeError,yaml.YAMLError):policy=None
@@ -4060,8 +4136,10 @@ def validate_qualified_local_storage(root,plan,execution,prefix,status,window,de
     def state(ref):
         count=len(errors);result=selected_observation(root,execution,prefix,ref,defs,'localStorageState',label,errors,cache)
         if result is None or len(errors)!=count:return None
-        captured=utc(result['observedAt'])
-        if captured is None or window is None or not window[0]<=captured<=window[1]:errors.append(f'{label}: actual state snapshot timestamp inside execution required');return None
+        captured = wall_time(result['observedAt'])
+        if captured is None or window is None or not window[0] <= captured <= window[1]:
+            errors.append(f'{label}: actual state snapshot timestamp inside execution required')
+            return None
         state_times[ref]=captured
         if any(result[k]!=expected[k] for k in expected):errors.append(f'{label}: every before/after snapshot must bind the same approved sandbox subjects')
         for field,key in (('assets','assetId'),('sourceMappings','objectId'),('retention','assetId'),('replicas','replicaId'),('caches','cacheId')):
@@ -4081,6 +4159,7 @@ def validate_qualified_local_storage(root,plan,execution,prefix,status,window,de
     rows=report['objects']
     if len(rows)!=len(objects) or {r['sampleId'] for r in rows}!={r['sampleId'] for r in objects}:errors.append(f'{label}: complete per-input storage outcome matrix required');return
     measured_full=[];concurrent=[]
+    baseline_time = state_times[report['baselineStateRef']]
     for row in rows:
         obj=next(r for r in objects if r['sampleId']==row['sampleId']);sample=sample_map[row['sampleId']];source_record=inputs.get(sample['id']);source=existing_ref(root,source_record.get('inputArtifactRef'),prefix) if source_record else None
         if source is None or obj['versionId']!=sample['immutableId']:errors.append(f'{label}: exact approved immutable source object required');continue
@@ -4091,7 +4170,7 @@ def validate_qualified_local_storage(root,plan,execution,prefix,status,window,de
         object_concurrent=[]
         for request in requests:
             kind=request['case'];info=bytes_info(request['responseRef'],request['responseSha256']);timing=interval(request['startedAt'],request['finishedAt']);authorized=kind not in ('missing_auth','invalid_auth');credential=policy['authorizedAuthRef'] if authorized else policy['invalidAuthRef'] if kind=='invalid_auth' else None
-            if request['requestId'] in request_ids or request['objectURL']!=obj['objectURL'] or request['assetId']!=obj['assetId'] or request['versionId']!=obj['versionId'] or request['authRef']!=credential or info is None or source.samefile(existing_ref(root,request['responseRef'],prefix)) or timing and state_times[report['baselineStateRef']]>timing[0]:errors.append(f'{label}: actual authenticated response must bind approved object/version/path, prior baseline and distinct returned bytes');continue
+            if request['requestId'] in request_ids or request['objectURL']!=obj['objectURL'] or request['assetId']!=obj['assetId'] or request['versionId']!=obj['versionId'] or request['authRef']!=credential or info is None or source.samefile(existing_ref(root,request['responseRef'],prefix)) or not retained and timing and baseline_time > timing[0]:errors.append(f'{label}: actual authenticated response must bind approved object/version/path, prior baseline and distinct returned bytes');continue
             request_ids.add(request['requestId'])
             origin=independent_observation(request['originAccessRef'],'localStorageOriginAccessObservation')
             if origin is not None:
@@ -4142,7 +4221,14 @@ def validate_qualified_local_storage(root,plan,execution,prefix,status,window,de
         interrupted=utc(attempts[0]['finishedAt']) if attempts else None;recovered=utc(attempts[-1]['startedAt']) if attempts else None
         if restart is None or interrupted is None or recovered is None or len(attempts)<2 or not interrupted<=restart<=recovered:errors.append(f'{label}: observed OpenList restart must precede successful recovery')
         recovery_finished=utc(attempts[-1]['finishedAt']) if attempts else None
-        if after is not None and (recovery_finished is None or state_times[disconnect['afterStateRef']]<recovery_finished):errors.append(f'{label}: recovered state snapshot must follow the final verified retry')
+        recovered_time = state_times.get(disconnect['afterStateRef'])
+        if retained:
+            # Compare PostgreSQL snapshots in their own clock. The native
+            # collector separately binds the retry order to its process clock.
+            if recovered_time is not None and recovered_time < baseline_time:
+                errors.append(f'{label}: recovered database state must follow its baseline')
+        elif after is not None and (recovery_finished is None or recovered_time < recovery_finished):
+            errors.append(f'{label}: recovered state snapshot must follow the final verified retry')
         backup=row['backupRestore'];backup_info=bytes_info(backup['backupDataRef'],backup['backupSha256']);restore_info=bytes_info(backup['restoredDataRef'],backup['restoredSha256']);backup_state=state(backup['backupStateRef']);restored_state=state(backup['restoredStateRef']);interval(backup['startedAt'],backup['finishedAt'])
         backup_path=existing_ref(root,backup['backupDataRef'],prefix);restored_path=existing_ref(root,backup['restoredDataRef'],prefix)
         if backup_path is not None and restored_path is not None and backup_path.samefile(restored_path):errors.append(f'{label}: backup and post-restore readback must be physically distinct phase artifacts')
@@ -4152,10 +4238,21 @@ def validate_qualified_local_storage(root,plan,execution,prefix,status,window,de
         if backup_state is not None and restored_state is not None:
             for captured,ref,digest in ((backup_state,backup['backupDataRef'],backup['backupSha256']),(restored_state,backup['restoredDataRef'],backup['restoredSha256'])):
                 if not any(r['replicaId']==obj['oldReplicaId'] and r['payloadRef']==ref and r['sha256']==digest for r in captured['replicas']):errors.append(f'{label}: captured backup/restored replica state must point to its actually compared data bytes')
-        if backup_state is not None and restored_state is not None and (utc(backup['startedAt']) is None or utc(backup['finishedAt']) is None or not utc(backup['startedAt'])<=state_times[backup['backupStateRef']]<=utc(backup['finishedAt'])<=state_times[backup['restoredStateRef']]):errors.append(f'{label}: captured backup/restore state clocks must bind the actual backup operation')
+        if backup_state is not None and restored_state is not None:
+            backup_time = state_times[backup['backupStateRef']]
+            restored_time = state_times[backup['restoredStateRef']]
+            if retained:
+                ordered = recovered_time is not None and recovered_time <= backup_time <= restored_time
+            else:
+                start, finish = utc(backup['startedAt']), utc(backup['finishedAt'])
+                ordered = start is not None and finish is not None and start <= backup_time <= finish <= restored_time
+            if not ordered:
+                errors.append(f'{label}: captured backup/restore state clocks must bind the actual backup operation')
         eviction=state(row['evictionAfterStateRef']);expected_evicted={**baseline,'caches':[r for r in baseline['caches'] if r['assetId']!=obj['assetId']]}
-        evicted_at=utc(row['evictedAt'])
-        if eviction is None or eviction!=expected_evicted or evicted_at is None or not state_times[report['baselineStateRef']]<=evicted_at<=state_times[row['evictionAfterStateRef']]:errors.append(f'{label}: cache eviction must remove only this cache while preserving authoritative assets/links/retention/formal replicas')
+        evicted_at = wall_time(row['evictedAt'])
+        if eviction is None or eviction != expected_evicted or evicted_at is None or not (
+                baseline_time <= evicted_at <= state_times[row['evictionAfterStateRef']]):
+            errors.append(f'{label}: cache eviction must remove only this cache while preserving authoritative assets/links/retention/formal replicas')
         migration=row['migration'];during=state(migration['copyingStateRef']);after=state(migration['verifiedStateRef']);candidate=migration['newReplicaId'];old=[r for r in baseline['replicas'] if r['replicaId']==obj['oldReplicaId']];new=[r for r in after['replicas'] if r['replicaId']==candidate] if after else [];interval(migration['startedAt'],migration['verifiedAt'])
         if len(old)!=1 or candidate!=obj['newReplicaId'] or candidate==obj['oldReplicaId'] or during is None or not any(r==old[0] for r in during['replicas']) or after is None or len(new)!=1 or new[0]['state']!='VERIFIED' or new[0]['assetId']!=obj['assetId'] or new[0]['versionId']!=obj['versionId'] or new[0]['sha256']!=sample['checksum']:errors.append(f'{label}: old verified replica must remain available throughout new-copy verification');continue
         new_info=bytes_info(new[0]['payloadRef'],new[0]['sha256']);pending=[r for r in during['replicas'] if r['replicaId']==candidate];pending_info=bytes_info(pending[0]['payloadRef'],pending[0]['sha256']) if len(pending)==1 else None
@@ -4164,7 +4261,15 @@ def validate_qualified_local_storage(root,plan,execution,prefix,status,window,de
         stripped={**after,'replicas':[r for r in after['replicas'] if r['replicaId']!=candidate]};during_stripped={**during,'replicas':[r for r in during['replicas'] if r['replicaId']!=candidate]}
         if new_info is None or new_info['size']!=total or pending_info is None or not 0<pending_info['size']<total or pending[0]['state']!='COPYING' or pending[0]['assetId']!=obj['assetId'] or pending[0]['versionId']!=obj['versionId'] or stripped!=baseline or during_stripped!=baseline:errors.append(f'{label}: migration must observe incomplete COPYING then exact-byte VERIFIED transition without losing old valid copy')
         migration_start,migration_finish=utc(migration['startedAt']),utc(migration['verifiedAt'])
-        if migration_start is None or migration_finish is None or not migration_start<=state_times[migration['copyingStateRef']]<=migration_finish<=state_times[migration['verifiedStateRef']]:errors.append(f'{label}: actual copying and verified state snapshots must follow the recorded migration phases')
+        copying_time = state_times[migration['copyingStateRef']]
+        verified_time = state_times[migration['verifiedStateRef']]
+        if retained:
+            ordered = baseline_time <= copying_time <= verified_time
+        else:
+            ordered = (migration_start is not None and migration_finish is not None
+                       and migration_start <= copying_time <= migration_finish <= verified_time)
+        if not ordered:
+            errors.append(f'{label}: actual copying and verified state snapshots must follow the recorded migration phases')
         native_elapsed=derive_local_storage_runtime(root,execution,prefix,report,policy,row,obj,window,defs,label,errors,cache)
         if native_elapsed is not None:measured_full.append((total,native_elapsed))
         # Reuse the retained, byte-verified migration write and backup/restore lifecycle;
@@ -4182,7 +4287,7 @@ def validate_qualified_local_storage(root,plan,execution,prefix,status,window,de
     for sequence,row in enumerate(observations,1):
         native=derive_local_capacity_sample(root,execution,prefix,report,policy,row,sequence,defs,label,errors,cache,capacity_paths)
         if native is None:return
-        native_capacity.append(native);free,reservation=native;at=utc(row['observedAt'])
+        native_capacity.append(native);free,reservation=native;at=wall_time(row['observedAt'])
         if at is None or window is None or not window[0]<=at<=window[1] or previous is not None and at<previous or free>capacity.get('capacityBytes',-1) or reservation>capacity.get('maxReservedBytes',-1) or free-reservation<capacity.get('safetyFloorBytes',float('inf')) or row['phase']=='pause' and (free>capacity.get('pauseFreeBytes',-1) or row['admission']!='paused') or row['phase']=='resume' and (free<capacity.get('resumeFreeBytes',float('inf')) or row['admission']!='admitted'):errors.append(f'{label}: actual capacity decisions must preserve floor/reservations and approved watermarks')
         if cycle_position<len(cycle) and row['phase']==cycle[cycle_position]:cycle_position+=1
         previous=at

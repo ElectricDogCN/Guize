@@ -7380,6 +7380,29 @@ class TestPocProgram(unittest.TestCase):
                 self.refresh_qualified_observation_fixture(root,data);write_yaml(path,data);return CHECK.validate_repository(root,'local-v1',True,selected_pocs={'POC-04'})
             self.assertEqual(validate(copy.deepcopy(original)),[])
             self.exercise_storage_runtime_native_regressions(root,original)
+            self.assertFalse(CHECK.retained_storage_execution(original))
+            with self.subTest("retained storage clocks and exact execution identity"):
+                retained = copy.deepcopy(original)
+                env = retained['environmentCaptured']
+                env.update(testedSource=CHECK.RETAINED_STORAGE_SOURCE,
+                           localStorageRef=CHECK.RETAINED_STORAGE_SLOT + '/raw/local-storage-outcomes.json',
+                           acceptanceProfileConfigurationRef=CHECK.RETAINED_STORAGE_SLOT + '/profile-configuration.json')
+                encoded = json.dumps(retained, sort_keys=True, separators=(',', ':'), allow_nan=False).encode()
+                with mock.patch.object(CHECK, 'RETAINED_STORAGE_EXECUTION_SHA256',
+                                       hashlib.sha256(encoded).hexdigest()):
+                    self.assertTrue(CHECK.retained_storage_execution(retained))
+                    modified = copy.deepcopy(retained)
+                    modified['environmentCaptured']['rawExecutionArtifacts'][0]['byteCount'] += 1
+                    self.assertFalse(CHECK.retained_storage_execution(modified))
+                utc_snapshot = CHECK.utc('2026-12-04T21:26:36.619285Z')
+                self.assertEqual(CHECK.retained_storage_wall_time('2026-12-05T05:26:36.619285+08:00'),
+                                 utc_snapshot)
+                self.assertEqual(CHECK.retained_storage_wall_time('2026-12-04T21:26:36.619285+00:00'),
+                                 utc_snapshot)
+                self.assertIsNone(CHECK.retained_storage_wall_time('2026-12-04T21:26:36.619285'))
+                self.assertIsNone(CHECK.retained_storage_wall_time('2026-20-04T21:26:36.619285+00:00'))
+                self.assertIsNone(CHECK.retained_storage_wall_time('2026-12-04T21:26:36.619285+08:75'))
+                self.assertIsNone(CHECK.utc('2026-12-05T05:26:36.619285+08:00'))
             # Direct authenticated OpenList successes must observe both request and object reads.
             for case in ('full','bounded','suffix','concurrent_a','concurrent_b'):
                 for counts in ((0,0),(0,1),(1,0)):
