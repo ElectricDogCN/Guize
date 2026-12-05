@@ -247,9 +247,9 @@ foundationTasks:
     mergeCommit: 3f435bf4059f7c561f708982368e7057b6e040d5
   - taskId: OPS-050
     title: 修复 POC-004 固定实测的归档资格
-    status: review
-    completionRef: ISSUE-496
-    mergeCommit: null
+    status: completed
+    completionRef: PR-504
+    mergeCommit: e23fa763a25fa84a3e126562ef5c76954bcc81cc
 waves:
   - {id: W1, order: 1, name: "需求与 POC 计划", maxConcurrent: 2, maxHighRisk: 1}
   - {id: W2, order: 2, name: "OpenAPI + 独立 POC", maxConcurrent: 3, maxHighRisk: 1}
