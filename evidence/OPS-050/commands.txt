@@ -11,3 +11,5 @@ OPS-050 首版实施定向回归。
 Command: python3.11 -B -m pytest -q -p no:cacheprovider specs/poc/test_program.py -k "test_186_local_storage_binds_reads_integrity_state_and_safe_lifecycle or test_recorded_candidate_reuses_only_landings_on_actual_main or test_recorded_scope_audits_side_history_when_merge_has_no_metadata_delta"
 Exit Code: 0
 检查输出及固定材料见 test-results/implementation-fixed-source.json。
+
+python3.11 -B scripts/run-task-scope-gate.py --task OPS-050 --base e23fa763a25fa84a3e126562ef5c76954bcc81cc
