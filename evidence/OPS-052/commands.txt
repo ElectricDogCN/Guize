@@ -1,0 +1,6 @@
+# Command list. See the reservation workflow logs for exit codes.
+python scripts/check-task-file.py --task OPS-052
+python scripts/check-evidence.py --task OPS-052
+python scripts/check-project-readiness.py
+python scripts/run-task-scope-gate.py --task OPS-052 --base 721bf3287936c4189520506cad21932d43e0adb2
+git diff --check
