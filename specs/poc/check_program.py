@@ -2743,7 +2743,50 @@ RAW_ASSIGNMENT = re.compile(r'''(?:["'](?P<quoted>[^\r\n"']{1,128})["']|(?P<plai
 RAW_AUTHORIZATION = re.compile(r'''(?i)\b(?:authorization|proxy-authorization)["']?\s*[:=]\s*["']?(?:Bearer|Basic)\s+\S+''')
 
 
-def artifact_credential_scanner():
+# OPS-051 attributed these exact bundles against the Vite and React DOM locks.
+FRONTEND_BUNDLE_DIGESTS = {
+    'sha256:9596d014706b44d6ca418e6039e1369b920cb7e20b7091e6e67adba6e7231863',
+    'sha256:906497c1d692c9caae34a8ccb94051661ed480bfdc476535051666a34d88f391',
+}
+VITE_PRELOAD_OPTIONS = re.compile(
+    r"""\.querySelectorAll\('link\[rel="modulepreload"\]'\)\)\w+\(\w+\);"""
+    r'new MutationObserver\(\w+=>\{for\(const \w+ of \w+\)if\(\w+\.type==="childList"\)'
+    r'for\(const \w+ of \w+\.addedNodes\)\w+\.tagName==="LINK"&&\w+\.rel==="modulepreload"&&\w+\(\w+\)\}\)'
+    r'\.observe\(document,\{childList:!0,subtree:!0\}\);'
+    r'function (?P<options>\w+)\((?P<link>\w+)\)\{const (?P<out>\w+)=\{\};return '
+    r'(?P=link)\.integrity&&\((?P=out)\.integrity=(?P=link)\.integrity\),'
+    r'(?P=link)\.referrerPolicy&&\((?P=out)\.referrerPolicy=(?P=link)\.referrerPolicy\),'
+    r'(?P=link)\.crossOrigin==="use-credentials"\?(?P=out)\.(?P<include>credentials)="include":'
+    r'(?P=link)\.crossOrigin==="anonymous"\?(?P=out)\.(?P<omit>credentials)="omit":'
+    r'(?P=out)\.(?P<same_origin>credentials)="same-origin",(?P=out)\}'
+    r'function \w+\((?P=link)\)\{if\((?P=link)\.ep\)return;(?P=link)\.ep=!0;'
+    r'const (?P=out)=(?P=options)\((?P=link)\);fetch\((?P=link)\.href,(?P=out)\)\}\}\)\(\);'
+)
+REACT_INPUT_TYPES = re.compile(
+    r'\bvar (?P<table>\w+)=\{color:!0,date:!0,datetime:!0,"datetime-local":!0,'
+    r'email:!0,month:!0,number:!0,(?P<password>password):!0,range:!0,search:!0,'
+    r'tel:!0,text:!0,time:!0,url:!0,week:!0\};function \w+\((?P<node>\w+)\)\{'
+    r'var (?P<tag>\w+)=(?P=node)&&(?P=node)\.nodeName&&(?P=node)\.nodeName\.toLowerCase\(\);'
+    r'return (?P=tag)==="input"\?!!(?P=table)\[(?P=node)\.type\]:(?P=tag)==="textarea"\}'
+)
+
+
+def frontend_bundle_findings(window):
+    """Exclude only attributed key positions from their respective existing detectors."""
+    vite = VITE_PRELOAD_OPTIONS.search(window)
+    react = REACT_INPUT_TYPES.search(window)
+    key_ends = {vite.end(key) for key in ('include', 'omit', 'same_origin')} if vite else set()
+    assignment_text = window
+    if react:
+        start, end = react.span('password')
+        key_ends.add(end)
+        assignment_text = window[:start] + ' ' * (end - start) + window[end:]
+    secret = any(pattern.search(window) for pattern in SECRET_PATTERNS[:-1])
+    secret = secret or SECRET_PATTERNS[-1].search(assignment_text) is not None
+    return key_ends, secret
+
+
+def artifact_credential_scanner(frontend_bundle=False):
     """Scan replacement-decoded bytes with the existing bounded credential window."""
     decoder = codecs.getincrementaldecoder('utf8')('replace')
     tail, credential = '', False
@@ -2751,11 +2794,18 @@ def artifact_credential_scanner():
         nonlocal tail, credential
         window = tail+decoder.decode(chunk,final=final)
         findings = []
-        secret_scan(window,'raw artifact',findings)
+        permitted_key_ends = ()
+        if frontend_bundle:
+            permitted_key_ends, secret = frontend_bundle_findings(window)
+            if secret:
+                findings.append('secret-like value')
+        else:
+            secret_scan(window,'raw artifact',findings)
         for match in RAW_ASSIGNMENT.finditer(window):
             key = match['quoted'] or match['plain']
             value = False if re.match(r'(?i)^false(?:\s*$|\s*[,}])',match['value'].strip()) else match['value']
-            if secret_key(key,value): findings.append('credential-bearing assignment')
+            if secret_key(key,value) and match.end('quoted' if match['quoted'] else 'plain') not in permitted_key_ends:
+                findings.append('credential-bearing assignment')
         credential = credential or bool(findings) or RAW_AUTHORIZATION.search(window) is not None
         tail = window[-4096:]
         return credential
@@ -2816,12 +2866,13 @@ def inspect_binary_artifact_ranges(path,cache,byte_ranges,mp4=False):
     return result
 
 
-def inspect_artifact(path, cache, textual=False, byte_range=None, byte_ranges=None, mp4=False):
+def inspect_artifact(path, cache, textual=False, byte_range=None, byte_ranges=None, mp4=False, *, frontend_bundle=False):
     """One bounded read per artifact type within this validation invocation."""
     if byte_ranges is not None or mp4:
         if textual:raise ValueError('batch byte ranges require a binary artifact')
         return inspect_binary_artifact_ranges(path,cache,tuple(byte_ranges or ())+((byte_range,) if byte_range is not None else ()),mp4)
-    cached = cache.get(path)
+    cache_key = (path, 'frontend_bundle') if frontend_bundle else path
+    cached = cache.get(cache_key)
     if cached is not None and (not textual or cached['textScanned']) and (byte_range is None or byte_range in cached.get('rangeHashes',{})):
         return cached
     digest = hashlib.sha256()
@@ -2832,6 +2883,7 @@ def inspect_artifact(path, cache, textual=False, byte_range=None, byte_ranges=No
     offset=0
     decoder = codecs.getincrementaldecoder('utf8')('strict') if textual else None
     scan = artifact_credential_scanner()
+    scan_frontend = artifact_credential_scanner(True) if frontend_bundle else None
     invalid_utf8 = False
     def consume_physical(chunk):
         nonlocal offset
@@ -2843,23 +2895,29 @@ def inspect_artifact(path, cache, textual=False, byte_range=None, byte_ranges=No
         offset+=len(chunk)
     for chunk in retained_metadata_chunks(path,consume_physical,textual and path.name.endswith('.jsonl.gz'),METADATA_MAX_DECODED_BYTES if textual else None):
         scan(chunk)
+        if scan_frontend is not None:
+            scan_frontend(chunk)
         if decoder is not None:
             try: decoder.decode(chunk)
             except UnicodeDecodeError:
                 invalid_utf8 = True
                 decoder = None
     credential = scan(b'',final=True)
+    if scan_frontend is not None:
+        frontend_credential = scan_frontend(b'',final=True)
+        if 'sha256:'+digest.hexdigest() in FRONTEND_BUNDLE_DIGESTS:
+            credential = frontend_credential
     if decoder is not None:
         try: decoder.decode(b'',final=True)
         except UnicodeDecodeError: invalid_utf8 = True
     cached = dict(size=size,sha256='sha256:'+digest.hexdigest(),textScanned=textual,credential=credential,invalidUtf8=invalid_utf8)
     if valid_range:
         cached['rangeHashes']={byte_range:cached['sha256'] if complete_range else 'sha256:'+range_digest.hexdigest() if offset>byte_range[1] else None}
-    cache[path] = cached
+    cache[cache_key] = cached
     return cached
 
 
-def validate_qualified_raw(root, plan, execution, configuration, defs, prefix, status, record_refs, errors, artifact_cache=None):
+def validate_qualified_raw(root, plan, execution, configuration, defs, prefix, status, record_refs, errors, artifact_cache=None, *, frontend_bundles=None):
     artifact_cache = {} if artifact_cache is None else artifact_cache
     label = f"qualified raw artifacts {plan['taskId']}"
     if isinstance(configuration,dict) and 'approvedAt' in configuration:
@@ -2908,7 +2966,8 @@ def validate_qualified_raw(root, plan, execution, configuration, defs, prefix, s
         if ref in structured or any(path.samefile(peer) for peer in structured_paths):
             errors.append(f'{label}: raw outputs must be disjoint from structured records and approvals')
         try:
-            actual = inspect_artifact(path,artifact_cache,textual=record.get('artifactType') != 'produced_media')
+            frontend_bundle = (ref, path) in (frontend_bundles or ())
+            actual = inspect_artifact(path,artifact_cache,textual=record.get('artifactType') != 'produced_media',frontend_bundle=frontend_bundle)
         except OSError as exc:
             artifact_cache[path] = dict(size=0,sha256=None,textScanned=True,credential=False,invalidUtf8=False,readError=True)
             errors.append(f'{label}: cannot read raw artifact: {exc}')
@@ -6608,7 +6667,7 @@ def derive_frontend_browser_scenario(root,execution,prefix,trace,build,identity,
     return True
 
 
-def validate_qualified_frontend_comparison(root,plan,execution,prefix,status,window,defs,errors,cache):
+def validate_qualified_frontend_comparison(root,plan,execution,prefix,status,window,defs,errors,cache, *, frontend_bundles=None):
     import os
     if plan['pocId']!='POC-08' or status!='pass':return
     label=f"qualified frontend comparison {plan['taskId']}";env=execution.get('environmentCaptured') or {};before=len(errors)
@@ -6687,7 +6746,10 @@ def validate_qualified_frontend_comparison(root,plan,execution,prefix,status,win
             payload=existing_ref(root,blob['ref'],prefix);records=[a for a in env.get('rawExecutionArtifacts') or [] if isinstance(a,dict) and a.get('ref')==blob['ref']]
             if payload is None or len(records)!=1 or records[0].get('artifactType') not in ('command_output','produced_media') or blob['ref'] not in (execution.get('rawOutputRefs') or []):errors.append(f'{label}: actual retained build bundle output required');continue
             binary=records[0]['artifactType']=='produced_media'
-            distinct(payload);info=inspect_artifact(payload,binary_scan_cache if binary else cache,textual=True);size+=info['size']
+            frontend_bundle = not binary and payload.suffix == '.js'
+            distinct(payload);info=inspect_artifact(payload,binary_scan_cache if binary else cache,textual=True,frontend_bundle=frontend_bundle);size+=info['size']
+            if frontend_bundle and frontend_bundles is not None:
+                frontend_bundles.add((blob['ref'], payload))
             if info['credential'] or not binary and info['invalidUtf8']:errors.append(f'{label}: emitted text must retain strict UTF8 and every emitted asset must retain secret checks')
             if info['size']==0 or info['size']!=blob['byteCount'] or info['sha256']!=blob['sha256']:errors.append(f'{label}: bundle byte count/hash must bind nonempty actual controlled build output')
         bundle_sizes[candidate]=size/1024;case_rows=row['scenarios']
@@ -7814,7 +7876,9 @@ def validate_execution(
         validate_qualified_a380_encode(root,plan,execution,reference_boundary,status,window,record_definitions,errors,artifact_cache)
         validate_qualified_media_quality_timing(root,plan,execution,reference_boundary,status,window,record_definitions,errors,artifact_cache)
         validate_qualified_media_negative(root,plan,execution,reference_boundary,status,window,record_definitions,errors,artifact_cache)
-        validate_qualified_raw(root,plan,execution,profile_configuration,record_definitions,reference_boundary,status,record_refs or set(),errors,artifact_cache)
+        frontend_bundles = set()
+        validate_qualified_frontend_comparison(root,plan,execution,reference_boundary,status,window,record_definitions,errors,artifact_cache,frontend_bundles=frontend_bundles)
+        validate_qualified_raw(root,plan,execution,profile_configuration,record_definitions,reference_boundary,status,record_refs or set(),errors,artifact_cache,frontend_bundles=frontend_bundles)
         validate_qualified_android_media(root,plan,execution,reference_boundary,status,errors,artifact_cache,record_definitions)
         validate_qualified_worker_safety(root,plan,execution,reference_boundary,status,window,record_definitions,errors,artifact_cache)
         validate_qualified_worker_capabilities(root,plan,execution,reference_boundary,status,window,record_definitions,errors,artifact_cache)
@@ -7825,7 +7889,6 @@ def validate_execution(
         validate_qualified_public_network(root,plan,execution,reference_boundary,status,window,record_definitions,errors,artifact_cache)
         validate_qualified_range_matrix(root,plan,execution,reference_boundary,status,window,record_definitions,errors,artifact_cache)
         validate_qualified_ai_results(root,plan,execution,reference_boundary,status,window,record_definitions,errors,artifact_cache)
-        validate_qualified_frontend_comparison(root,plan,execution,reference_boundary,status,window,record_definitions,errors,artifact_cache)
         validate_qualified_local_storage(root,plan,execution,reference_boundary,status,window,record_definitions,errors,artifact_cache)
     for key, expected in (
         ("pocId", poc_id),
