@@ -9,3 +9,5 @@ GitHub Actions 保存与固定预留候选 HEAD 对应的 Governance Gate 运行
 OPS-051 实施合入为 `f380111dd7d3a7f2a5c88a60a30f6f486ca0d33e`。
 
 Status: PASS（本地 Task Spec、Evidence 和冻结写入范围检查，执行提交见命令记录。当前 HEAD 的官方 CI 以 PR Checks 为准。）
+
+Completion: OPS-051 授权交付；扫描器修复和原件复验由 OPS-052 在 #514 执行。
