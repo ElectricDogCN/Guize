@@ -42,3 +42,14 @@ python scripts/check-evidence.py --task OPS-051
 python scripts/check-program-lifecycle-guards.py --task OPS-051 --base-ref 544f2da44b909eb2a63bb50649295b3021db0ca4 --head-ref HEAD --branch-name chore/OPS-051-completion
 python scripts/run-agent-coordination-gate.py --task OPS-051 --base-ref 544f2da44b909eb2a63bb50649295b3021db0ca4 --head-ref HEAD --branch-name chore/OPS-051-completion
 python scripts/run-task-scope-gate.py --task OPS-051 --base 544f2da44b909eb2a63bb50649295b3021db0ca4
+
+Source Commit: d3e196efa4c128bcc3c9ee7dfb80ed851d543471
+Command: python scripts/check-task-file.py --task OPS-051
+Exit Code: 0
+Result: PASS
+Command: python scripts/check-evidence.py --task OPS-051
+Exit Code: 0
+Result: PASS
+Command: git diff --exit-code 544f2da44b909eb2a63bb50649295b3021db0ca4 HEAD -- specs/poc specs/coordination/task-completions.yaml
+Exit Code: 0
+Result: PASS

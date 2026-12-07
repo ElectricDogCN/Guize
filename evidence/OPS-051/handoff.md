@@ -38,3 +38,5 @@ OPS-051（[#311](https://github.com/ElectricDogCN/Guize/issues/311)）以实际�
 结项候选更新 Task Spec、Program Plan、Active Work 和本任务交接。移除活动登记后释放高风险席位。Completion Ledger 与 POC 文件保留原 Git 对象。候选 SHA、官方命令、退出状态和作业输出由本分支 PR 的同头 Governance Gate 记录。若退回，可关闭候选 PR，实际主线仍保留 Review 状态及其租约，Issue 拆分记录继续保留。
 
 请负责人审查同头官方 CI 后决定合入。结项合入后，下一步是从届时实际 `main` 单独登记 OPS-052，Issue 用 #514。登记的 `riskLevel` 为 `high`，`wave` 为 `FOUNDATION`，`exclusivePaths` 为 `specs/poc/check_program.py` 和 `specs/poc/test_program.py`，`baseSha` 为创建登记分支时实际 `main` 的完整 SHA。
+
+Status: COMPLETED（候选中的授权交付状态，待结项 PR 合入）
