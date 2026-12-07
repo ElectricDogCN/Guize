@@ -15,3 +15,6 @@ Command: python scripts/check-evidence.py --task OPS-051
 Exit Code: 0
 Command: python scripts/check-program-lifecycle-guards.py --base-ref b5dca471f1ce2e63327cbafb1fcbc7cd6abda54b --head-ref HEAD --task OPS-051 --branch-name chore/OPS-051-impl
 Exit Code: 0
+Environment: Ubuntu on WSL
+Command: /tmp/guize-ops051-pytest/bin/python -m pytest -q tests/governance/test_poc_contract_repair_admission.py::TestBrowserArtifactAdmission tests/governance/test_program_schema_cache.py::test_browser_artifact_admission_matches_cold_and_warm_program_structure tests/governance/test_poc_contract_repair_admission.py::TestSourceDependencyRepairAdmission::test_exact_original_pins_are_distinct_from_the_two_write_claims
+Exit Code: 0

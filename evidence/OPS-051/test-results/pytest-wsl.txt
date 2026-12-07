@@ -1,0 +1,6 @@
+Environment: Ubuntu on WSL
+Source Commit: ac897514934131608b3ecb6cc06eb050e23f4c75
+Command: /tmp/guize-ops051-pytest/bin/python -m pytest -q tests/governance/test_poc_contract_repair_admission.py::TestBrowserArtifactAdmission tests/governance/test_program_schema_cache.py::test_browser_artifact_admission_matches_cold_and_warm_program_structure tests/governance/test_poc_contract_repair_admission.py::TestSourceDependencyRepairAdmission::test_exact_original_pins_are_distinct_from_the_two_write_claims
+......                                                                   [100%]
+6 passed in 176.38s (0:02:56)
+Exit Code: 0
