@@ -46,6 +46,38 @@ def chunked_http_fixture(raw):
     return b'\r\n'.join(lines+[b'Transfer-Encoding: chunked'])+b'\r\n\r\n'+chunks+b'0\r\nX-Fixture-Trailer: complete\r\n\r\n'
 
 
+# These placeholders have detector-shaped syntax and were never issued.
+FRONTEND_SECRET_FIXTURES = {
+    "credential-assignment": b'credentials=' + b'"synthetic-unissued"',
+    "authorization-bearer": b'Authorization: ' + b'Bearer synthetic-unissued',
+    "proxy-basic": b'Proxy-Authorization: ' + b'Basic c3ludGhldGlj',
+    "gitlab-token": b'glpat-' + b'fixture0000_unissued',
+    "api-token": b'sk-' + b'fixture0000_unissued',
+    "access-key": b'AKIA' + b'0000000000000000',
+    "private-key-header": b'-----BEGIN ' + b'PRIVATE KEY-----',
+}
+FRONTEND_LOOKALIKE_FIXTURES = {
+    "include-without-preload": b'const x={credentials:"include"};',
+    "omit-without-preload": b'const x={credentials:"omit"};',
+    "same-origin-without-preload": b'const x={credentials:"same-origin"};',
+    "boolean-outside-input-table": b'const x={password:!0};',
+    "boolean-quoted-as-string": b'const x={password:"!0"};',
+}
+
+
+class TestFrontendBundleCredentials(unittest.TestCase):
+    def test_frontend_mode_blocks_credential_fixtures_and_contextless_lookalikes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'fixture.js'
+            for label, content in (FRONTEND_SECRET_FIXTURES | FRONTEND_LOOKALIKE_FIXTURES).items():
+                with self.subTest(label=label):
+                    path.write_bytes(content)
+                    # Exercise detection before the digest check, as well as the real entry.
+                    scanner = CHECK.artifact_credential_scanner(True)
+                    self.assertTrue(scanner(content, final=True))
+                    self.assertTrue(CHECK.inspect_artifact(path, {}, textual=True, frontend_bundle=True)['credential'])
+
+
 class TestPocProgram(unittest.TestCase):
     def setUp(self):
         self.repo = HERE.parents[1]

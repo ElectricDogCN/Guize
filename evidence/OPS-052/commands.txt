@@ -4,3 +4,10 @@ python scripts/check-evidence.py --task OPS-052
 python scripts/check-project-readiness.py
 python scripts/run-task-scope-gate.py --task OPS-052 --base 721bf3287936c4189520506cad21932d43e0adb2
 git diff --check
+
+# Frozen implementation replay, with real output in test-results/replay-scans.txt
+python evidence/OPS-052/replay-scans.py <private-retained-archive>
+python -m pytest -q specs/poc/test_program.py -k frontend
+python scripts/check-task-file.py --task OPS-052
+python scripts/check-evidence.py --task OPS-052
+git diff --check
