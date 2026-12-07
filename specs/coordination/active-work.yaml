@@ -9,17 +9,17 @@ tasks:
 - taskId: OPS-051
   issue: 311
   title: 准入 POC-008 浏览器构建产物凭据误报修复
-  status: reserved
+  status: in_progress
   riskLevel: high
   owner: ElectricDogCN
   coordinator: /root
   implementer: /root
   reviewer: dsh-host-review
   integrator: /root
-  agentRole: coordinator
-  branch: chore/OPS-051-poc008-artifact-admission
+  agentRole: implementer
+  branch: chore/OPS-051-impl
   baseBranch: main
-  baseSha: 2d5fb123f864d09dda47bfcb7dcadc3e1945c71b
+  baseSha: b5dca471f1ce2e63327cbafb1fcbc7cd6abda54b
   workPackage: WP-M0-01
   programPlan: specs/coordination/program-plan.yaml
   programTaskId: OPS-051

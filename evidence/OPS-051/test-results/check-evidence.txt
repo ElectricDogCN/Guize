@@ -1,0 +1,4 @@
+Command: python scripts/check-evidence.py --task OPS-051
+{"status": "PASS", "message": "Evidence contract passed for OPS-051."}
+
+Exit Code: 0

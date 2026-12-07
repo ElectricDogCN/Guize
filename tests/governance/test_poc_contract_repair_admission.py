@@ -1875,6 +1875,112 @@ class TestSourceDependencyRepairAdmission(unittest.TestCase):
         self.assertIn('no original canonical reservation',errors[0])
 
 
+class TestBrowserArtifactAdmission(unittest.TestCase):
+    fixture = TestBoundPocContractRepair
+    selected = PROOF.BROWSER_ARTIFACT
+    scope = PROOF.BROWSER_ARTIFACT_SCOPE_MAIN
+
+    @classmethod
+    def setUpClass(cls):
+        cls.enterClassContext(mock.patch.dict(os.environ, GIT_LFS_SKIP_SMUDGE='1'))
+        temp = tempfile.TemporaryDirectory(prefix='browser-admission-')
+        cls.addClassCleanup(temp.cleanup)
+        cls.repo = str(Path(temp.name, 'repo'))
+        subprocess.run(['git', 'clone', '--shared', '--quiet', '--no-checkout', str(ROOT), cls.repo],
+                       check=True, capture_output=True)
+        cls.fixture.git(cls.repo, 'config', 'core.autocrlf', 'false')
+        cls.fixture.git(cls.repo, 'sparse-checkout', 'set', '--no-cone',
+                        *('/' + path for path in sorted(cls.selected.claims | cls.selected.paths)),
+                        '/specs/coordination/', '/specs/tasks/OPS-051.md', '/evidence/OPS-051/')
+        cls.fixture.git(cls.repo, 'config', 'user.name', 'Browser proof fixture')
+        cls.fixture.git(cls.repo, 'config', 'user.email', 'test@example.com')
+        cls.fixture.git(cls.repo, 'checkout', '--detach', cls.scope)
+        cls.initial = PROOF.entry_at(cls.repo, cls.scope, cls.selected.authority)
+        cls.started = datetime.fromtimestamp(
+            int(cls.fixture.git(cls.repo, 'show', '-s', '--format=%ct', cls.scope)), timezone.utc)
+        cls.fixture.lifecycle(cls.repo, cls.selected.authority, 'in_progress', 'implementer',
+                              cls.scope, 'chore/OPS-051-fixture-impl')
+        cls.activation = cls.commit('OPS-051 fixture activation', 1)
+        for path in sorted(cls.selected.claims):
+            with Path(cls.repo, path).open('ab') as stream:
+                stream.write(b'\n# Browser admission fixture implementation\n')
+        cls.implementation = cls.commit('OPS-051 fixture implementation (#2051)', 2)
+        cls.fixture.lifecycle(cls.repo, cls.selected.authority, 'review', 'reviewer',
+                              cls.implementation, 'chore/OPS-051-fixture-review')
+        cls.review = cls.commit('OPS-051 fixture independent review', 3)
+        cls.completed = cls.complete(cls.review)
+        cls.no_review = cls.complete(cls.implementation)
+        cls.fixture.git(cls.repo, 'checkout', '--detach', cls.completed)
+
+    @classmethod
+    def commit(cls, message, seconds):
+        return cls.fixture.commit(cls.repo, message,
+                                  timestamp=(cls.started + timedelta(seconds=seconds)).isoformat())
+
+    @classmethod
+    def complete(cls, previous):
+        cls.fixture.git(cls.repo, 'checkout', '--detach', previous)
+        task = cls.selected.authority
+        cls.fixture.lifecycle(cls.repo, task, 'completed', 'integrator', previous,
+                              'chore/OPS-051-fixture-completion')
+        plan = yaml.safe_load(Path(cls.repo, PROOF.PLAN).read_bytes())
+        PROOF.rows(plan['foundationTasks'])[task].update(
+            completionRef='PR-2051', mergeCommit=cls.implementation)
+        active = yaml.safe_load(Path(cls.repo, PROOF.ACTIVE).read_bytes())
+        active['tasks'] = [entry for entry in active['tasks'] if entry['taskId'] != task]
+        cls.fixture.write(cls.repo, PROOF.PLAN, plan)
+        cls.fixture.write(cls.repo, PROOF.ACTIVE, active)
+        return cls.commit('OPS-051 fixture Completion (#2052)', 4)
+
+    def successor_entry(self, base):
+        now = datetime.now(timezone.utc)
+        return dict(self.initial, taskId='OPS-052', programTaskId='OPS-052', issue=2053,
+                    baseSha=base, branch='chore/OPS-052-fixture', dependsOn=['OPS-051'],
+                    exclusivePaths=sorted(self.selected.paths),
+                    lease={'acquiredAt': (now - timedelta(minutes=1)).isoformat(),
+                           'expiresAt': (now + timedelta(hours=1)).isoformat()})
+
+    def test_completed_browser_authority_admits_only_two_paths(self):
+        entry = self.successor_entry(self.completed)
+        self.assertEqual(PROOF.prove_claims(self.repo, 'OPS-052', entry, self.completed),
+                         self.selected.paths)
+        entry['exclusivePaths'].append('specs/poc/program.schema.yaml')
+        with self.assertRaisesRegex(PROOF.AdmissionError, 'exact declared paths'):
+            PROOF.prove_claims(self.repo, 'OPS-052', entry, self.completed)
+
+    def test_browser_authority_requires_canonical_scope_and_independent_completion(self):
+        for base, reason in (
+            (PROOF.resolve(self.repo, PROOF.BROWSER_ARTIFACT_REGISTRATION + '^2'), 'original actual main'),
+            (PROOF.BROWSER_ARTIFACT_REGISTRATION, 'actual main integration'),
+            (self.review, 'normally completed and released capacity'),
+            (self.no_review, 'independent Review'),
+        ):
+            with self.subTest(reason=reason), self.assertRaisesRegex(PROOF.AdmissionError, reason):
+                PROOF.authority(self.repo, base, successor='OPS-052')
+
+    def test_browser_authority_rejects_protected_git_edit_and_restore(self):
+        for path in (self.selected.intent, PROOF.BROWSER_ARTIFACT_SCOPE, *sorted(self.selected.paths)):
+            with self.subTest(path=path):
+                self.fixture.git(self.repo, 'checkout', '--detach', self.completed)
+                target = Path(self.repo, path)
+                original = target.read_bytes()
+                target.write_bytes(original + b'\n# fixture edit\n')
+                self.commit('Fixture protected edit', 5)
+                target.write_bytes(original)
+                restored = self.commit('Fixture protected restore', 6)
+                with self.assertRaisesRegex(PROOF.AdmissionError, 'changed in original admission history'):
+                    PROOF.authority(self.repo, restored, successor='OPS-052')
+
+    def test_browser_successor_rejects_overlapping_high_risk_capacity(self):
+        self.fixture.git(self.repo, 'checkout', '--detach', self.completed)
+        active = yaml.safe_load(Path(self.repo, PROOF.ACTIVE).read_bytes())
+        active['tasks'].append(dict(self.initial, taskId='OPS-099'))
+        self.fixture.write(self.repo, PROOF.ACTIVE, active)
+        busy = self.commit('Fixture occupied high risk capacity', 5)
+        with self.assertRaisesRegex(PROOF.AdmissionError, 'exceeds the existing active/high capacity'):
+            PROOF.prove_claims(self.repo, 'OPS-052', self.successor_entry(busy), busy)
+
+
 class TestPerformanceRepairAdmission(unittest.TestCase):
     """Real Git attack histories for the separate 026→027 grant, never POC evidence."""
     write = staticmethod(TestBoundPocContractRepair.write)

@@ -3,3 +3,24 @@ python scripts/check-evidence.py --task OPS-051
 python scripts/check-project-readiness.py
 python scripts/run-task-scope-gate.py --task OPS-051 --base 057f17fb0e96dd975b27e5bf1fc758ca267c3b76
 git diff --check
+
+Local results pending official CI
+Command: python scripts/check-task-file.py --task OPS-051
+Exit Code: 0
+Command: python scripts/check-project-readiness.py
+Exit Code: 0
+Command: python scripts/check-schemas.py
+Exit Code: 0
+Command: python scripts/check-evidence.py --task OPS-051
+Exit Code: 0
+Command: python scripts/check-program-lifecycle-guards.py --base-ref b5dca471f1ce2e63327cbafb1fcbc7cd6abda54b --head-ref HEAD --task OPS-051 --branch-name chore/OPS-051-impl
+Exit Code: 0
+Environment: Ubuntu on WSL
+Command: /tmp/guize-ops051-pytest/bin/python -m pytest -q tests/governance/test_poc_contract_repair_admission.py::TestBrowserArtifactAdmission tests/governance/test_program_schema_cache.py::test_browser_artifact_admission_matches_cold_and_warm_program_structure tests/governance/test_poc_contract_repair_admission.py::TestSourceDependencyRepairAdmission::test_exact_original_pins_are_distinct_from_the_two_write_claims
+Exit Code: 0
+
+Local rerun after official CI #1512
+Environment: Ubuntu on WSL, git-lfs/3.4.1 (GitHub; linux amd64; go 1.22.2), default Git LFS smudge configured
+Source Commit: 94aa2c29b4931152b66eab9af08e605cf0ec0854
+Command: /tmp/guize-ops051-pytest/bin/python -m pytest -q tests/governance/test_poc_contract_repair_admission.py::TestBrowserArtifactAdmission tests/governance/test_program_schema_cache.py::test_browser_artifact_admission_matches_cold_and_warm_program_structure tests/governance/test_poc_contract_repair_admission.py::TestSourceDependencyRepairAdmission::test_exact_original_pins_are_distinct_from_the_two_write_claims
+Exit Code: 0

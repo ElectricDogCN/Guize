@@ -1,0 +1,6 @@
+Environment: Ubuntu on WSL, git-lfs/3.4.1 (GitHub; linux amd64; go 1.22.2), default Git LFS smudge configured
+Source Commit: 94aa2c29b4931152b66eab9af08e605cf0ec0854
+Command: /tmp/guize-ops051-pytest/bin/python -m pytest -q tests/governance/test_poc_contract_repair_admission.py::TestBrowserArtifactAdmission tests/governance/test_program_schema_cache.py::test_browser_artifact_admission_matches_cold_and_warm_program_structure tests/governance/test_poc_contract_repair_admission.py::TestSourceDependencyRepairAdmission::test_exact_original_pins_are_distinct_from_the_two_write_claims
+......                                                                   [100%]
+6 passed in 130.78s (0:02:10)
+Exit Code: 0

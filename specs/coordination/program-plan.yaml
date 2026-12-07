@@ -252,7 +252,7 @@ foundationTasks:
     mergeCommit: e23fa763a25fa84a3e126562ef5c76954bcc81cc
   - taskId: OPS-051
     title: 准入 POC-008 浏览器构建产物凭据误报修复
-    status: reserved
+    status: in_progress
     completionRef: ISSUE-311
     mergeCommit: null
 waves:
