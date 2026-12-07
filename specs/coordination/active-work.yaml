@@ -38,6 +38,7 @@ tasks:
   - GZ-003
   exclusivePaths:
   - AGENTS.md
+  - scripts/check-program-lifecycle-guards.py
   - scripts/poc-contract-repair-admission.py
   - tests/governance/test_poc_contract_repair_admission.py
   - tests/governance/test_program_schema_cache.py

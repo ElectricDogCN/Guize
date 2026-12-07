@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "kind": "ops051_prospective_scope_amendment_v1",
+  "authorityTaskId": "OPS-051",
+  "successorTaskId": "OPS-052",
+  "issue": 311,
+  "reservationTaskPath": "specs/tasks/OPS-051.md",
+  "reservationSource": "8e08153ae9df4bd98f75ba7ee3c415786c653954",
+  "reservationParent": "057f17fb0e96dd975b27e5bf1fc758ca267c3b76",
+  "originalIntentPath": "evidence/OPS-051/browser-artifact-admission-intent.json",
+  "originalIntentSha256": "9c1424fbf610f6823d589cd37363c91167c5fa86d5c655ee74efc650e3bf49ac",
+  "addedPath": "scripts/check-program-lifecycle-guards.py",
+  "reason": "该脚本使用固定名单决定是否调用准入证明。名单必须包含 OPS-052，正式门禁才能调用其准入证明并使用已批准的授权。名单缺少 OPS-052 时，该授权无法在正式门禁中生效。",
+  "scopeRestriction": "新增路径仅用于让 OPS-052 的准入证明接入官方门禁。保留全部既有授权和检查强度。OPS-052 仍仅可在独立登记后修改 repairPaths 中列出的两条路径。",
+  "authorityClaims": [
+    "AGENTS.md",
+    "scripts/check-program-lifecycle-guards.py",
+    "scripts/poc-contract-repair-admission.py",
+    "tests/governance/test_poc_contract_repair_admission.py",
+    "tests/governance/test_program_schema_cache.py"
+  ],
+  "repairPaths": [
+    "specs/poc/check_program.py",
+    "specs/poc/test_program.py"
+  ],
+  "metadataOnly": true
+}
