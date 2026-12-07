@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "kind": "poc008_browser_artifact_qualification_admission",
+  "authorityTaskId": "OPS-051",
+  "successorTaskId": "OPS-052",
+  "reservationParent": "057f17fb0e96dd975b27e5bf1fc758ca267c3b76",
+  "issue": 311,
+  "authorityClaims": [
+    "AGENTS.md",
+    "scripts/poc-contract-repair-admission.py",
+    "tests/governance/test_poc_contract_repair_admission.py",
+    "tests/governance/test_program_schema_cache.py"
+  ],
+  "repairPaths": [
+    "specs/poc/check_program.py",
+    "specs/poc/test_program.py"
+  ],
+  "targetParentBindings": {
+    "specs/poc/check_program.py": {
+      "object": "393cb4b070bb65578604789d86783cea2efe8c3c",
+      "sha256": "5a4bd4e35c8ffbd1aeac69ad6a62d26afefaf910844cb97cc30ad66232dd9345"
+    },
+    "specs/poc/test_program.py": {
+      "object": "b40c984c14c72ebe192a29ae8eb1092994851f48",
+      "sha256": "e2d136affe1fca9482d8213461a1f14f79e24153c26bec26f7e0deb35f2b358b"
+    }
+  },
+  "testedCommit": "a49cd2954794eb55a2e43c2f81a2cca4f7aa7dca",
+  "testedModuleTree": "ad8e5ebc3b38003c1f088db7b556b08250452aea",
+  "attributionSource": "https://github.com/ElectricDogCN/Guize/issues/311#issuecomment-7340471164",
+  "attributionBaseline": "d539b91ddd69295c56f7ee249e2aac19a9fc8662",
+  "fixedArtifacts": [
+    {
+      "build": "React",
+      "bytes": 236090,
+      "fetchModeOccurrences": 3,
+      "reactDomBooleanOccurrences": 1
+    },
+    {
+      "build": "Vue",
+      "bytes": 78703,
+      "fetchModeOccurrences": 3,
+      "reactDomBooleanOccurrences": 0
+    }
+  ],
+  "browserScenarios": 20,
+  "recordedActions": 64,
+  "allowedFalsePositiveClasses": [
+    "Fetch credentials mode in the pinned Vite module preload output",
+    "React DOM input type table boolean metadata in the pinned React DOM output"
+  ],
+  "retain": [
+    "actual credential assignment blocking",
+    "authorization header blocking",
+    "existing credential format detection",
+    "structured evidence and other archive scanning",
+    "original artifact bytes, identity, lengths and digests",
+    "original approvals, inputs, locks, browser results and scoring",
+    "complete official CI and the 30-minute per-job limit"
+  ],
+  "requireIndependentAuthorityCompletion": true,
+  "requireSuccessorRegistration": true
+}
