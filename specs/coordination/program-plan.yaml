@@ -1,15 +1,15 @@
 $schema: program-plan.schema.yaml
 schemaVersion: 1
 planId: GUIZE-V1-PROGRAM
-status: active
+status: frozen
 recovery:
-  taskId: OPS-036
-  reason: 固定的 POC-003 和 POC-005 实验证据在无关治理变更后被拒绝，普通任务入口也会读取无关 POC。按 OPS-035 原授权修订两条校验器路径，保留原受测条件和全量里程碑。
+  taskId: OPS-052
+  reason: Repair POC-008 build artifact qualification scan false positives in the two authorized validator paths while the Program is frozen.
   affectedTasks:
   - GZ-021
-  sourceCommit: 384416035cfe2b244321f82a7893c1f03684bff1
-  frozenAt: '2026-11-27T21:31:07Z'
-  verificationPath: evidence/OPS-036/source-qualification-recovery-v1/proof.json
+  sourceCommit: 3d06d125c8728467d48cca024b94ee28b6a6eb61
+  frozenAt: '2026-12-07T22:39:01Z'
+  verificationPath: evidence/OPS-052/freeze-recovery/proof.json
 baseline: GZ-014
 sourceOfTruth: specs/coordination/program-plan.yaml
 authority:
