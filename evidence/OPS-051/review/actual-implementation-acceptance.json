@@ -1,0 +1,30 @@
+{
+  "taskId": "OPS-051",
+  "pr": 512,
+  "reviewer": "dsh-host-review",
+  "conclusion": "approve",
+  "mustFix": [],
+  "source": "3fa00a49c1f95e608e6e5a0564965fd1929ffc4b",
+  "base": "b5dca471f1ce2e63327cbafb1fcbc7cd6abda54b",
+  "actualMain": "f380111dd7d3a7f2a5c88a60a30f6f486ca0d33e",
+  "officialRun": {
+    "id": 47917956007,
+    "number": 1513,
+    "headSha": "3fa00a49c1f95e608e6e5a0564965fd1929ffc4b",
+    "conclusion": "success",
+    "jobs": {
+      "Governance Tests (shard 0)": "success",
+      "Governance Tests (shard 1)": "success",
+      "Governance Tests (shard 2)": "success",
+      "Governance Controls": "success",
+      "Governance Checks": "success"
+    }
+  },
+  "findings": [
+    "改动仅限 5 条声明路径 + OPS-051 自身 metadata/evidence，共 17 文件",
+    "代码里钉住的对象与实测一致——意图 blob 4ed0bef4…/sha256 9c1424fb…、范围修订 blob a04fbaf8…、登记提交 2d5fb123、范围主线 b5dca471",
+    "授权逻辑要求 reviewer 必须是 dsh-host-review、逐边保护两条目标路径与两份原件的 Git 字节、后继只能拿到两条精确路径",
+    "新增 4 个拒绝用例覆盖：越界路径、缺独立审查/canonical scope、受保护对象改写与还原、高风险容量重叠",
+    "AGENTS.md 条款写入了原件摘要、两类允许误报、保留项与 OPS-052 后继限制，未影响既有 OPS 授权"
+  ]
+}
