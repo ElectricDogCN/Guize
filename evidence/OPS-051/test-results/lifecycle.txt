@@ -1,0 +1,4 @@
+Command: python scripts/check-program-lifecycle-guards.py --base-ref b5dca471f1ce2e63327cbafb1fcbc7cd6abda54b --head-ref HEAD --task OPS-051 --branch-name chore/OPS-051-impl
+{"status": "PASS", "message": "Program lifecycle scope, Foundation ownership, rename and Evidence guards passed", "details": {"affectedTaskIds": ["OPS-051"], "changedPathCount": 8, "baseRef": "b5dca471f1ce2e63327cbafb1fcbc7cd6abda54b"}}
+
+Exit Code: 0

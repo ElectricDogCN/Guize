@@ -3,3 +3,15 @@ python scripts/check-evidence.py --task OPS-051
 python scripts/check-project-readiness.py
 python scripts/run-task-scope-gate.py --task OPS-051 --base 057f17fb0e96dd975b27e5bf1fc758ca267c3b76
 git diff --check
+
+Local results pending official CI
+Command: python scripts/check-task-file.py --task OPS-051
+Exit Code: 0
+Command: python scripts/check-project-readiness.py
+Exit Code: 0
+Command: python scripts/check-schemas.py
+Exit Code: 0
+Command: python scripts/check-evidence.py --task OPS-051
+Exit Code: 0
+Command: python scripts/check-program-lifecycle-guards.py --base-ref b5dca471f1ce2e63327cbafb1fcbc7cd6abda54b --head-ref HEAD --task OPS-051 --branch-name chore/OPS-051-impl
+Exit Code: 0

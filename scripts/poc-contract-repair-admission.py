@@ -103,9 +103,22 @@ STORAGE_REPAIR_PINS = {
 }
 ACTIVE_QUALIFICATION_REPAIRS = STORAGE_REPAIR_PINS.keys() | {RECORDED_QUALIFICATION}
 
+BROWSER_ARTIFACT = RepairContract(
+    'OPS-051', 'OPS-052', 'evidence/OPS-051/browser-artifact-admission-intent.json',
+    '9c1424fbf610f6823d589cd37363c91167c5fa86d5c655ee74efc650e3bf49ac',
+    SOURCE_DEPENDENCY.claims | {'tests/governance/test_program_schema_cache.py'},
+    SOURCE_DEPENDENCY.paths)
+BROWSER_ARTIFACT_REGISTRATION = '2d5fb123f864d09dda47bfcb7dcadc3e1945c71b'
+BROWSER_ARTIFACT_SCOPE_MAIN = 'b5dca471f1ce2e63327cbafb1fcbc7cd6abda54b'
+BROWSER_ARTIFACT_SCOPE = 'evidence/OPS-051/scope-amendment-v1.json'
+BROWSER_ARTIFACT_SCOPE_OBJECT = 'a04fbaf85a34598993d772d011854657d7111eba'
+BROWSER_ARTIFACT_DISPATCH = 'scripts/check-program-lifecycle-guards.py'
+BROWSER_ARTIFACT_ORIGINAL_CLAIMS = BROWSER_ARTIFACT.claims - {BROWSER_ARTIFACT_DISPATCH}
+
 BOUND_SOURCE_REPAIRS = frozenset({SOURCE_COMPATIBILITY.successor, PERFORMANCE.successor,
                                   SOURCE_DEPENDENCY.successor, RECORDED_QUALIFICATION.successor,
-                                  LOCAL_STORAGE_RANGE.successor, LOCAL_STORAGE_ARCHIVE.successor})
+                                  LOCAL_STORAGE_RANGE.successor, LOCAL_STORAGE_ARCHIVE.successor,
+                                  BROWSER_ARTIFACT.successor})
 SOURCE_AUDIT_CACHE_REPAIRS = frozenset({SOURCE_COMPATIBILITY.successor, SOURCE_DEPENDENCY.successor})
 
 PERFORMANCE_SEMANTICS = (
@@ -368,6 +381,8 @@ def contract(task_id: str) -> RepairContract:
         return SOURCE_DEPENDENCY
     if task_id == RECORDED_QUALIFICATION.successor:
         return RECORDED_QUALIFICATION
+    if task_id == BROWSER_ARTIFACT.successor:
+        return BROWSER_ARTIFACT
     for selected in STORAGE_REPAIR_PINS:
         if task_id == selected.successor:
             return selected
@@ -485,6 +500,19 @@ def _local_storage_archive_records(root: str, preceding: str, intent: dict[str, 
 
 def approved_paths(root: str, preceding: str, intent: dict[str, Any],
                    selected: RepairContract) -> list[dict[str, Any]]:
+    if selected == BROWSER_ARTIFACT:
+        bindings = intent.get('targetParentBindings')
+        require(intent.get('kind') == 'poc008_browser_artifact_qualification_admission'
+                and intent.get('successorTaskId') == selected.successor
+                and intent.get('reservationParent') == preceding
+                and set(intent.get('authorityClaims', [])) == BROWSER_ARTIFACT_ORIGINAL_CLAIMS
+                and set(intent.get('repairPaths', [])) == selected.paths
+                and isinstance(bindings, dict) and set(bindings) == selected.paths,
+                'Browser artifact intent differs from its original parent or exact paths')
+        return _explicit_parent_records(root, preceding, [
+            dict(path=path, gitBlob=binding['object'], sha256=binding['sha256'])
+            for path, binding in bindings.items()
+        ], selected.paths, 'Browser artifact repair')
     if selected.successor == LOCAL_STORAGE_RANGE.successor:
         return _local_storage_range_records(root, preceding, intent)
     if selected == LOCAL_STORAGE_ARCHIVE:
@@ -820,6 +848,8 @@ def scope_integration(root: str, admitted_base: str) -> str | None:
 
 
 def declared_authority_paths(root: str, node: str, selected: RepairContract) -> set[str]:
+    if selected == BROWSER_ARTIFACT and node == BROWSER_ARTIFACT_REGISTRATION:
+        return set(BROWSER_ARTIFACT_ORIGINAL_CLAIMS)
     original = set(selected.claims)
     if selected.successor != SOURCE_COMPATIBILITY.successor or scope_record(root,node) is None:
         return original
@@ -1582,6 +1612,32 @@ def _authority_working_evidence(root: str, selected) -> None:
             'Source compatibility authority history rejected: Foundation '+task+' Evidence/Handoff does not exist')
 
 
+def _audit_browser_artifact_scope(root: str, preceding: str, canonical: list[str],
+                                  protected: list[str]) -> None:
+    selected = BROWSER_ARTIFACT
+    scope = BROWSER_ARTIFACT_SCOPE_MAIN
+    require(scope in canonical and parent(root, scope) == BROWSER_ARTIFACT_REGISTRATION,
+            'Browser artifact scope amendment requires its actual main integration')
+    require(git(root, 'ls-tree', scope, '--', BROWSER_ARTIFACT_SCOPE)
+            == f'100644 blob {BROWSER_ARTIFACT_SCOPE_OBJECT}\t{BROWSER_ARTIFACT_SCOPE}\n'.encode(),
+            'Browser artifact scope amendment differs from the approved Git object')
+    require(all(path in {PLAN, ACTIVE, f'specs/tasks/{selected.authority}.md'}
+                or path.startswith(f'evidence/{selected.authority}/')
+                for path in changed(root, BROWSER_ARTIFACT_REGISTRATION, scope)),
+            'Browser artifact scope amendment must be metadata-only')
+    intent_path = selected.intent
+    require(git(root, 'ls-tree', BROWSER_ARTIFACT_REGISTRATION, '--', intent_path).startswith(b'100644 blob '),
+            'Browser artifact intent must be an ordinary Git blob')
+    _audit_original_target_history(root, BROWSER_ARTIFACT_REGISTRATION, protected[-1],
+                                   frozenset({intent_path}), 'Browser artifact intent')
+    _audit_original_target_history(root, scope, protected[-1], frozenset({BROWSER_ARTIFACT_SCOPE}),
+                                   'Browser artifact scope amendment')
+    _audit_original_target_history(root, preceding, scope, selected.claims,
+                                   'Browser artifact scope amendment')
+    _audit_original_target_history(root, preceding, canonical[-1], selected.paths,
+                                   'Browser artifact repair')
+
+
 def authority(root: str, base: str, *, protected_through: str | None = None,
               successor: str = SUCCESSOR) -> tuple[dict[str, Any], str]:
     session = _AUDIT_SESSION.get()
@@ -1624,6 +1680,9 @@ def _authority(root: str, base: str, *, protected_through: str | None = None,
     if selected == LOCAL_STORAGE_ARCHIVE:
         require(registration == LOCAL_STORAGE_ARCHIVE_REGISTRATION,
                 'Local storage archive repair requires its original actual main registration')
+    if selected == BROWSER_ARTIFACT:
+        require(registration == BROWSER_ARTIFACT_REGISTRATION,
+                'Browser artifact repair requires its original actual main registration')
     preceding = parent(root, registration)
     raw = blob(root, registration, INTENT)
     require(hashlib.sha256(raw).hexdigest() == INTENT_SHA256, 'Original authorization intent differs')
@@ -1636,7 +1695,11 @@ def _authority(root: str, base: str, *, protected_through: str | None = None,
     require(reserved.get('status') == 'reserved' and reserved.get('agentRole') == 'coordinator'
             and reserved.get('baseSha') == preceding, 'Authority did not start metadata-only reserved')
     observed = datetime.fromtimestamp(int(git(root,'show','-s','--format=%ct',registration)),timezone.utc)
-    validate_entry(reserved, AUTHORITY, AUTHORITY_CLAIMS, observed,historical=True)
+    original_claims = BROWSER_ARTIFACT_ORIGINAL_CLAIMS if selected == BROWSER_ARTIFACT else AUTHORITY_CLAIMS
+    validate_entry(reserved, AUTHORITY, original_claims, observed, historical=True)
+    if selected == BROWSER_ARTIFACT:
+        require(reserved.get('reviewer') == 'dsh-host-review',
+                'Browser artifact repair requires the assigned independent dsh-host-review')
     metadata = {PLAN,ACTIVE,'specs/tasks/'+AUTHORITY+'.md'}
     require(metadata <= changed(root,preceding,registration)
             and all(p in metadata or p.startswith('evidence/'+AUTHORITY+'/')
@@ -1660,6 +1723,8 @@ def _authority(root: str, base: str, *, protected_through: str | None = None,
     protected = chain(root,protected_through) if protected_through is not None else canonical
     require(canonical[-1] in protected and registration in protected,
             'Protected authority audit must extend the original first-parent admission chain')
+    if selected == BROWSER_ARTIFACT:
+        _audit_browser_artifact_scope(root, preceding, canonical, protected)
     for node in protected[protected.index(registration):]:
         require(blob(root,node,INTENT) == raw, 'Authorization intent changed after registration')
         for ref_key,sha_key in defect_fields:
@@ -1681,6 +1746,10 @@ def _authority(root: str, base: str, *, protected_through: str | None = None,
     implementation = completed.get('mergeCommit')
     require(implementation in canonical and canonical.index(implementation) > canonical.index(registration),
             'Authority implementation is not integrated after its reservation')
+    if selected == BROWSER_ARTIFACT:
+        require(canonical.index(implementation) > canonical.index(BROWSER_ARTIFACT_SCOPE_MAIN)
+                and selected.claims <= changed(root, parent(root, implementation), implementation),
+                'Browser artifact implementation must change all five approved paths after the scope amendment')
     finish = None
     reviewed = False
     # An integrator may introduce reviewed source in this very snapshot.
@@ -1718,6 +1787,11 @@ def _authority(root: str, base: str, *, protected_through: str | None = None,
                 require(current is not None, 'Source compatibility authority disappeared before Completion')
                 moment = datetime.fromtimestamp(int(git(root,'show','-s','--format=%ct',node)),timezone.utc)
                 validate_entry(current, AUTHORITY, declared_authority_paths(root,node,selected), moment, historical=True)
+                if selected == BROWSER_ARTIFACT:
+                    policy = document(root, node, ACTIVE)['policy']
+                    require((policy['maxActiveTasks'], policy['maxHighRiskTasks']) == (3, 1),
+                            'Browser artifact authority must retain the registered 3/1 capacity')
+                    validate_capacity(root, node, current, successor=AUTHORITY)
                 require(all(current.get(key) == reserved.get(key) for key in
                             ('owner','coordinator','implementer','reviewer','integrator','issue','dependsOn')),
                         'Source compatibility authority stable identity changed')

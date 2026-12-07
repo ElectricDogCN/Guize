@@ -475,6 +475,27 @@ GOVERNANCE_TEST_FIXTURES=load(ROOT/'tests/governance/test_poc_contract_repair_ad
 PROOF=GOVERNANCE_TEST_FIXTURES.PROOF
 
 
+def test_browser_artifact_admission_matches_cold_and_warm_program_structure():
+    # A warm structure cache must still observe the missing Completion on the
+    # actual main, with the same result as a cold validator.
+    base = PROOF.BROWSER_ARTIFACT_SCOPE_MAIN
+    history = PROOF.history_module()
+    root = str(ROOT)
+    program = history.load_ref(root, base, history.PLAN)
+    validator, source = history.snapshot_validator(
+        root, base, history.PROGRAM_SCHEMA, 'Missing Program schema', with_source_text=True)
+    history._PROGRAM_STRUCTURE_SUCCESSES.clear()
+    results = []
+    for _ in range(2):
+        assert history.program_schema_failures(validator, source, program) == []
+        assert history._PROGRAM_STRUCTURE_SUCCESSES
+        with pytest.raises(PROOF.AdmissionError) as failure:
+            PROOF.authority(root, base, successor='OPS-052')
+        results.append(str(failure.value))
+    assert results[0] == results[1]
+    assert 'normally completed and released capacity' in results[0]
+
+
 class TestPerformanceGovernanceRoundTrip(GOVERNANCE_TEST_FIXTURES._PerformanceGovernanceFixture,unittest.TestCase):
     def test_real_restoration_preserves_outer_authority_and_no_task_freeze_gate(self):
         main=self.code();restored=self.restore(main)

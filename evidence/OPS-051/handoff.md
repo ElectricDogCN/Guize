@@ -8,3 +8,13 @@
 请 `dsh-host-review` 对照原登记和本轮 PR 的精确提交核对五条声明、实际五文件元数据差异、原意图字节和同头 Governance Gate。以该 PR 的 Actions 记录复现验证。本轮停在审查交接，后续实现等待负责人决定。若退回修订，集成前关闭本轮 PR 即可保留实际主线登记。
 
 - #511 同 PR 修正 OPS-051 的 `baseSha` 至 `2d5fb123f864d09dda47bfcb7dcadc3e1945c71b`，对齐登记合入后的实际主线。
+
+## 第 13 轮实施交接
+
+OPS-051（#311）从实际主线 `b5dca471f1ce2e63327cbafb1fcbc7cd6abda54b` 建立 `chore/OPS-051-impl`。协调、实施和集成为 `/root`，独立审查为 `dsh-host-review`。沿用登记租约、集成顺序 42 和 MOD-GOV 所有权。
+
+输入为原始意图、范围修订及对应的 Git 历史。输出为仅供 OPS-052 使用的两路径准入证明和门禁分派。实际范围为 Task Spec 所列五条独占路径、三处生命周期元数据和本任务 Evidence。消费 Program Plan、Task Spec 和 Active Work 契约。
+
+本地结果，等官方 CI。命令、退出码和原始输出见[命令记录](commands.txt)和[测试输出](test-results/)。PR 的 GitHub 记录提供精确候选 SHA 和官方 CI 结论。
+
+请 `dsh-host-review` 对照 #511 的实际主线、两份原件及测试输出，核查五条路径实施和拒绝用例，确认官方 CI 对应候选 SHA 后独立审查。合入前可关闭候选 PR，实际主线保留原登记。
