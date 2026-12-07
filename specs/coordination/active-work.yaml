@@ -15,14 +15,14 @@ tasks:
   integrationOrder: 1
   riskLevel: high
   issue: 444
-  status: reserved
+  status: in_progress
   coordinator: /root
   implementer: /root
   reviewer: /root/gz022_planning_independent_review
   integrator: /root
-  agentRole: coordinator
+  agentRole: implementer
   baseBranch: main
-  baseSha: e361fb8334493ae66ae016b83d05fe979557cb5c
+  baseSha: a0ef63abed59b04e49ea7574b8d1f3430298a490
   programPlan: specs/coordination/program-plan.yaml
   programTaskId: POC-004
   handoffPath: evidence/POC-004/handoff.md
