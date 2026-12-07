@@ -19,7 +19,7 @@ tasks:
   agentRole: coordinator
   branch: chore/OPS-051-poc008-artifact-admission
   baseBranch: main
-  baseSha: 057f17fb0e96dd975b27e5bf1fc758ca267c3b76
+  baseSha: 2d5fb123f864d09dda47bfcb7dcadc3e1945c71b
   workPackage: WP-M0-01
   programPlan: specs/coordination/program-plan.yaml
   programTaskId: OPS-051
@@ -38,6 +38,7 @@ tasks:
   - GZ-003
   exclusivePaths:
   - AGENTS.md
+  - scripts/check-program-lifecycle-guards.py
   - scripts/poc-contract-repair-admission.py
   - tests/governance/test_poc_contract_repair_admission.py
   - tests/governance/test_program_schema_cache.py
