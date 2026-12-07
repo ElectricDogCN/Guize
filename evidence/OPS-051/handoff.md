@@ -18,3 +18,5 @@ OPS-051（#311）从实际主线 `b5dca471f1ce2e63327cbafb1fcbc7cd6abda54b` 建�
 本地结果，等官方 CI。命令、退出码和原始输出见[命令记录](commands.txt)和[测试输出](test-results/)。PR 的 GitHub 记录提供精确候选 SHA 和官方 CI 结论。
 
 请 `dsh-host-review` 对照 #511 的实际主线、两份原件及测试输出，核查五条路径实施和拒绝用例，确认官方 CI 对应候选 SHA 后独立审查。合入前可关闭候选 PR，实际主线保留原登记。
+
+[首次官方运行 #1512](https://github.com/ElectricDogCN/Guize/actions/runs/47914374096) 的分片 0 报告两个新增用例无法重建历史 Task Spec 快照。测试夹具随后沿用同文件的历史检出配置，保留 LFS 指针供元数据校验。实际准入校验和测试断言沿用原实现。复验以 #512 最新 HEAD 的官方运行和本地命令记录为准。

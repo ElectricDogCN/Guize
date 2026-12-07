@@ -1882,6 +1882,7 @@ class TestBrowserArtifactAdmission(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
+        cls.enterClassContext(mock.patch.dict(os.environ, GIT_LFS_SKIP_SMUDGE='1'))
         temp = tempfile.TemporaryDirectory(prefix='browser-admission-')
         cls.addClassCleanup(temp.cleanup)
         cls.repo = str(Path(temp.name, 'repo'))
