@@ -12,3 +12,5 @@
 - `evidence/OPS-051/changed-files.md` 与 `evidence/OPS-051/handoff.md` 记录本轮变更和交接。
 
 `scripts/check-program-lifecycle-guards.py` 仅作为新增独占路径登记。原意图和全部实现文件保留原字节。
+
+- #511 同 PR 修正 OPS-051 的 `baseSha` 至 `2d5fb123f864d09dda47bfcb7dcadc3e1945c71b`，对齐登记合入后的实际主线。
