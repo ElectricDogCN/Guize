@@ -1,0 +1,5 @@
+python scripts/check-task-file.py --task OPS-051
+python scripts/check-evidence.py --task OPS-051
+python scripts/check-project-readiness.py
+python scripts/run-task-scope-gate.py --task OPS-051 --base 057f17fb0e96dd975b27e5bf1fc758ca267c3b76
+git diff --check

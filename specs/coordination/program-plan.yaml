@@ -250,6 +250,11 @@ foundationTasks:
     status: completed
     completionRef: PR-504
     mergeCommit: e23fa763a25fa84a3e126562ef5c76954bcc81cc
+  - taskId: OPS-051
+    title: 准入 POC-008 浏览器构建产物凭据误报修复
+    status: reserved
+    completionRef: ISSUE-311
+    mergeCommit: null
 waves:
   - {id: W1, order: 1, name: "需求与 POC 计划", maxConcurrent: 2, maxHighRisk: 1}
   - {id: W2, order: 2, name: "OpenAPI + 独立 POC", maxConcurrent: 3, maxHighRisk: 1}
