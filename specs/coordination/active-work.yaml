@@ -9,17 +9,17 @@ tasks:
 - taskId: OPS-052
   issue: 514
   title: POC-008｜执行构建产物资格扫描最小修复与两份固定产物复验（OPS-052）
-  status: reserved
+  status: in_progress
   riskLevel: high
   owner: ElectricDogCN
   coordinator: /root
   implementer: /root
   reviewer: dsh-host-review
   integrator: /root
-  agentRole: coordinator
-  branch: chore/OPS-052-freeze-poc008
+  agentRole: implementer
+  branch: chore/OPS-052-browser-artifact
   baseBranch: main
-  baseSha: 3d06d125c8728467d48cca024b94ee28b6a6eb61
+  baseSha: b990b3779f7025039e225cdf4b4ecbeaa0a0d1ee
   workPackage: WP-M0-01
   programPlan: specs/coordination/program-plan.yaml
   programTaskId: OPS-052

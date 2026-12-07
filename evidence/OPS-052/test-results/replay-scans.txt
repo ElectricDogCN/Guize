@@ -1,0 +1,21 @@
+Command: python evidence/OPS-052/replay-scans.py <private-retained-archive>
+Archive SHA-256 87d947c8abd42c7a40dc13e485cd6017934cc95be6213078f3a6f84e2c2ed52c
+Original source a49cd2954794eb55a2e43c2f81a2cca4f7aa7dca
+Scanner SHA-256 fa34395dfb95cb8aed3bdda70c818d13941c21cbd82d64c1072e7831096a22ed
+react/assets/index-hAmeCPkz.js bytes=236090 sha256=9596d014706b44d6ca418e6039e1369b920cb7e20b7091e6e67adba6e7231863 context_hits=4 ordinary=blocked frontend=passed
+vue/assets/index-BCtkA2V-.js bytes=78703 sha256=906497c1d692c9caae34a8ccb94051661ed480bfdc476535051666a34d88f391 context_hits=3 ordinary=blocked frontend=passed
+credential credential-assignment=blocked
+credential authorization-bearer=blocked
+credential proxy-basic=blocked
+credential gitlab-token=blocked
+credential api-token=blocked
+credential access-key=blocked
+credential private-key-header=blocked
+credential totals 7/7 blocked
+lookalike include-without-preload=blocked
+lookalike omit-without-preload=blocked
+lookalike same-origin-without-preload=blocked
+lookalike boolean-outside-input-table=blocked
+lookalike boolean-quoted-as-string=blocked
+lookalike totals 5/5 blocked
+Exit Code: 0
