@@ -17,9 +17,9 @@ tasks:
   reviewer: dsh-host-review
   integrator: /root
   agentRole: coordinator
-  branch: chore/OPS-052-poc008-artifact-reservation
+  branch: chore/OPS-052-freeze-poc008
   baseBranch: main
-  baseSha: 721bf3287936c4189520506cad21932d43e0adb2
+  baseSha: 3d06d125c8728467d48cca024b94ee28b6a6eb61
   workPackage: WP-M0-01
   programPlan: specs/coordination/program-plan.yaml
   programTaskId: OPS-052
