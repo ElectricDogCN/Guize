@@ -28,3 +28,13 @@ OPS-051（[#311](https://github.com/ElectricDogCN/Guize/issues/311)）以实际�
 [#512](https://github.com/ElectricDogCN/Guize/pull/512) 的实施源为 `3fa00a49c1f95e608e6e5a0564965fd1929ffc4b`，实施基线为 `b5dca471f1ce2e63327cbafb1fcbc7cd6abda54b`，实际合入为 `f380111dd7d3a7f2a5c88a60a30f6f486ca0d33e`。[官方 Governance Gate #1513](https://github.com/ElectricDogCN/Guize/actions/runs/47917956007) 的五个作业全部成功。[DSH 审查回执](review/actual-implementation-acceptance.json)记录批准和核对项。
 
 本候选更新 Task Spec、Program Plan、Active Work 与 OPS-051 Evidence。验证命令见[命令记录](commands.txt)。本候选提交 SHA、执行退出状态和官方作业日志见 Review PR 的 Governance Gate。请负责人核对候选基线与同头 CI 并决定是否合入。若退回，关闭 Review PR 即可保留当前主线状态。Review 进入实际主线并通过门禁后，集成者从届时主线另提 Completion，引用 PR-512 及其实际合入，释放租约。
+
+## 第 15 轮 Completion 交接
+
+负责人决定拆分 #311。授权与准入由 OPS-051 经 #510、#511、#512、#513 交付。[#311](https://github.com/ElectricDogCN/Guize/issues/311) 已以 `closed / completed` 关闭，Task Spec 的 Issue 仍为 311。实际扫描器修复与两份固定产物资格复验由 OPS-052 在 [#514](https://github.com/ElectricDogCN/Guize/issues/514) 执行。本次结项仅确认授权交付，扫描器修复和复验仍待执行。
+
+候选分支为 `chore/OPS-051-completion`，实际基线为 `544f2da44b909eb2a63bb50649295b3021db0ca4`。协调、实施和集成为 `/root`，独立审查为 `dsh-host-review`。沿用集成顺序 42，无共享路径。实施及审查依据为 [#512](https://github.com/ElectricDogCN/Guize/pull/512)、实施合入 `f380111dd7d3a7f2a5c88a60a30f6f486ca0d33e` 及[审查回执](review/actual-implementation-acceptance.json)。
+
+结项候选更新 Task Spec、Program Plan、Active Work 和本任务交接。移除活动登记后释放高风险席位。Completion Ledger 与 POC 文件保留原 Git 对象。候选 SHA、官方命令、退出状态和作业输出由本分支 PR 的同头 Governance Gate 记录。若退回，可关闭候选 PR，实际主线仍保留 Review 状态及其租约，Issue 拆分记录继续保留。
+
+请负责人审查同头官方 CI 后决定合入。结项合入后，下一步是从届时实际 `main` 单独登记 OPS-052，Issue 用 #514。登记的 `riskLevel` 为 `high`，`wave` 为 `FOUNDATION`，`exclusivePaths` 为 `specs/poc/check_program.py` 和 `specs/poc/test_program.py`，`baseSha` 为创建登记分支时实际 `main` 的完整 SHA。
