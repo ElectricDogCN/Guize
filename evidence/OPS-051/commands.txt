@@ -24,3 +24,12 @@ Environment: Ubuntu on WSL, git-lfs/3.4.1 (GitHub; linux amd64; go 1.22.2), defa
 Source Commit: 94aa2c29b4931152b66eab9af08e605cf0ec0854
 Command: /tmp/guize-ops051-pytest/bin/python -m pytest -q tests/governance/test_poc_contract_repair_admission.py::TestBrowserArtifactAdmission tests/governance/test_program_schema_cache.py::test_browser_artifact_admission_matches_cold_and_warm_program_structure tests/governance/test_poc_contract_repair_admission.py::TestSourceDependencyRepairAdmission::test_exact_original_pins_are_distinct_from_the_two_write_claims
 Exit Code: 0
+
+# Round 14 Review candidate
+git show --no-patch --format="%H %P" f380111dd7d3a7f2a5c88a60a30f6f486ca0d33e
+git diff --name-status b5dca471f1ce2e63327cbafb1fcbc7cd6abda54b f380111dd7d3a7f2a5c88a60a30f6f486ca0d33e
+git diff --check f380111dd7d3a7f2a5c88a60a30f6f486ca0d33e HEAD
+python scripts/check-task-file.py --task OPS-051
+python scripts/check-evidence.py --task OPS-051
+python scripts/run-task-scope-gate.py --task OPS-051 --base f380111dd7d3a7f2a5c88a60a30f6f486ca0d33e
+python scripts/check-program-lifecycle-guards.py --base-ref f380111dd7d3a7f2a5c88a60a30f6f486ca0d33e --head-ref HEAD --task OPS-051 --branch-name chore/OPS-051-review

@@ -20,3 +20,11 @@ OPS-051（#311）从实际主线 `b5dca471f1ce2e63327cbafb1fcbc7cd6abda54b` 建�
 请 `dsh-host-review` 对照 #511 的实际主线、两份原件及测试输出，核查五条路径实施和拒绝用例，确认官方 CI 对应候选 SHA 后独立审查。合入前可关闭候选 PR，实际主线保留原登记。
 
 [首次官方运行 #1512](https://github.com/ElectricDogCN/Guize/actions/runs/47914374096) 的分片 0 报告两个新增用例无法重建历史 Task Spec 快照。测试夹具随后沿用同文件的历史检出配置，保留 LFS 指针供元数据校验。实际准入校验和测试断言沿用原实现。复验以 #512 最新 HEAD 的官方运行和本地命令记录为准。
+
+## 第 14 轮 Review 交接
+
+OPS-051（[#311](https://github.com/ElectricDogCN/Guize/issues/311)）以实际主线 `f380111dd7d3a7f2a5c88a60a30f6f486ca0d33e` 为基线，在 `chore/OPS-051-review` 提交 Review。协调、实施和集成为 `/root`，独立审查为 `dsh-host-review`，集成顺序 42，无共享路径，沿用已登记租约及现行 Program Plan、Task Spec 和 Active Work 契约。
+
+[#512](https://github.com/ElectricDogCN/Guize/pull/512) 的实施源为 `3fa00a49c1f95e608e6e5a0564965fd1929ffc4b`，实施基线为 `b5dca471f1ce2e63327cbafb1fcbc7cd6abda54b`，实际合入为 `f380111dd7d3a7f2a5c88a60a30f6f486ca0d33e`。[官方 Governance Gate #1513](https://github.com/ElectricDogCN/Guize/actions/runs/47917956007) 的五个作业全部成功。[DSH 审查回执](review/actual-implementation-acceptance.json)记录批准和核对项。
+
+本候选更新 Task Spec、Program Plan、Active Work 与 OPS-051 Evidence。验证命令见[命令记录](commands.txt)。本候选提交 SHA、执行退出状态和官方作业日志见 Review PR 的 Governance Gate。请负责人核对候选基线与同头 CI 并决定是否合入。若退回，关闭 Review PR 即可保留当前主线状态。Review 进入实际主线并通过门禁后，集成者从届时主线另提 Completion，引用 PR-512 及其实际合入，释放租约。
