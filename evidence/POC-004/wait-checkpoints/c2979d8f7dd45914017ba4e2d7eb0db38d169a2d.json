@@ -1,0 +1,7 @@
+{
+  "taskId": "POC-004",
+  "sourceCommit": "c2979d8f7dd45914017ba4e2d7eb0db38d169a2d",
+  "priorStatus": "in_progress",
+  "reason": "Release the sole high-risk slot for the restricted MOD-GOV repair admission in issue #311. The POC-004 exit gate requires validation on real infrastructure, including TrueNAS/iSCSI throughput, the production 500 GiB watermark, and ZFS snapshot recovery. The current host lacks that environment, so these checks cannot be closed in the near term.",
+  "resumeWhen": "When an approved TrueNAS/iSCSI sandbox is available or the task reaches its scheduled W8 window, reserve again from the then-current main with a fresh lease. Reuse the retained originals and all 17 measured results from 975352361c3d094437153f07d3642b342aac56a1. Repeat a field measurement only when the retained observations cannot establish it."
+}
