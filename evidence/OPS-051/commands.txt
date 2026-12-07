@@ -33,3 +33,12 @@ python scripts/check-task-file.py --task OPS-051
 python scripts/check-evidence.py --task OPS-051
 python scripts/run-task-scope-gate.py --task OPS-051 --base f380111dd7d3a7f2a5c88a60a30f6f486ca0d33e
 python scripts/check-program-lifecycle-guards.py --base-ref f380111dd7d3a7f2a5c88a60a30f6f486ca0d33e --head-ref HEAD --task OPS-051 --branch-name chore/OPS-051-review
+
+# Round 15 Completion candidate
+git diff --check 544f2da44b909eb2a63bb50649295b3021db0ca4 HEAD
+git diff --exit-code 544f2da44b909eb2a63bb50649295b3021db0ca4 HEAD -- specs/poc specs/coordination/task-completions.yaml
+python scripts/check-task-file.py --task OPS-051
+python scripts/check-evidence.py --task OPS-051
+python scripts/check-program-lifecycle-guards.py --task OPS-051 --base-ref 544f2da44b909eb2a63bb50649295b3021db0ca4 --head-ref HEAD --branch-name chore/OPS-051-completion
+python scripts/run-agent-coordination-gate.py --task OPS-051 --base-ref 544f2da44b909eb2a63bb50649295b3021db0ca4 --head-ref HEAD --branch-name chore/OPS-051-completion
+python scripts/run-task-scope-gate.py --task OPS-051 --base 544f2da44b909eb2a63bb50649295b3021db0ca4
