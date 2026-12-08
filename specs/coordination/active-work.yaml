@@ -95,17 +95,17 @@ tasks:
 - taskId: OPS-055
   issue: 543
   title: 解锁 GZ-013 的 M1 启动前置
-  status: reserved
+  status: in_progress
   riskLevel: high
   owner: ElectricDogCN
   coordinator: /root
   implementer: /root
   reviewer: dsh-host-review
   integrator: ElectricDogCN
-  agentRole: coordinator
+  agentRole: implementer
   branch: chore/OPS-055-register
   baseBranch: main
-  baseSha: 614ce34373768b30a99b4ac5630765b46a60383f
+  baseSha: 487c5fde6b6eb79f1a4c6dddb35021cecc21550b
   workPackage: WP-M0-01
   programPlan: specs/coordination/program-plan.yaml
   programTaskId: OPS-055

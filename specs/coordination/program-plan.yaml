@@ -272,7 +272,7 @@ foundationTasks:
     mergeCommit: 29bebef802b6e6f9c97fb99770dd337fa79f514e
   - taskId: OPS-055
     title: 解锁 GZ-013 的 M1 启动前置
-    status: reserved
+    status: in_progress
     completionRef: ISSUE-543
     mergeCommit: null
 waves:
@@ -1188,7 +1188,6 @@ tasks:
     wave: W12
     integrationOrder: 1
     dependsOn:
-    - GZ-011
     - GZ-012
     - POC-003
     - POC-005
@@ -1228,7 +1227,7 @@ tasks:
     - OPENAPI-V1
     - EVENT-CATALOG-V1
     - DATA-SCHEMA-V1
-    - ACCEPTANCE-SUITE-V1
+    - ACCEPTANCE-TRACE-V1
     - POC-03-EVIDENCE
     - POC-05-EVIDENCE
     - POC-07-EVIDENCE
@@ -1242,6 +1241,7 @@ tasks:
     branchPattern: chore/GZ-013-*
     exitGate: 真实 WebDAV 对象可归一为 Asset，经 ACL 生成播放授权并通过 ATS Range 播放，测试/Evidence/回滚完整；向后继六帧业务交接真实OpenList/WebDAV、AssetVersion/ACL、受限输入引用及Task基础；M1仍须授权ATS
       Range播放收口，手机本地抽帧不代替平台闭环，不新增产品Agent前置。
+      M1 开跑前须固定验收样本及通过／失败判定，并将其记录在 M1 验收证据中。
   - taskId: GZ-015
     title: 实现 M2 完整缓存、正式副本、生命周期与备份闭环
     kind: vertical-slice
@@ -1257,6 +1257,7 @@ tasks:
     - GZ-013
     - POC-004
     - POC-010
+    - GZ-011
     requirementIds:
     - REQ-V1-0003
     - REQ-V1-0006
