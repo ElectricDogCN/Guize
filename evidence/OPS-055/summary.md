@@ -1,3 +1,13 @@
 # OPS-055 登记摘要
 
 按 [#543](https://github.com/ElectricDogCN/Guize/issues/543建立本任务的预留与原始规划声明。Program 的现有任务定义及依赖图保持基线状态。租约自 2026-12-08T20:42:52Z 起至 2026-12-15T20:42:52Z，共 168 小时。验收以登记 PR 对应 HEAD 的官方 Governance Gate 为准。
+
+## 实施摘要
+
+从登记 PR #544 已合入的主线 `487c5fde6b6eb79f1a4c6dddb35021cecc21550b` 开始，在登记分支上将 OPS-055 激活为 `in_progress`。角色切换为 `implementer`，按实际实施基线更新 Base SHA，沿用原租约与路径。
+
+- GZ-013 移除依赖 `GZ-011`，保留 `POC-007`，并原位改用 `ACCEPTANCE-TRACE-V1`。
+- GZ-013 的 `exitGate` 按声明追加「M1 开跑前须固定验收样本及通过／失败判定，并将其记录在 M1 验收证据中。」
+- GZ-015 在依赖末尾追加 `GZ-011`，继续消费 `ACCEPTANCE-SUITE-V1`。
+
+[原始声明](planning-revision.json) 的 Git blob 为 `b5eff13ded59de138ef4b899f3bdda201b8ccf56`，SHA-256 为 `5d0024d713841d0c12de540c99d96b4176be4f93b0064b9da8c1eebde9759c08`。两个目标的完整定义均与对应 `after` 一致。验收追踪契约见 [ACCEPTANCE-TRACE-V1](../../specs/requirements/v1/traceability.yaml)。验证命令与官方结果引用见 [commands.txt](commands.txt)。
