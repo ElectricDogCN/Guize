@@ -272,7 +272,7 @@ foundationTasks:
     mergeCommit: 29bebef802b6e6f9c97fb99770dd337fa79f514e
   - taskId: OPS-055
     title: 解锁 GZ-013 的 M1 启动前置
-    status: in_progress
+    status: review
     completionRef: ISSUE-543
     mergeCommit: null
 waves:

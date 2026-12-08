@@ -28,3 +28,15 @@ python scripts/check-secrets.py
 python scripts/check-spec-sync.py --base 487c5fde6b6eb79f1a4c6dddb35021cecc21550b
 
 实施候选以 PR Checks 页对应固定 HEAD 的 Governance Gate 为正式验证记录。作业日志保留命令及退出码，分片覆盖回执归档在同次运行。登记验证历史见 https://github.com/ElectricDogCN/Guize/pull/544/checks 。
+
+OPS-055 审查验证命令
+
+git diff --check e2a7a0901785ff83d36122aeb3b18f1dbb14db2e...HEAD
+python scripts/check-task-file.py --task OPS-055
+python scripts/check-evidence.py --task OPS-055
+python scripts/check-program-plan-integrity.py --base-ref e2a7a0901785ff83d36122aeb3b18f1dbb14db2e
+python scripts/run-program-lifecycle-gate.py --base-ref e2a7a0901785ff83d36122aeb3b18f1dbb14db2e --head-ref HEAD --task OPS-055 --branch-name chore/OPS-055-review
+python scripts/run-agent-coordination-gate.py --base-ref e2a7a0901785ff83d36122aeb3b18f1dbb14db2e --head-ref HEAD --task OPS-055 --branch-name chore/OPS-055-review
+python scripts/run-task-scope-gate.py --task OPS-055 --base e2a7a0901785ff83d36122aeb3b18f1dbb14db2e
+
+审查 PR 当前 HEAD 对应的官方 Governance Gate 提供完整作业、测试覆盖核验和凭据扫描回执。

@@ -11,3 +11,9 @@
 - OPS-055 为 `in_progress`。Coordinator 与 Implementer 为 /root，Reviewer 为 dsh-host-review，Integrator 为 ElectricDogCN。无共享路径，使用 merge，Foundation 集成顺序 46。原租约至 `2026-12-15T20:42:52Z`。Task Spec 为 schemaVersion 2，规划声明为 schemaVersion 1，消费 [ACCEPTANCE-TRACE-V1](../../specs/requirements/v1/traceability.yaml) 的任务为 GZ-013。
 - 独立 Reviewer 核对 [变更清单](changed-files.md)、[验证命令](commands.txt) 和 [原件](planning-revision.json)，对照登记主线的 Git blob 核实两份 `after`，逐项确认官方 Governance Gate 结论，再交 ElectricDogCN 审批。正式主线 CI 及结项属于后续集成阶段。
 - 合入前可关闭实施候选，主线继续保持预留。合入后如需恢复原规划，通过新的登记和完整审查实施前向修订。见 [风险与回滚](risks.md)。
+
+## 独立审查交接
+
+- [Issue #543](https://github.com/ElectricDogCN/Guize/issues/543)，分支 chore/OPS-055-review，基线 e2a7a0901785ff83d36122aeb3b18f1dbb14db2e。/root 担任 Coordinator 和 Implementer，dsh-host-review 担任 Reviewer，ElectricDogCN 担任 Integrator。沿用原租约、写入范围和集成顺序 46。
+- dsh-host-review 对 [#545](https://github.com/ElectricDogCN/Guize/pull/545) 的源提交 115c1f5ff2b77e4b4347c711e8c21fa843c40419 和实际合入 e2a7a0901785ff83d36122aeb3b18f1dbb14db2e 给出 approve，mustFix 为空。[审查记录及官方验证](review/actual-implementation-acceptance.json)
+- ElectricDogCN 在本 PR 的官方 Governance Gate 成功后决定合入。合入前可撤回本 PR，主线仍为 in_progress。实际主线进入 review 后，以单独的结项 PR 记录实施合入并释放租约。[验证命令](commands.txt) · [改动清单](changed-files.md)
