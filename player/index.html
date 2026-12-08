@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guize Player</title>
+</head>
+<body>
+  <main>
+    <h1>Guize Player</h1>
+    <button type="button">模拟提交播放准备任务</button>
+    <guize-player></guize-player>
+  </main>
+  <script type="module">
+    import { registerGuizePlayer } from "./src/player.js";
+
+    registerGuizePlayer();
+    const player = document.querySelector("guize-player");
+    document.querySelector("button").addEventListener("click", () => {
+      void player.open({ assetId: "ast_demo" }, {
+        async createPlan() {
+          return {
+            status: 202,
+            body: {
+              code: "ACCEPTED",
+              data: { taskId: "tsk_demo", statusUrl: "/api/v1/tasks/tsk_demo" },
+            },
+          };
+        },
+      });
+    });
+  </script>
+</body>
+</html>
