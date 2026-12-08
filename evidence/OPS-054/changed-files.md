@@ -11,3 +11,8 @@
 - `specs/coordination/active-work.yaml` 更新 OPS-054 的状态、当前角色和实际实施基线。
 - `specs/tasks/OPS-054.md` 同步 OPS-054 的状态、当前角色和实施基线。
 - `evidence/OPS-054/summary.md`、`handoff.md`、`changed-files.md` 和 `commands.txt` 记录修订依据、角色交接、写入范围及复验入口。
+
+## Review 候选
+
+- Program Plan 更新 OPS-054 的 Foundation 状态。Active Work 和 Task Spec 同步状态、角色、基线和 Review 分支。
+- 本目录追加独立审查记录、验证入口和集成交接。

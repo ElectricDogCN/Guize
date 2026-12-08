@@ -12,3 +12,10 @@
 - 本次将 Program、Active Work 和 Task Spec 的 OPS-054 状态同步为 `in_progress`。角色、路径、租约、集成顺序沿用原登记。规划声明为 schemaVersion 1，Task Spec 为 schemaVersion 2。
 - 独立审核人 dsh-host-review 应在 [实际文件](changed-files.md) 和 [验证命令](commands.txt) 上核对声明原始字节、三处激活元数据、GZ-012 单边删除、GZ-020 发布闭包，以及完整官方 CI。ElectricDogCN 在批准后决定合入，并对实际合并主线复验。正常审查与结项分别按生命周期办理。
 - 合入前可撤回实施候选，主线保持预留阶段。合入后若需恢复依赖，按 [风险记录](risks.md) 发起经登记和审查的前向规划修订。
+
+## 独立审查交接
+
+- Issue [#531](https://github.com/ElectricDogCN/Guize/issues/531)，Review 分支 `chore/OPS-054-review`，基线 `29bebef802b6e6f9c97fb99770dd337fa79f514e`。Coordinator 和 Implementer 为 /root，Reviewer 为 dsh-host-review，Integrator 为 ElectricDogCN。继承原租约、写入范围和集成顺序 45。
+- dsh-host-review 审查 [实施 PR #533](https://github.com/ElectricDogCN/Guize/pull/533) 的固定来源提交 `a8658efe675672aa0b64f1fb843209db5372fa92` 和实际合入 `29bebef802b6e6f9c97fb99770dd337fa79f514e`，结论为 `approve`，`mustFix` 为空。[审查记录](review/actual-implementation-acceptance.json)
+- Review 候选仅更新 OPS-054 的生命周期元数据和证据。[改动清单](changed-files.md) · [复验命令](commands.txt)
+- ElectricDogCN 在 Review PR 当前 HEAD 的 Governance Gate 成功后决定合入。在实际主线进入 `review` 后，另提结项候选释放租约。合入前可撤回 Review 候选，实际主线保留 `in_progress`。

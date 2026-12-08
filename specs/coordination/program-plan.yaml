@@ -267,7 +267,7 @@ foundationTasks:
     mergeCommit: null
   - taskId: OPS-054
     title: 解除 GZ-012 对 POC-008 的依赖以启动前端骨架
-    status: in_progress
+    status: review
     completionRef: ISSUE-531
     mergeCommit: null
 waves:

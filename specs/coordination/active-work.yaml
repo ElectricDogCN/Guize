@@ -95,17 +95,17 @@ tasks:
 - taskId: OPS-054
   issue: 531
   title: 解除 GZ-012 对 POC-008 的依赖以启动前端骨架
-  status: in_progress
+  status: review
   riskLevel: high
   owner: ElectricDogCN
   coordinator: /root
   implementer: /root
   reviewer: dsh-host-review
   integrator: ElectricDogCN
-  agentRole: implementer
-  branch: chore/OPS-054-gz012-dependency
+  agentRole: reviewer
+  branch: chore/OPS-054-review
   baseBranch: main
-  baseSha: 0daebe6c4a583bea26529b1a59452ed485664437
+  baseSha: 29bebef802b6e6f9c97fb99770dd337fa79f514e
   workPackage: WP-M0-01
   programPlan: specs/coordination/program-plan.yaml
   programTaskId: OPS-054
