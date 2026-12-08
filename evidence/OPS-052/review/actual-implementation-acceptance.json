@@ -1,0 +1,32 @@
+{
+  "taskId": "OPS-052",
+  "pr": 518,
+  "reviewer": "dsh-host-review",
+  "conclusion": "approve",
+  "mustFix": [],
+  "head": "a776fc5a1aa70eb5940d5b3328f677c9c8adbeff",
+  "source": "a776fc5a1aa70eb5940d5b3328f677c9c8adbeff",
+  "base": "b990b3779f7025039e225cdf4b4ecbeaa0a0d1ee",
+  "merge": "4465743f039df9cf7ba086af3215973c06e5486c",
+  "actualMain": "4465743f039df9cf7ba086af3215973c06e5486c",
+  "officialRun": {
+    "id": 47941025049,
+    "number": 1526,
+    "headSha": "a776fc5a1aa70eb5940d5b3328f677c9c8adbeff",
+    "conclusion": "success"
+  },
+  "actualMainRun": {
+    "id": 47944529533,
+    "number": 1527,
+    "headSha": "4465743f039df9cf7ba086af3215973c06e5486c",
+    "conclusion": "success"
+  },
+  "findings": [
+    "仅 FRONTEND_BUNDLE_DIGESTS 中两个固定 SHA-256 的产物采用前端上下文扫描结果，其余文件继续走原扫描器。",
+    "最小化正则严格约束 Vite 模块预加载段与 React DOM 输入类型表段，单纯字符串相等不能触发例外。",
+    "例外只排除命中 key 的结束位置，同窗口的其他赋值及授权头继续拦截。",
+    "React 236,090 字节和 Vue 78,703 字节的原件及 SHA-256 与固定值一致。两份原件普通扫描 blocked、前端扫描 passed，七项真实凭据样式 7/7 blocked，五个相似写法 5/5 blocked。",
+    "冻结窗口治理测试 1,145 项全部通过，make verify 退出码为 0。原始记录位于 evidence/OPS-052/freeze-recovery/。",
+    "实施保持其他检查及每作业 30 分钟上限，代码改动仅限 specs/poc/check_program.py 与 specs/poc/test_program.py。"
+  ]
+}

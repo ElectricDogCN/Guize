@@ -16,3 +16,13 @@ Independent reviewer: dsh-host-review
 See [implementation and rollback](implementation.md), [command log](commands.txt), and [original scanner output](test-results/replay-scans.txt). The candidate commit and official checks are identified by the implementation PR. Review that candidate against the two registered claims and the fixed artifact digests. The freeze owner, lease, integration order 43, and Program recovery event are unchanged.
 
 PR #519 updates the OPS-052 baseSha on the same branch to align with audit baseline 4465743f039df9cf7ba086af3215973c06e5486c.
+
+## 独立审查交接
+
+当前候选从实际主线 `256bee42eeb3d85f9901decb198d163be7ddecc0` 创建，分支为 `chore/OPS-052-review`。本轮只办理 Review 元数据与 Evidence。Task Spec、Program Plan 与 Active Work 进入 `review`，保留租约和现有路径范围。可关闭候选 PR 撤回本轮变更。
+
+DSH 独立审查已批准实施 PR #518，必修项为空。[审查回执](review/actual-implementation-acceptance.json)绑定实施 HEAD、合入 SHA、两次官方 CI 和六项审查发现。[冻结复验证明](freeze-recovery/proof.json)归档了实际运行记录。
+
+集成者在本 Review 候选同头官方 CI 通过且负责人批准后，核对实际主线的 Review 状态。从该实际主线建立单独结项候选，引用 PR #518 及 `4465743f039df9cf7ba086af3215973c06e5486c`，移除 OPS-052 活动条目并保持 Completion Ledger 字节。结项后高风险容量才释放。
+
+后续建议独立登记 MOD-GOV 任务，修复 `validate_thaw_proof` 的 Evidence-only 区间与 Active Foundation `baseSha` 对齐要求的冲突。将[本次负责人批准的一次性例外](thaw.md)纳入记录，并回归覆盖正常解冻及未经授权的元数据改动。
