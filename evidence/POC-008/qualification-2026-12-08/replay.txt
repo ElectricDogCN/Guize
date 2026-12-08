@@ -1,0 +1,36 @@
+﻿Command: python -u evidence/POC-008/qualification-2026-12-08/replay.py <retained-worktree>
+Scanner source 69f75a4937547b8343ab38ad73d9191f5e371f2c
+Scanner Git bytes SHA-256 fa34395dfb95cb8aed3bdda70c818d13941c21cbd82d64c1072e7831096a22ed
+source tree: 01d85955b74c64c0e20b6e0a527ebdf629dd940b
+prototype tree: ad8e5ebc3b38003c1f088db7b556b08250452aea
+Original measured source a49cd2954794eb55a2e43c2f81a2cca4f7aa7dca
+react/assets/index-hAmeCPkz.js bytes=236090 sha256=9596d014706b44d6ca418e6039e1369b920cb7e20b7091e6e67adba6e7231863 qualification=passed
+vue/assets/index-BCtkA2V-.js bytes=78703 sha256=906497c1d692c9caae34a8ccb94051661ed480bfdc476535051666a34d88f391 qualification=passed
+react decision_table_equivalent passed actions=2
+react design_token_equivalent passed actions=2
+react dynamic_form_equivalent passed actions=3
+react flowchart_equivalent passed actions=4
+react million_row_virtual_list_equivalent passed actions=4
+react mobile_experience_equivalent passed actions=2
+react monitoring_view_equivalent passed actions=4
+react permission_model_equivalent passed actions=4
+react player_integration_equivalent passed actions=3
+react sse_websocket_equivalent passed actions=4
+react coverage=10/10 bundle={'manifest.json': 185, 'index-DEgb9BGu.css': 1316, 'index-hAmeCPkz.js': 236090, 'index.html': 407} total=237998 KiB=232.419921875
+react grades={'ecosystem_team_fit': 4, 'component_reuse': 4, 'long_term_maintenance': 3} weights={'ecosystem_team_fit': 1, 'component_reuse': 1, 'long_term_maintenance': 1} weighted_mean=3.6666666666666665
+vue decision_table_equivalent passed actions=2
+vue design_token_equivalent passed actions=2
+vue dynamic_form_equivalent passed actions=3
+vue flowchart_equivalent passed actions=4
+vue million_row_virtual_list_equivalent passed actions=4
+vue mobile_experience_equivalent passed actions=2
+vue monitoring_view_equivalent passed actions=4
+vue permission_model_equivalent passed actions=4
+vue player_integration_equivalent passed actions=3
+vue sse_websocket_equivalent passed actions=4
+vue coverage=10/10 bundle={'manifest.json': 185, 'index-BCtkA2V-.js': 78703, 'index-DEgb9BGu.css': 1316, 'index.html': 405} total=80609 KiB=78.7197265625
+vue grades={'ecosystem_team_fit': 4, 'component_reuse': 4, 'long_term_maintenance': 3} weights={'ecosystem_team_fit': 1, 'component_reuse': 1, 'long_term_maintenance': 1} weighted_mean=3.6666666666666665
+Joint coverage 20/20 (100%); matching fixture outcomes 10/10
+Fixed decision rule: All ten interaction equivalence checks must pass. Prefer the higher weighted maintainability score. An exact tie is inconclusive; report both complete build sizes as context.
+Decision: inconclusive
+Exit Code: 0
