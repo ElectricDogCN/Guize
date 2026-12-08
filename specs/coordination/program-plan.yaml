@@ -265,6 +265,11 @@ foundationTasks:
     status: reserved
     completionRef: ISSUE-526
     mergeCommit: null
+  - taskId: OPS-054
+    title: 解除 GZ-012 对 POC-008 的依赖以启动前端骨架
+    status: reserved
+    completionRef: ISSUE-531
+    mergeCommit: null
 waves:
   - {id: W1, order: 1, name: "需求与 POC 计划", maxConcurrent: 2, maxHighRisk: 1}
   - {id: W2, order: 2, name: "OpenAPI + 独立 POC", maxConcurrent: 3, maxHighRisk: 1}
