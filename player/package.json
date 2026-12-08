@@ -3,5 +3,11 @@
   "version": "0.1.0",
   "type": "module",
   "exports": "./src/player.js",
-  "files": ["src"]
+  "files": [
+    "src"
+  ],
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test test/registration.test.mjs"
+  }
 }

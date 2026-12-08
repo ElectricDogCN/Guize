@@ -7,3 +7,7 @@
 - Task Spec 为 schemaVersion 2，Program 与 Active Work 均为版本 1。固定消费的机器契约版本见 [Task Spec](../../specs/tasks/GZ-012.md)，实际文件、范围、命令和限制见 [改动清单](changed-files.md)、[范围](scope.md)、[验证命令](commands.txt) 与 [风险及回滚](risks.md)。
 - Reviewer 对同一 HEAD 校验登记、依赖、路径租约及完整官方 CI。Integrator 待独立审查通过后决定是否合入。登记实际进入 main 后，由 Implementer 在最新 main 创建预留实施分支并更新自身激活元数据，再提交骨架候选。
 - 骨架实施范围含 Java 17 Spring Boot 3 模块化单体目录与构建、Python 服务及 Worker 打包、前端入口、Player 构建联验，以及 Go 构建与语言 CI。Go Worker 目录的实施输入是既有 Worker 协议和 MOD-WORKER 所有权。当前 Go 基线是 `guizectl/` CLI，Worker Agent 安装链由 Python 提供。详见 [实施承接](follow-ups.md)。
+
+## 第一批候选
+
+[实施交接、实际文件、验证、限制及回滚](first-batch.md)。
