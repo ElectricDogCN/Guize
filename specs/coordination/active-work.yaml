@@ -96,9 +96,9 @@ tasks:
   title: 建立 Java/Python/Frontend/Player/Go 工程骨架与语言 CI
   owner: ElectricDogCN
   branch: chore/GZ-012-engineering-scaffold
-  status: in_progress
+  status: review
   baseBranch: main
-  baseSha: 2b76cbed04f00f0f6eb1121dc1253515d4a0601b
+  baseSha: d91e84bd5783944bb48e2b26219e6630045108ae
   issue: 537
   workPackage: WP-M0-06
   programPlan: specs/coordination/program-plan.yaml
@@ -149,7 +149,7 @@ tasks:
   implementer: /root
   reviewer: dsh-host-review
   integrator: ElectricDogCN
-  agentRole: implementer
+  agentRole: reviewer
   riskLevel: high
   coordinationGroup: gz-012
   dependsOn:

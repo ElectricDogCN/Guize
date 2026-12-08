@@ -1096,7 +1096,7 @@ tasks:
   - taskId: GZ-012
     title: 建立 Java/Python/Frontend/Player/Go 工程骨架与语言 CI
     kind: scaffold
-    status: in_progress
+    status: review
     workPackage: WP-M0-06
     riskLevel: high
     ownerRole: task-owner-agent
