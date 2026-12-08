@@ -16,3 +16,12 @@
 
 - Program Plan 更新 OPS-054 的 Foundation 状态。Active Work 和 Task Spec 同步状态、角色、基线和 Review 分支。
 - 本目录追加独立审查记录、验证入口和集成交接。
+
+## 结项候选
+
+- Program Plan 更新 OPS-054 的 Foundation 状态和实施身份。
+- Task Spec 同步完成状态、集成角色、实际基线和结项分支。
+- Active Work 仅移除 OPS-054 的条目。
+- 本目录补充结项摘要、范围清单、复验命令和交接。
+
+- [结项验证](test-results/README.md) 记录已执行检查及候选的官方 CI 出处。
