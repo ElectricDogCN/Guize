@@ -1,0 +1,87 @@
+GZ-012 first batch local results
+Implementation commit: 61fe0a3d701e02aebae461a38eba0dd9cc716fb2
+Scope: language sources and first-batch smoke commands. Selected console output.
+
+WSL Ubuntu, Java 17.0.21.1, Maven 3.9.11, Spring Boot 3.5.16
+Command: mvn --batch-mode --no-transfer-progress -f backend/pom.xml test
+Exit Code: 0
+Bootstrap: 2 tests. Each of the five new modules: 1 test. Failures, errors, skips: 0.
+[INFO] Reactor Summary for guize-backend 0.1.0-SNAPSHOT:
+[INFO]
+[INFO] guize-bootstrap .................................... SUCCESS [01:14 min]
+[INFO] guize-backend ...................................... SUCCESS [  0.001 s]
+[INFO] guize-identity-access .............................. SUCCESS [ 13.575 s]
+[INFO] guize-source-management ............................ SUCCESS [ 10.107 s]
+[INFO] guize-asset-catalog ................................ SUCCESS [ 10.054 s]
+[INFO] guize-task-workflow ................................ SUCCESS [ 13.635 s]
+[INFO] guize-audit ........................................ SUCCESS [ 10.397 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  02:25 min
+[INFO] Finished at: 2026-12-09T03:18:30+08:00
+
+WSL Ubuntu, Python 3.12.3
+Command: python3 -m compileall -q plugins/connectors/webdav services/guize-worker-agent build/m1-range-smoke.py
+Exit Code: 0
+Command: python3 -m unittest discover -s plugins/connectors/webdav/tests -v
+test_list_stat_range_and_complete_transfer (test_connector.TestLocalWebDav.test_list_stat_range_and_complete_transfer) ... ok
+test_unicode_and_space_in_configured_root_are_encoded_once (test_connector.TestLocalWebDav.test_unicode_and_space_in_configured_root_are_encoded_once) ... ok
+test_version_change_leaves_preexisting_stage_untouched (test_connector.TestLocalWebDav.test_version_change_leaves_preexisting_stage_untouched) ... ok
+test_deadline_cancels_waiting_connection_and_releases_handles (test_connector.TestReadinessBudget.test_deadline_cancels_waiting_connection_and_releases_handles) ... ok
+test_shared_budget_stops_later_capabilities (test_connector.TestReadinessBudget.test_shared_budget_stops_later_capabilities) ... ok
+Ran 6 tests in 0.314s
+OK
+Exit Code: 0
+Command: python3 -m unittest discover -s services/guize-worker-agent/bootstrap -v
+Ran 1 test in 5.939s
+OK
+Exit Code: 0
+
+Windows, Python 3.12.4
+Command: python -m unittest discover -s plugins/connectors/webdav/tests -v
+Ran 6 tests. Error: test_unicode_and_space_in_configured_root_are_encoded_once
+guize_webdav.transport.SourceError: SOURCE_TRANSPORT_FAILURE
+Exit Code: 1
+Command: python -m unittest discover -s services/guize-worker-agent/bootstrap -v
+Ran 1 test. OK.
+Exit Code: 0
+
+Windows, Node v22.14.0, npm 10.9.2
+Command (player): npm ci
+Exit Code: 0
+Command (player): npm test
+TAP: 1 pass, 0 fail, 0 skipped.
+Exit Code: 0
+Command (player): npm run build
+Exit Code: 0
+Command: Chromium via Python Playwright against a loopback HTTP server serving player/dist
+Reproduce: python -m http.server --bind 127.0.0.1 --directory player/dist 8769
+Open the page, click the demo button, and inspect the player state and status.
+Player browser PASS: built page loaded, idle -> queued, no uncaught errors
+Exit Code: 0
+
+WSL Ubuntu, Go 1.27.4, GOTOOLCHAIN=local
+Command (guizectl): go test -v ./...
+PASS: TestRun and all subcases, TestRunOutputFailure.
+Exit Code: 0
+Command (services/guize-worker-agent/go-worker): gofmt -l main.go main_test.go
+No output. Exit Code: 0
+Command (services/guize-worker-agent/go-worker): go test -v ./...
+PASS: TestRunPrintsScaffoldStatus.
+Exit Code: 0
+Command (services/guize-worker-agent/go-worker): go build -o "$bin_dir/guize-worker" .
+Command: "$bin_dir/guize-worker"
+Guize Go Worker scaffold
+Exit Code: 0 for both commands.
+
+Windows, M1 local prototype (external test fixture), synthetic built-in WebDAV, fresh temporary DB
+Command (prototype): python -B -m app --db <temporary-db> serve --port 0
+Command (repository): python build/m1-range-smoke.py --port 7324 --asset-id 1
+M1 Range PASS: HTTP 206, bytes 0-15/16044, 16 bytes
+Listening on http://127.0.0.1:7324 | source=builtin:offline | scanned=1
+asset=1 acl=public path=/dav/tone.wav
+M1 wrong asset negative path: Exit Code 1
+Exit Code: 0
+Command (repository): python build/m1-range-smoke.py --port 7324 --asset-id 999999
+Exit Code: 1 (expected)

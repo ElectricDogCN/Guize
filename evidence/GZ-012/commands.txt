@@ -15,3 +15,9 @@ python scripts/run-task-scope-gate.py --task GZ-012 --base 3805b0ed05b3278f9acd5
 
 首次官方运行 #1569 的 Program Plan transitions 退出码为 1，原因是预约时一同写入了 Program 的 issue 字段。已恢复 Program 原 issue 字段，#537 由 Task Spec 和 Active Work 绑定。
 https://github.com/ElectricDogCN/Guize/actions/runs/48134631740/job/147719687048
+
+GZ-012 第一批候选
+
+本机语言命令、退出码、运行平台、关键实际输出见 test-results/first-batch-local.txt。
+第一批任务门禁命令见 specs/tasks/GZ-012.md。
+检查候选的同一 GitHub HEAD 时使用 PR 的 Checks 与各底层作业日志。
