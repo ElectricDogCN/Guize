@@ -1,7 +1,7 @@
 $schema: program-plan.schema.yaml
 schemaVersion: 1
 planId: GUIZE-V1-PROGRAM
-status: frozen
+status: active
 recovery:
   taskId: OPS-052
   reason: Repair POC-008 build artifact qualification scan false positives in the two authorized validator paths while the Program is frozen.
