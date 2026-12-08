@@ -18,4 +18,4 @@ dsh-host-review 批准 #545，须修复事项为空。GZ-013 和 GZ-015 的变�
 
 ## 结项摘要
 
-结项候选从独立审查已合入的主线 `260a31d0fa8ed87676a347535f228a64c62b582f` 开始。Program Foundation 与 Task Spec 转为 `completed`，Active Work 移除 OPS-055。完成身份取自 [实施 #545](https://github.com/ElectricDogCN/Guize/pull/545) 的真实合入，审查身份取自 [#547](https://github.com/ElectricDogCN/Guize/pull/547)。接续任务与释放容量见[交接](handoff.md)，候选验收见[结果索引](test-results/README.md)。
+结项候选从独立审查已合入的主线 `260a31d0fa8ed87676a347535f228a64c62b582f` 开始。Program Foundation 与 Task Spec 转为 `completed`，Active Work 移除 OPS-055。完成身份取自 [实施 #545](https://github.com/ElectricDogCN/Guize/pull/545) 的真实合入 `e2a7a0901785ff83d36122aeb3b18f1dbb14db2e`，审查身份取自 [#547](https://github.com/ElectricDogCN/Guize/pull/547)。接续任务与释放容量见[交接](handoff.md)，候选验收见[结果索引](test-results/README.md)。
