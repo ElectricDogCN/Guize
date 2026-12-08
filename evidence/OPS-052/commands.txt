@@ -11,3 +11,16 @@ python -m pytest -q specs/poc/test_program.py -k frontend
 python scripts/check-task-file.py --task OPS-052
 python scripts/check-evidence.py --task OPS-052
 git diff --check
+
+# OPS-052 completion checks for implementation merge 4465743f039df9cf7ba086af3215973c06e5486c
+Command: python scripts/check-task-file.py --task OPS-052
+Exit Code: 0
+Result: PASS
+
+Command: python scripts/check-evidence.py --task OPS-052
+Exit Code: 0
+Result: PASS
+
+git diff --check b49f5c408dcf12ce4b2c1eb1113512c9ebfdb066 HEAD
+git diff --exit-code b49f5c408dcf12ce4b2c1eb1113512c9ebfdb066 HEAD -- specs/coordination/task-completions.yaml
+# The completion PR's Governance Gate records official commands and results.
