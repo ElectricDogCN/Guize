@@ -92,3 +92,90 @@ tasks:
   lease:
     acquiredAt: '2026-12-08T13:10:19+00:00'
     expiresAt: '2026-12-11T13:10:19+00:00'
+- taskId: GZ-012
+  title: 建立 Java/Python/Frontend/Player/Go 工程骨架与语言 CI
+  owner: ElectricDogCN
+  branch: chore/GZ-012-engineering-scaffold
+  status: reserved
+  baseBranch: main
+  baseSha: 3805b0ed05b3278f9acd5466ae5c61c3b4b645d2
+  issue: 537
+  workPackage: WP-M0-06
+  programPlan: specs/coordination/program-plan.yaml
+  programTaskId: GZ-012
+  requirementIds:
+  - REQ-V1-0001
+  - REQ-V1-0002
+  - REQ-V1-0003
+  - REQ-V1-0004
+  - REQ-V1-0005
+  - REQ-V1-0006
+  - REQ-V1-0007
+  - REQ-V1-0008
+  - REQ-V1-0009
+  - REQ-V1-0010
+  moduleIds:
+  - MOD-GOV
+  - MOD-PLATFORM
+  - MOD-IAM
+  - MOD-SOURCE
+  - MOD-ASSET
+  - MOD-TASK
+  - MOD-STORAGE
+  - MOD-MEDIA
+  - MOD-AI
+  - MOD-SEARCH
+  - MOD-POLICY
+  - MOD-CONFIG
+  - MOD-AUDIT
+  - MOD-OBS
+  - MOD-CONNECTOR
+  - MOD-WORKER
+  - MOD-PLAYER
+  - MOD-EDGE
+  - MOD-DATA
+  - MOD-DEPLOY
+  - MOD-CLI
+  producesContracts: []
+  consumesContracts:
+  - OPENAPI-V1
+  - EVENT-CATALOG-V1
+  - DATA-SCHEMA-V1
+  - WORKFLOW-CONTRACT-V1
+  - POLICY-CONTRACT-V1
+  - WORKER-CONTRACT-V1
+  - PLUGIN-CONTRACT-V1
+  coordinator: /root
+  implementer: /root
+  reviewer: dsh-host-review
+  integrator: ElectricDogCN
+  agentRole: coordinator
+  riskLevel: high
+  coordinationGroup: gz-012
+  dependsOn:
+  - GZ-005
+  - GZ-006
+  - GZ-007
+  - GZ-008
+  - GZ-009
+  - GZ-031
+  - GZ-032
+  - GZ-034
+  - GZ-037
+  handoffPath: evidence/GZ-012/handoff.md
+  integrationStrategy: merge
+  integrationOrder: 2
+  programWave: W10
+  exclusivePaths:
+  - backend/**
+  - services/**
+  - frontend/**
+  - player/**
+  - guizectl/**
+  - build/**
+  - .github/workflows/language-ci.yml
+  - evidence/GZ-012/**
+  sharedPaths: []
+  lease:
+    acquiredAt: '2026-12-08T18:46:56Z'
+    expiresAt: '2026-12-15T18:46:56Z'
