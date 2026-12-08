@@ -1,0 +1,86 @@
+{
+  "validatedCommit": "4465743f039df9cf7ba086af3215973c06e5486c",
+  "argv": {
+    "programIntegrity": [
+      "python",
+      "scripts/check-program-plan-integrity.py",
+      "--base-ref",
+      "b990b3779f7025039e225cdf4b4ecbeaa0a0d1ee"
+    ],
+    "lifecycle": [
+      "python",
+      "scripts/run-program-lifecycle-gate.py",
+      "--base-ref",
+      "b990b3779f7025039e225cdf4b4ecbeaa0a0d1ee",
+      "--head-ref",
+      "4465743f039df9cf7ba086af3215973c06e5486c",
+      "--task",
+      "OPS-052",
+      "--branch-name",
+      "chore/OPS-052-browser-artifact"
+    ],
+    "coordination": [
+      "python",
+      "scripts/run-agent-coordination-gate.py",
+      "--base-ref",
+      "b990b3779f7025039e225cdf4b4ecbeaa0a0d1ee",
+      "--head-ref",
+      "4465743f039df9cf7ba086af3215973c06e5486c",
+      "--task",
+      "OPS-052",
+      "--branch-name",
+      "chore/OPS-052-browser-artifact"
+    ],
+    "governance": [
+      "python",
+      "-m",
+      "pytest",
+      "tests/governance",
+      "-q",
+      "--junitxml=evidence/OPS-052/freeze-recovery/governance.xml"
+    ],
+    "verify": [
+      "make",
+      "verify",
+      "TASK=OPS-052",
+      "BASE=b990b3779f7025039e225cdf4b4ecbeaa0a0d1ee",
+      "HEAD_REF=4465743f039df9cf7ba086af3215973c06e5486c",
+      "BRANCH=chore/OPS-052-browser-artifact"
+    ]
+  },
+  "junitStatistics": {
+    "tests": 1145,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "pythonVersion": "Python 3.12.4 (WSL Ubuntu)",
+  "verifyEnvironment": {
+    "checkedOutBranch": "chore/OPS-052-browser-artifact"
+  },
+  "pytestParallelOptions": {
+    "verify": [
+      "-n",
+      "5",
+      "--dist",
+      "loadscope",
+      "--max-worker-restart=0"
+    ]
+  },
+  "earlierParallelGovernanceAttempt": {
+    "exitCode": 2,
+    "result": "Interrupted after two assertions required the original Git LFS probe. The exact object was fetched and hydrated with Git LFS before the next parallel replay."
+  },
+  "earlierVerifyAttempt": {
+    "exitCode": 2,
+    "result": "The Task Scope step rejected detached HEAD without the registered branch context. The full make verify command was rerun with the GitHub Actions branch context on the same commit."
+  },
+  "earlierParallelGovernanceRetry": {
+    "exitCode": 2,
+    "result": "Interrupted after historical checks rejected the parallel checkout's alternate Git object store. The parallel checkout was then given its own complete object store."
+  },
+  "earlierGovernanceAttempt": {
+    "exitCode": 2,
+    "result": "Interrupted after readiness failed while reading Git history. The isolated checkout was made self-contained, the readiness case passed on replay, and the full suite was rerun on the same source commit."
+  }
+}

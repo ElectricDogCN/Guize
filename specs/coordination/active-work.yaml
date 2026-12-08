@@ -19,7 +19,7 @@ tasks:
   agentRole: implementer
   branch: chore/OPS-052-browser-artifact
   baseBranch: main
-  baseSha: b990b3779f7025039e225cdf4b4ecbeaa0a0d1ee
+  baseSha: 4465743f039df9cf7ba086af3215973c06e5486c
   workPackage: WP-M0-01
   programPlan: specs/coordination/program-plan.yaml
   programTaskId: OPS-052
