@@ -1,0 +1,12 @@
+OPS-056 登记验证命令
+
+git diff --check 682c0e1e2db8f818fe37a904ea9f337d54ee1b8f...HEAD
+python scripts/check-task-file.py --task OPS-056
+python scripts/check-evidence.py --task OPS-056
+python scripts/check-schemas.py
+python scripts/check-program-plan-integrity.py --base-ref 682c0e1e2db8f818fe37a904ea9f337d54ee1b8f
+python scripts/run-program-lifecycle-gate.py --base-ref 682c0e1e2db8f818fe37a904ea9f337d54ee1b8f --head-ref HEAD --task OPS-056 --branch-name chore/OPS-056-reservation
+python scripts/run-agent-coordination-gate.py --base-ref 682c0e1e2db8f818fe37a904ea9f337d54ee1b8f --head-ref HEAD --task OPS-056 --branch-name chore/OPS-056-reservation
+python scripts/run-task-scope-gate.py --task OPS-056 --base 682c0e1e2db8f818fe37a904ea9f337d54ee1b8f
+
+正式结果、退出码、测试分片和覆盖审计见登记 PR 对应 HEAD 的官方 Governance Gate。
