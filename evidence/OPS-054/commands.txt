@@ -10,3 +10,17 @@ python scripts/run-agent-coordination-gate.py --base-ref 4034319ccaaf256392885f8
 python scripts/run-task-scope-gate.py --task OPS-054 --base 4034319ccaaf256392885f80b52b6c261be58e1b
 
 官方 CI 对登记 PR 的对应 HEAD 执行完整 Governance Gate。退出码、分片测试和覆盖核验以该轮 Actions 原始回执为证。
+
+OPS-054 实施验证命令
+
+git diff --check 0daebe6c4a583bea26529b1a59452ed485664437...HEAD
+python scripts/check-task-file.py --task OPS-054
+python scripts/check-evidence.py --task OPS-054
+python scripts/check-schemas.py
+python scripts/check-project-readiness.py
+python scripts/check-program-plan-integrity.py --base-ref 0daebe6c4a583bea26529b1a59452ed485664437
+python scripts/run-program-lifecycle-gate.py --base-ref 0daebe6c4a583bea26529b1a59452ed485664437 --head-ref HEAD --task OPS-054 --branch-name chore/OPS-054-gz012-dependency
+python scripts/run-agent-coordination-gate.py --base-ref 0daebe6c4a583bea26529b1a59452ed485664437 --head-ref HEAD --task OPS-054 --branch-name chore/OPS-054-gz012-dependency
+python scripts/run-task-scope-gate.py --task OPS-054 --base 0daebe6c4a583bea26529b1a59452ed485664437
+
+以实施 PR 当前 HEAD 对应的官方 Governance Gate 及其各作业原件为测试结果，并以其中的 Secret scan 步骤为凭据检查结果。
