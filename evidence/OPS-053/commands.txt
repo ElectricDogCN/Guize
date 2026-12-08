@@ -11,3 +11,16 @@ Command: python evidence/OPS-053/replay-thaw.py
 f0a864379ea1bf6818403ea1b7e26f5147072421 d58ae1ee5d79a0ee62fc9c35053c2f34fb65e6ee PASS
 256bee42eeb3d85f9901decb198d163be7ddecc0 d58ae1ee5d79a0ee62fc9c35053c2f34fb65e6ee PASS
 Exit Code: 0
+
+Command: python scripts/check-program-plan-transitions.py --base-ref origin/main --head-ref HEAD --task OPS-053 --branch-name chore/OPS-053-governance-recovery
+Result: Program reservation scope, wave and lifecycle transitions passed
+Exit Code: 0
+Command: python scripts/check-program-plan-history.py --base-ref origin/main --head-ref HEAD --task OPS-053 --branch-name chore/OPS-053-governance-recovery
+Result: Program Plan history transitions are valid
+Exit Code: 0
+Command: python scripts/run-agent-coordination-gate.py --task OPS-053 --base-ref origin/main --head-ref HEAD --branch-name chore/OPS-053-governance-recovery
+Result: Agent coordination valid: 3 active tasks, 1 high/critical
+Exit Code: 0
+Command: python -m pytest tests/governance/test_program_plan_transitions.py -q -k current_repository_passes
+Result: 1 passed, 24 deselected
+Exit Code: 0

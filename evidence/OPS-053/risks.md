@@ -1,3 +1,3 @@
 # OPS-053 risks
 
-The Owner-approved temporary high-risk capacity is 2/1. The existing registration gate separately enforces high risk and metadata-only changes.
+The same-PR admission must preserve exact governance ownership, completed dependencies, the active lease and the standard 3/1 capacity limit. The recovery proof must continue to reject inconsistent Task Spec and Registry audit bases.
