@@ -1789,7 +1789,7 @@ def foundation_reservation(
     if not allowed.issubset(files):
         errors.append(f"Foundation {task_id} original reservation must introduce Program, Registry and Task Spec metadata")
     if entry.get("riskLevel") == "medium":
-        TRANSITIONS.validate_governance_rule_registration(
+        RECOVERY.validate_governance_rule_registration(
             root, parent, commit, task_id, previous_plan, plan, entry, implementation, errors,
         )
     elif implementation:

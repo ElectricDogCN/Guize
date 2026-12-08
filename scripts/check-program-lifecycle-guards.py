@@ -773,6 +773,46 @@ def governance_claim_subset(claim: str, ownership: dict[str, Any]) -> bool:
     )
 
 
+def validate_governance_rule_registration(
+    root: str, base_ref: str, head_ref: str, task_id: str,
+    base_plan: dict[str, Any], current_plan: dict[str, Any],
+    entry: dict[str, Any], implementation: set[str], errors: list[str],
+) -> None:
+    """Validate the narrow same-PR exception using target-base authority."""
+    label = f"Governance rule registration {task_id}"
+    claims = set(entry.get("exclusivePaths") or [])
+    ownership = load_ref(root, base_ref, OWNERSHIP)
+    if (
+        not implementation or not implementation <= claims or not isinstance(ownership, dict)
+        or entry.get("sharedPaths") or entry.get("moduleIds") != ["MOD-GOV"]
+        or any(
+            not (path == "AGENTS.md" or path.startswith(("scripts/", "tests/governance/")))
+            or any(character in path for character in "*?[]")
+            or not governance_claim_subset(path, ownership)
+            for path in claims
+        )
+    ):
+        errors.append(f"{label} requires implementation within exact exclusive governance rule paths")
+    if base_plan.get("status") != "active" or current_plan.get("status") != "active":
+        errors.append(f"{label} requires an active Program")
+    if entry.get("riskLevel") != "medium" or entry.get("reviewer") != "dsh-host-review" or entry.get("implementer") == entry.get("reviewer"):
+        errors.append(f"{label} requires medium risk and independent dsh-host-review")
+    dependencies = entry.get("dependsOn") or []
+    prior_tasks = PLANNING.tasks(base_plan)
+    prior_ledger = load_ref(root, base_ref, LEDGER) or {}
+    if not dependencies:
+        errors.append(f"{label} requires a completed baseline dependency")
+    for dependency in dependencies:
+        merge = completion_merge_sha(dependency, base_plan, prior_ledger)
+        if prior_tasks.get(dependency, {}).get("status") != "completed" or not merge or not is_ancestor(root, merge, base_ref):
+            errors.append(f"{label} dependency {dependency} must be completed and integrated")
+    evidence = f"evidence/{task_id}"
+    for path in (f"{evidence}/summary.md", f"{evidence}/commands.txt", entry.get("handoffPath")):
+        if not path or not safe_evidence_path(path, task_id) or not (read_ref(root, head_ref, path) or "").strip():
+            errors.append(f"{label} requires committed summary, commands and handoff Evidence")
+            break
+
+
 def foundation_claims_valid(root: str, task_id: str, entry: dict[str, Any],
                             ownership: Any, base_ref: str, *, observed_ref: str | None = None) -> bool:
     """Keep the historical exact-legacy rule and supplement only proven repair paths."""
@@ -1389,7 +1429,17 @@ def _main() -> int:
                 for path in paths
                 if not path_allowed(path, exact, prefixes, claims)
             )
-        if invalid:
+        if (
+            invalid and foundation and not ordinary and not before and task_id not in base_entries
+            and after_status == "reserved" and entry and entry.get("status") == "reserved"
+            and entry.get("riskLevel") == "medium" and entry.get("agentRole") == "coordinator"
+            and entry.get("baseSha") == resolved_base
+        ):
+            validate_governance_rule_registration(
+                root, args.base_ref, args.head_ref, task_id, base_plan, current_plan,
+                entry, set(invalid), errors,
+            )
+        elif invalid:
             errors.append(
                 f"Lifecycle task {task_id} changed files outside its {'metadata' if metadata_mode else 'registered'} scope: {invalid}"
             )
