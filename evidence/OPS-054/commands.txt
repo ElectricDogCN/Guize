@@ -1,0 +1,12 @@
+OPS-054 登记验证命令
+
+git diff --check 4034319ccaaf256392885f80b52b6c261be58e1b...HEAD
+python scripts/check-task-file.py --task OPS-054
+python scripts/check-evidence.py --task OPS-054
+python scripts/check-schemas.py
+python scripts/check-program-plan-integrity.py --base-ref 4034319ccaaf256392885f80b52b6c261be58e1b
+python scripts/run-program-lifecycle-gate.py --base-ref 4034319ccaaf256392885f80b52b6c261be58e1b --head-ref HEAD --task OPS-054 --branch-name chore/OPS-054-gz012-dependency
+python scripts/run-agent-coordination-gate.py --base-ref 4034319ccaaf256392885f80b52b6c261be58e1b --head-ref HEAD --task OPS-054 --branch-name chore/OPS-054-gz012-dependency
+python scripts/run-task-scope-gate.py --task OPS-054 --base 4034319ccaaf256392885f80b52b6c261be58e1b
+
+官方 CI 对登记 PR 的对应 HEAD 执行完整 Governance Gate。退出码、分片测试和覆盖核验以该轮 Actions 原始回执为证。
