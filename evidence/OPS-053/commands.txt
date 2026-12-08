@@ -1,0 +1,13 @@
+# OPS-053
+Command: git diff --cached --check
+Exit Code: 0 (initial reservation commit b3fd11a4)
+Command: python scripts/check-task-file.py --task OPS-053
+{"status": "PASS", "message": "Task file valid: C:\\Users\\13997\\.codex\\guize-ops053\\specs/tasks\\OPS-053.md"}
+Exit Code: 0
+Command: python scripts/check-evidence.py --task OPS-053
+{"status": "PASS", "message": "Evidence contract passed for OPS-053."}
+Exit Code: 0
+Command: python evidence/OPS-053/replay-thaw.py
+f0a864379ea1bf6818403ea1b7e26f5147072421 d58ae1ee5d79a0ee62fc9c35053c2f34fb65e6ee PASS
+256bee42eeb3d85f9901decb198d163be7ddecc0 d58ae1ee5d79a0ee62fc9c35053c2f34fb65e6ee PASS
+Exit Code: 0

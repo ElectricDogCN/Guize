@@ -882,6 +882,79 @@ def validate_recovery_command(root: str, command: str, label: str, source: str, 
         raise ValueError("Recovery command branch does not carry its owner Task ID")
 
 
+def base_sha_line_only(before: bytes, after: bytes, old: str, new: str) -> bool:
+    before_lines = before.splitlines(keepends=True)
+    after_lines = after.splitlines(keepends=True)
+    if len(before_lines) != len(after_lines):
+        return False
+    differences = [(left, right) for left, right in zip(before_lines, after_lines) if left != right]
+    if len(differences) != 1:
+        return False
+    left, right = differences[0]
+    old_sha, new_sha = old.encode("ascii"), new.encode("ascii")
+    return bool(re.fullmatch(rb" *baseSha: " + old_sha + rb"(?:\r?\n)?", left)) and right == left.replace(old_sha, new_sha)
+
+
+def thaw_archive_has_only_alignment(
+    root: str, source: str, base_ref: str, task_id: str, metadata: set[str]
+) -> bool:
+    task_path = find_task_path(root, task_id, source)
+    if not task_path or metadata != {ACTIVE, task_path}:
+        return False
+
+    history = git(root, "rev-list", "--first-parent", f"{source}..{base_ref}")
+    if history.returncode != 0:
+        return False
+    previous = source
+    aligned = False
+    for commit in reversed(history.stdout.splitlines()):
+        parent = resolve_ref(root, f"{commit}^1")
+        if parent != previous:
+            return False
+        changed = changed_paths(root, parent, commit)
+        if changed is None:
+            return False
+        controls = {path for path in changed if not safe_evidence_path(path, task_id)}
+        previous = commit
+        if not controls:
+            continue
+        if aligned or controls != metadata:
+            return False
+        old_entries = load_ref(root, parent, ACTIVE)["tasks"]
+        new_entries = load_ref(root, commit, ACTIVE)["tasks"]
+        old_entry = mapping(old_entries).get(task_id, {})
+        new_entry = mapping(new_entries).get(task_id, {})
+        old = old_entry.get("baseSha")
+        if not isinstance(old, str) or not re.fullmatch(r"[0-9a-f]{40}", old):
+            return False
+        if not is_ancestor(root, old, source) or new_entry != {**old_entry, "baseSha": source}:
+            return False
+
+        for path in sorted(metadata):
+            old_blob, new_blob = (
+                subprocess.run(["git", "show", f"{ref}:{path}"], cwd=root, capture_output=True, check=False)
+                for ref in (parent, commit)
+            )
+            if old_blob.returncode or new_blob.returncode:
+                return False
+            if not base_sha_line_only(old_blob.stdout, new_blob.stdout, old, source):
+                return False
+            old_tree = git(root, "ls-tree", parent, "--", path)
+            new_tree = git(root, "ls-tree", commit, "--", path)
+            if old_tree.returncode or new_tree.returncode:
+                return False
+            if old_tree.stdout.split()[:2] != new_tree.stdout.split()[:2]:
+                return False
+        old_spec = parse_front(read_ref(root, parent, task_path))
+        new_spec = parse_front(read_ref(root, commit, task_path))
+        if old_spec.get("id") != task_id or old_spec.get("baseSha") != old:
+            return False
+        if new_spec != {**old_spec, "baseSha": source}:
+            return False
+        aligned = True
+    return aligned
+
+
 def validate_thaw_proof(
     root: str, base_ref: str, recovery: dict[str, Any], errors: list[str]
 ) -> None:
@@ -902,7 +975,10 @@ def validate_thaw_proof(
         if not isinstance(validated_plan, dict) or validated_plan.get("status") != "frozen" or validated_plan.get("recovery") != recovery:
             raise ValueError("Validated commit does not contain this exact frozen event")
         archival = changed_paths(root, source, base_ref)
-        if archival is None or any(not safe_evidence_path(p, task_id) for p in archival):
+        if archival is None:
+            raise ValueError("Cannot determine changes after repair validation")
+        metadata = {path for path in archival if not safe_evidence_path(path, task_id)}
+        if metadata and not thaw_archive_has_only_alignment(root, source, base_ref, task_id, metadata):
             raise ValueError("Code or control metadata changed after repair validation")
         commands = proof["commands"]
         required = {
