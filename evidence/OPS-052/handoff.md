@@ -26,3 +26,9 @@ DSH 独立审查已批准实施 PR #518，必修项为空。[审查回执](revie
 集成者在本 Review 候选同头官方 CI 通过且负责人批准后，核对实际主线的 Review 状态。从该实际主线建立单独结项候选，引用 PR #518 及 `4465743f039df9cf7ba086af3215973c06e5486c`，移除 OPS-052 活动条目并保持 Completion Ledger 字节。结项后高风险容量才释放。
 
 后续建议独立登记 MOD-GOV 任务，修复 `validate_thaw_proof` 的 Evidence-only 区间与 Active Foundation `baseSha` 对齐要求的冲突。将[本次负责人批准的一次性例外](thaw.md)纳入记录，并回归覆盖正常解冻及未经授权的元数据改动。
+
+## Completion handoff
+
+The implementation merged through [PR #518](https://github.com/ElectricDogCN/Guize/pull/518) at `4465743f039df9cf7ba086af3215973c06e5486c`. The independent Review merged through [PR #522](https://github.com/ElectricDogCN/Guize/pull/522) at `b84d52ac084004dcd0f33fcefdfe4e47f564654b`, the base of `chore/OPS-052-completion`. [Issue #514](https://github.com/ElectricDogCN/Guize/issues/514) is closed with state reason `completed`.
+
+This candidate records the Foundation completion and releases the high-risk slot upon merge. The integrator should review the metadata diff and confirm the official Governance Gate passes on the candidate head before seeking owner approval. Closing the candidate PR withdraws the proposed completion before merge.
