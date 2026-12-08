@@ -24,3 +24,14 @@ python scripts/run-agent-coordination-gate.py --base-ref 0daebe6c4a583bea26529b1
 python scripts/run-task-scope-gate.py --task OPS-054 --base 0daebe6c4a583bea26529b1a59452ed485664437
 
 以实施 PR 当前 HEAD 对应的官方 Governance Gate 及其各作业原件为测试结果，并以其中的 Secret scan 步骤为凭据检查结果。
+
+OPS-054 Review 验证命令
+
+git diff --check 29bebef802b6e6f9c97fb99770dd337fa79f514e...HEAD
+python scripts/check-task-file.py --task OPS-054
+python scripts/check-evidence.py --task OPS-054
+python scripts/run-program-lifecycle-gate.py --base-ref 29bebef802b6e6f9c97fb99770dd337fa79f514e --head-ref HEAD --task OPS-054 --branch-name chore/OPS-054-review
+python scripts/run-agent-coordination-gate.py --base-ref 29bebef802b6e6f9c97fb99770dd337fa79f514e --head-ref HEAD --task OPS-054 --branch-name chore/OPS-054-review
+python scripts/run-task-scope-gate.py --task OPS-054 --base 29bebef802b6e6f9c97fb99770dd337fa79f514e
+
+以 Review PR 当前 HEAD 对应的官方 Governance Gate、覆盖核验和凭据扫描回执为准。
