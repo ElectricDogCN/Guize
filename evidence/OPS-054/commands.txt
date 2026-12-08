@@ -35,3 +35,16 @@ python scripts/run-agent-coordination-gate.py --base-ref 29bebef802b6e6f9c97fb99
 python scripts/run-task-scope-gate.py --task OPS-054 --base 29bebef802b6e6f9c97fb99770dd337fa79f514e
 
 以 Review PR 当前 HEAD 对应的官方 Governance Gate、覆盖核验和凭据扫描回执为准。
+
+OPS-054 结项验证命令
+
+git diff --check 581b2bbf4d6c4a499c8af32759d5522053f8cdc0...HEAD
+python scripts/check-task-file.py --task OPS-054
+python scripts/check-evidence.py --task OPS-054
+python scripts/check-program-plan-integrity.py --base-ref 581b2bbf4d6c4a499c8af32759d5522053f8cdc0
+python scripts/check-program-plan-history.py --base-ref 581b2bbf4d6c4a499c8af32759d5522053f8cdc0 --head-ref HEAD --task OPS-054 --branch-name chore/OPS-054-completion-r39
+python scripts/run-program-lifecycle-gate.py --base-ref 581b2bbf4d6c4a499c8af32759d5522053f8cdc0 --head-ref HEAD --task OPS-054 --branch-name chore/OPS-054-completion-r39
+python scripts/run-agent-coordination-gate.py --base-ref 581b2bbf4d6c4a499c8af32759d5522053f8cdc0 --head-ref HEAD --task OPS-054 --branch-name chore/OPS-054-completion-r39
+python scripts/run-task-scope-gate.py --task OPS-054 --base 581b2bbf4d6c4a499c8af32759d5522053f8cdc0
+
+结项测试结果使用本次 PR 固定 HEAD 的 Governance Gate 作业和原始日志，涵盖 Schema、Scope、历史、生命周期、凭据扫描和完整治理回归。此为治理元数据结项，数据库迁移、运行性能和部署复验不适用。

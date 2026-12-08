@@ -14,3 +14,11 @@ Issue [#531](https://github.com/ElectricDogCN/Guize/issues/531)。登记基线�
 ## 独立审查
 
 dsh-host-review 审查 #533 后批准进入 Review，必改项为空。审核确认 GZ-012 仅移除对 POC-008 的直接依赖，GZ-020 的依赖保持原样。审查依据为 POC-008 的选型证据不足结论及 GZ-009 已交付的界面契约和操作映射。[审查记录](review/actual-implementation-acceptance.json) · [交接](handoff.md)
+
+## 结项候选
+
+以实际主线 581b2bbf4d6c4a499c8af32759d5522053f8cdc0（#535）为基线。Issue [#531](https://github.com/ElectricDogCN/Guize/issues/531) 已关闭，原因是 completed。[关闭说明](https://github.com/ElectricDogCN/Guize/issues/531#issuecomment-7525706226)
+
+Foundation 完成记录引用实施 [PR #533](https://github.com/ElectricDogCN/Guize/pull/533) 和实际合入提交 29bebef802b6e6f9c97fb99770dd337fa79f514e。GZ-012 的直接依赖已移除 POC-008，GZ-020 的发布闭包仍直接包含 POC-008。独立审查见 [#535](https://github.com/ElectricDogCN/Guize/pull/535)，实施验证见 [PR CI](https://github.com/ElectricDogCN/Guize/actions/runs/48117294128) 与 [实际主线 CI](https://github.com/ElectricDogCN/Guize/actions/runs/48121075203)。
+
+结项候选移除 OPS-054 的活动记录和租约。实际主线合入结项后释放一个活动名额及唯一高风险名额。Foundation 完成身份记录在 Program 的 foundationTasks 中。
