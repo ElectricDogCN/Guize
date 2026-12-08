@@ -88,3 +88,47 @@ tasks:
   lease:
     acquiredAt: '2026-12-08T07:48:23Z'
     expiresAt: '2026-12-15T07:48:23Z'
+- taskId: OPS-053
+  issue: 526
+  title: 修复冻结恢复证明与治理任务准入互锁
+  status: reserved
+  riskLevel: medium
+  owner: ElectricDogCN
+  coordinator: /root
+  implementer: /root
+  reviewer: dsh-host-review
+  integrator: ElectricDogCN
+  agentRole: coordinator
+  branch: chore/OPS-053-governance-recovery
+  baseBranch: main
+  baseSha: 79968879791d7d23cc24d5c01b235be53b977932
+  workPackage: WP-M0-01
+  programPlan: specs/coordination/program-plan.yaml
+  programTaskId: OPS-053
+  programWave: FOUNDATION
+  requirementIds:
+  - REQ-V1-0010
+  moduleIds:
+  - MOD-GOV
+  producesContracts: []
+  consumesContracts:
+  - CONTRACT-PROGRAM-PLAN
+  - CONTRACT-TASK-SPEC
+  - CONTRACT-ACTIVE-WORK
+  coordinationGroup: governance-recovery-proof
+  dependsOn:
+  - GZ-003
+  exclusivePaths:
+  - AGENTS.md
+  - scripts/check-program-lifecycle-guards.py
+  - tests/governance/test_forward_recovery.py
+  - scripts/check-program-plan-transitions.py
+  - scripts/check-program-plan-history.py
+  - tests/governance/test_program_plan_transitions.py
+  sharedPaths: []
+  handoffPath: evidence/OPS-053/handoff.md
+  integrationStrategy: merge
+  integrationOrder: 44
+  lease:
+    acquiredAt: '2026-12-08T13:10:19+00:00'
+    expiresAt: '2026-12-11T13:10:19+00:00'

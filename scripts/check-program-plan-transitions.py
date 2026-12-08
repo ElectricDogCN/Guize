@@ -673,8 +673,8 @@ def validate_foundation_registration(
     issue = entry.get("issue")
     if type(issue) is not int or issue <= 0 or task.get("completionRef") != f"ISSUE-{issue}" or task.get("mergeCommit") is not None:
         errors.append(f"Foundation registration {task_id} cannot prefill completion provenance")
-    if entry.get("moduleIds") != ["MOD-GOV"] or entry.get("riskLevel") != "high" or entry.get("agentRole") != "coordinator":
-        errors.append(f"Foundation registration {task_id} requires governance/high/coordinator")
+    if entry.get("moduleIds") != ["MOD-GOV"] or entry.get("riskLevel") not in {"high", "medium"} or entry.get("agentRole") != "coordinator":
+        errors.append(f"Foundation registration {task_id} requires governance Foundation coordinator")
     identities = [str(entry.get(key) or "").strip() for key in ("owner", "coordinator", "implementer", "reviewer", "integrator")]
     if any(not x or x.lower() in {"none", "tbd", "pending", "unassigned"} for x in identities) or entry.get("implementer") == entry.get("reviewer"):
         errors.append(f"Foundation registration {task_id} requires assigned independent roles")
@@ -698,7 +698,16 @@ def validate_foundation_registration(
     if not task_path or paths is None:
         errors.append(f"Foundation registration {task_id} cannot resolve Task/diff")
         return
-    if any(p not in {PLAN, ACTIVE, task_path} and not RECOVERY.safe_evidence_path(p, task_id) for p in paths):
+    implementation = {p for p in paths - {PLAN, ACTIVE, task_path} if not RECOVERY.safe_evidence_path(p, task_id)}
+    if entry.get("riskLevel") == "medium":
+        try:
+            PLANNING.capacity(current_active, current_plan)
+        except PLANNING.PlanningError as exc:
+            errors.append(str(exc))
+        RECOVERY.validate_governance_rule_registration(
+            root, base_ref, head_ref, task_id, base_plan, current_plan, entry, implementation, errors,
+        )
+    elif implementation:
         errors.append(f"Foundation registration {task_id} must be metadata-only")
     if not RECOVERY.unchanged_bytes(root, base_ref, [LEDGER], head_ref):
         errors.append(f"Foundation registration {task_id} changed the immutable Ledger")

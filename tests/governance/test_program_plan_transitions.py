@@ -715,6 +715,83 @@ class TestProgramPlanTransitions(unittest.TestCase):
             )
             self.assertTrue(any("contains implementation or unrelated files" in error for error in errors))
 
+    def test_same_pr_governance_rule_registration(self):
+        cases = {
+            "eligible": "",
+            "high risk": "must be metadata-only",
+            "poc path": "exact exclusive governance rule paths",
+            "business path": "exact exclusive governance rule paths",
+            "missing reviewer": "independent dsh-host-review",
+            "expired lease": "requires a live lease",
+            "missing dependency": "requires a completed baseline dependency",
+            "unintegrated dependency": "must be completed and integrated",
+            "missing evidence": "requires committed summary, commands and handoff Evidence",
+        }
+        for scenario, expected in cases.items():
+            with self.subTest(scenario=scenario), tempfile.TemporaryDirectory() as root:
+                plan, active, ledger = self.documents()
+                plan["parallelPolicy"] = {"maxActiveTasks": 3, "maxHighRiskTasks": 1}
+                self.init_git(root)
+                dependency_merge = self.commit(root, "Integrate dependency")
+                plan["foundationTasks"] = [
+                    {"taskId": "GZ-003", "status": "completed", "mergeCommit": dependency_merge},
+                ]
+                self.write_yaml(root, TRANSITIONS.PLAN, plan)
+                self.write_yaml(root, TRANSITIONS.ACTIVE, active)
+                self.write_yaml(root, TRANSITIONS.LEDGER, ledger)
+                self.write_yaml(root, "specs/designs/module-ownership.yaml",
+                                {"modules": [{"id": "MOD-GOV", "ownedPaths": ["scripts/**"]}]})
+                base = self.commit(root, "Target base")
+                before_plan, before_active = copy.deepcopy((plan, active))
+                task = self.program_task("OPS-042", "FOUNDATION", "reserved", "scripts/check-rule.py", ["GZ-003"])
+                task["moduleIds"] = ["MOD-GOV"]
+                entry = self.active_entry(task)
+                now = datetime.now(timezone.utc)
+                entry.update(baseSha=base, reviewer="dsh-host-review", lease={
+                    "acquiredAt": (now - timedelta(hours=2)).isoformat(),
+                    "expiresAt": (now + timedelta(hours=1)).isoformat(),
+                })
+                files = ["scripts/check-rule.py"]
+                if scenario == "high risk":
+                    entry["riskLevel"] = "high"
+                elif scenario == "poc path":
+                    files.append("specs/poc/check_program.py")
+                elif scenario == "business path":
+                    files.append("apps/platform/business.py")
+                elif scenario == "missing reviewer":
+                    entry["reviewer"] = ""
+                elif scenario == "expired lease":
+                    entry["lease"]["expiresAt"] = (now - timedelta(hours=1)).isoformat()
+                elif scenario == "missing dependency":
+                    entry["dependsOn"] = []
+                elif scenario == "unintegrated dependency":
+                    entry["dependsOn"] = ["GZ-004"]
+                active["tasks"] = [entry]
+                plan["foundationTasks"].append({
+                    "taskId": entry["taskId"], "title": entry["title"], "status": "reserved",
+                    "completionRef": f"ISSUE-{entry['issue']}", "mergeCommit": None,
+                })
+                self.write_yaml(root, TRANSITIONS.PLAN, plan)
+                self.write_yaml(root, TRANSITIONS.ACTIVE, active)
+                self.write_leased_spec(root, entry, schema_version=2)
+                spec = Path(root, "specs/tasks/OPS-042.md")
+                contents = spec.read_text(encoding="utf8")
+                spec.write_text(contents.replace("---\n", f"---\ntitleZh: {entry['title']}\n", 1), encoding="utf8")
+                for file in files:
+                    self.write_text(root, file, "# implementation\n")
+                if scenario != "missing evidence":
+                    for name in ("summary.md", "commands.txt", "handoff.md"):
+                        self.write_text(root, f"evidence/OPS-042/{name}", "OPS-042 evidence\n")
+                head = self.commit(root, "Register and implement governance rule")
+                errors = []
+                TRANSITIONS.validate_foundation_registration(
+                    root, base, head, entry["taskId"], before_plan, plan, before_active, active, errors,
+                )
+                if expected:
+                    self.assertIn(expected, "\n".join(errors))
+                else:
+                    self.assertEqual(errors, [])
+
     def test_current_repository_passes(self):
         command = [
             sys.executable, SCRIPT, "--repo-root", REPO_ROOT,

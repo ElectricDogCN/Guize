@@ -773,6 +773,46 @@ def governance_claim_subset(claim: str, ownership: dict[str, Any]) -> bool:
     )
 
 
+def validate_governance_rule_registration(
+    root: str, base_ref: str, head_ref: str, task_id: str,
+    base_plan: dict[str, Any], current_plan: dict[str, Any],
+    entry: dict[str, Any], implementation: set[str], errors: list[str],
+) -> None:
+    """Validate the narrow same-PR exception using target-base authority."""
+    label = f"Governance rule registration {task_id}"
+    claims = set(entry.get("exclusivePaths") or [])
+    ownership = load_ref(root, base_ref, OWNERSHIP)
+    if (
+        not implementation or not implementation <= claims or not isinstance(ownership, dict)
+        or entry.get("sharedPaths") or entry.get("moduleIds") != ["MOD-GOV"]
+        or any(
+            not (path == "AGENTS.md" or path.startswith(("scripts/", "tests/governance/")))
+            or any(character in path for character in "*?[]")
+            or not governance_claim_subset(path, ownership)
+            for path in claims
+        )
+    ):
+        errors.append(f"{label} requires implementation within exact exclusive governance rule paths")
+    if base_plan.get("status") != "active" or current_plan.get("status") != "active":
+        errors.append(f"{label} requires an active Program")
+    if entry.get("riskLevel") != "medium" or entry.get("reviewer") != "dsh-host-review" or entry.get("implementer") == entry.get("reviewer"):
+        errors.append(f"{label} requires medium risk and independent dsh-host-review")
+    dependencies = entry.get("dependsOn") or []
+    prior_tasks = PLANNING.tasks(base_plan)
+    prior_ledger = load_ref(root, base_ref, LEDGER) or {}
+    if not dependencies:
+        errors.append(f"{label} requires a completed baseline dependency")
+    for dependency in dependencies:
+        merge = completion_merge_sha(dependency, base_plan, prior_ledger)
+        if prior_tasks.get(dependency, {}).get("status") != "completed" or not merge or not is_ancestor(root, merge, base_ref):
+            errors.append(f"{label} dependency {dependency} must be completed and integrated")
+    evidence = f"evidence/{task_id}"
+    for path in (f"{evidence}/summary.md", f"{evidence}/commands.txt", entry.get("handoffPath")):
+        if not path or not safe_evidence_path(path, task_id) or not (read_ref(root, head_ref, path) or "").strip():
+            errors.append(f"{label} requires committed summary, commands and handoff Evidence")
+            break
+
+
 def foundation_claims_valid(root: str, task_id: str, entry: dict[str, Any],
                             ownership: Any, base_ref: str, *, observed_ref: str | None = None) -> bool:
     """Keep the historical exact-legacy rule and supplement only proven repair paths."""
@@ -882,6 +922,79 @@ def validate_recovery_command(root: str, command: str, label: str, source: str, 
         raise ValueError("Recovery command branch does not carry its owner Task ID")
 
 
+def base_sha_line_only(before: bytes, after: bytes, old: str, new: str) -> bool:
+    before_lines = before.splitlines(keepends=True)
+    after_lines = after.splitlines(keepends=True)
+    if len(before_lines) != len(after_lines):
+        return False
+    differences = [(left, right) for left, right in zip(before_lines, after_lines) if left != right]
+    if len(differences) != 1:
+        return False
+    left, right = differences[0]
+    old_sha, new_sha = old.encode("ascii"), new.encode("ascii")
+    return bool(re.fullmatch(rb" *baseSha: " + old_sha + rb"(?:\r?\n)?", left)) and right == left.replace(old_sha, new_sha)
+
+
+def thaw_archive_has_only_alignment(
+    root: str, source: str, base_ref: str, task_id: str, metadata: set[str]
+) -> bool:
+    task_path = find_task_path(root, task_id, source)
+    if not task_path or metadata != {ACTIVE, task_path}:
+        return False
+
+    history = git(root, "rev-list", "--first-parent", f"{source}..{base_ref}")
+    if history.returncode != 0:
+        return False
+    previous = source
+    aligned = False
+    for commit in reversed(history.stdout.splitlines()):
+        parent = resolve_ref(root, f"{commit}^1")
+        if parent != previous:
+            return False
+        changed = changed_paths(root, parent, commit)
+        if changed is None:
+            return False
+        controls = {path for path in changed if not safe_evidence_path(path, task_id)}
+        previous = commit
+        if not controls:
+            continue
+        if aligned or controls != metadata:
+            return False
+        old_entries = load_ref(root, parent, ACTIVE)["tasks"]
+        new_entries = load_ref(root, commit, ACTIVE)["tasks"]
+        old_entry = mapping(old_entries).get(task_id, {})
+        new_entry = mapping(new_entries).get(task_id, {})
+        old = old_entry.get("baseSha")
+        if not isinstance(old, str) or not re.fullmatch(r"[0-9a-f]{40}", old):
+            return False
+        if not is_ancestor(root, old, source) or new_entry != {**old_entry, "baseSha": source}:
+            return False
+
+        for path in sorted(metadata):
+            old_blob, new_blob = (
+                subprocess.run(["git", "show", f"{ref}:{path}"], cwd=root, capture_output=True, check=False)
+                for ref in (parent, commit)
+            )
+            if old_blob.returncode or new_blob.returncode:
+                return False
+            if not base_sha_line_only(old_blob.stdout, new_blob.stdout, old, source):
+                return False
+            old_tree = git(root, "ls-tree", parent, "--", path)
+            new_tree = git(root, "ls-tree", commit, "--", path)
+            if old_tree.returncode or new_tree.returncode:
+                return False
+            if old_tree.stdout.split()[:2] != new_tree.stdout.split()[:2]:
+                return False
+        old_spec = parse_front(read_ref(root, parent, task_path))
+        new_spec = parse_front(read_ref(root, commit, task_path))
+        if old_spec.get("id") != task_id or old_spec.get("baseSha") != old:
+            return False
+        if new_spec != {**old_spec, "baseSha": source}:
+            return False
+        aligned = True
+    return aligned
+
+
 def validate_thaw_proof(
     root: str, base_ref: str, recovery: dict[str, Any], errors: list[str]
 ) -> None:
@@ -902,7 +1015,10 @@ def validate_thaw_proof(
         if not isinstance(validated_plan, dict) or validated_plan.get("status") != "frozen" or validated_plan.get("recovery") != recovery:
             raise ValueError("Validated commit does not contain this exact frozen event")
         archival = changed_paths(root, source, base_ref)
-        if archival is None or any(not safe_evidence_path(p, task_id) for p in archival):
+        if archival is None:
+            raise ValueError("Cannot determine changes after repair validation")
+        metadata = {path for path in archival if not safe_evidence_path(path, task_id)}
+        if metadata and not thaw_archive_has_only_alignment(root, source, base_ref, task_id, metadata):
             raise ValueError("Code or control metadata changed after repair validation")
         commands = proof["commands"]
         required = {
@@ -1313,7 +1429,17 @@ def _main() -> int:
                 for path in paths
                 if not path_allowed(path, exact, prefixes, claims)
             )
-        if invalid:
+        if (
+            invalid and foundation and not ordinary and not before and task_id not in base_entries
+            and after_status == "reserved" and entry and entry.get("status") == "reserved"
+            and entry.get("riskLevel") == "medium" and entry.get("agentRole") == "coordinator"
+            and entry.get("baseSha") == resolved_base
+        ):
+            validate_governance_rule_registration(
+                root, args.base_ref, args.head_ref, task_id, base_plan, current_plan,
+                entry, set(invalid), errors,
+            )
+        elif invalid:
             errors.append(
                 f"Lifecycle task {task_id} changed files outside its {'metadata' if metadata_mode else 'registered'} scope: {invalid}"
             )

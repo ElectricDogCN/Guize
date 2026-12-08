@@ -60,7 +60,7 @@ class Repository:
     def write(self, relative, text):
         path = Path(self.root, relative)
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(text, encoding="utf-8")
+        path.write_text(text, encoding="utf-8", newline="\n")
 
     def write_yaml(self, relative, value):
         self.write(relative, yaml.safe_dump(value, sort_keys=False))
@@ -200,6 +200,47 @@ def test_thaw_requires_merged_proof_and_separate_ordinary_activation(repo):
     repo.save()
     repo.commit("Mixed ordinary activation")
     assert errors_for(repo, GUARD.validate_frozen_changes, archive)
+
+
+@pytest.mark.parametrize("drift,accepted", [
+    ("none", True),
+    ("wrong_target", False),
+    ("registry_only", False),
+    ("other_field", False),
+    ("other_task", False),
+    ("task_body", False),
+    ("code", False),
+    ("restored_code", False),
+])
+def test_thaw_archival_base_sha_alignment(repo, drift, accepted):
+    repo.freeze()
+    repo.proof()
+    owner = repo.active["tasks"][0]
+    owner["baseSha"] = repo.frozen if drift == "wrong_target" else repo.source
+    if drift == "other_field":
+        owner["riskLevel"] = "medium"
+    if drift != "registry_only":
+        repo.owner_spec(owner)
+    if drift == "other_task":
+        repo.active["tasks"].append({"taskId": "GZ-010", "baseSha": repo.source})
+    if drift == "task_body":
+        path = Path(repo.root, "specs/tasks/OPS-003.md")
+        repo.write("specs/tasks/OPS-003.md", path.read_text(encoding="utf-8") + "Unrelated revision\n")
+    if drift in {"code", "restored_code"}:
+        repo.write("scripts/repair.py", "print('unvalidated repair')\n")
+        repo.commit("Change code after validation")
+        if drift == "restored_code":
+            repo.write("scripts/repair.py", "print('forward repair')\n")
+    repo.save()
+    archive = repo.commit("Align the frozen task's audit base")
+    repo.plan["status"] = "active"
+    repo.save()
+    repo.commit("Thaw only")
+    errors = errors_for(repo, GUARD.validate_recovery_transition, archive)
+    if accepted:
+        assert errors == []
+    else:
+        assert errors == ["Program thaw proof rejected: Code or control metadata changed after repair validation"]
 
 
 @pytest.mark.parametrize("attack", ["hash", "echo", "wrong_source", "wrong_event", "missing_check", "bool_exit", "failure_node", "skip", "empty_junit", "false_count", "code_after_validation", "proof_not_in_base", "one_pass", "wrong_pytest_count"])

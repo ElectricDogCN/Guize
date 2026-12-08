@@ -1676,7 +1676,7 @@ def foundation_reservation(
         or foundations[0].get("mergeCommit") is not None
         or entry.get("status") != "reserved"
         or entry.get("agentRole") != "coordinator"
-        or entry.get("riskLevel") != "high"
+        or entry.get("riskLevel") not in {"high", "medium"}
         or entry.get("moduleIds") != ["MOD-GOV"]
         or entry.get("programWave") != "FOUNDATION"
         or entry.get("programTaskId") != task_id
@@ -1785,10 +1785,14 @@ def foundation_reservation(
         errors.append(f"Foundation {task_id} cannot read exact original reservation paths")
         files = set()
     allowed = {PLAN, ACTIVE, task_path}
-    if not {PLAN, ACTIVE, task_path}.issubset(files) or any(
-        path not in allowed and not path.startswith(f"evidence/{task_id}/")
-        for path in files
-    ):
+    implementation = {path for path in files - allowed if not RECOVERY.safe_evidence_path(path, task_id)}
+    if not allowed.issubset(files):
+        errors.append(f"Foundation {task_id} original reservation must introduce Program, Registry and Task Spec metadata")
+    if entry.get("riskLevel") == "medium":
+        RECOVERY.validate_governance_rule_registration(
+            root, parent, commit, task_id, previous_plan, plan, entry, implementation, errors,
+        )
+    elif implementation:
         errors.append(f"Foundation {task_id} original reservation must be metadata-only")
     return commit, entry, set(commits)
 
@@ -2566,10 +2570,15 @@ def _validate_foundations(
             reservation_base = str(reserved_entry.get("baseSha") or "")
             if merge_sha == reservation_base or not is_ancestor(root, reservation_base, merge_sha):
                 errors.append(f"Foundation {task_id} mergeCommit must strictly descend from reservation baseSha")
-            if merge_sha == reservation_commit or not is_ancestor(root, reservation_commit, merge_sha):
+            same_pr_rules = merge_sha == reservation_commit and reserved_entry.get("riskLevel") == "medium"
+            if not same_pr_rules and (merge_sha == reservation_commit or not is_ancestor(root, reservation_commit, merge_sha)):
                 errors.append(f"Foundation {task_id} implementation must strictly follow original reservation")
             if merge_sha not in audited_commits:
                 errors.append(f"Foundation {task_id} implementation is not integrated on audited first-parent history")
+            elif same_pr_rules:
+                # The original registration audit validated the bundled implementation.
+                foundation_review_targets(root, task_id, merge_sha, base_ref, True, errors)
+                foundation_post_implementation(root, task_id, merge_sha, reservation_commit, base_ref, errors)
             elif merge_sha != reservation_commit and is_ancestor(root, reservation_commit, merge_sha):
                 parents = git(root, "show", "-s", "--format=%P", merge_sha)
                 if parents.returncode != 0 or any(not is_ancestor(root, reservation_commit, side) for side in parents.stdout.split()[1:]):
