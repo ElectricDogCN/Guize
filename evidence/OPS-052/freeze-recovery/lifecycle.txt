@@ -1,0 +1,6 @@
+Source Commit: 4465743f039df9cf7ba086af3215973c06e5486c
+Command: python scripts/run-program-lifecycle-gate.py --base-ref b990b3779f7025039e225cdf4b4ecbeaa0a0d1ee --head-ref 4465743f039df9cf7ba086af3215973c06e5486c --task OPS-052 --branch-name chore/OPS-052-browser-artifact
+{"status": "PASS", "message": "Program lifecycle scope, Foundation ownership, rename and Evidence guards passed", "details": {"affectedTaskIds": ["OPS-052"], "changedPathCount": 11, "baseRef": "b990b3779f7025039e225cdf4b4ecbeaa0a0d1ee"}}
+{"status": "PASS", "message": "Exact lifecycle diff and Completion Issue verification passed"}
+
+Exit Code: 0
