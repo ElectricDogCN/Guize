@@ -272,9 +272,9 @@ foundationTasks:
     mergeCommit: 29bebef802b6e6f9c97fb99770dd337fa79f514e
   - taskId: OPS-055
     title: 解锁 GZ-013 的 M1 启动前置
-    status: review
-    completionRef: ISSUE-543
-    mergeCommit: null
+    status: completed
+    completionRef: PR-545
+    mergeCommit: e2a7a0901785ff83d36122aeb3b18f1dbb14db2e
 waves:
   - {id: W1, order: 1, name: "需求与 POC 计划", maxConcurrent: 2, maxHighRisk: 1}
   - {id: W2, order: 2, name: "OpenAPI + 独立 POC", maxConcurrent: 3, maxHighRisk: 1}
