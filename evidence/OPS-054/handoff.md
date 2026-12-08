@@ -12,3 +12,11 @@
 - 本次将 Program、Active Work 和 Task Spec 的 OPS-054 状态同步为 `in_progress`。角色、路径、租约、集成顺序沿用原登记。规划声明为 schemaVersion 1，Task Spec 为 schemaVersion 2。
 - 独立审核人 dsh-host-review 应在 [实际文件](changed-files.md) 和 [验证命令](commands.txt) 上核对声明原始字节、三处激活元数据、GZ-012 单边删除、GZ-020 发布闭包，以及完整官方 CI。ElectricDogCN 在批准后决定合入，并对实际合并主线复验。正常审查与结项分别按生命周期办理。
 - 合入前可撤回实施候选，主线保持预留阶段。合入后若需恢复依赖，按 [风险记录](risks.md) 发起经登记和审查的前向规划修订。
+
+## OPS-054 结项候选交接
+
+Status: PASS (已合入的实施差异核验)
+
+Issue #531，分支 chore/OPS-054-completion。候选基线和 #533 的实际合入提交均为 29bebef802b6e6f9c97fb99770dd337fa79f514e，实施 PR 源提交为 a8658efe675672aa0b64f1fb843209db5372fa92。Coordinator 与 Implementer 为 /root，Reviewer 为 dsh-host-review，Integrator 为 ElectricDogCN。集成顺序 45，无共享路径。Task Spec 为 schemaVersion 2，Program、Active Work 和规划声明为 schemaVersion 1。
+
+候选改动见[改动清单](changed-files.md)。基线及命令见[验证记录](test-results/README.md)。Integrator 应核对实际目标主线、独立审查和候选门禁结果。候选可撤回。已合入依赖修订如需回滚，按[风险记录](risks.md)办理前向规划修订。

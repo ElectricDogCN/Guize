@@ -1,0 +1,20 @@
+{
+  "taskId": "OPS-054",
+  "pr": 533,
+  "reviewer": "dsh-host-review",
+  "conclusion": "approve",
+  "mustFix": [],
+  "head": "a8658efe675672aa0b64f1fb843209db5372fa92",
+  "base": "0daebe6c4a583bea26529b1a59452ed485664437",
+  "merge": "29bebef802b6e6f9c97fb99770dd337fa79f514e",
+  "findings": [
+    "规划修订仅从 GZ-012 的 dependsOn 删除 POC-008 一条边。GZ-012 其余定义字段及 GZ-020 的依赖保持原样。",
+    "修订依据为 POC-008 的选型证据不足结论和 GZ-009 已交付的前端页面、权限、状态与 API 映射。"
+  ],
+  "references": {
+    "poc008Conclusion": "https://github.com/ElectricDogCN/Guize/issues/298#issuecomment-7511284733",
+    "gz009Delivery": "https://github.com/ElectricDogCN/Guize/pull/305",
+    "implementationCi": "https://github.com/ElectricDogCN/Guize/actions/runs/48117294128",
+    "actualMainCi": "https://github.com/ElectricDogCN/Guize/actions/runs/48121075203"
+  }
+}
