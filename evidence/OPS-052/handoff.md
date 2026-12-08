@@ -14,3 +14,5 @@ Task phase: in_progress / implementer
 Independent reviewer: dsh-host-review
 
 See [implementation and rollback](implementation.md), [command log](commands.txt), and [original scanner output](test-results/replay-scans.txt). The candidate commit and official checks are identified by the implementation PR. Review that candidate against the two registered claims and the fixed artifact digests. The freeze owner, lease, integration order 43, and Program recovery event are unchanged.
+
+PR #519 updates the OPS-052 baseSha on the same branch to align with audit baseline 4465743f039df9cf7ba086af3215973c06e5486c.
