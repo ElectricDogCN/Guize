@@ -1,0 +1,66 @@
+{
+  "pocId": "POC-08",
+  "taskId": "POC-008",
+  "conclusion": "inconclusive",
+  "sourceCommit": "a49cd2954794eb55a2e43c2f81a2cca4f7aa7dca",
+  "coverage": {
+    "passed": 20,
+    "expected": 20,
+    "matchingScenarioPairs": 10
+  },
+  "decisionRule": "All ten interaction equivalence checks must pass. Prefer the higher weighted maintainability score. An exact tie is inconclusive; report both complete build sizes as context.",
+  "scoreWeights": {
+    "ecosystem_team_fit": 1,
+    "component_reuse": 1,
+    "long_term_maintenance": 1
+  },
+  "qualificationScan": {
+    "conclusion": "passed",
+    "exitCode": 0,
+    "scannerSourceCommit": "69f75a4937547b8343ab38ad73d9191f5e371f2c",
+    "scannerSha256": "fa34395dfb95cb8aed3bdda70c818d13941c21cbd82d64c1072e7831096a22ed",
+    "replay": "replay.txt"
+  },
+  "candidates": {
+    "react": {
+      "coverage": {
+        "passed": 10,
+        "expected": 10
+      },
+      "bundleBytes": 237998,
+      "bundleKiB": 232.419921875,
+      "scores": {
+        "ecosystem_team_fit": 4,
+        "component_reuse": 4,
+        "long_term_maintenance": 3
+      },
+      "weightedMaintainabilityScore": 3.6666666666666665,
+      "originalBundle": {
+        "path": "react/assets/index-hAmeCPkz.js",
+        "bytes": 236090,
+        "sha256": "9596d014706b44d6ca418e6039e1369b920cb7e20b7091e6e67adba6e7231863",
+        "qualification": "passed"
+      }
+    },
+    "vue": {
+      "coverage": {
+        "passed": 10,
+        "expected": 10
+      },
+      "bundleBytes": 80609,
+      "bundleKiB": 78.7197265625,
+      "scores": {
+        "ecosystem_team_fit": 4,
+        "component_reuse": 4,
+        "long_term_maintenance": 3
+      },
+      "weightedMaintainabilityScore": 3.6666666666666665,
+      "originalBundle": {
+        "path": "vue/assets/index-BCtkA2V-.js",
+        "bytes": 78703,
+        "sha256": "906497c1d692c9caae34a8ccb94051661ed480bfdc476535051666a34d88f391",
+        "qualification": "passed"
+      }
+    }
+  }
+}
