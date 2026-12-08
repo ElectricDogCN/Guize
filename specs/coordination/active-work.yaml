@@ -47,7 +47,7 @@ tasks:
     acquiredAt: '2026-12-07T22:17:32Z'
     expiresAt: '2026-12-10T22:17:32Z'
 - taskId: POC-008
-  title: Vue 3 ? React ???????
+  title: Vue 3 与 React 管理端场景对比
   owner: ElectricDogCN
   branch: chore/POC-008-reregister
   workPackage: WP-M0-POC-08
