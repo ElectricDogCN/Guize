@@ -1,0 +1,12 @@
+OPS-055 登记验证命令
+
+git diff --check 614ce34373768b30a99b4ac5630765b46a60383f...HEAD
+python scripts/check-task-file.py --task OPS-055
+python scripts/check-evidence.py --task OPS-055
+python scripts/check-schemas.py
+python scripts/check-program-plan-integrity.py --base-ref 614ce34373768b30a99b4ac5630765b46a60383f
+python scripts/run-program-lifecycle-gate.py --base-ref 614ce34373768b30a99b4ac5630765b46a60383f --head-ref HEAD --task OPS-055 --branch-name chore/OPS-055-register
+python scripts/run-agent-coordination-gate.py --base-ref 614ce34373768b30a99b4ac5630765b46a60383f --head-ref HEAD --task OPS-055 --branch-name chore/OPS-055-register
+python scripts/run-task-scope-gate.py --task OPS-055 --base 614ce34373768b30a99b4ac5630765b46a60383f
+
+官方 Governance Gate 为登记 PR 的对应 HEAD 保存作业结论、退出码、测试分片和覆盖率审计回执。
