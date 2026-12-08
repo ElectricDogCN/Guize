@@ -54,3 +54,9 @@ Program、Task 与 Registry 本阶段为 in_progress，协调人 `program-coordi
 两套构建和 20 个浏览器场景已按固定实测源码 `a49cd2954794eb55a2e43c2f81a2cca4f7aa7dca` 执行。实现子树 `ad8e5ebc3b38003c1f088db7b556b08250452aea` 与实测版本一致。本阶段提交 [清单](changed-files.md) 中的实现、文字证据和自身生命周期记录。正式结论、原始归档、ADR 和结果索引留给产物资格及后续审查。现有原件继续用于固定输入验收。[实验跟踪 #298](https://github.com/ElectricDogCN/Guize/issues/298) · [产物资格 #311](https://github.com/ElectricDogCN/Guize/issues/311)
 
 先对实际目标及本次提交执行范围、历史、转换、生命周期和协调检查。审查及官方 CI 的源提交和终态以本阶段 PR 的固定记录为准。实施集成后复验实际主线。归档资格审核通过后按组内顺序办理后续阶段。
+
+## 2026-12-08 激活与资格复验
+
+激活基线为 `69f75a4937547b8343ab38ad73d9191f5e371f2c`，分支为 `chore/POC-008-reregister`，本轮候选状态为 `in_progress`，角色为 `implementer`。三份激活元数据见该候选的 Git diff，固定输入、命令、原始输出、结果及回滚见[新一轮复验证据](qualification-2026-12-08/summary.md)。
+
+两份固定产物资格扫描通过，退出码 0。两套浏览器场景合计 20/20，十项等价，维护评分均为 11/3。按固定同分规则，结论为**证据不足以决定**。下一角色按候选 HEAD 核验官方 CI、两份原件及六份评分原件，然后审阅选型结论和正式归档方案。结项还需正式结果登记、实际主线复验和单独的 Completion 与租约释放。
