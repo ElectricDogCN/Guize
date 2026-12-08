@@ -95,17 +95,17 @@ tasks:
 - taskId: OPS-056
   issue: 546
   title: 解除 GZ-013 对 POC-007 的启动依赖
-  status: reserved
+  status: in_progress
   riskLevel: high
   owner: ElectricDogCN
   coordinator: /root
   implementer: /root
   reviewer: dsh-host-review
   integrator: ElectricDogCN
-  agentRole: coordinator
+  agentRole: implementer
   branch: chore/OPS-056-reservation
   baseBranch: main
-  baseSha: 682c0e1e2db8f818fe37a904ea9f337d54ee1b8f
+  baseSha: 48da2c40b6269da056c70a8efb201f550e25e148
   workPackage: WP-M0-01
   programPlan: specs/coordination/program-plan.yaml
   programTaskId: OPS-056

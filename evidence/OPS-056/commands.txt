@@ -10,3 +10,79 @@ python scripts/run-agent-coordination-gate.py --base-ref 682c0e1e2db8f818fe37a90
 python scripts/run-task-scope-gate.py --task OPS-056 --base 682c0e1e2db8f818fe37a904ea9f337d54ee1b8f
 
 正式结果、退出码、测试分片和覆盖审计见登记 PR 对应 HEAD 的官方 Governance Gate。
+
+OPS-056 实施候选验证命令
+
+base=48da2c40b6269da056c70a8efb201f550e25e148
+branch=chore/OPS-056-reservation
+git diff --check "$base"...HEAD
+git diff --name-status "$base"...HEAD
+git diff --exit-code "$base"...HEAD -- specs/poc specs/coordination/task-completions.yaml evidence/OPS-056/planning-revision.json
+python scripts/check-task-file.py --task OPS-056
+python scripts/check-evidence.py --task OPS-056
+python scripts/check-schemas.py
+python scripts/check-program-plan-integrity.py --base-ref "$base"
+python scripts/run-program-lifecycle-gate.py --base-ref "$base" --head-ref HEAD --task OPS-056 --branch-name "$branch"
+python scripts/run-agent-coordination-gate.py --base-ref "$base" --head-ref HEAD --task OPS-056 --branch-name "$branch"
+python scripts/run-task-scope-gate.py --task OPS-056 --base "$base"
+
+在候选工作树根目录复现依赖图验证。
+
+python - <<'PY'
+from json import loads
+from pathlib import Path
+from subprocess import check_output
+import runpy
+import sys
+import yaml
+
+base = '48da2c40b6269da056c70a8efb201f550e25e148'
+plan_path = 'specs/coordination/program-plan.yaml'
+intent_path = 'evidence/OPS-056/planning-revision.json'
+ledger_path = 'specs/coordination/task-completions.yaml'
+
+def git_file(path):
+    return check_output(['git', 'show', f'{base}:{path}'])
+
+intent_bytes = Path(intent_path).read_bytes().replace(b'\r\n', b'\n')
+assert intent_bytes == git_file(intent_path)
+target, = loads(intent_bytes)['targets']
+assert (target['kind'], target['id'], target['allowedFields']) == (
+    'edit-planned-task', 'GZ-013', ['dependsOn']
+)
+before_plan = yaml.safe_load(git_file(plan_path))
+after_plan = yaml.safe_load(Path(plan_path).read_bytes())
+before = {task['taskId']: task for task in before_plan['tasks']}
+after = {task['taskId']: task for task in after_plan['tasks']}
+assert before['GZ-013'] == target['before']
+assert after['GZ-013'] == target['after']
+dependencies = list(before['GZ-013']['dependsOn'])
+dependencies.remove('POC-007')
+assert dependencies == after['GZ-013']['dependsOn']
+assert {**before, 'GZ-013': target['after']} == after
+assert before_plan['status'] == after_plan['status'] == 'active'
+
+sys.path.insert(0, 'scripts')
+closure = runpy.run_path('scripts/program-planning-revision.py')['_dependency_closure']
+release_closure = closure(after_plan, 'GZ-020')
+assert 'POC-007' in after['GZ-020']['dependsOn']
+assert 'POC-007' in release_closure
+assert release_closure == closure(before_plan, 'GZ-020')
+ledger = {record['taskId'] for record in yaml.safe_load(git_file(ledger_path))['records']}
+for dependency in after['GZ-013']['dependsOn']:
+    assert after[dependency]['status'] == 'completed' and dependency in ledger
+    print(f'{dependency}: completed (completion ledger present)')
+print('GZ-013 matches the registered after definition')
+print(f'GZ-020 release closure unchanged ({len(release_closure)} tasks), including direct dependency POC-007')
+PY
+
+依赖图验证实际输出（退出码 0）
+
+GZ-012: completed (completion ledger present)
+POC-003: completed (completion ledger present)
+POC-005: completed (completion ledger present)
+GZ-036: completed (completion ledger present)
+GZ-013 matches the registered after definition
+GZ-020 release closure unchanged (33 tasks), including direct dependency POC-007
+
+完整治理测试、覆盖审计和正式作业结果由实施 PR 的 Governance Gate 回执提供。
