@@ -25,3 +25,5 @@
 - Issue #531 已关闭，状态原因为 completed。结项分支为 chore/OPS-054-completion-r39，实际基线为 581b2bbf4d6c4a499c8af32759d5522053f8cdc0。独立 Reviewer 为 dsh-host-review，Integrator 为 ElectricDogCN，沿用原集成顺序 45。
 - 完成引用为 PR-533，实际实施合入提交为 29bebef802b6e6f9c97fb99770dd337fa79f514e。独立审查见 [记录](review/actual-implementation-acceptance.json)。Task Spec 为 schemaVersion 2。见 [改动清单](changed-files.md) 和 [复验命令](commands.txt)。结项提交、测试退出状态和原始日志以本次 PR 的固定 HEAD 和官方 Governance Gate 为证。
 - Integrator 在审核候选及其完整官方 CI 后决定是否合入。合入前可关闭候选 PR，实际主线仍处于 review 并持有原租约。合入后如需恢复 GZ-012 的依赖，应另起并登记前向规划修订。GZ-012 的正式预留以合入后实际主线的依赖、容量、租约和完整登记为准。
+
+Status: COMPLETED（结项候选中的 Task Spec 和 Program 状态；实际主线待集成。）
