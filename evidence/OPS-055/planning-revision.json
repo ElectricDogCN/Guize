@@ -1,0 +1,277 @@
+{
+  "schemaVersion": 1,
+  "taskId": "OPS-055",
+  "reservationParent": "614ce34373768b30a99b4ac5630765b46a60383f",
+  "targets": [
+    {
+      "kind": "edit-planned-task",
+      "id": "GZ-013",
+      "originalDefinitionSha256": "2e0dbcc41baa2af5c0a2796e9671c47f10ca435702492f9f105768ad060acfe2",
+      "allowedFields": [
+        "dependsOn",
+        "consumesContracts",
+        "exitGate"
+      ],
+      "before": {
+        "taskId": "GZ-013",
+        "title": "实现 M1 WebDAV→Asset→授权→ATS Range 播放垂直切片",
+        "kind": "vertical-slice",
+        "status": "planned",
+        "workPackage": "WP-M1",
+        "riskLevel": "high",
+        "ownerRole": "task-owner-agent",
+        "reviewerRole": "independent-review-agent",
+        "coordinationGroup": "gz-013",
+        "wave": "W12",
+        "integrationOrder": 1,
+        "dependsOn": [
+          "GZ-011",
+          "GZ-012",
+          "POC-003",
+          "POC-005",
+          "POC-007",
+          "GZ-036"
+        ],
+        "requirementIds": [
+          "REQ-V1-0001",
+          "REQ-V1-0002",
+          "REQ-V1-0003",
+          "REQ-V1-0007",
+          "REQ-V1-0008",
+          "REQ-V1-0010"
+        ],
+        "moduleIds": [
+          "MOD-PLATFORM",
+          "MOD-IAM",
+          "MOD-SOURCE",
+          "MOD-ASSET",
+          "MOD-TASK",
+          "MOD-AUDIT",
+          "MOD-CONNECTOR",
+          "MOD-PLAYER",
+          "MOD-EDGE"
+        ],
+        "outputPaths": [
+          "backend/guize-identity-access/**",
+          "backend/guize-source-management/**",
+          "backend/guize-asset-catalog/**",
+          "backend/guize-task-workflow/**",
+          "backend/guize-audit/**",
+          "plugins/connectors/webdav/**",
+          "player/**",
+          "edge/**",
+          "tests/e2e/m1/**",
+          "evidence/GZ-013/**"
+        ],
+        "sharedPaths": [],
+        "producesContracts": [],
+        "consumesContracts": [
+          "OPENAPI-V1",
+          "EVENT-CATALOG-V1",
+          "DATA-SCHEMA-V1",
+          "ACCEPTANCE-SUITE-V1",
+          "POC-03-EVIDENCE",
+          "POC-05-EVIDENCE",
+          "POC-07-EVIDENCE"
+        ],
+        "acceptanceIds": [
+          "验收V1-0001",
+          "验收V1-0002",
+          "验收V1-0003",
+          "验收V1-0010"
+        ],
+        "pocIds": [],
+        "issue": null,
+        "branchPattern": "chore/GZ-013-*",
+        "exitGate": "真实 WebDAV 对象可归一为 Asset，经 ACL 生成播放授权并通过 ATS Range 播放，测试/Evidence/回滚完整；向后继六帧业务交接真实OpenList/WebDAV、AssetVersion/ACL、受限输入引用及Task基础；M1仍须授权ATS Range播放收口，手机本地抽帧不代替平台闭环，不新增产品Agent前置。"
+      },
+      "after": {
+        "taskId": "GZ-013",
+        "title": "实现 M1 WebDAV→Asset→授权→ATS Range 播放垂直切片",
+        "kind": "vertical-slice",
+        "status": "planned",
+        "workPackage": "WP-M1",
+        "riskLevel": "high",
+        "ownerRole": "task-owner-agent",
+        "reviewerRole": "independent-review-agent",
+        "coordinationGroup": "gz-013",
+        "wave": "W12",
+        "integrationOrder": 1,
+        "dependsOn": [
+          "GZ-012",
+          "POC-003",
+          "POC-005",
+          "POC-007",
+          "GZ-036"
+        ],
+        "requirementIds": [
+          "REQ-V1-0001",
+          "REQ-V1-0002",
+          "REQ-V1-0003",
+          "REQ-V1-0007",
+          "REQ-V1-0008",
+          "REQ-V1-0010"
+        ],
+        "moduleIds": [
+          "MOD-PLATFORM",
+          "MOD-IAM",
+          "MOD-SOURCE",
+          "MOD-ASSET",
+          "MOD-TASK",
+          "MOD-AUDIT",
+          "MOD-CONNECTOR",
+          "MOD-PLAYER",
+          "MOD-EDGE"
+        ],
+        "outputPaths": [
+          "backend/guize-identity-access/**",
+          "backend/guize-source-management/**",
+          "backend/guize-asset-catalog/**",
+          "backend/guize-task-workflow/**",
+          "backend/guize-audit/**",
+          "plugins/connectors/webdav/**",
+          "player/**",
+          "edge/**",
+          "tests/e2e/m1/**",
+          "evidence/GZ-013/**"
+        ],
+        "sharedPaths": [],
+        "producesContracts": [],
+        "consumesContracts": [
+          "OPENAPI-V1",
+          "EVENT-CATALOG-V1",
+          "DATA-SCHEMA-V1",
+          "ACCEPTANCE-TRACE-V1",
+          "POC-03-EVIDENCE",
+          "POC-05-EVIDENCE",
+          "POC-07-EVIDENCE"
+        ],
+        "acceptanceIds": [
+          "验收V1-0001",
+          "验收V1-0002",
+          "验收V1-0003",
+          "验收V1-0010"
+        ],
+        "pocIds": [],
+        "issue": null,
+        "branchPattern": "chore/GZ-013-*",
+        "exitGate": "真实 WebDAV 对象可归一为 Asset，经 ACL 生成播放授权并通过 ATS Range 播放，测试/Evidence/回滚完整；向后继六帧业务交接真实OpenList/WebDAV、AssetVersion/ACL、受限输入引用及Task基础；M1仍须授权ATS Range播放收口，手机本地抽帧不代替平台闭环，不新增产品Agent前置。 M1 开跑前须固定验收样本及通过／失败判定，并将其记录在 M1 验收证据中。"
+      }
+    },
+    {
+      "kind": "edit-planned-task",
+      "id": "GZ-015",
+      "originalDefinitionSha256": "fc26492602679c70c68dc1baa596580937a0f02afb15832b7ba670e0db1ec271",
+      "allowedFields": [
+        "dependsOn"
+      ],
+      "before": {
+        "taskId": "GZ-015",
+        "title": "实现 M2 完整缓存、正式副本、生命周期与备份闭环",
+        "kind": "vertical-slice",
+        "status": "planned",
+        "workPackage": "WP-M2",
+        "riskLevel": "high",
+        "ownerRole": "task-owner-agent",
+        "reviewerRole": "independent-review-agent",
+        "coordinationGroup": "gz-015",
+        "wave": "W13",
+        "integrationOrder": 1,
+        "dependsOn": [
+          "GZ-013",
+          "POC-004",
+          "POC-010"
+        ],
+        "requirementIds": [
+          "REQ-V1-0003",
+          "REQ-V1-0006",
+          "REQ-V1-0007",
+          "REQ-V1-0010"
+        ],
+        "moduleIds": [
+          "MOD-STORAGE",
+          "MOD-TASK",
+          "MOD-DATA",
+          "MOD-DEPLOY"
+        ],
+        "outputPaths": [
+          "backend/guize-storage-lifecycle/**",
+          "data/**",
+          "tests/e2e/m2/**",
+          "evidence/GZ-015/**"
+        ],
+        "sharedPaths": [],
+        "producesContracts": [],
+        "consumesContracts": [
+          "DATA-SCHEMA-V1",
+          "WORKFLOW-CONTRACT-V1",
+          "ACCEPTANCE-SUITE-V1",
+          "POC-04-EVIDENCE",
+          "POC-10-EVIDENCE"
+        ],
+        "acceptanceIds": [
+          "验收V1-0004",
+          "验收V1-0011"
+        ],
+        "pocIds": [],
+        "issue": null,
+        "branchPattern": "chore/GZ-015-*",
+        "exitGate": "缓存、Hash、扫描、Promotion、水位、Retention、备份和恢复形成可验证闭环"
+      },
+      "after": {
+        "taskId": "GZ-015",
+        "title": "实现 M2 完整缓存、正式副本、生命周期与备份闭环",
+        "kind": "vertical-slice",
+        "status": "planned",
+        "workPackage": "WP-M2",
+        "riskLevel": "high",
+        "ownerRole": "task-owner-agent",
+        "reviewerRole": "independent-review-agent",
+        "coordinationGroup": "gz-015",
+        "wave": "W13",
+        "integrationOrder": 1,
+        "dependsOn": [
+          "GZ-013",
+          "POC-004",
+          "POC-010",
+          "GZ-011"
+        ],
+        "requirementIds": [
+          "REQ-V1-0003",
+          "REQ-V1-0006",
+          "REQ-V1-0007",
+          "REQ-V1-0010"
+        ],
+        "moduleIds": [
+          "MOD-STORAGE",
+          "MOD-TASK",
+          "MOD-DATA",
+          "MOD-DEPLOY"
+        ],
+        "outputPaths": [
+          "backend/guize-storage-lifecycle/**",
+          "data/**",
+          "tests/e2e/m2/**",
+          "evidence/GZ-015/**"
+        ],
+        "sharedPaths": [],
+        "producesContracts": [],
+        "consumesContracts": [
+          "DATA-SCHEMA-V1",
+          "WORKFLOW-CONTRACT-V1",
+          "ACCEPTANCE-SUITE-V1",
+          "POC-04-EVIDENCE",
+          "POC-10-EVIDENCE"
+        ],
+        "acceptanceIds": [
+          "验收V1-0004",
+          "验收V1-0011"
+        ],
+        "pocIds": [],
+        "issue": null,
+        "branchPattern": "chore/GZ-015-*",
+        "exitGate": "缓存、Hash、扫描、Promotion、水位、Retention、备份和恢复形成可验证闭环"
+      }
+    }
+  ]
+}
