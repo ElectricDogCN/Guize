@@ -6,46 +6,6 @@ policy:
   bootstrapTasks:
   - GZ-003
 tasks:
-- taskId: OPS-052
-  issue: 514
-  title: POC-008｜执行构建产物资格扫描最小修复与两份固定产物复验（OPS-052）
-  status: review
-  riskLevel: high
-  owner: ElectricDogCN
-  coordinator: /root
-  implementer: /root
-  reviewer: dsh-host-review
-  integrator: /root
-  agentRole: reviewer
-  branch: chore/OPS-052-review
-  baseBranch: main
-  baseSha: 256bee42eeb3d85f9901decb198d163be7ddecc0
-  workPackage: WP-M0-01
-  programPlan: specs/coordination/program-plan.yaml
-  programTaskId: OPS-052
-  programWave: FOUNDATION
-  requirementIds:
-  - REQ-V1-0010
-  moduleIds:
-  - MOD-GOV
-  producesContracts: []
-  consumesContracts:
-  - CONTRACT-PROGRAM-PLAN
-  - CONTRACT-TASK-SPEC
-  - CONTRACT-ACTIVE-WORK
-  coordinationGroup: poc008-artifact-qualification
-  dependsOn:
-  - OPS-051
-  exclusivePaths:
-  - specs/poc/check_program.py
-  - specs/poc/test_program.py
-  sharedPaths: []
-  handoffPath: evidence/OPS-052/handoff.md
-  integrationStrategy: merge
-  integrationOrder: 43
-  lease:
-    acquiredAt: '2026-12-07T22:17:32Z'
-    expiresAt: '2026-12-10T22:17:32Z'
 - taskId: POC-008
   title: Vue 3 与 React 管理端场景对比
   owner: ElectricDogCN
