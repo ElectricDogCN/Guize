@@ -1168,7 +1168,7 @@ tasks:
     - PLUGIN-CONTRACT-V1
     acceptanceIds: []
     pocIds: []
-    issue: 537
+    issue: null
     branchPattern: chore/GZ-012-*
     exitGate: 各语言骨架可独立构建测试，依赖锁定，模块边界和机器契约生成/校验进入 CI；主仓骨架能消费固定协议SDK/Schema和conformance输入；Android独立仓bootstrap与应用实现分别有本仓Task、签名/设备CI和发布证据；不由本Task取得外仓/AndroidCI权限，原全部语言骨架/依赖锁仍须完成。
   - taskId: GZ-013

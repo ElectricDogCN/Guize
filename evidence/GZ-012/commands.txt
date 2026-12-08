@@ -6,8 +6,12 @@ python scripts/check-evidence.py --task GZ-012
 python scripts/check-schemas.py
 python scripts/check-markdown.py
 python scripts/check-program-plan-integrity.py --base-ref 3805b0ed05b3278f9acd5466ae5c61c3b4b645d2
+python scripts/check-program-plan-transitions.py --base-ref 3805b0ed05b3278f9acd5466ae5c61c3b4b645d2 --head-ref HEAD --task GZ-012 --branch-name chore/GZ-012-reservation
 python scripts/run-program-lifecycle-gate.py --base-ref 3805b0ed05b3278f9acd5466ae5c61c3b4b645d2 --head-ref HEAD --task GZ-012 --branch-name chore/GZ-012-reservation
 python scripts/run-agent-coordination-gate.py --base-ref 3805b0ed05b3278f9acd5466ae5c61c3b4b645d2 --head-ref HEAD --task GZ-012 --branch-name chore/GZ-012-reservation
 python scripts/run-task-scope-gate.py --task GZ-012 --base 3805b0ed05b3278f9acd5466ae5c61c3b4b645d2
 
 对应预约 PR 的 Governance Gate 记录各命令的步骤退出码、各分片原始测试结果、聚合结论与 Secrets 扫描。
+
+首次官方运行 #1569 的 Program Plan transitions 退出码为 1，原因是预约时一同写入了 Program 的 issue 字段。已恢复 Program 原 issue 字段，#537 由 Task Spec 和 Active Work 绑定。
+https://github.com/ElectricDogCN/Guize/actions/runs/48134631740/job/147719687048
