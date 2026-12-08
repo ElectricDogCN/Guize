@@ -17,3 +17,10 @@
 - [Issue #543](https://github.com/ElectricDogCN/Guize/issues/543)，分支 chore/OPS-055-review，基线 e2a7a0901785ff83d36122aeb3b18f1dbb14db2e。/root 担任 Coordinator 和 Implementer，dsh-host-review 担任 Reviewer，ElectricDogCN 担任 Integrator。沿用原租约、写入范围和集成顺序 46。
 - dsh-host-review 对 [#545](https://github.com/ElectricDogCN/Guize/pull/545) 的源提交 115c1f5ff2b77e4b4347c711e8c21fa843c40419 和实际合入 e2a7a0901785ff83d36122aeb3b18f1dbb14db2e 给出 approve，mustFix 为空。[审查记录及官方验证](review/actual-implementation-acceptance.json)
 - ElectricDogCN 在本 PR 的官方 Governance Gate 成功后决定合入。合入前可撤回本 PR，主线仍为 in_progress。实际主线进入 review 后，以单独的结项 PR 记录实施合入并释放租约。[验证命令](commands.txt) · [改动清单](changed-files.md)
+
+## 结项候选交接
+
+- [Issue #543](https://github.com/ElectricDogCN/Guize/issues/543)，分支 `chore/OPS-055-completion`，Base SHA `260a31d0fa8ed87676a347535f228a64c62b582f`。登记 [#544](https://github.com/ElectricDogCN/Guize/pull/544)，实施 [#545](https://github.com/ElectricDogCN/Guize/pull/545) 的源提交为 `115c1f5ff2b77e4b4347c711e8c21fa843c40419`，合入提交为 `e2a7a0901785ff83d36122aeb3b18f1dbb14db2e`。独立审查随 [#547](https://github.com/ElectricDogCN/Guize/pull/547) 合入。
+- /root 担任 Coordinator 和 Implementer，dsh-host-review 担任 Reviewer，ElectricDogCN 担任 Integrator。使用 merge，集成顺序 46，无共享路径。Task Spec 为 schemaVersion 2，规划声明为 schemaVersion 1。
+- 本候选更新 Foundation、Active Work、Task Spec 和本任务 Evidence。Foundation 的完成引用为 `PR-545`。Integrator 核对 [验证命令](commands.txt)、[结果索引](test-results/README.md)及候选 HEAD 对应的官方 Governance Gate，通过后决定是否合入。候选合入前可关闭 PR；如撤回结项，协调人同步恢复 #543 的进行状态。
+- GZ-013 的直接前置中仅 POC-007 尚未完成。GZ-012、POC-003、POC-005 与 GZ-036 均已完成。[OPS-056 / #546](https://github.com/ElectricDogCN/Guize/issues/546) 已提出独立规划修订。结项实际合入后，预计剩 POC-008 与 OPS-053，占用 2/3 个活动位、0/1 个高风险位，OPS-056 可从新主线单独提交预留候选。
