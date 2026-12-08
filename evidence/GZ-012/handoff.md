@@ -11,3 +11,13 @@
 ## 第一批候选
 
 [实施交接、实际文件、验证、限制及回滚](first-batch.md)。
+
+## 结项候选与 GZ-013 接续
+
+Status: PASS — 实施与独立审查已进入主线。
+
+- GZ-012、[Issue #537](https://github.com/ElectricDogCN/Guize/issues/537)，WP-M0-06。预约 [PR #538](https://github.com/ElectricDogCN/Guize/pull/538) 合入 `2b76cbed04f00f0f6eb1121dc1253515d4a0601b`，实施 [PR #539](https://github.com/ElectricDogCN/Guize/pull/539) 合入 `d91e84bd5783944bb48e2b26219e6630045108ae`，[独立审查 #541](https://github.com/ElectricDogCN/Guize/pull/541) 合入 `9567278961fe588d57d09bfa1b3131bd14694c0f`。本候选以该主线建立 `chore/GZ-012-completion`，其准确 HEAD 由结项 PR 和 Actions 记录。
+- Coordinator 与 Implementer 为 `/root`，Reviewer 为 `dsh-host-review`，Integrator 为 `ElectricDogCN`。沿用 merge、W10 顺序 2、无共享写路径及 [Task Spec](../../specs/tasks/GZ-012.md) 的固定契约。候选范围为 Task、Program、Active Work、Ledger 和四份自有结项证据。
+- Java 17 reactor 已聚合既有启动器与 IAM、Source、Asset、Task、Audit 五个骨架模块，五模块各有 Spring 上下文测试。现有 Python Worker 和 WebDAV 离线用例、独立 Player Web Component、Go CLI 及 Go Worker 起步模块可复用。Player 有构建及 Chromium 冒烟，Go Worker 尚待接入固定 Worker 协议及 conformance。实际文件、依赖锁与后续工作见[实施交接](first-batch.md)。
+- GZ-013 由 Coordinator 在依赖满足后另行登记。以 GZ-036 的 OpenList/WebDAV 探测、有界目录发现、元数据和限量读取为入口，接通 SourceObject 到 Asset/AssetVersion、ACL 与播放授权，再接真实 ATS Range 和现有 Player。使用获批样本覆盖正常 206、权限拒绝、撤权、错误版本及审计。仓内 `build/m1-range-smoke.py` 是合成范围冒烟，正式联验由 GZ-013 的 `edge/` 和 `tests/e2e/m1/` 范围承接。
+- [验证命令](commands.txt)及[测试回执](test-results/README.md)绑定已合入实施与结项候选。Windows 原生 WebDAV 中文路径用例仍失败，WSL 离线六项通过。集成人核对候选 HEAD 的完整 Governance Gate 后交负责人决策。候选撤回时关闭 PR，并将 #537 恢复为打开以对齐仍处于 review 的主线。合入后的治理恢复走独立前向修复。

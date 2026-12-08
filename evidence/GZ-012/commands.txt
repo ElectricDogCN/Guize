@@ -21,3 +21,18 @@ GZ-012 第一批候选
 本机语言命令、退出码、运行平台、关键实际输出见 test-results/first-batch-local.txt。
 第一批任务门禁命令见 specs/tasks/GZ-012.md。
 检查候选的同一 GitHub HEAD 时使用 PR 的 Checks 与各底层作业日志。
+
+GZ-012 结项实施身份验证
+Command: git merge-base --is-ancestor d91e84bd5783944bb48e2b26219e6630045108ae 9567278961fe588d57d09bfa1b3131bd14694c0f
+Exit Code: 0
+Result: PASS — the implementation merge is present on the completion base.
+
+结项候选复验命令
+git diff --check 9567278961fe588d57d09bfa1b3131bd14694c0f...HEAD
+python scripts/check-task-file.py --task GZ-012
+python scripts/check-evidence.py --task GZ-012
+python scripts/run-program-lifecycle-gate.py --base-ref 9567278961fe588d57d09bfa1b3131bd14694c0f --head-ref HEAD --task GZ-012 --branch-name chore/GZ-012-completion
+python scripts/run-agent-coordination-gate.py --base-ref 9567278961fe588d57d09bfa1b3131bd14694c0f --head-ref HEAD --task GZ-012 --branch-name chore/GZ-012-completion
+python scripts/run-task-scope-gate.py --task GZ-012 --base 9567278961fe588d57d09bfa1b3131bd14694c0f
+
+官方结项 CI 由结项 PR 的 pull_request 事件运行完整 Governance Gate。
