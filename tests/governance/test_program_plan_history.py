@@ -840,7 +840,13 @@ class TestProgramPlanHistory(unittest.TestCase):
                 return bad
             if scenario == 'review_unclaimed_code':
                 self.write_text(root, 'backend/x.py', '# never claimed code bundled with Own Review\n')
+            if scenario == 'foreign_spec':
+                self.write_text(root, 'specs/tasks/GZ-004.md', '---\nid: GZ-004\n---\n# Frozen peer definition\n')
+                original(location, 'GZ-004 publish its Task Spec')
             review = original(location, message, timestamp)
+            if scenario == 'foreign_spec':
+                self.write_text(root, 'specs/tasks/GZ-004.md', '---\nid: GZ-004\n---\n# Unauthorized definition\n')
+                return original(location, 'GZ-014 revise another Task Spec')
             if scenario in {'peer_overlap', 'peer_overlap_tagged'}:
                 branch = 'fix/independent-governance-repair'
                 git('checkout', '-b', branch, review)
@@ -1099,14 +1105,14 @@ class TestProgramPlanHistory(unittest.TestCase):
                     ).strip()
 
                 git('checkout', '-B', 'main', sources['base'])
-                git('checkout', '-b', 'peer-sync', sources['reservation'])
+                git('checkout', '-b', 'chore/GZ-014-sync', sources['reservation'])
                 git('merge', '--no-commit', '--no-ff', 'main')
                 if local_edit:
-                    self.write_text(root, 'scripts/fixture-repair.py', '# peer changed Foundation work\n')
+                    self.write_text(root, 'scripts/fixture-repair.py', '# local change to Foundation work\n')
                     git('add', '--', 'scripts/fixture-repair.py')
-                git('commit', '-m', 'Synchronize the admitted main into a peer branch')
+                git('commit', '-m', 'Synchronize the admitted main into the task branch')
                 git('checkout', 'main')
-                git('merge', '--no-ff', '-m', 'Integrate peer branch', 'peer-sync')
+                git('merge', '--no-ff', '-m', 'Integrate task branch', 'chore/GZ-014-sync')
 
                 spec = importlib.util.spec_from_file_location('postclaim_peer_sync_history', SCRIPT)
                 history = importlib.util.module_from_spec(spec)
@@ -1220,6 +1226,9 @@ class TestProgramPlanHistory(unittest.TestCase):
 
     def test_foundation_postclaim_peer_branch_cannot_hide_task_tagged_code(self):
         self.assert_postclaim_history('peer_overlap_tagged', False, 'has own code changes after claimed implementation')
+
+    def test_foundation_postclaim_rejects_foreign_task_spec_definition_edit(self):
+        self.assert_postclaim_history('foreign_spec', False, 'changed foreign Task Spec definition GZ-004')
 
     def test_foundation_postclaim_metadata_only_is_exempt_from_implementation_scope(self):
         self.assert_postclaim_history('metadata_only', True)

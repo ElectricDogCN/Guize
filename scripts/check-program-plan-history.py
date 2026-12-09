@@ -2114,8 +2114,27 @@ def historical_frozen_definitions(root: str, previous: str, node: str, paths: se
                     errors.append(f"Post-implementation history at {node} changed immutable Ledger record {prior.get('taskId')}")
 
 
+def historical_foreign_task_specs(root: str, previous: str, node: str, task_id: str, paths: set[str], errors: list[str], *, admitted_base: str = "") -> None:
+    for path in sorted(paths):
+        if not path.startswith(f"{TASK_DIR}/") or not path.endswith(".md"):
+            continue
+        before, body = parse_front_matter(read_ref(root, previous, path))
+        peer = before.get("id")
+        if not peer or peer == task_id:
+            continue
+        after, new_body = parse_front_matter(read_ref(root, node, path))
+        mutable = {"status", "baseSha", "workBranch", "agentRole"}
+        actors = {"implementer", "reviewer"}
+        if ACTORS is not None and any(before.get(key) != after.get(key) for key in actors):
+            mutable.update(ACTORS.checked_edge(root, previous, node, peer, errors, admitted=admitted_base or previous))
+        if body != new_body or {k: v for k, v in before.items() if k not in mutable} != {k: v for k, v in after.items() if k not in mutable}:
+            errors.append(f"Post-implementation history at {node} changed foreign Task Spec definition {peer}")
+
+
 def historical_post_metadata(root: str, previous: str, node: str, task_id: str, paths: set[str], errors: list[str], implementation: str, validated_nodes: set[str], *, admitted_base: str = "", audit_ordinary_definitions: bool = True, project_planning: bool = True) -> None:
     historical_frozen_definitions(root, previous, node, paths, errors, audit_ordinary_definitions=audit_ordinary_definitions, project_planning=project_planning)
+    if audit_ordinary_definitions:
+        historical_foreign_task_specs(root, previous, node, task_id, paths, errors, admitted_base=admitted_base)
     before, after = load_ref(root, previous, PLAN), load_ref(root, node, PLAN)
     if ACTIVE in paths:
         prior_registry, registry = load_ref(root, previous, ACTIVE), load_ref(root, node, ACTIVE)
@@ -2237,12 +2256,12 @@ def integrated_task_branches(root: str, revision_range: str, task_id: str, error
     return owned, peers
 
 
-def foundation_completion_plan_history(root: str, base: str, head: str, errors: list[str]) -> None:
+def foundation_completion_plan_history(root: str, base: str, head: str, task_id: str, errors: list[str]) -> None:
     # Every newly introduced edge belongs to the Completion submission, even
     # when its final tree contains only the legal lifecycle changes.
-    history = git(root, "rev-list", "--full-history", f"{base}..{head}", "--", PLAN)
+    history = git(root, "rev-list", "--full-history", f"{base}..{head}", "--", PLAN, TASK_DIR)
     if history.returncode:
-        errors.append("Cannot read Foundation Completion Program history")
+        errors.append("Cannot read Foundation Completion Task definition history")
         return
     for node in history.stdout.split():
         previous = resolve_ref(root, f"{node}^1")
@@ -2250,7 +2269,12 @@ def foundation_completion_plan_history(root: str, base: str, head: str, errors: 
             errors.append(f"Cannot read Foundation Completion parent at {node}")
             continue
         parent = canonical_history_sync_parent(root, previous, node, base) or previous
-        historical_frozen_definitions(root, parent, node, {PLAN}, errors, project_planning=False)
+        paths = RECOVERY.changed_paths(root, parent, node)
+        if paths is None:
+            errors.append(f"Cannot read Foundation Completion diff at {node}")
+            continue
+        historical_frozen_definitions(root, parent, node, paths & {PLAN}, errors, project_planning=False)
+        historical_foreign_task_specs(root, parent, node, task_id, paths, errors, admitted_base=base)
 
 
 def foundation_post_implementation(root: str, task_id: str, implementation: str, reservation: str, base_ref: str, errors: list[str], *, admitted_base: str | None = None, allow_registered_work: bool = False) -> None:
@@ -2659,7 +2683,7 @@ def _validate_foundations(
             {"status", "completionRef", "mergeCommit"},
         ):
             errors.append(f"Foundation {task_id} may only change completion identity fields")
-        foundation_completion_plan_history(root, base_ref, head_ref, errors)
+        foundation_completion_plan_history(root, base_ref, head_ref, task_id, errors)
         merge_sha = str(after.get("mergeCommit") or "")
         completion_ref = str(after.get("completionRef") or "")
         validate_commit(root, merge_sha, task_id, completion_ref, f"Foundation {task_id}", errors)
