@@ -1,0 +1,21 @@
+{
+  "taskId": "OPS-053",
+  "pr": 527,
+  "reviewer": "dsh-host-review",
+  "conclusion": "approve",
+  "mustFix": [],
+  "head": "99dca710ec23149d6b0269eeadf04cd4e2b53d85",
+  "base": "79968879791d7d23cc24d5c01b235be53b977932",
+  "merge": "b49f5c408dcf12ce4b2c1eb1113512c9ebfdb066",
+  "reviewBase": "0f6715b4d2be85dbee0aad2abdc24d14bb0523cb",
+  "findings": [
+    "#527 已合入实际主线。解冻归档只额外允许冻结负责人自身 Task Spec 和 Active Work 的两份 baseSha 对齐。",
+    "符合精确 MOD-GOV 路径、独立审查、依赖和有效租约条件的治理规则修复，可按 medium 在同一 PR 登记及实施。",
+    "实施 PR 官方 Governance Gate #1549 和实际合入主线官方 Governance Gate #1550 均通过。"
+  ],
+  "references": {
+    "implementationPr": "https://github.com/ElectricDogCN/Guize/pull/527",
+    "implementationCi": "https://github.com/ElectricDogCN/Guize/actions/runs/48075967494",
+    "actualMainCi": "https://github.com/ElectricDogCN/Guize/actions/runs/48079682066"
+  }
+}

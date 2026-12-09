@@ -24,3 +24,15 @@ Exit Code: 0
 Command: python -m pytest tests/governance/test_program_plan_transitions.py -q -k current_repository_passes
 Result: 1 passed, 24 deselected
 Exit Code: 0
+
+OPS-053 第 56 轮审查验证命令
+
+git diff --check 0f6715b4d2be85dbee0aad2abdc24d14bb0523cb...HEAD
+git merge-base --is-ancestor b49f5c408dcf12ce4b2c1eb1113512c9ebfdb066 0f6715b4d2be85dbee0aad2abdc24d14bb0523cb
+python scripts/check-task-file.py --task OPS-053
+python scripts/check-evidence.py --task OPS-053
+python scripts/run-program-lifecycle-gate.py --base-ref 0f6715b4d2be85dbee0aad2abdc24d14bb0523cb --head-ref HEAD --task OPS-053 --branch-name chore/OPS-053-review
+python scripts/run-agent-coordination-gate.py --base-ref 0f6715b4d2be85dbee0aad2abdc24d14bb0523cb --head-ref HEAD --task OPS-053 --branch-name chore/OPS-053-review
+python evidence/OPS-053/replay-thaw.py
+
+#527 的实施与正式合入回执见 review/actual-implementation-acceptance.json。本审查 PR 的固定 HEAD、作业日志、退出码与测试覆盖回执以该 PR 的官方 Governance Gate 为准。
