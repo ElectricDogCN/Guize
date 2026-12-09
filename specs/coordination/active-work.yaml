@@ -1,4 +1,4 @@
-﻿version: 1
+version: 1
 policy:
   maxActiveTasks: 3
   maxHighRiskTasks: 1
