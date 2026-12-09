@@ -652,11 +652,14 @@ def validate_task_context(
                     history_runner=history_runner,
                 )
             scope_files = files
-            if entry.get("status") in RECOVERY.IMPLEMENTATION_STATES and not completion_mode:
-                before = yaml_from_ref(root, base_ref, CANONICAL_PLAN) or {}
-                current = yaml_from_ref(root, head_ref, CANONICAL_PLAN) or {}
-                if "frozen" not in {before.get("status"), current.get("status")}:
-                    implementation = RECOVERY.task_implementation_paths(
+            # Historical snapshots can pair this checker with an earlier
+            # lifecycle module. Keep their original scope enforcement.
+            active_scope = getattr(RECOVERY, "task_implementation_paths", None)
+            if active_scope and not completion_mode and entry.get("status") in RECOVERY.IMPLEMENTATION_STATES:
+                plans = (yaml_from_ref(root, base_ref, CANONICAL_PLAN), yaml_from_ref(root, head_ref, CANONICAL_PLAN))
+                frozen = any(isinstance(plan, dict) and plan.get("status") == "frozen" for plan in plans)
+                if not frozen:
+                    implementation = active_scope(
                         root, base_ref, head_ref, task_id, actual_branch,
                     )
                     if implementation is None:
