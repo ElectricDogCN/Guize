@@ -21,9 +21,7 @@ import sys
 from datetime import datetime, timezone
 from typing import Any
 
-import jsonschema
 import yaml
-from referencing import Registry, Resource
 
 RECOVERY_SPEC = importlib.util.spec_from_file_location(
     "guize_transition_recovery", os.path.join(os.path.dirname(__file__), "check-program-lifecycle-guards.py")
@@ -766,57 +764,11 @@ def stable_spec_matches(
         errors.append(f"{task_id} Task Spec shared paths do not match Active Work")
 
 
-def validate_unapplied_revision_cancellation(
-    root: str, base: str, head: str, task_id: str, reservation: str,
-    reservation_parent: str, path: str, manifest: dict[str, Any],
-) -> None:
-    require = PLANNING.require
-    require(manifest.get("taskId") == task_id and manifest.get("reservationParent") == reservation_parent,
-            "Planning revision declaration must bind its original registration")
-    program_schema = PLANNING.document(root, reservation, PLANNING.PROGRAM_SCHEMA)
-    manifest_schema = PLANNING.document(root, reservation, PLANNING.MANIFEST_SCHEMA)
-    registry = Registry().with_resource(program_schema["$id"], Resource.from_contents(program_schema))
-    jsonschema.Draft202012Validator(manifest_schema, registry=registry).validate(manifest)
-
-    original_object = PLANNING.git(root, "ls-tree", reservation, "--", path)
-    require(original_object and original_object.startswith("100644 blob "),
-            "Planning revision must retain its original regular declaration")
-    nodes = PLANNING.git(root, "rev-list", "--full-history", f"{reservation}..{base}", "--", PLAN, path)
-    snapshots = [reservation_parent, reservation, base, head]
-    snapshots.extend(node for node in (nodes or "").splitlines() if PLANNING.ancestor(root, reservation, node))
-    for snapshot in dict.fromkeys(snapshots):
-        if snapshot != reservation_parent:
-            require(PLANNING.git(root, "ls-tree", snapshot, "--", path) == original_object,
-                    "Original planning revision Git object changed in history")
-        program = PLANNING.document(root, snapshot, PLAN)
-        views = {
-            "add-planning-baseline": PLANNING.records(program.get("planningBaselines", []), "id"),
-            "add-planned-task": PLANNING.tasks(program),
-        }
-        views["edit-planned-task"] = views["add-planned-task"]
-        for target in manifest["targets"]:
-            require(PLANNING.same_json(views[target["kind"]].get(target["id"]), target["before"]),
-                    f"Planning revision target {target['id']} differs from its registered before definition at {snapshot}")
-
-    task_path = find_task_path(root, task_id, base)
-    require(task_path is not None, "Planning revision cancellation requires its registered Task Spec")
-    prior_front, prior_body = parse_front_matter(read_ref(root, base, task_path))
-    front, body = parse_front_matter(read_ref(root, head, task_path))
-    lifecycle = {"status", "baseSha", "workBranch"}
-    require(body == prior_body and entry_without_fields(front, lifecycle) == entry_without_fields(prior_front, lifecycle),
-            "Planning revision cancellation may only update its Task Spec lifecycle fields")
-    require(git(root, "diff", "--quiet", "--no-ext-diff", base, head, "--", LEDGER).returncode == 0,
-            "Planning revision cancellation must preserve the completion ledger Git object")
-    replaced = PLANNING.git(root, "diff", "--name-only", "--no-renames", "--diff-filter=CDMRTUXB",
-                            base, head, "--", f"evidence/{task_id}/")
-    require(not replaced, "Planning revision cancellation must preserve all existing Evidence Git objects")
-
-
 def validate_unapplied_foundation_cancellation(
     root: str, base: str, head: str, task_id: str, base_plan: dict[str, Any],
     current_plan: dict[str, Any], entry: dict[str, Any],
 ) -> None:
-    """Verify retirement of an unused, already registered planning declaration."""
+    """Verify retirement of an unused, already registered V1 split declaration."""
     require = PLANNING.require
     require(base_plan.get("status") == current_plan.get("status") == "active",
             "Foundation planning cancellation requires an active Program")
@@ -836,26 +788,20 @@ def validate_unapplied_foundation_cancellation(
     require(direct or ordinary_merge, "Foundation planning cancellation requires one metadata commit on the exact target base")
     reservation, reservation_parent, original = PLANNING.original_registration(root, base, task_id)
     path, raw = PLANNING.immutable_manifest(root, reservation, head, task_id)
-    revision_path = f"evidence/{task_id}/planning-revision.json"
-    require(path in {f"evidence/{task_id}/{PLANNING.SPLIT_MANIFEST}", revision_path},
-            "Foundation planning cancellation requires the original typed V1 split or planning revision")
+    require(path == f"evidence/{task_id}/{PLANNING.SPLIT_MANIFEST}",
+            "Foundation planning cancellation requires the original typed V1 split")
     authorized = PLANNING.registered_scope(root, base, task_id, reservation, original)
     mutable = {"status", "agentRole", "baseSha", "lease"}
     require(entry_without_fields(entry, mutable) == entry_without_fields(authorized, mutable),
             "Foundation planning cancellation requires its own stable registered authority")
     manifest = json.loads(raw)
-    if path == revision_path:
-        require(PLAN in original.get("exclusivePaths", []) and not authorized.get("sharedPaths"),
-                "Planning revision cancellation requires original exclusive Program authority")
-        validate_unapplied_revision_cancellation(root, base, head, task_id, reservation, reservation_parent, path, manifest)
-    else:
-        require((manifest["schemaVersion"], manifest["kind"], manifest["taskId"], manifest["issue"],
-                 manifest["reservationParent"]) == (2, "v1-implementation-split", task_id,
-                                                    original["issue"], reservation_parent),
-                "Foundation planning declaration does not bind its original registration")
-        child = manifest["child"]["taskId"]
-        require(child not in PLANNING.tasks(base_plan) and child not in PLANNING.tasks(current_plan),
-                "An already applied implementation split requires its normal lifecycle")
+    require((manifest["schemaVersion"], manifest["kind"], manifest["taskId"], manifest["issue"],
+             manifest["reservationParent"]) == (2, "v1-implementation-split", task_id,
+                                                original["issue"], reservation_parent),
+            "Foundation planning declaration does not bind its original registration")
+    child = manifest["child"]["taskId"]
+    require(child not in PLANNING.tasks(base_plan) and child not in PLANNING.tasks(current_plan),
+            "An already applied implementation split requires its normal lifecycle")
     require(all(task_id not in row.get("dependsOn", []) for row in PLANNING.tasks(current_plan).values()),
             "Foundation planning cancellation would leave other tasks relying on the cancelled planner")
 
@@ -925,7 +871,7 @@ def validate_cancel_transition(
                 validate_unapplied_foundation_cancellation(
                     root, resolved_base, head_ref, task_id, base_plan, current_plan, prior_entries[0],
                 )
-            except (PLANNING.PlanningError, jsonschema.ValidationError, jsonschema.SchemaError, OSError, KeyError, ValueError, TypeError) as error:
+            except (PLANNING.PlanningError, OSError, KeyError, ValueError, TypeError) as error:
                 errors.append(f"Foundation planning cancellation {task_id} rejected: {error}")
     if parked:
         prior_path = find_task_path(root, task_id, base_ref)

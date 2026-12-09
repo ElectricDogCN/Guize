@@ -651,20 +651,8 @@ def validate_task_context(
                     root, task_id, task_path, base_ref, head_ref, branch_name, errors,
                     history_runner=history_runner,
                 )
-            scope_files = files
-            if entry.get("status") in RECOVERY.IMPLEMENTATION_STATES and not completion_mode:
-                before = yaml_from_ref(root, base_ref, CANONICAL_PLAN) or {}
-                current = yaml_from_ref(root, head_ref, CANONICAL_PLAN) or {}
-                if "frozen" not in {before.get("status"), current.get("status")}:
-                    implementation = RECOVERY.task_implementation_paths(
-                        root, base_ref, head_ref, task_id, actual_branch,
-                    )
-                    if implementation is None:
-                        errors.append(f"Cannot determine implementation paths for {task_id}")
-                    else:
-                        scope_files = sorted(implementation)
             unclaimed: list[str] = []
-            for filepath in scope_files:
+            for filepath in files:
                 if is_coordination_metadata(
                     filepath, task_id, task_path, root, completion_mode=completion_mode
                 ):
