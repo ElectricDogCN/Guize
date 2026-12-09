@@ -1,6 +1,25 @@
 # POC-007 本地播放入口实施交接
 
-## 当前身份
+## 本轮恢复登记
+
+本轮候选基线为实际 `main` 的 `97a7f1d4c7c41bacca3fa59acdebf6aef14a96e4`，跟踪 [#315](https://github.com/ElectricDogCN/Guize/issues/315)，分支为 `chore/POC-007-reregister`。候选提交以该分支 `git rev-parse HEAD` 和 PR head 核验。状态为 `reserved`，本阶段角色为 `coordinator`。租约为 `2026-12-09T18:16:18Z` 至 `2026-12-16T18:16:18Z`（168 小时）。
+
+协调人为 `program-coordinator-agent`，实施人为 `/root`，独立审核人为 `/root/independent_review`，集成人为 `integration-agent`。Task Spec v2、Program Plan v1、Active Work v1，消费 GZ-010 交付的 `POC-PROTOCOL-V1`，输出 `POC-07-EVIDENCE`。保有 `poc-results` 第 3 位，以及 `adr/**` 和 `specs/poc/results-index.yaml` 的共享写入约定。
+
+本次变更为 `specs/tasks/POC-007.md`、`specs/coordination/program-plan.yaml`、`specs/coordination/active-work.yaml`、本交接及 [恢复登记记录](reservation-resume.md)。以下命令用于登记验证，实际退出码和官方作业由登记 PR 绑定。
+
+```bash
+git diff --check 97a7f1d4c7c41bacca3fa59acdebf6aef14a96e4 HEAD
+python scripts/check-task-file.py --task POC-007
+python scripts/check-evidence.py --task POC-007
+python scripts/check-program-plan-transitions.py --base-ref 97a7f1d4c7c41bacca3fa59acdebf6aef14a96e4 --head-ref HEAD --task POC-007 --branch-name chore/POC-007-reregister
+python scripts/run-agent-coordination-gate.py --base-ref 97a7f1d4c7c41bacca3fa59acdebf6aef14a96e4 --head-ref HEAD --task POC-007 --branch-name chore/POC-007-reregister
+```
+
+协调和集成先复核同一候选的改动范围、租约与三个官方测试分片，将实际 Controls 结果交负责人处理。负责人合入后，实施人从届时实际 `main` 承接独立激活，再按 [七项复验](reservation-resume.md#结项所需的七项资格复验) 核验固定归档。候选合入前可撤回，合入后按正常流程释放本次租约。
+
+
+## 上一阶段实施交接
 
 对应 [#315](https://github.com/ElectricDogCN/Guize/issues/315)。工作分支为 `chore/POC-007-local-range`，以已验登记实施基线 `e0ded7aeacd749f60bdcf9838a0f8c96ce8e1416` 建立。本次同步的实际目标为 `c2df8e74c5956f4b4ee41fda01d99b9ef457fcfb`，当前候选 SHA 用 `git rev-parse --verify HEAD` 读取。共享历史校验已由 [PR #368](https://github.com/ElectricDogCN/Guize/pull/368) 实施并在实际 [CI #1253](https://github.com/ElectricDogCN/Guize/actions/runs/46406669221) 通过。
 
