@@ -879,7 +879,10 @@ class TestProgramPlanHistory(unittest.TestCase):
                     git('merge', '--ff-only', branch)
                 else:
                     subject = 'Integrate reviewed topic' if scenario == 'own_definition_branch_ref' else f'Merge pull request #31 from fixture/{branch}'
-                    git('merge', '--no-ff', '-m', subject, branch)
+                    if scenario == 'peer_definition':
+                        git('merge', '--no-ff', '-m', subject, '-m', 'PR context mentions GZ-014', branch)
+                    else:
+                        git('merge', '--no-ff', '-m', subject, branch)
                 return git('rev-parse', 'HEAD')
             if scenario == 'review_unclaimed_code':
                 return review

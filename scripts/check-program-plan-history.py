@@ -1017,11 +1017,14 @@ def canonical_history_sync_parent(root: str, previous: str, node: str, admitted_
     chain = first_parent.stdout.split()
     if base not in chain or incoming not in chain[chain.index(base):]:
         return None
-    # Git replays the merge in a temporary object store. A manual resolution
-    # or extra edit leaves a diff and uses the original first-parent audit.
+    return incoming if clean_merge_replay(root, node) else None
+
+
+def clean_merge_replay(root: str, node: str) -> bool:
+    # An exact automatic merge adds no local edits beyond the parents.
     replay = git(root, "--no-replace-objects", "show", "--format=", "--remerge-diff", "--raw",
                  "--no-ext-diff", "--no-textconv", "--no-renames", "--no-color", node)
-    return incoming if replay.returncode == 0 and not replay.stdout and not replay.stderr else None
+    return replay.returncode == 0 and not replay.stdout and not replay.stderr
 
 
 def validate_wait_history_edge(
@@ -2355,6 +2358,12 @@ def foundation_post_implementation(root: str, task_id: str, implementation: str,
         if paths is None:
             errors.append(f"Foundation {task_id} cannot read post-implementation node diff at {node}")
             continue
+        if attributed and not allow_registered_work and node in peer_nodes and node in main_nodes and node not in task_branch_nodes:
+            merge_parents = git(root, "show", "-s", "--format=%P", node).stdout.split()
+            if len(merge_parents) == 2 and clean_merge_replay(root, node):
+                # The merge description can mention this task. Audit the
+                # attributed source commits, not their automatic import again.
+                attributed = False
         if not attributed:
             if paths & repair_paths:
                 RECOVERY.validate_bound_repair_changes(root, parent, node, task_id, paths, errors)
