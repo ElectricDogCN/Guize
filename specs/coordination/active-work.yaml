@@ -48,50 +48,6 @@ tasks:
   lease:
     acquiredAt: '2026-12-08T07:48:23Z'
     expiresAt: '2026-12-15T07:48:23Z'
-- taskId: OPS-053
-  issue: 526
-  title: 修复冻结恢复证明与治理任务准入互锁
-  status: review
-  riskLevel: medium
-  owner: ElectricDogCN
-  coordinator: /root
-  implementer: /root
-  reviewer: dsh-host-review
-  integrator: ElectricDogCN
-  agentRole: reviewer
-  branch: chore/OPS-053-review
-  baseBranch: main
-  baseSha: 0f6715b4d2be85dbee0aad2abdc24d14bb0523cb
-  workPackage: WP-M0-01
-  programPlan: specs/coordination/program-plan.yaml
-  programTaskId: OPS-053
-  programWave: FOUNDATION
-  requirementIds:
-  - REQ-V1-0010
-  moduleIds:
-  - MOD-GOV
-  producesContracts: []
-  consumesContracts:
-  - CONTRACT-PROGRAM-PLAN
-  - CONTRACT-TASK-SPEC
-  - CONTRACT-ACTIVE-WORK
-  coordinationGroup: governance-recovery-proof
-  dependsOn:
-  - GZ-003
-  exclusivePaths:
-  - AGENTS.md
-  - scripts/check-program-lifecycle-guards.py
-  - tests/governance/test_forward_recovery.py
-  - scripts/check-program-plan-transitions.py
-  - scripts/check-program-plan-history.py
-  - tests/governance/test_program_plan_transitions.py
-  sharedPaths: []
-  handoffPath: evidence/OPS-053/handoff.md
-  integrationStrategy: merge
-  integrationOrder: 44
-  lease:
-    acquiredAt: '2026-12-08T13:10:19+00:00'
-    expiresAt: '2026-12-11T13:10:19+00:00'
 - taskId: OPS-056
   issue: 546
   title: 解除 GZ-013 对 POC-007 的启动依赖
