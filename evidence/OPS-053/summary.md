@@ -9,3 +9,9 @@ Issue #526 · chore/OPS-053-governance-recovery · base 79968879791d7d23cc24d5c0
 实施仅限 Task Spec 列出的六条路径。POC 路径、授权和作业上限超出本任务范围。风险是归档元数据白名单过宽或与现行登记门禁不一致。
 
 验收使用 forward recovery 测试和两次历史重放，记录实际门禁结论。回滚使用独立 PR 回退实现及自身登记，由 Owner 确认；按相关冻结证明的实际依赖顺序处理。
+
+## Lifecycle activation
+
+The OPS-053 implementation already landed in [#527](https://github.com/ElectricDogCN/Guize/pull/527) at `b49f5c408dcf12ce4b2c1eb1113512c9ebfdb066`. The [source PR gate](https://github.com/ElectricDogCN/Guize/actions/runs/48075967494) and the [actual main gate](https://github.com/ElectricDogCN/Guize/actions/runs/48079682066) succeeded. The same-PR admission left all three lifecycle records at `reserved`.
+
+This PR changes only the OPS-053 lifecycle records and its Evidence. It moves the task to `in_progress` so the independent Reviewer can record a separate `review` transition. Completion will bind #527 and its actual merge SHA in the Foundation row and release the Active Work entry. Before integration, withdrawing this PR leaves the main lifecycle at `reserved`.
