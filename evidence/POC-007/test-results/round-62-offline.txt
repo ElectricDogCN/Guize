@@ -62,3 +62,38 @@ origin-anonymous 401 / 0
 direct_admin 403 / 0
 direct_worker 403 / 0
 Recorded preflight burst elapsed 0.1320206169912126 s, window 1.25 s, limit 4, cached bytes 1024-131107.
+
+Formal Linux archive recheck, exact tested source (read-only, in place)
+Local command: python -B - (rehash the immutable proposal and approval, join testedSource and approval/execution window, and re-read each originally pinned review witness)
+Proposal SHA-256 a75ed2a1249bb238f2e76312f3c53ed4d21255db2c340129131dbe2b452f1869
+Approval SHA-256 b633b40e9b6992b48c4d80f43364148cf6fd9f4a3f43293c16904318d2259259
+Approved at 2026-11-27T11:49:45Z, prior to the approved window
+Actual 2026-11-27T11:56:05.120501Z to 2026-11-27T11:56:09.818078Z, command exit codes [0]
+15/15 local independent pins match; 2 resources bound
+21/21 approved tracked Git bytes match at e12c0bca; 19/21 at 21256e72 (the checker and program.schema.yaml changed)
+Exit Code: 0
+
+Source Commit: e12c0bca286d8ca85817f6467a83191b44068f72
+Command: python3 -B specs/poc/check_program.py --profile local-v1 --poc POC-07 --require-results
+Context: private Git checkout with the original local-v1 result and index, original vendored dependencies and staged original artifact set
+PASS: POC-PROTOCOL-V1 immutable planning baseline and task-owned Evidence contracts are consistent with Program Plan
+PASS: qualified POC prerequisites for local-v1; milestone=scoped contract; no platform/runtime/production release granted
+Exit Code: 0
+
+Command: python3 -B - (open each private capture/raw-artifacts.json reference in place; verify size and SHA-256, and scan bounded chunks with artifact_credential_scanner from the frozen checker)
+73 unique selected artifacts, 135918795 total bytes; each size and SHA-256 matched, credential findings 0
+Derived measurements 8, all true
+execution.json SHA-256 ca5a18ff9d4e05b4914a811d5621252687a8b014f8791b2478485348a266ceee
+result.json SHA-256 b1d2ba98c71515bad1336e4a3f16852475181c86d8cd738b4b6ed6c5e0bcd786
+capture/raw-artifacts.json SHA-256 acba10ba956eb1c61969d7ff774a59e482406f05f4b94eae3303211b2986f876
+Exit Code: 0
+
+Command: python3 -B - (rehash the native playback/resource receipts from access-replay.json; parse retained HTTP header blocks, source read observations and timestamps); openssl x509 -in <archived-public-certificate> -noout -dates -ext subjectAltName
+Public certificate DER SHA-256 65747387f017f384e64654e48d64b6cc28735b494d84206f71116b2cb88e22dd, SAN DNS:localhost, valid 2026-11-27 11:12:15 UTC through 2026-11-29 11:12:15 UTC
+6 selected TLS JSON records; Range and matching If-Range TLSv1.3, Content-Range bytes 1024-131107/67108864, Content-Length 130084, cache false/true respectively
+Full response SHA-256 9a30d2bb1a4f1eabcb41baa5b6518628411ba8ac668fc1e7085983261aa5f419; 64 source-read spans; peak read 65536 bytes
+Anonymous, expired, cross-user 403; direct source 401; direct management and worker output 403; all six bodies empty and source request count 0
+Burst statuses 206/206/206/206/429; completion span 0.272964 s, first client start to last client completion 0.276665 s, fixed 1.25 s window, zero extra origin contacts
+Native playback receipt reports gateway stopped. Original execution console reports loopback fixture removed and exit code 0.
+Process RSS log not present in the selected/native capture. The formal evidence independently bounds streaming buffering.
+Exit Code: 0
