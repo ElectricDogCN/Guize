@@ -368,14 +368,13 @@ def task_implementation_paths(
             tips.add(parents[1])
 
     owned = set()
-    for tip in tips:
-        node = tip
-        while node in nodes and node not in owned:
-            if merged_owners.get(node, task_id) != task_id:
-                break
-            owned.add(node)
-            parents = nodes[node][0]
-            node = parents[0] if parents else None
+    pending = list(tips)
+    while pending:
+        node = pending.pop()
+        if node not in nodes or node in owned or merged_owners.get(node, task_id) != task_id:
+            continue
+        owned.add(node)
+        pending.extend(nodes[node][0])
 
     implementation = set()
     for node, (parents, message) in nodes.items():

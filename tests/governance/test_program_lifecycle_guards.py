@@ -291,6 +291,19 @@ class TestProgramLifecycleGuards(unittest.TestCase):
             self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
             self.assertIn("outside its registered scope: ['backend/unregistered.py']", result.stdout)
 
+    def test_active_branch_attributes_reverted_edits_on_its_merged_topic(self):
+        with tempfile.TemporaryDirectory() as root:
+            self.active_foundation(root)
+            self.git(root, "checkout", "-b", "review-topic")
+            self.write(root, "backend/unregistered.py", "# out of scope\n")
+            commit = self.commit(root, "Prototype")
+            self.git(root, "revert", "--no-edit", commit)
+            self.git(root, "checkout", "-b", "chore/OPS-100-review", "main")
+            self.git(root, "merge", "--no-ff", "review-topic")
+            result = self.run_active_guard(root, "chore/OPS-100-review")
+            self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+            self.assertIn("outside its registered scope: ['backend/unregistered.py']", result.stdout)
+
     def test_active_implementation_rejects_stale_base_even_with_review_material(self):
         with tempfile.TemporaryDirectory() as root:
             self.active_foundation(root)
