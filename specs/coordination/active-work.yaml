@@ -51,17 +51,17 @@ tasks:
 - taskId: OPS-053
   issue: 526
   title: 修复冻结恢复证明与治理任务准入互锁
-  status: reserved
+  status: in_progress
   riskLevel: medium
   owner: ElectricDogCN
   coordinator: /root
   implementer: /root
   reviewer: dsh-host-review
   integrator: ElectricDogCN
-  agentRole: coordinator
-  branch: chore/OPS-053-governance-recovery
+  agentRole: implementer
+  branch: chore/OPS-053-activation
   baseBranch: main
-  baseSha: 79968879791d7d23cc24d5c01b235be53b977932
+  baseSha: 48da2c40b6269da056c70a8efb201f550e25e148
   workPackage: WP-M0-01
   programPlan: specs/coordination/program-plan.yaml
   programTaskId: OPS-053
