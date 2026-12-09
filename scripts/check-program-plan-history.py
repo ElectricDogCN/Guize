@@ -2539,7 +2539,7 @@ def foundation_local_metadata_changed(root: str, previous: str, node: str, task_
     return False
 
 
-def foundation_preflight_needed(root: str, task_id: str, base_ref: str, head_ref: str, before: dict[str, Any] | None, after: dict[str, Any], task_hint: str, branch_name: str, errors: list[str]) -> bool:
+def foundation_preflight_needed(root: str, task_id: str, base_ref: str, head_ref: str, before: dict[str, Any] | None, after: dict[str, Any], base_active: dict[str, Any], task_hint: str, branch_name: str, errors: list[str]) -> bool:
     """Find this actor's Review activity, including restored or blocked tips.
 
     An unrelated peer PR does not become work of every active Foundation.
@@ -2570,10 +2570,14 @@ def foundation_preflight_needed(root: str, task_id: str, base_ref: str, head_ref
             if message.returncode:
                 errors.append(f"Foundation {task_id} cannot read preflight attribution at {node}")
             related = node in task_nodes or bool(marker.search(message.stdout))
-            if not related and paths & (task_paths | {PLAN, ACTIVE}):
+            evidence_paths = {path for path in paths if path.startswith(f"evidence/{task_id}/")}
+            candidates = paths & (task_paths | evidence_paths | {PLAN, ACTIVE})
+            if not related and candidates:
                 incoming = approved_synchronization_parents(root, node, base_ref)
-                imports = clean_synchronization_paths(root, node, paths & (task_paths | {PLAN, ACTIVE}), incoming)
-                related = foundation_local_metadata_changed(root, parent, node, task_id, paths, task_paths, imports, incoming)
+                imports = clean_synchronization_paths(root, node, candidates, incoming)
+                related = bool(evidence_paths - imports) or foundation_local_metadata_changed(
+                    root, parent, node, task_id, paths, task_paths, imports, incoming,
+                )
         if not review_seen:
             for document, collection in ((PLAN, "foundationTasks"), (ACTIVE, "tasks")):
                 snapshot = load_ref(root, node, document)
@@ -2675,7 +2679,7 @@ def _validate_foundations(
                 base_ledger, current_ledger, errors,
             )
             continue
-        if after.get("status") in ACTIVE_STATES and resolve_ref(root, base_ref) != resolve_ref(root, head_ref) and foundation_preflight_needed(root, task_id, base_ref, head_ref, before, after, task_hint, branch_name, errors):
+        if after.get("status") in ACTIVE_STATES and resolve_ref(root, base_ref) != resolve_ref(root, head_ref) and foundation_preflight_needed(root, task_id, base_ref, head_ref, before, after, base_active, task_hint, branch_name, errors):
             prior = [item for item in base_active.get("tasks") or [] if item.get("taskId") == task_id]
             if len(prior) != 1:
                 errors.append(f"Foundation {task_id} preflight requires one prior Active Work entry")

@@ -1087,7 +1087,7 @@ class TestFoundationCleanImports(unittest.TestCase):
                     else:
                         value['recovery']['reason'] = 'Changed recovery under peer hint'
                     self.write(path, value)
-                self.commit('Fixture own change under a peer hint')
+                self.commit('OPS-014 contract edit under a peer hint' if kind == 'claim' else 'Fixture own metadata change under a peer hint')
                 self.assertTrue(self.selected())
 
     def test_temporary_own_change_restored_at_tip_is_not_erased(self):
@@ -1138,7 +1138,7 @@ class TestFoundationCleanImports(unittest.TestCase):
     def test_renamed_claim_keeps_both_sides_as_local_work(self):
         renamed = 'poc/POC-05-metadata-scale/renamed-contract.py'
         self.git('mv', self.claims[0], renamed)
-        self.commit('Fixture claimed-code rename under peer hint')
+        self.commit('OPS-014 claimed-code rename under peer hint')
         paths = self.history.RECOVERY.changed_paths(str(self.repo), self.tip, 'HEAD')
         self.assertIn(self.claims[0], paths)
         self.assertIn(renamed, paths)
