@@ -841,6 +841,16 @@ class TestProgramPlanHistory(unittest.TestCase):
             if scenario == 'review_unclaimed_code':
                 self.write_text(root, 'backend/x.py', '# never claimed code bundled with Own Review\n')
             review = original(location, message, timestamp)
+            if scenario in {'peer_overlap', 'peer_overlap_tagged'}:
+                branch = 'fix/independent-governance-repair'
+                git('checkout', '-b', branch, review)
+                self.write_text(root, 'scripts/fixture-repair.py', '# Later independent repair\n')
+                self.write_text(root, 'backend/independent-check.py', '# Independent test file\n')
+                subject = 'GZ-014 later repair' if scenario == 'peer_overlap_tagged' else 'Independent governance repair'
+                original(location, subject)
+                git('checkout', '-B', 'main', review)
+                git('merge', '--no-ff', '-m', f'Merge pull request #31 from fixture/{branch}', branch)
+                return git('rev-parse', 'HEAD')
             if scenario in definition_cases:
                 path = 'specs/coordination/program-plan.yaml'
                 saved = load(path)
@@ -1194,6 +1204,12 @@ class TestProgramPlanHistory(unittest.TestCase):
 
     def test_foundation_postclaim_peer_pr_definition_does_not_block_completion(self):
         self.assert_postclaim_history('peer_definition', True)
+
+    def test_foundation_postclaim_clean_independent_merge_can_overlap_prior_claim(self):
+        self.assert_postclaim_history('peer_overlap', True)
+
+    def test_foundation_postclaim_peer_branch_cannot_hide_task_tagged_code(self):
+        self.assert_postclaim_history('peer_overlap_tagged', False, 'has own code changes after claimed implementation')
 
     def test_foundation_postclaim_task_id_marks_foreign_definition_edit(self):
         self.assert_postclaim_history('own_definition_marker', False, 'changed frozen ordinary Task definition')

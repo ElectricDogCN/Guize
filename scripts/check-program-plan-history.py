@@ -2186,24 +2186,33 @@ def registered_claim_history(root: str, task_id: str, reservation: str, descenda
     return claims
 
 
-def integrated_task_branch_nodes(root: str, revision_range: str, task_id: str, errors: list[str]) -> set[str]:
+def integrated_task_branches(root: str, revision_range: str, task_id: str, errors: list[str]) -> tuple[set[str], dict[str, str]]:
+    """Attribute introduced commits using the integrated first-parent branch history."""
     merges = git(root, "log", "--first-parent", "--merges", "--format=%H%x09%P%x09%s", revision_range)
     if merges.returncode:
         errors.append(f"Foundation {task_id} cannot read integrated branch history")
-        return set()
+        return set(), {}
     task_branch = re.compile(rf"(?:^|/){re.escape(task_id)}(?:-|/|$)")
     owned = set()
+    peer_merges = {}
     for line in merges.stdout.splitlines():
         node, parents, subject = line.split("\t", 2)
-        branch = re.match(r"Merge pull request #\d+ from [^/\s]+/(\S+)$|Merge branch '([^']+)'", subject)
-        if not branch or not task_branch.search(branch.group(1) or branch.group(2)):
+        pull = re.fullmatch(r"Merge pull request #\d+ from [^/\s]+/(\S+)", subject)
+        branch = pull or re.match(r"Merge branch '([^']+)'", subject)
+        if not branch:
             continue
-        introduced = git(root, "rev-list", f"{parents.split()[0]}..{node}")
+        owned_branch = bool(task_branch.search(branch.group(1)))
+        parents = parents.split()
+        if not owned_branch and (not pull or len(parents) != 2):
+            continue
+        introduced = git(root, "rev-list", f"{parents[0]}..{node}")
         if introduced.returncode:
             errors.append(f"Foundation {task_id} cannot read integrated task branch at {node}")
-        else:
+        elif owned_branch:
             owned.update(introduced.stdout.split())
-    return owned
+        else:
+            peer_merges.update({commit: node for commit in introduced.stdout.split()})
+    return owned, peer_merges
 
 
 def foundation_completion_plan_history(root: str, base: str, head: str, errors: list[str]) -> None:
@@ -2250,7 +2259,8 @@ def foundation_post_implementation(root: str, task_id: str, implementation: str,
         errors.append(f"Foundation {task_id} cannot read authoritative post-implementation history")
         return
     main_nodes = set(main_history.stdout.split())
-    task_branch_nodes = set() if allow_registered_work else integrated_task_branch_nodes(root, f"{implementation}..{base_ref}", task_id, errors)
+    task_branch_nodes, peer_merges = (set(), {}) if allow_registered_work else integrated_task_branches(root, f"{implementation}..{base_ref}", task_id, errors)
+    clean_peer_merges: dict[str, bool] = {}
     task_marker = re.compile(rf"(?<![A-Za-z0-9]){re.escape(task_id)}(?![A-Za-z0-9])")
     validated_nodes: set[str] = set()
     repair_admission = RECOVERY.repair_module()
@@ -2298,7 +2308,25 @@ def foundation_post_implementation(root: str, task_id: str, implementation: str,
         own_delta = historical_own_metadata_changed(root, parent, node, task_id)
         parents = git(root, "show", "-s", "--format=%P", node).stdout.split()
         authoritative = node in main_nodes or (len(parents) > 1 and imported_parent is None)
-        related = own_delta or bool(own_work) or any(path.startswith(f"evidence/{task_id}/") for path in paths)
+        own_evidence = any(path.startswith(f"evidence/{task_id}/") for path in paths)
+        task_attributed = own_delta or own_evidence or node in task_branch_nodes
+        peer_merge = peer_merges.get(node)
+        has_file_changes = bool(paths - {PLAN, ACTIVE, LEDGER})
+        if not allow_registered_work and not task_attributed and (PLAN in paths or (peer_merge and has_file_changes)):
+            message = git(root, "show", "-s", "--format=%B", node)
+            if message.returncode:
+                errors.append(f"Foundation {task_id} cannot read post-implementation attribution at {node}")
+                task_attributed = True
+            else:
+                task_attributed = bool(task_marker.search(message.stdout))
+        independent = False
+        if peer_merge and not task_attributed and has_file_changes:
+            if peer_merge not in clean_peer_merges:
+                replay = git(root, "--no-replace-objects", "show", "--format=", "--remerge-diff", "--raw",
+                             "--no-ext-diff", "--no-textconv", "--no-renames", "--no-color", peer_merge)
+                clean_peer_merges[peer_merge] = replay.returncode == 0 and not replay.stdout and not replay.stderr
+            independent = clean_peer_merges[peer_merge]
+        related = own_delta or own_evidence or bool(own_work and not independent)
         # A peer's older branch can predate this task's reservation. Unrelated
         # edges still go through the ordinary history and scope checks below.
         if allow_registered_work or node in main_nodes or registered_node or related or paths & repair_paths:
@@ -2312,15 +2340,9 @@ def foundation_post_implementation(root: str, task_id: str, implementation: str,
             if len(node_entries) == 1 and {key: value for key, value in node_entries[0].items() if key not in mutable} != stable:
                 errors.append(f"Foundation {task_id} changed stable identity in post-implementation history at {node}")
         before_metadata_errors = len(errors)
-        audit_ordinary_definitions = allow_registered_work or related or node in task_branch_nodes
-        if PLAN in paths and not audit_ordinary_definitions:
-            message = git(root, "show", "-s", "--format=%B", node)
-            if message.returncode:
-                errors.append(f"Foundation {task_id} cannot read Program edit attribution at {node}")
-            audit_ordinary_definitions = bool(task_marker.search(message.stdout))
         historical_post_metadata(
             root, parent, node, task_id, paths, errors, implementation, validated_nodes,
-            admitted_base=trusted_base, audit_ordinary_definitions=audit_ordinary_definitions,
+            admitted_base=trusted_base, audit_ordinary_definitions=allow_registered_work or task_attributed or related,
             project_planning=allow_registered_work,
         )
         if len(errors) == before_metadata_errors:
@@ -2337,7 +2359,7 @@ def foundation_post_implementation(root: str, task_id: str, implementation: str,
         task_paths = {find_task_path(root, task_id, snapshot) for snapshot in (parent, node) if snapshot}
         own_work = {path for path in paths if path not in {PLAN, ACTIVE, *task_paths} and not path.startswith(f"evidence/{task_id}/") and any(RECOVERY.matches_path(path, str(claim)) for claim in claims)}
         code_paths = {path for path in paths if path not in {PLAN, ACTIVE, LEDGER, *task_paths} and not path.startswith(f"evidence/{task_id}/")}
-        if code_paths:
+        if code_paths and not independent:
             if not allow_registered_work:
                 incoming = approved_synchronization_parents(root, node, trusted_base)
                 imports = clean_synchronization_paths(root, node, paths, incoming)
@@ -2361,7 +2383,7 @@ def foundation_post_implementation(root: str, task_id: str, implementation: str,
                 unexpected = {path for path in code_paths - imports if not any(RECOVERY.matches_path(path, str(claim)) for claim in prior_claims) and (own_delta or not (historical_peer_path(root, parent, task_id, path) or historical_peer_metadata_path(root, node, task_id, path)))}
             if unexpected:
                 errors.append(f"Foundation {task_id} post-implementation working node changed paths outside its prior registered scope at {node}: {', '.join(sorted(unexpected))}")
-        if own_work:
+        if own_work and not independent:
             if not allow_registered_work:
                 errors.append(f"Foundation {task_id} has own code changes after claimed implementation at {node}: {', '.join(sorted(own_work))}; Completion must identify the latest reviewed implementation")
             elif own_work - imports:
