@@ -420,3 +420,9 @@ OPS-027 的历史实现认证修正依据 [#257 的负责人决定](https://gith
 复验命令必须直接运行对应 Python 检查器、完整 tests/governance 与 make verify；生命周期/协调/verify 指定完整 validatedCommit 的 HEAD 和本任务、冻结事件内的完整基线 SHA 及本任务分支。每份原始日志以 Source Commit 和 Command 两行绑定实际测试提交和命令，末尾记录 Exit Code；正文保留实际检查器成功输出，pytest passed 数与 JUnit testcase 数一致，verify 保留全部目标链输出。机器结构校验不能单独证明日志真实性，独立审查和实际 CI 仍然必需。
 
 完成后的 Evidence 修正不是第二次 Completion：base/head 均 completed；Program、Active Work、Completion Ledger 和完整 Task Spec 的 Git 字节必须不变；所有变更（含重命名两侧）仅限 evidence/<同一 TASK-ID>/**；Issue 必须保持 closed/completed。PR 分支仍需携带同一 Task ID，但不复用旧 Completion 分支或 prior Active Lease。冻结期间该修正不准入，先由治理恢复任务记录自己的 Evidence，解除后单独修正。普通 active→completed 的全部规则不变。
+
+### 17.9 Foundation 实施后历史与未实施规划修订取消
+
+Foundation 结项时，普通任务冻结定义的实施后审计仅覆盖该 Foundation 自身提交。归属依据包括实际合入的本任务分支及其引入的提交、带有完整任务 ID 的提交，以及实际修改本任务登记、范围、任务定义或 Evidence 的提交。逐提交检查本任务对其他任务定义的改动，改后恢复同样拒绝。已独立合入的其他任务按各自的准入及规划规则验证。已完成状态与出处、Ledger、Registry 身份、冻结恢复和代码范围检查仍按各自规则执行。
+
+Program 为 active 且存在原始主线登记的 `planning-revision.json` 时，Foundation 可取消从未实施的规划修订。原件及各目标在登记父基线和后续历史中须分别保持原 Git 对象与声明的 `before` 状态，改后恢复也不准入。取消以当前目标基线上的单一元数据提交办理，仅将本任务标记为 `cancelled` 并释放本任务 Active Work。Task Spec 可同步状态、目标基线和 PR 分支，既有 Evidence 完整保留，可追加本任务取消记录。Program 其他定义、其他登记、完成账本均不得改变。

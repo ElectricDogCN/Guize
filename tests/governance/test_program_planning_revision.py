@@ -198,6 +198,61 @@ def test_exact_three_target_transaction(history):
     assert len(PLANNING.frontier(history.plan, history.plan["planningBaselines"][0]["requiredBy"])) == 23
 
 
+@pytest.mark.parametrize(("case", "error"), [
+    ("valid", ""),
+    ("target_changed", "differs from its registered before definition"),
+    ("target_restored", "differs from its registered before definition"),
+    ("foreign_task", "may only change its Program status"),
+    ("evidence_deleted", "must preserve all existing Evidence Git objects"),
+    ("manifest_changed", "Original registered planning manifest changed"),
+    ("ledger_changed", "must preserve the completion ledger Git object"),
+])
+def test_registered_revision_cancellation(history, case, error):
+    handoff = f"evidence/{history.owner}/handoff.md"
+    history.git("checkout", "main")
+    history.write(handoff, "# Reserved planner handoff\n")
+    history.commit("Archive original reservation handoff")
+    if case in {"target_changed", "target_restored"}:
+        target = next(row for row in history.manifest["targets"] if row["kind"] == "edit-planned-task")
+        original = copy.deepcopy(history.plan)
+        history.plan["tasks"] = [target["after"] if row["taskId"] == target["id"] else row for row in history.plan["tasks"]]
+        history.dump(PLANNING.PLAN, history.plan)
+        history.commit("Apply registered edit before attempting cancellation")
+        if case == "target_restored":
+            history.plan = original
+            history.dump(PLANNING.PLAN, history.plan)
+            history.commit("Restore original definition")
+
+    history.registration = history.git("rev-parse", "HEAD")
+    history.branch = f"chore/{history.owner}-cancel-revision"
+    history.git("checkout", "-b", history.branch)
+    next(row for row in history.plan["foundationTasks"] if row["taskId"] == history.owner)["status"] = "cancelled"
+    history.active["tasks"] = [row for row in history.active["tasks"] if row["taskId"] != history.owner]
+    history.front.update(status="cancelled", baseSha=history.registration, workBranch=history.branch)
+    history.write(f"evidence/{history.owner}/cancellation.md", "# Cancel unused declaration\n")
+    if case == "foreign_task":
+        history.plan["tasks"][0]["status"] = "cancelled"
+    elif case == "evidence_deleted":
+        (history.root / handoff).unlink()
+    elif case == "manifest_changed":
+        path = f"evidence/{history.owner}/planning-revision.json"
+        history.write(path, (history.root / path).read_text(encoding="utf-8") + "\n")
+    elif case == "ledger_changed":
+        path = history.root / PLANNING.LEDGER
+        history.write(PLANNING.LEDGER, path.read_text(encoding="utf-8") + "# Unauthorized ledger rewrite\n")
+    history.save()
+    history.commit("Cancel planning revision")
+
+    for script in ("check-program-plan-transitions.py", "check-program-plan-history.py"):
+        result = history.gate(script)
+        output = result.stdout + result.stderr
+        if error:
+            assert result.returncode == 1 and error in output, output
+        else:
+            assert result.returncode == 0, output
+            assert history.git("rev-parse", f"{history.registration}:{handoff}") == history.git("rev-parse", f"HEAD:{handoff}")
+
+
 def test_foundation_implementation_accepts_admitted_plan_change_but_not_evidence_only(tmp_path):
     class CanonicalHistory(History):
         def save(self):

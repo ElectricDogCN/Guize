@@ -2057,12 +2057,12 @@ def foundation_review_targets(root: str, task_id: str, implementation: str, base
             errors.append(f"Foundation {task_id} audited main Review baseSha must equal its actual integration parent at {node}")
 
 
-def historical_frozen_definitions(root: str, previous: str, node: str, paths: set[str], errors: list[str]) -> None:
+def historical_frozen_definitions(root: str, previous: str, node: str, paths: set[str], errors: list[str], *, audit_ordinary_definitions: bool = True, project_planning: bool = True) -> None:
     """Keep frozen definitions/provenance while peers advance their lifecycle."""
     if PLAN in paths:
         before, after = load_ref(root, previous, PLAN), load_ref(root, node, PLAN)
         if isinstance(before, dict) and isinstance(after, dict):
-            active = load_ref(root, previous, ACTIVE) or {}
+            active = (load_ref(root, previous, ACTIVE) or {}) if audit_ordinary_definitions and project_planning else {}
             if any(PLANNING.registered_manifest_path(root, previous, entry.get("taskId")) is not None for entry in active.get("tasks", [])):
                 planning = PLANNING.classifier(
                     root, previous, node, before, after, errors,
@@ -2078,7 +2078,7 @@ def historical_frozen_definitions(root: str, previous: str, node: str, paths: se
                 fields = {"status"}
                 if prior.get("status") in {"planned", "blocked"} and item.get("status") == "reserved":
                     fields.add("issue")
-                if {key: value for key, value in prior.items() if key not in fields} != {key: value for key, value in item.items() if key not in fields}:
+                if (audit_ordinary_definitions or prior.get("status") in {"completed", "cancelled"}) and {key: value for key, value in prior.items() if key not in fields} != {key: value for key, value in item.items() if key not in fields}:
                     errors.append(f"Post-implementation history at {node} changed frozen ordinary Task definition {prior.get('taskId')}")
                 if prior.get("status") in {"completed", "cancelled"} and prior.get("status") != item.get("status"):
                     errors.append(f"Post-implementation history at {node} changed finished Task status {prior.get('taskId')}")
@@ -2095,8 +2095,8 @@ def historical_frozen_definitions(root: str, previous: str, node: str, paths: se
                     errors.append(f"Post-implementation history at {node} changed immutable Ledger record {prior.get('taskId')}")
 
 
-def historical_post_metadata(root: str, previous: str, node: str, task_id: str, paths: set[str], errors: list[str], implementation: str, validated_nodes: set[str], *, admitted_base: str = "") -> None:
-    historical_frozen_definitions(root, previous, node, paths, errors)
+def historical_post_metadata(root: str, previous: str, node: str, task_id: str, paths: set[str], errors: list[str], implementation: str, validated_nodes: set[str], *, admitted_base: str = "", audit_ordinary_definitions: bool = True, project_planning: bool = True) -> None:
+    historical_frozen_definitions(root, previous, node, paths, errors, audit_ordinary_definitions=audit_ordinary_definitions, project_planning=project_planning)
     before, after = load_ref(root, previous, PLAN), load_ref(root, node, PLAN)
     if ACTIVE in paths:
         prior_registry, registry = load_ref(root, previous, ACTIVE), load_ref(root, node, ACTIVE)
@@ -2186,12 +2186,48 @@ def registered_claim_history(root: str, task_id: str, reservation: str, descenda
     return claims
 
 
+def integrated_task_branch_nodes(root: str, revision_range: str, task_id: str, errors: list[str]) -> set[str]:
+    merges = git(root, "log", "--first-parent", "--merges", "--format=%H%x09%P%x09%s", revision_range)
+    if merges.returncode:
+        errors.append(f"Foundation {task_id} cannot read integrated branch history")
+        return set()
+    task_branch = re.compile(rf"(?:^|/){re.escape(task_id)}(?:-|/|$)")
+    owned = set()
+    for line in merges.stdout.splitlines():
+        node, parents, subject = line.split("\t", 2)
+        branch = re.match(r"Merge pull request #\d+ from [^/\s]+/(\S+)$|Merge branch '([^']+)'", subject)
+        if not branch or not task_branch.search(branch.group(1) or branch.group(2)):
+            continue
+        introduced = git(root, "rev-list", f"{parents.split()[0]}..{node}")
+        if introduced.returncode:
+            errors.append(f"Foundation {task_id} cannot read integrated task branch at {node}")
+        else:
+            owned.update(introduced.stdout.split())
+    return owned
+
+
+def foundation_completion_plan_history(root: str, base: str, head: str, errors: list[str]) -> None:
+    # Every newly introduced edge belongs to the Completion submission, even
+    # when its final tree contains only the legal lifecycle changes.
+    history = git(root, "rev-list", "--full-history", f"{base}..{head}", "--", PLAN)
+    if history.returncode:
+        errors.append("Cannot read Foundation Completion Program history")
+        return
+    for node in history.stdout.split():
+        previous = resolve_ref(root, f"{node}^1")
+        if not previous:
+            errors.append(f"Cannot read Foundation Completion parent at {node}")
+            continue
+        parent = canonical_history_sync_parent(root, previous, node, base) or previous
+        historical_frozen_definitions(root, parent, node, {PLAN}, errors, project_planning=False)
+
+
 def foundation_post_implementation(root: str, task_id: str, implementation: str, reservation: str, base_ref: str, errors: list[str], *, admitted_base: str | None = None, allow_registered_work: bool = False) -> None:
     """Completion must name the last integrated version of its own code.
 
     Inspect introduced side history too: a later revert must not erase work.
-    Ownership comes from that node's actual registration, not commit messages
-    or the completing task's broader scope in some unrelated historical state.
+    Code ownership comes from actual registration. Branch and message identity
+    additionally attribute Program definition edits to the completing task.
     Active Review/integration also audit their introduced range, allowing only
     registered working actors. Their proposed head is not an admitted base.
     """
@@ -2214,6 +2250,8 @@ def foundation_post_implementation(root: str, task_id: str, implementation: str,
         errors.append(f"Foundation {task_id} cannot read authoritative post-implementation history")
         return
     main_nodes = set(main_history.stdout.split())
+    task_branch_nodes = set() if allow_registered_work else integrated_task_branch_nodes(root, f"{implementation}..{base_ref}", task_id, errors)
+    task_marker = re.compile(rf"(?<![A-Za-z0-9]){re.escape(task_id)}(?![A-Za-z0-9])")
     validated_nodes: set[str] = set()
     repair_admission = RECOVERY.repair_module()
     repair_paths: set[str] = set()
@@ -2274,7 +2312,17 @@ def foundation_post_implementation(root: str, task_id: str, implementation: str,
             if len(node_entries) == 1 and {key: value for key, value in node_entries[0].items() if key not in mutable} != stable:
                 errors.append(f"Foundation {task_id} changed stable identity in post-implementation history at {node}")
         before_metadata_errors = len(errors)
-        historical_post_metadata(root, parent, node, task_id, paths, errors, implementation, validated_nodes, admitted_base=trusted_base)
+        audit_ordinary_definitions = allow_registered_work or related or node in task_branch_nodes
+        if PLAN in paths and not audit_ordinary_definitions:
+            message = git(root, "show", "-s", "--format=%B", node)
+            if message.returncode:
+                errors.append(f"Foundation {task_id} cannot read Program edit attribution at {node}")
+            audit_ordinary_definitions = bool(task_marker.search(message.stdout))
+        historical_post_metadata(
+            root, parent, node, task_id, paths, errors, implementation, validated_nodes,
+            admitted_base=trusted_base, audit_ordinary_definitions=audit_ordinary_definitions,
+            project_planning=allow_registered_work,
+        )
         if len(errors) == before_metadata_errors:
             validated_nodes.add(node)
         for snapshot in (parent, node):
@@ -2561,6 +2609,7 @@ def _validate_foundations(
             {"status", "completionRef", "mergeCommit"},
         ):
             errors.append(f"Foundation {task_id} may only change completion identity fields")
+        foundation_completion_plan_history(root, base_ref, head_ref, errors)
         merge_sha = str(after.get("mergeCommit") or "")
         completion_ref = str(after.get("completionRef") or "")
         validate_commit(root, merge_sha, task_id, completion_ref, f"Foundation {task_id}", errors)

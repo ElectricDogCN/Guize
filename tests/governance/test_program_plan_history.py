@@ -788,6 +788,7 @@ class TestProgramPlanHistory(unittest.TestCase):
         original = self.commit
         old_registry, old_write = self.registry, self.write_yaml
         foreign = {}
+        definition_cases = {'peer_definition', 'own_definition_marker', 'own_definition_branch_restore'}
 
         def git(*args):
             return subprocess.check_output(['git', *args], cwd=root, text=True, stderr=subprocess.DEVNULL).strip()
@@ -840,6 +841,23 @@ class TestProgramPlanHistory(unittest.TestCase):
             if scenario == 'review_unclaimed_code':
                 self.write_text(root, 'backend/x.py', '# never claimed code bundled with Own Review\n')
             review = original(location, message, timestamp)
+            if scenario in definition_cases:
+                path = 'specs/coordination/program-plan.yaml'
+                saved = load(path)
+                changed = copy.deepcopy(saved)
+                changed['tasks'][0]['title'] += ' revised title'
+                owner = 'GZ-099' if scenario == 'peer_definition' else 'GZ-014'
+                branch = f'chore/{owner}-later-plan' if scenario != 'own_definition_marker' else 'temporary-review-branch'
+                git('checkout', '-b', branch, review)
+                self.write_yaml(root, path, changed)
+                subject = 'GZ-014 revises another task' if scenario == 'own_definition_marker' else 'Revise task definition'
+                original(location, subject)
+                if scenario == 'own_definition_branch_restore':
+                    self.write_yaml(root, path, saved)
+                    original(location, 'Restore task definition')
+                git('checkout', '-B', 'main', review)
+                git('merge', '--no-ff', '-m', f'Merge pull request #31 from fixture/{branch}', branch)
+                return git('rev-parse', 'HEAD')
             if scenario == 'review_unclaimed_code':
                 return review
             if scenario == 'same_node_peer_claim_code_restore':
@@ -1022,6 +1040,13 @@ class TestProgramPlanHistory(unittest.TestCase):
         self.commit, self.registry, self.write_yaml = hook, registry, write
         try:
             sources = self.create_foundation_completion(root, 'original_dependency_completed' if scenario in {'root_freeze_bad_source', 'root_thaw_missing_proof', 'root_recovery_same_status_restore'} else 'valid')
+            if scenario in definition_cases:
+                path = 'specs/coordination/program-plan.yaml'
+                completion = load(path)
+                completion['tasks'] = yaml.safe_load(git('show', f"{sources['base']}:{path}"))['tasks']
+                self.write_yaml(root, path, completion)
+                git('add', '--', path)
+                git('commit', '--amend', '--no-edit')
             if scenario == 'shrink_scope_restore':
                 registered = yaml.safe_load(git('show', sources['base'] + ':specs/coordination/active-work.yaml'))['tasks'][0]
                 self.write_text(root, 'specs/tasks/GZ-014.md', self.task_spec(registered, 'completed', 'chore/GZ-014-completion', sources['base']))
@@ -1166,6 +1191,37 @@ class TestProgramPlanHistory(unittest.TestCase):
 
     def test_foundation_postclaim_side_foreign_definition(self):
         self.assert_postclaim_history('side_foreign_definition', False, 'changed frozen ordinary Task definition')
+
+    def test_foundation_postclaim_peer_pr_definition_does_not_block_completion(self):
+        self.assert_postclaim_history('peer_definition', True)
+
+    def test_foundation_postclaim_task_id_marks_foreign_definition_edit(self):
+        self.assert_postclaim_history('own_definition_marker', False, 'changed frozen ordinary Task definition')
+
+    def test_foundation_postclaim_own_branch_definition_edit_survives_revert(self):
+        self.assert_postclaim_history('own_definition_branch_restore', False, 'changed frozen ordinary Task definition')
+
+    def test_foundation_completion_pr_cannot_edit_and_restore_another_definition(self):
+        with tempfile.TemporaryDirectory() as root:
+            sources = self.create_foundation_completion(root, 'valid')
+
+            def git(*args):
+                return subprocess.check_output(['git', *args], cwd=root, encoding='utf-8', stderr=subprocess.PIPE).strip()
+
+            completion = git('rev-parse', 'HEAD')
+            git('checkout', '--detach', sources['base'])
+            path = 'specs/coordination/program-plan.yaml'
+            original = yaml.safe_load(pathlib.Path(root, path).read_text(encoding='utf-8'))
+            altered = copy.deepcopy(original)
+            altered['tasks'][0]['title'] += ' unauthorized'
+            self.write_yaml(root, path, altered)
+            self.commit(root, 'Update the plan')
+            self.write_yaml(root, path, original)
+            self.commit(root, 'Restore the plan')
+            git('cherry-pick', completion)
+            result = self._run_checker(root, 'GZ-014', 'chore/GZ-014-completion')
+            self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertIn('changed frozen ordinary Task definition', result.stdout)
 
     def test_foundation_postclaim_shrink_scope_restore(self):
         self.assert_postclaim_history('shrink_scope_restore', False, 'own code changes after claimed implementation')
