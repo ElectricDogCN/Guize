@@ -262,9 +262,9 @@ foundationTasks:
     mergeCommit: 4465743f039df9cf7ba086af3215973c06e5486c
   - taskId: OPS-053
     title: 修复冻结恢复证明与治理任务准入互锁
-    status: review
-    completionRef: ISSUE-526
-    mergeCommit: null
+    status: completed
+    completionRef: PR-527
+    mergeCommit: b49f5c408dcf12ce4b2c1eb1113512c9ebfdb066
   - taskId: OPS-054
     title: 解除 GZ-012 对 POC-008 的依赖以启动前端骨架
     status: completed
