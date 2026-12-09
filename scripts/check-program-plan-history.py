@@ -1017,11 +1017,14 @@ def canonical_history_sync_parent(root: str, previous: str, node: str, admitted_
     chain = first_parent.stdout.split()
     if base not in chain or incoming not in chain[chain.index(base):]:
         return None
-    # Git replays the merge in a temporary object store. A manual resolution
-    # or extra edit leaves a diff and uses the original first-parent audit.
+    return incoming if clean_merge_replay(root, node) else None
+
+
+def clean_merge_replay(root: str, node: str) -> bool:
+    # An exact automatic merge adds no local edits beyond the parents.
     replay = git(root, "--no-replace-objects", "show", "--format=", "--remerge-diff", "--raw",
                  "--no-ext-diff", "--no-textconv", "--no-renames", "--no-color", node)
-    return incoming if replay.returncode == 0 and not replay.stdout and not replay.stderr else None
+    return replay.returncode == 0 and not replay.stdout and not replay.stderr
 
 
 def validate_wait_history_edge(
@@ -1850,6 +1853,25 @@ def historical_peer_metadata_path(root: str, snapshot: str, task_id: str, path: 
     return any(isinstance(peer, dict) and peer.get("taskId") != task_id and (path == find_task_path(root, peer.get("taskId"), snapshot) or path.startswith(f"evidence/{peer.get('taskId')}/")) for peer in (registry or {}).get("tasks", []))
 
 
+def task_branch_matches(branch: str, task_id: str) -> bool:
+    return bool(re.search(rf"(?:^|/){re.escape(task_id)}(?:-|/|$)", branch))
+
+
+def task_commit_marker(task_id: str) -> re.Pattern[str]:
+    return re.compile(rf"(?<![A-Za-z0-9]){re.escape(task_id)}(?![A-Za-z0-9])")
+
+
+def metadata_only(paths: set[str]) -> bool:
+    # Evidence stores source snapshots as artifacts. Executable contract
+    # checks under specs are live inputs to the governance gates.
+    return all(
+        path == "AGENTS.md" or path.startswith("evidence/") or (
+            path.startswith("specs/") and not path.lower().endswith((".py", ".sql", ".sh", ".ps1", ".js", ".ts"))
+        )
+        for path in paths
+    )
+
+
 def foundation_implementation(root: str, task_id: str, commit: str, reservation: str, errors: list[str]) -> None:
     """Bind completion identity to a registered implementation diff.
 
@@ -2018,7 +2040,7 @@ def foundation_implementation(root: str, task_id: str, commit: str, reservation:
                     # conflicts and new merge bytes/modes remain task work.
                     audited_incoming = [side for side in parents[1:] if side in audited_nodes]
                     unexpected -= clean_synchronization_paths(root, node, unexpected, audited_incoming)
-                if unexpected:
+                if unexpected and not metadata_only(node_paths):
                     errors.append(f"Foundation {task_id} working node changed paths outside its prior registered scope")
         if len(node_entries) != 1:
             errors.append(f"Foundation {task_id} working node has no registered lifecycle documents")
@@ -2057,12 +2079,12 @@ def foundation_review_targets(root: str, task_id: str, implementation: str, base
             errors.append(f"Foundation {task_id} audited main Review baseSha must equal its actual integration parent at {node}")
 
 
-def historical_frozen_definitions(root: str, previous: str, node: str, paths: set[str], errors: list[str]) -> None:
+def historical_frozen_definitions(root: str, previous: str, node: str, paths: set[str], errors: list[str], *, audit_ordinary_definitions: bool = True, project_planning: bool = True) -> None:
     """Keep frozen definitions/provenance while peers advance their lifecycle."""
     if PLAN in paths:
         before, after = load_ref(root, previous, PLAN), load_ref(root, node, PLAN)
         if isinstance(before, dict) and isinstance(after, dict):
-            active = load_ref(root, previous, ACTIVE) or {}
+            active = (load_ref(root, previous, ACTIVE) or {}) if audit_ordinary_definitions and project_planning else {}
             if any(PLANNING.registered_manifest_path(root, previous, entry.get("taskId")) is not None for entry in active.get("tasks", [])):
                 planning = PLANNING.classifier(
                     root, previous, node, before, after, errors,
@@ -2078,7 +2100,7 @@ def historical_frozen_definitions(root: str, previous: str, node: str, paths: se
                 fields = {"status"}
                 if prior.get("status") in {"planned", "blocked"} and item.get("status") == "reserved":
                     fields.add("issue")
-                if {key: value for key, value in prior.items() if key not in fields} != {key: value for key, value in item.items() if key not in fields}:
+                if (audit_ordinary_definitions or prior.get("status") in {"completed", "cancelled"}) and {key: value for key, value in prior.items() if key not in fields} != {key: value for key, value in item.items() if key not in fields}:
                     errors.append(f"Post-implementation history at {node} changed frozen ordinary Task definition {prior.get('taskId')}")
                 if prior.get("status") in {"completed", "cancelled"} and prior.get("status") != item.get("status"):
                     errors.append(f"Post-implementation history at {node} changed finished Task status {prior.get('taskId')}")
@@ -2095,8 +2117,27 @@ def historical_frozen_definitions(root: str, previous: str, node: str, paths: se
                     errors.append(f"Post-implementation history at {node} changed immutable Ledger record {prior.get('taskId')}")
 
 
-def historical_post_metadata(root: str, previous: str, node: str, task_id: str, paths: set[str], errors: list[str], implementation: str, validated_nodes: set[str], *, admitted_base: str = "") -> None:
-    historical_frozen_definitions(root, previous, node, paths, errors)
+def historical_foreign_task_specs(root: str, previous: str, node: str, task_id: str, paths: set[str], errors: list[str], *, admitted_base: str = "") -> None:
+    for path in sorted(paths):
+        if not path.startswith(f"{TASK_DIR}/") or not path.endswith(".md"):
+            continue
+        before, body = parse_front_matter(read_ref(root, previous, path))
+        peer = before.get("id")
+        if not peer or peer == task_id:
+            continue
+        after, new_body = parse_front_matter(read_ref(root, node, path))
+        mutable = {"status", "baseSha", "workBranch", "agentRole"}
+        actors = {"implementer", "reviewer"}
+        if ACTORS is not None and any(before.get(key) != after.get(key) for key in actors):
+            mutable.update(ACTORS.checked_edge(root, previous, node, peer, errors, admitted=admitted_base or previous))
+        if body != new_body or {k: v for k, v in before.items() if k not in mutable} != {k: v for k, v in after.items() if k not in mutable}:
+            errors.append(f"Post-implementation history at {node} changed foreign Task Spec definition {peer}")
+
+
+def historical_post_metadata(root: str, previous: str, node: str, task_id: str, paths: set[str], errors: list[str], implementation: str, validated_nodes: set[str], *, admitted_base: str = "", audit_ordinary_definitions: bool = True, project_planning: bool = True) -> None:
+    historical_frozen_definitions(root, previous, node, paths, errors, audit_ordinary_definitions=audit_ordinary_definitions, project_planning=project_planning)
+    if audit_ordinary_definitions:
+        historical_foreign_task_specs(root, previous, node, task_id, paths, errors, admitted_base=admitted_base)
     before, after = load_ref(root, previous, PLAN), load_ref(root, node, PLAN)
     if ACTIVE in paths:
         prior_registry, registry = load_ref(root, previous, ACTIVE), load_ref(root, node, ACTIVE)
@@ -2186,12 +2227,79 @@ def registered_claim_history(root: str, task_id: str, reservation: str, descenda
     return claims
 
 
+def integrated_task_branches(root: str, revision_range: str, task_id: str, errors: list[str]) -> tuple[set[str], set[str]]:
+    """Find the commits each branch introduced at its first-parent integration."""
+    merges = git(root, "log", "--first-parent", "--merges", "--format=%H%x09%P%x09%s", revision_range)
+    if merges.returncode:
+        errors.append(f"Foundation {task_id} cannot read integrated branch history")
+        return set(), set()
+    refs = git(root, "for-each-ref", "--format=%(objectname)%09%(refname:short)", "refs/heads", "refs/remotes")
+    if refs.returncode:
+        errors.append(f"Foundation {task_id} cannot read task branch refs")
+        return set(), set()
+    task_tips = {oid for oid, branch in (line.split("\t", 1) for line in refs.stdout.splitlines())
+                 if task_branch_matches(branch, task_id)}
+    owned, peers, merge_nodes = set(), set(), set()
+    for line in merges.stdout.splitlines():
+        node, parents, subject = line.split("\t", 2)
+        first, *side = parents.split()
+        merge_nodes.add(node)
+        branch = re.fullmatch(r"Merge pull request #\d+ from [^/\s]+/(\S+)", subject)
+        branch = branch or re.match(r"Merge branch '([^']+)'", subject)
+        owned_branch = task_branch_matches(branch.group(1), task_id) if branch else bool(task_tips.intersection(side))
+        if not branch and not owned_branch:
+            continue
+        introduced = git(root, "rev-list", f"{first}..{node}")
+        if introduced.returncode:
+            errors.append(f"Foundation {task_id} cannot read integrated task branch at {node}")
+            continue
+        target = owned if owned_branch else peers
+        target.update(introduced.stdout.split())
+    if task_tips:
+        linear = git(root, "rev-list", "--first-parent", revision_range)
+        if linear.returncode:
+            errors.append(f"Foundation {task_id} cannot read first-parent task branch history")
+            return owned, peers
+        # A retained task ref can also identify fast-forwarded work. Stop
+        # its linear segment at integration boundaries already handled above.
+        on_task_branch = False
+        for node in linear.stdout.split():
+            if node in merge_nodes:
+                on_task_branch = False
+                continue
+            on_task_branch = on_task_branch or node in task_tips
+            if on_task_branch:
+                owned.add(node)
+    return owned, peers
+
+
+def foundation_completion_plan_history(root: str, base: str, head: str, task_id: str, errors: list[str]) -> None:
+    # Every newly introduced edge belongs to the Completion submission, even
+    # when its final tree contains only the legal lifecycle changes.
+    history = git(root, "rev-list", "--full-history", f"{base}..{head}", "--", PLAN, TASK_DIR)
+    if history.returncode:
+        errors.append("Cannot read Foundation Completion Task definition history")
+        return
+    for node in history.stdout.split():
+        previous = resolve_ref(root, f"{node}^1")
+        if not previous:
+            errors.append(f"Cannot read Foundation Completion parent at {node}")
+            continue
+        parent = canonical_history_sync_parent(root, previous, node, base) or previous
+        paths = RECOVERY.changed_paths(root, parent, node)
+        if paths is None:
+            errors.append(f"Cannot read Foundation Completion diff at {node}")
+            continue
+        historical_frozen_definitions(root, parent, node, paths & {PLAN}, errors, project_planning=False)
+        historical_foreign_task_specs(root, parent, node, task_id, paths, errors, admitted_base=base)
+
+
 def foundation_post_implementation(root: str, task_id: str, implementation: str, reservation: str, base_ref: str, errors: list[str], *, admitted_base: str | None = None, allow_registered_work: bool = False) -> None:
     """Completion must name the last integrated version of its own code.
 
     Inspect introduced side history too: a later revert must not erase work.
-    Ownership comes from that node's actual registration, not commit messages
-    or the completing task's broader scope in some unrelated historical state.
+    The integrated branch and commit messages attribute work to the task.
+    Scope is checked against the registration in force at each owned commit.
     Active Review/integration also audit their introduced range, allowing only
     registered working actors. Their proposed head is not an admitted base.
     """
@@ -2214,6 +2322,8 @@ def foundation_post_implementation(root: str, task_id: str, implementation: str,
         errors.append(f"Foundation {task_id} cannot read authoritative post-implementation history")
         return
     main_nodes = set(main_history.stdout.split())
+    task_branch_nodes, peer_nodes = (set(), set()) if allow_registered_work else integrated_task_branches(root, f"{implementation}..{base_ref}", task_id, errors)
+    task_marker = task_commit_marker(task_id)
     validated_nodes: set[str] = set()
     repair_admission = RECOVERY.repair_module()
     repair_paths: set[str] = set()
@@ -2229,6 +2339,13 @@ def foundation_post_implementation(root: str, task_id: str, implementation: str,
         except (repair_admission.AdmissionError, OSError, TypeError, ValueError, KeyError, yaml.YAMLError) as exc:
             errors.append(f"Foundation {task_id} completion binding rejected: {exc}")
     for node in nodes.stdout.split():
+        attributed = allow_registered_work or node in task_branch_nodes
+        if not attributed:
+            message = git(root, "show", "-s", "--format=%B", node)
+            if message.returncode:
+                errors.append(f"Foundation {task_id} cannot read post-implementation attribution at {node}")
+                continue
+            attributed = bool(task_marker.search(message.stdout))
         parent = resolve_ref(root, f"{node}^1")
         imported_parent = None
         if parent and not allow_registered_work and node not in main_nodes:
@@ -2240,6 +2357,28 @@ def foundation_post_implementation(root: str, task_id: str, implementation: str,
         paths = RECOVERY.changed_paths(root, parent, node) if parent else None
         if paths is None:
             errors.append(f"Foundation {task_id} cannot read post-implementation node diff at {node}")
+            continue
+        if attributed and not allow_registered_work and node in peer_nodes and node in main_nodes and node not in task_branch_nodes:
+            merge_parents = git(root, "show", "-s", "--format=%P", node).stdout.split()
+            if len(merge_parents) == 2 and clean_merge_replay(root, node):
+                # The merge description can mention this task. Audit the
+                # attributed source commits, not their automatic import again.
+                attributed = False
+        if not attributed:
+            if paths & repair_paths:
+                RECOVERY.validate_bound_repair_changes(root, parent, node, task_id, paths, errors)
+            if node in peer_nodes:
+                continue
+            # Keep the global invariants for direct history, without treating
+            # an unlabelled commit as work on this particular task.
+            if paths & {PLAN, ACTIVE, LEDGER}:
+                before_metadata_errors = len(errors)
+                historical_post_metadata(
+                    root, parent, node, task_id, paths, errors, implementation, validated_nodes,
+                    admitted_base=trusted_base, audit_ordinary_definitions=False, project_planning=False,
+                )
+                if len(errors) == before_metadata_errors:
+                    validated_nodes.add(node)
             continue
         imports: set[str] = set()
         prior_registry = load_ref(root, parent, ACTIVE)
@@ -2261,10 +2400,7 @@ def foundation_post_implementation(root: str, task_id: str, implementation: str,
         parents = git(root, "show", "-s", "--format=%P", node).stdout.split()
         authoritative = node in main_nodes or (len(parents) > 1 and imported_parent is None)
         related = own_delta or bool(own_work) or any(path.startswith(f"evidence/{task_id}/") for path in paths)
-        # A peer's older branch can predate this task's reservation. Unrelated
-        # edges still go through the ordinary history and scope checks below.
-        if allow_registered_work or node in main_nodes or registered_node or related or paths & repair_paths:
-            RECOVERY.validate_bound_repair_changes(root, parent, node, task_id, paths, errors)
+        RECOVERY.validate_bound_repair_changes(root, parent, node, task_id, paths, errors)
         if (registered_node and (authoritative or related)) or (allow_registered_work and related):
             if allow_registered_work and not registered_node:
                 errors.append(f"Foundation {task_id} preflight related node must descend from original reservation at {node}")
@@ -2274,7 +2410,10 @@ def foundation_post_implementation(root: str, task_id: str, implementation: str,
             if len(node_entries) == 1 and {key: value for key, value in node_entries[0].items() if key not in mutable} != stable:
                 errors.append(f"Foundation {task_id} changed stable identity in post-implementation history at {node}")
         before_metadata_errors = len(errors)
-        historical_post_metadata(root, parent, node, task_id, paths, errors, implementation, validated_nodes, admitted_base=trusted_base)
+        historical_post_metadata(
+            root, parent, node, task_id, paths, errors, implementation, validated_nodes,
+            admitted_base=trusted_base, project_planning=allow_registered_work,
+        )
         if len(errors) == before_metadata_errors:
             validated_nodes.add(node)
         for snapshot in (parent, node):
@@ -2288,7 +2427,12 @@ def foundation_post_implementation(root: str, task_id: str, implementation: str,
             claims.extend(registered_claim_history(root, task_id, reservation, node))
         task_paths = {find_task_path(root, task_id, snapshot) for snapshot in (parent, node) if snapshot}
         own_work = {path for path in paths if path not in {PLAN, ACTIVE, *task_paths} and not path.startswith(f"evidence/{task_id}/") and any(RECOVERY.matches_path(path, str(claim)) for claim in claims)}
-        code_paths = {path for path in paths if path not in {PLAN, ACTIVE, LEDGER, *task_paths} and not path.startswith(f"evidence/{task_id}/")}
+        if metadata_only(paths):
+            # Ledger immutability and working roles remain independently checked.
+            own_work &= {LEDGER}
+            code_paths = set()
+        else:
+            code_paths = {path for path in paths if path not in {PLAN, ACTIVE, LEDGER, *task_paths} and not path.startswith(f"evidence/{task_id}/")}
         if code_paths:
             if not allow_registered_work:
                 incoming = approved_synchronization_parents(root, node, trusted_base)
@@ -2310,7 +2454,7 @@ def foundation_post_implementation(root: str, task_id: str, implementation: str,
                     previous_claims = binding_paths
                 unexpected = {path for path in code_paths - imports if not all(any(RECOVERY.matches_path(path, str(claim)) for claim in claims_at_ref) for claims_at_ref in (previous_claims, working_claims))}
             else:
-                unexpected = {path for path in code_paths - imports if not any(RECOVERY.matches_path(path, str(claim)) for claim in prior_claims) and (own_delta or not (historical_peer_path(root, parent, task_id, path) or historical_peer_metadata_path(root, node, task_id, path)))}
+                unexpected = {path for path in code_paths - imports if not any(RECOVERY.matches_path(path, str(claim)) for claim in prior_claims)}
             if unexpected:
                 errors.append(f"Foundation {task_id} post-implementation working node changed paths outside its prior registered scope at {node}: {', '.join(sorted(unexpected))}")
         if own_work:
@@ -2395,7 +2539,7 @@ def foundation_local_metadata_changed(root: str, previous: str, node: str, task_
     return False
 
 
-def foundation_preflight_needed(root: str, task_id: str, base_ref: str, head_ref: str, before: dict[str, Any] | None, after: dict[str, Any], base_active: dict[str, Any], task_hint: str, branch_name: str, errors: list[str]) -> bool:
+def foundation_preflight_needed(root: str, task_id: str, base_ref: str, head_ref: str, before: dict[str, Any] | None, after: dict[str, Any], task_hint: str, branch_name: str, errors: list[str]) -> bool:
     """Find this actor's Review activity, including restored or blocked tips.
 
     An unrelated peer PR does not become work of every active Foundation.
@@ -2403,9 +2547,11 @@ def foundation_preflight_needed(root: str, task_id: str, base_ref: str, head_ref
     """
     review_states = {"review", "integration"}
     review_seen = (before or {}).get("status") in review_states or after.get("status") in review_states
-    related = task_hint == task_id or (not task_hint and bool(re.search(rf"(?:^|/){re.escape(task_id)}(?:-|/|$)", branch_name)))
-    prior = [item for item in base_active.get("tasks", []) if isinstance(item, dict) and item.get("taskId") == task_id]
-    claims = (prior[0].get("exclusivePaths") or []) if len(prior) == 1 else []
+    related = task_hint == task_id or task_branch_matches(branch_name, task_id)
+    if related and review_seen:
+        return True
+    marker = task_commit_marker(task_id)
+    task_nodes, _ = integrated_task_branches(root, f"{base_ref}..{head_ref}", task_id, errors)
     history = git(root, "rev-list", "--reverse", f"{base_ref}..{head_ref}")
     if history.returncode:
         errors.append(f"Foundation {task_id} cannot inspect introduced preflight activity")
@@ -2420,15 +2566,14 @@ def foundation_preflight_needed(root: str, task_id: str, base_ref: str, head_ref
         if not related:
             task_paths |= {path for path in paths if path == f"{TASK_DIR}/{task_id}.md" or
                            (path.startswith(f"{TASK_DIR}/{task_id}-") and path.endswith(".md"))}
-            own_paths = {path for path in paths if path in task_paths or path.startswith(f"evidence/{task_id}/") or
-                         (path not in {PLAN, ACTIVE, LEDGER} and not historical_peer_metadata_path(root, base_ref, task_id, path)
-                          and any(RECOVERY.matches_path(path, str(claim)) for claim in claims))}
-            incoming = approved_synchronization_parents(root, node, base_ref)
-            candidates = (own_paths | {PLAN, ACTIVE}) & paths
-            imports = clean_synchronization_paths(root, node, candidates, incoming) if incoming and candidates else set()
-            related = bool(own_paths - imports) or foundation_local_metadata_changed(
-                root, parent, node, task_id, paths, task_paths, imports, incoming
-            )
+            message = git(root, "show", "-s", "--format=%B", node)
+            if message.returncode:
+                errors.append(f"Foundation {task_id} cannot read preflight attribution at {node}")
+            related = node in task_nodes or bool(marker.search(message.stdout))
+            if not related and paths & (task_paths | {PLAN, ACTIVE}):
+                incoming = approved_synchronization_parents(root, node, base_ref)
+                imports = clean_synchronization_paths(root, node, paths & (task_paths | {PLAN, ACTIVE}), incoming)
+                related = foundation_local_metadata_changed(root, parent, node, task_id, paths, task_paths, imports, incoming)
         if not review_seen:
             for document, collection in ((PLAN, "foundationTasks"), (ACTIVE, "tasks")):
                 snapshot = load_ref(root, node, document)
@@ -2530,7 +2675,7 @@ def _validate_foundations(
                 base_ledger, current_ledger, errors,
             )
             continue
-        if after.get("status") in ACTIVE_STATES and resolve_ref(root, base_ref) != resolve_ref(root, head_ref) and foundation_preflight_needed(root, task_id, base_ref, head_ref, before, after, base_active, task_hint, branch_name, errors):
+        if after.get("status") in ACTIVE_STATES and resolve_ref(root, base_ref) != resolve_ref(root, head_ref) and foundation_preflight_needed(root, task_id, base_ref, head_ref, before, after, task_hint, branch_name, errors):
             prior = [item for item in base_active.get("tasks") or [] if item.get("taskId") == task_id]
             if len(prior) != 1:
                 errors.append(f"Foundation {task_id} preflight requires one prior Active Work entry")
@@ -2561,6 +2706,7 @@ def _validate_foundations(
             {"status", "completionRef", "mergeCommit"},
         ):
             errors.append(f"Foundation {task_id} may only change completion identity fields")
+        foundation_completion_plan_history(root, base_ref, head_ref, task_id, errors)
         merge_sha = str(after.get("mergeCommit") or "")
         completion_ref = str(after.get("completionRef") or "")
         validate_commit(root, merge_sha, task_id, completion_ref, f"Foundation {task_id}", errors)

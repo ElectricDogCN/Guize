@@ -420,3 +420,11 @@ OPS-027 的历史实现认证修正依据 [#257 的负责人决定](https://gith
 复验命令必须直接运行对应 Python 检查器、完整 tests/governance 与 make verify；生命周期/协调/verify 指定完整 validatedCommit 的 HEAD 和本任务、冻结事件内的完整基线 SHA 及本任务分支。每份原始日志以 Source Commit 和 Command 两行绑定实际测试提交和命令，末尾记录 Exit Code；正文保留实际检查器成功输出，pytest passed 数与 JUnit testcase 数一致，verify 保留全部目标链输出。机器结构校验不能单独证明日志真实性，独立审查和实际 CI 仍然必需。
 
 完成后的 Evidence 修正不是第二次 Completion：base/head 均 completed；Program、Active Work、Completion Ledger 和完整 Task Spec 的 Git 字节必须不变；所有变更（含重命名两侧）仅限 evidence/<同一 TASK-ID>/**；Issue 必须保持 closed/completed。PR 分支仍需携带同一 Task ID，但不复用旧 Completion 分支或 prior Active Lease。冻结期间该修正不准入，先由治理恢复任务记录自己的 Evidence，解除后单独修正。普通 active→completed 的全部规则不变。
+
+### 17.9 Foundation 实施后历史与未实施规划修订取消
+
+任务实施后的历史和范围按提交归属检查。校验器检查从本任务分支引入的提交，以及提交信息中包含完整任务 ID 的提交。其它 PR 的提交由各自门禁验证，即使写入相同路径也不计入本任务。若别的 PR 的合并说明提及本任务，自动合并带入的内容仍按各自源提交归属，合并时新增的实际改动按合并提交检查。逐提交检查本任务对其它任务冻结定义的改动，改后恢复同样拒绝。已完成状态与出处、Ledger、Registry 身份和冻结恢复继续受各自的完整性检查。
+
+活动任务的实施范围按归属于该任务的提交逐次核对。范围检查豁免 `specs/**` 下的元数据、`evidence/**`、`AGENTS.md` 和 `tests/governance/**`。业务代码、门禁脚本和可执行契约校验仍须落在登记范围内。只提交上述元数据或治理测试时，活动 Foundation 的 `baseSha` 可以使用目标基线的祖先提交。含本任务实施改动的 PR 必须使用目标基线的精确 SHA。冻结恢复、取消、结项和 Evidence 修正继续遵守各自的路径与不可变性规则。
+
+Program 为 active 且存在原始主线登记的 `planning-revision.json` 时，Foundation 可取消从未实施的规划修订。原件及各目标在登记父基线和后续历史中须分别保持原 Git 对象与声明的 `before` 状态，改后恢复也不准入。取消以当前目标基线上的单一元数据提交办理，仅将本任务标记为 `cancelled` 并释放本任务 Active Work。Task Spec 可同步状态、目标基线和 PR 分支，既有 Evidence 完整保留，可追加本任务取消记录。Program 其他定义、其他登记、完成账本均不得改变。

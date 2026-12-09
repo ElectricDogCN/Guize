@@ -8,9 +8,9 @@ scope gaps that are easy to miss when a metadata PR is internally consistent:
 * derives affected task IDs even on push-to-main runs without a branch Task ID;
 * validates both source and destination paths of renames/copies;
 * limits metadata-state PRs to task-bound lifecycle files;
-* limits implementation PRs to their registered paths plus task metadata;
+* limits task-attributed implementation to registered paths;
 * constrains active Foundation leases to governance-owned/audited paths and to
-  the exact target base SHA;
+  the exact target base SHA when they introduce implementation;
 * requires task-bound cancellation and completion Evidence;
 * rejects completion directly from reserved/blocked/in-progress; and
 * requires structured command, exit-code and pass/fail completion results.
@@ -317,6 +317,98 @@ def changed_paths(root: str, base_ref: str, head_ref: str) -> set[str] | None:
     return paths
 
 
+def is_implementation_path(path: str) -> bool:
+    if path == "AGENTS.md" or path.startswith(("evidence/", "tests/governance/")):
+        return False
+    if path.startswith("specs/"):
+        return path.lower().endswith((".py", ".sql", ".sh", ".ps1", ".js", ".ts"))
+    return True
+
+
+def task_implementation_paths(
+    root: str, base_ref: str, head_ref: str, task_id: str, branch_name: str,
+) -> set[str] | None:
+    """Read task-owned paths from introduced commits, including reverted edits."""
+    history = git(root, "log", "-z", "--format=%H%x00%P%x00%B", f"{base_ref}..{head_ref}")
+    refs = git(root, "for-each-ref", "--merged", head_ref,
+               "--format=%(objectname)%09%(refname:short)", "refs/heads", "refs/remotes")
+    if history.returncode or refs.returncode:
+        return None
+    fields = history.stdout.split("\0")[:-1]
+    nodes = {oid: (parents.split(), message) for oid, parents, message in
+             zip(fields[::3], fields[1::3], fields[2::3])}
+    marker = re.compile(rf"(?<![A-Za-z0-9]){re.escape(task_id)}(?![A-Za-z0-9])")
+    branch_pattern = re.compile(r"(?:^|/)([A-Z]+-[0-9]+)(?:-|/|$)")
+
+    def branch_owner(branch: str) -> str | None:
+        match = branch_pattern.search(branch)
+        return match.group(1) if match else None
+
+    tips = {oid for oid, branch in (line.split("\t", 1) for line in refs.stdout.splitlines())
+            if branch_owner(branch) == task_id}
+    merged_owners = {}
+    for node, (parents, message) in nodes.items():
+        if len(parents) < 2:
+            continue
+        subject = message.split("\n", 1)[0]
+        merged_branch = re.fullmatch(r"Merge pull request #\d+ from [^/\s]+/(\S+)", subject)
+        merged_branch = merged_branch or re.match(r"Merge branch '([^']+)'", subject)
+        owner = branch_owner(merged_branch.group(1)) if merged_branch else None
+        if owner:
+            merged_owners[node] = owner
+        if owner == task_id:
+            tips.update(parents[1:])
+
+    head = resolve_ref(root, head_ref)
+    if branch_owner(branch_name or head_ref) == task_id and head in nodes:
+        tips.add(head)
+        parents = nodes[head][0]
+        # CI may check out a synthetic merge with the target as its first parent.
+        if len(parents) == 2 and parents[0] not in nodes:
+            tips.add(parents[1])
+
+    owned = set()
+    pending = list(tips)
+    while pending:
+        node = pending.pop()
+        if node not in nodes or node in owned or merged_owners.get(node, task_id) != task_id:
+            continue
+        owned.add(node)
+        pending.extend(nodes[node][0])
+
+    implementation = set()
+    for node, (parents, message) in nodes.items():
+        if node not in owned and merged_owners.get(node) != task_id and not marker.search(message):
+            continue
+        paths = changed_paths(root, parents[0], node) if parents else None
+        if paths is None:
+            return None
+        for incoming in parents[1:]:
+            if incoming not in nodes:
+                # Paths identical to an already integrated parent were
+                # imported into the task branch without new edits.
+                from_target = changed_paths(root, incoming, node)
+                if from_target is None:
+                    return None
+                paths &= from_target
+        implementation.update(path for path in paths if is_implementation_path(path))
+    return implementation
+
+
+def validate_active_transition(
+    root: str, base_ref: str, head_ref: str, task_id: str, branch_name: str,
+    claims: list[str], errors: list[str],
+) -> bool:
+    paths = task_implementation_paths(root, base_ref, head_ref, task_id, branch_name)
+    if paths is None:
+        errors.append(f"Lifecycle task {task_id} cannot determine its implementation paths")
+        return True
+    invalid = sorted(path for path in paths if not any(matches_path(path, claim) for claim in claims))
+    if invalid:
+        errors.append(f"Lifecycle task {task_id} changed files outside its registered scope: {invalid}")
+    return bool(paths)
+
+
 def task_ids_from_diff(
     base_plan: dict[str, Any],
     current_plan: dict[str, Any],
@@ -489,11 +581,18 @@ def validate_foundation_claims(
     *,
     root: str | None = None,
     observed_ref: str | None = None,
+    require_exact_base: bool = True,
 ) -> None:
-    if str(entry.get("baseSha") or "") != resolved_base:
-        errors.append(
-            f"Active Foundation {task_id} baseSha must equal audited target base {resolved_base}"
-        )
+    registered_base = str(entry.get("baseSha") or "")
+    if registered_base != resolved_base:
+        if require_exact_base:
+            errors.append(
+                f"Active Foundation {task_id} baseSha must equal audited target base {resolved_base}"
+            )
+        elif not registered_base or root is None or not is_ancestor(root, registered_base, resolved_base):
+            errors.append(
+                f"Active Foundation {task_id} baseSha must be an ancestor of audited target base {resolved_base}"
+            )
     module_patterns = module_owned_patterns(
         ownership, {str(item) for item in entry.get("moduleIds") or []}
     )
@@ -1386,6 +1485,7 @@ def _main() -> int:
     current_foundations = mapping(current_plan.get("foundationTasks"))
     base_entries = mapping(base_active.get("tasks"))
     current_entries = mapping(current_active.get("tasks"))
+    frozen = "frozen" in {base_plan.get("status"), current_plan.get("status")}
 
     for task_id, task in current_tasks.items():
         if task.get("status") == "completed":
@@ -1417,17 +1517,18 @@ def _main() -> int:
         ordinary_completion = ordinary and after_status == "completed"
         exact, prefixes = allowed_metadata_paths(task_id, task_path, ordinary_completion)
         metadata_mode = after_status in METADATA_STATES
-        if metadata_mode:
-            invalid = sorted(
-                path
-                for path in paths
-                if not path_allowed(path, exact, prefixes, [])
+        has_implementation = any(is_implementation_path(path) for path in paths)
+        if after_status in IMPLEMENTATION_STATES and not frozen:
+            has_implementation = validate_active_transition(
+                root, args.base_ref, args.head_ref, task_id, args.branch_name,
+                claims, errors,
             )
+            invalid = []
         else:
             invalid = sorted(
                 path
                 for path in paths
-                if not path_allowed(path, exact, prefixes, claims)
+                if not path_allowed(path, exact, prefixes, [] if metadata_mode else claims)
             )
         if (
             invalid and foundation and not ordinary and not before and task_id not in base_entries
@@ -1445,7 +1546,10 @@ def _main() -> int:
             )
 
         if foundation and entry and after_status in IMPLEMENTATION_STATES | {"reserved", "blocked"}:
-            validate_foundation_claims(task_id, entry, ownership, resolved_base, errors, root=root)
+            validate_foundation_claims(
+                task_id, entry, ownership, resolved_base, errors, root=root,
+                require_exact_base=frozen or has_implementation,
+            )
 
         if after_status == "cancelled" and before_status != "cancelled":
             validate_cancellation_evidence(root, task_id, before_status, paths, errors)
