@@ -788,7 +788,10 @@ class TestProgramPlanHistory(unittest.TestCase):
         original = self.commit
         old_registry, old_write = self.registry, self.write_yaml
         foreign = {}
-        definition_cases = {'peer_definition', 'own_definition_marker', 'own_definition_branch_restore', 'own_definition_branch_ref'}
+        definition_cases = {
+            'peer_definition', 'own_definition_marker', 'own_definition_branch_restore',
+            'own_definition_branch_ref', 'own_definition_fast_forward',
+        }
 
         def git(*args):
             return subprocess.check_output(['git', *args], cwd=root, text=True, stderr=subprocess.DEVNULL).strip()
@@ -872,8 +875,11 @@ class TestProgramPlanHistory(unittest.TestCase):
                     self.write_yaml(root, path, saved)
                     original(location, 'Restore task definition')
                 git('checkout', '-B', 'main', review)
-                subject = 'Integrate reviewed topic' if scenario == 'own_definition_branch_ref' else f'Merge pull request #31 from fixture/{branch}'
-                git('merge', '--no-ff', '-m', subject, branch)
+                if scenario == 'own_definition_fast_forward':
+                    git('merge', '--ff-only', branch)
+                else:
+                    subject = 'Integrate reviewed topic' if scenario == 'own_definition_branch_ref' else f'Merge pull request #31 from fixture/{branch}'
+                    git('merge', '--no-ff', '-m', subject, branch)
                 return git('rev-parse', 'HEAD')
             if scenario == 'review_unclaimed_code':
                 return review
@@ -1244,6 +1250,9 @@ class TestProgramPlanHistory(unittest.TestCase):
 
     def test_foundation_postclaim_own_branch_ref_attributes_unmarked_edits(self):
         self.assert_postclaim_history('own_definition_branch_ref', False, 'changed frozen ordinary Task definition')
+
+    def test_foundation_postclaim_fast_forwarded_task_branch_attributes_unmarked_edits(self):
+        self.assert_postclaim_history('own_definition_fast_forward', False, 'changed frozen ordinary Task definition')
 
     def test_foundation_postclaim_own_branch_definition_edit_survives_revert(self):
         self.assert_postclaim_history('own_definition_branch_restore', False, 'changed frozen ordinary Task definition')

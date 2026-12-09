@@ -2230,18 +2230,17 @@ def integrated_task_branches(root: str, revision_range: str, task_id: str, error
     if merges.returncode:
         errors.append(f"Foundation {task_id} cannot read integrated branch history")
         return set(), set()
-    if not merges.stdout:
-        return set(), set()
     refs = git(root, "for-each-ref", "--format=%(objectname)%09%(refname:short)", "refs/heads", "refs/remotes")
     if refs.returncode:
         errors.append(f"Foundation {task_id} cannot read task branch refs")
         return set(), set()
     task_tips = {oid for oid, branch in (line.split("\t", 1) for line in refs.stdout.splitlines())
                  if task_branch_matches(branch, task_id)}
-    owned, peers = set(), set()
+    owned, peers, merge_nodes = set(), set(), set()
     for line in merges.stdout.splitlines():
         node, parents, subject = line.split("\t", 2)
         first, *side = parents.split()
+        merge_nodes.add(node)
         branch = re.fullmatch(r"Merge pull request #\d+ from [^/\s]+/(\S+)", subject)
         branch = branch or re.match(r"Merge branch '([^']+)'", subject)
         owned_branch = task_branch_matches(branch.group(1), task_id) if branch else bool(task_tips.intersection(side))
@@ -2253,6 +2252,21 @@ def integrated_task_branches(root: str, revision_range: str, task_id: str, error
             continue
         target = owned if owned_branch else peers
         target.update(introduced.stdout.split())
+    if task_tips:
+        linear = git(root, "rev-list", "--first-parent", revision_range)
+        if linear.returncode:
+            errors.append(f"Foundation {task_id} cannot read first-parent task branch history")
+            return owned, peers
+        # A retained task ref can also identify fast-forwarded work. Stop
+        # its linear segment at integration boundaries already handled above.
+        on_task_branch = False
+        for node in linear.stdout.split():
+            if node in merge_nodes:
+                on_task_branch = False
+                continue
+            on_task_branch = on_task_branch or node in task_tips
+            if on_task_branch:
+                owned.add(node)
     return owned, peers
 
 
