@@ -1,4 +1,4 @@
-version: 1
+﻿version: 1
 policy:
   maxActiveTasks: 3
   maxHighRiskTasks: 1
@@ -22,7 +22,7 @@ tasks:
   integrator: integration-agent
   agentRole: reviewer
   baseBranch: main
-  baseSha: 0dd96d443bbc3dcf12a5c8476c4d2d44d501d2fb
+  baseSha: c253c650e9b088fbde3bf3abf3c284a76b6ce6b2
   programPlan: specs/coordination/program-plan.yaml
   programTaskId: POC-008
   handoffPath: evidence/POC-008/handoff.md
@@ -61,7 +61,7 @@ tasks:
   agentRole: coordinator
   branch: chore/OPS-056-reservation
   baseBranch: main
-  baseSha: 682c0e1e2db8f818fe37a904ea9f337d54ee1b8f
+  baseSha: c253c650e9b088fbde3bf3abf3c284a76b6ce6b2
   workPackage: WP-M0-01
   programPlan: specs/coordination/program-plan.yaml
   programTaskId: OPS-056
