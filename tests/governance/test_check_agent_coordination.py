@@ -344,6 +344,36 @@ class TestAgentCoordination(unittest.TestCase):
             )
             self.assertIn("outside registered path claims", result.stdout)
 
+    def test_active_scope_exempts_metadata_and_tests_and_ignores_main_import(self):
+        with tempfile.TemporaryDirectory() as root:
+            self.init_git(root)
+            self.write_text(root, "base.txt", "base\n")
+            base_sha = self.commit(root, "base")
+
+            def git(*args):
+                subprocess.run(["git", *args], cwd=root, check=True, capture_output=True)
+
+            git("checkout", "-b", "feat/GZ-102-peer")
+            self.write_text(root, "backend/peer/features.py", "# peer implementation\n")
+            self.commit(root, "GZ-102 implementation")
+            git("checkout", "main")
+            git("merge", "--no-ff", "-m", "Merge pull request #102 from owner/feat/GZ-102-peer",
+                "feat/GZ-102-peer")
+            git("checkout", "-b", "feat/GZ-101-a", base_sha)
+            item = task("GZ-101", "feat/GZ-101-a", exclusive=["backend/allowed/**"])
+            item["baseSha"] = base_sha
+            self.write_registry_spec(root, item)
+            self.write_text(root, "AGENTS.md", "Governance notes\n")
+            self.write_text(root, "specs/designs/review.md", "Review notes\n")
+            self.write_text(root, "tests/governance/test_extra.py", "# companion test\n")
+            self.commit(root, "Review material")
+            git("merge", "--no-ff", "-m", "GZ-101 sync main", "main")
+            result = self.run_script(
+                root, self.registry([item]), "GZ-101",
+                ["--base-ref", "main", "--head-ref", "HEAD", "--branch-name", "feat/GZ-101-a"],
+            )
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
     def test_stale_branch_fails(self):
         with tempfile.TemporaryDirectory() as root:
             self.init_git(root)
