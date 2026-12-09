@@ -788,7 +788,7 @@ class TestProgramPlanHistory(unittest.TestCase):
         original = self.commit
         old_registry, old_write = self.registry, self.write_yaml
         foreign = {}
-        definition_cases = {'peer_definition', 'own_definition_marker', 'own_definition_branch_restore'}
+        definition_cases = {'peer_definition', 'own_definition_marker', 'own_definition_branch_restore', 'own_definition_branch_ref'}
 
         def git(*args):
             return subprocess.check_output(['git', *args], cwd=root, text=True, stderr=subprocess.DEVNULL).strip()
@@ -866,10 +866,20 @@ class TestProgramPlanHistory(unittest.TestCase):
                     self.write_yaml(root, path, saved)
                     original(location, 'Restore task definition')
                 git('checkout', '-B', 'main', review)
-                git('merge', '--no-ff', '-m', f'Merge pull request #31 from fixture/{branch}', branch)
+                subject = 'Integrate reviewed topic' if scenario == 'own_definition_branch_ref' else f'Merge pull request #31 from fixture/{branch}'
+                git('merge', '--no-ff', '-m', subject, branch)
                 return git('rev-parse', 'HEAD')
             if scenario == 'review_unclaimed_code':
                 return review
+            if scenario in {'metadata_only', 'metadata_with_gate', 'executable_spec'}:
+                self.write_text(root, 'AGENTS.md', '# Update general guidance\n')
+                self.write_text(root, 'specs/notes.md', '# Clarify terminology\n')
+                self.write_text(root, 'evidence/GZ-099/context.md', '# Add supporting context\n')
+                if scenario == 'metadata_with_gate':
+                    self.write_text(root, 'scripts/unclaimed-gate.py', 'check = True\n')
+                if scenario == 'executable_spec':
+                    self.write_text(root, 'specs/poc/check_program.py', 'check = True\n')
+                return original(location, 'GZ-014 follow-up after Review')
             if scenario == 'same_node_peer_claim_code_restore':
                 saved = load('specs/coordination/active-work.yaml')
                 malformed = copy.deepcopy(saved)
@@ -878,10 +888,10 @@ class TestProgramPlanHistory(unittest.TestCase):
                 malformed['tasks'].append(peer)
                 self.write_yaml(root, 'specs/coordination/active-work.yaml', malformed)
                 self.write_text(root, 'backend/x.py', '# fabricated same-node claim cannot authorize code\n')
-                original(location, 'OPS-100 fabricated same-node claim and code (#25)')
+                original(location, 'GZ-014 uses a fabricated OPS-100 claim and code (#25)')
                 self.write_yaml(root, 'specs/coordination/active-work.yaml', saved)
                 (root / 'backend/x.py').unlink()
-                return original(location, 'OPS-100 restore fabricated registration and code (#26)')
+                return original(location, 'GZ-014 restores fabricated OPS-100 registration and code (#26)')
 
             if scenario == 'scalar_registry_peer':
                 saved = load('specs/coordination/active-work.yaml')
@@ -1211,8 +1221,20 @@ class TestProgramPlanHistory(unittest.TestCase):
     def test_foundation_postclaim_peer_branch_cannot_hide_task_tagged_code(self):
         self.assert_postclaim_history('peer_overlap_tagged', False, 'has own code changes after claimed implementation')
 
+    def test_foundation_postclaim_metadata_only_is_exempt_from_implementation_scope(self):
+        self.assert_postclaim_history('metadata_only', True)
+
+    def test_foundation_postclaim_metadata_cannot_exempt_an_unclaimed_gate(self):
+        self.assert_postclaim_history('metadata_with_gate', False, 'scripts/unclaimed-gate.py')
+
+    def test_foundation_postclaim_executable_spec_remains_scoped(self):
+        self.assert_postclaim_history('executable_spec', False, 'specs/poc/check_program.py')
+
     def test_foundation_postclaim_task_id_marks_foreign_definition_edit(self):
         self.assert_postclaim_history('own_definition_marker', False, 'changed frozen ordinary Task definition')
+
+    def test_foundation_postclaim_own_branch_ref_attributes_unmarked_edits(self):
+        self.assert_postclaim_history('own_definition_branch_ref', False, 'changed frozen ordinary Task definition')
 
     def test_foundation_postclaim_own_branch_definition_edit_survives_revert(self):
         self.assert_postclaim_history('own_definition_branch_restore', False, 'changed frozen ordinary Task definition')
@@ -2888,6 +2910,7 @@ class TestProgramPlanHistory(unittest.TestCase):
                 self.write_text(root, "scripts/concurrent-peer.py", "# admitted peer baseline\n")
                 base = self.commit(root, "GZ-004 admitted peer while Foundation is in Review")
                 self.write_text(root, "scripts/concurrent-peer.py", "# ordinary peer implementation\n")
+                self.write_text(root, code_path, "# independent update overlapping the Foundation's former work\n")
                 self.commit(root, "GZ-004 legitimate own code PR")
             elif mode == "premature_completion_restored":
                 snapshots = {path: blob(review, path) for path in (plan_path, active_path, task_path)}
