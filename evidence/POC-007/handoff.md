@@ -1,5 +1,9 @@
 # POC-007 本地播放入口实施交接
 
+## 第 62 轮激活
+
+实际基线为 `21256e72baca09f2b66008b0e1b57c8e0a665477`，沿用登记分支 `chore/POC-007-reregister`。本候选状态为 `in_progress`，角色为 `implementer`。独立审核人、集成人、租约和共享范围顺序沿用登记。以该 PR 的 head SHA 识别候选提交，按 [七项复验与最小重跑清单](round-62-qualification.md) 审查结论及剩余工作。候选实际文件由 `git diff --name-status 21256e72baca09f2b66008b0e1b57c8e0a665477 HEAD` 列出，离线命令及状态见 [回执](test-results/round-62-offline.txt)。官方门禁以该 head 对应的 PR 作业为准，停在激活候选供 Owner 审批。合入前可撤回候选，合入后依本任务正常生命周期收口。
+
 ## 本轮恢复登记
 
 本轮候选基线为实际 `main` 的 `97a7f1d4c7c41bacca3fa59acdebf6aef14a96e4`，跟踪 [#315](https://github.com/ElectricDogCN/Guize/issues/315)，分支为 `chore/POC-007-reregister`。候选提交以该分支 `git rev-parse HEAD` 和 PR head 核验。状态为 `reserved`，本阶段角色为 `coordinator`。租约为 `2026-12-09T18:16:18Z` 至 `2026-12-16T18:16:18Z`（168 小时）。

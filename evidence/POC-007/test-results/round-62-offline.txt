@@ -1,0 +1,64 @@
+POC-007 Round 62 qualification observations
+Actual main: 21256e72baca09f2b66008b0e1b57c8e0a665477
+Tested Source: e12c0bca286d8ca85817f6467a83191b44068f72
+Tested Tree: e9d5283c8db16dcb97a267be9482420ea66036c6
+
+Command: git merge-base --is-ancestor e12c0bca286d8ca85817f6467a83191b44068f72 21256e72baca09f2b66008b0e1b57c8e0a665477
+Exit Code: 0
+
+Command: git rev-parse <revision>:<path> (each of tested source and actual main)
+Matched in both revisions:
+poc/POC-07-public-network c9124fc342b30833f696e612d5709ea840d22166
+poc/POC-03-ats-range c65e93217b4fd0633491569554f9b06f964c67b7
+specs/poc/plans/POC-007.yaml c43613fb3097da57dfe82a75d2c3ceaf6a685649
+specs/poc/execution-record.schema.yaml 311cf7a04fe03af44a3e2b0bd6d80ebc4d2db848
+specs/poc/result-record.schema.yaml 03d6d7ab3bded41ca5ccac5b82aaeb93d3a2abdc
+Exit Code: 0
+
+Command: git diff --name-status e12c0bca 21256e72 -- specs/poc specs/requirements/v1 docs/18-testing-and-acceptance.md docs/19-risk-assumptions-and-poc.md
+M specs/poc/check_program.py
+M specs/poc/program.schema.yaml
+M specs/poc/test_program.py
+Exit Code: 0
+Read-only Python subcheck: from specs/poc/check_program.py, qualified_shared_input_digest over sharedRoots in evidence/OPS-036/source-qualification-recovery-v1/recorded-input-scopes.json and own plan specs/poc/plans/POC-007.yaml
+Tested source SHA-256 97188f694b00b32cca36fd06a3c2f4779f682b5be3a26f3fd2cfc8e08a2f332b
+Actual main SHA-256 54677a3f05358787cbe16756f00d7fa0ad4218966f54d6634b9468b78260d8d8
+The helper excludes the checker and its tests. git diff on program.schema.yaml shows the added POC-004 unsatisfiableRangeDiagnostic.
+
+Read-only Python subcheck: load the actual POC-007 plan and program schema, build an in-memory testedSource from the original commit/tree above and profile_identity("local-v1"), and call validate_qualified_source at clean actual main. This subcheck exercises source attribution only, using a minimal projection in memory.
+No recorded source-scope binding for POC-07
+qualified tested source POC-007: immutable source must match actual Git objects and current validation context: current validation context changes non-Own-Evidence source content
+qualified_commit_edges count: 503
+First edge with unrecognized metadata under qualified_lifecycle_delta_paths: a02fedcc3359e6dfff68aee6de06075d4f1818c0 -> 80d6d4ca8ad25c4b8abf3f4334c11387933c26cf (14 paths)
+Exit Code: 1
+
+Command: python -B specs/poc/check_program.py --task POC-007 --base-ref 21256e72baca09f2b66008b0e1b57c8e0a665477 --profile local-v1 --poc POC-07 --require-results
+FAIL: profile evidence POC-007/local-v1: selected profile index is required
+Exit Code: 1
+
+Command: python -B -m unittest discover -s poc/POC-07-public-network -p 'test_*.py' -v
+Ran 13 tests in 2.138s
+OK
+Exit Code: 0
+
+Private local inputs consulted, by archive basename and digest:
+- Windows failure inventory at archive-20261127T105100Z-f98/inventory.json. For each files row, resolve path under relativeCaptureRoot, compare file bytes and SHA-256. Source f98e7121508c4e9c2f1b260cb9968a3a64f96aa1. All 59 of 59 match. Inventory SHA-256 abba186e6a551dcfdb463b870a15bf7fb86984a8c99bf0848cd538a6c275d0be.
+- Earlier joint preflight poc007-combined-access-v1-raw.tar.gz. Archive size 135827281 and SHA-256 5f37be37f2d69dd21b63cb63f43ec0b25647fd84e26cbac298d98c9d74a2aed1. Open the tar stream without extracting it. For each member read status from the HTTP status line, byte count, and SHA-256, and for each playback case compare against playback/replay-result.json. Check direct-origin and both resource denial responses against the receipt and empty body. 28 members read. access-replay.json records 2026-11-26T21:12:50.194234+00:00 to 2026-11-26T21:12:58.332644+00:00.
+- Linux OpenList executable openlist-linux-v4.2.6/openlist. Size 142283015, SHA-256 64d4f1af1097b8bccf9d6d43f9d05a1b83df50d49e4ccf3d8151a5bea7d53742. Earlier joint preflight full.body SHA-256 9a30d2bb1a4f1eabcb41baa5b6518628411ba8ac668fc1e7085983261aa5f419.
+
+Earlier preflight, HTTP status / response body bytes / completed source transfers / source read spans
+range 206 / 130084 / 1 / 1
+if-range 206 / 130084 / 0 / 0
+anonymous 403 / 0 / 0 / 0
+expired 403 / 0 / 0 / 0
+other-identity 403 / 0 / 0 / 0
+full 200 / 67108864 / 1 / 64 (peak read 65536 bytes)
+burst-1 206 / 130084 / 0 / 0
+burst-2 206 / 130084 / 0 / 0
+burst-3 206 / 130084 / 0 / 0
+burst-4 206 / 130084 / 0 / 0
+burst-limited 429 / 0 / 0 / 0
+origin-anonymous 401 / 0
+direct_admin 403 / 0
+direct_worker 403 / 0
+Recorded preflight burst elapsed 0.1320206169912126 s, window 1.25 s, limit 4, cached bytes 1024-131107.
