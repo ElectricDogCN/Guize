@@ -36,3 +36,12 @@ python scripts/run-agent-coordination-gate.py --base-ref 0f6715b4d2be85dbee0aad2
 python evidence/OPS-053/replay-thaw.py
 
 #527 的实施与正式合入回执见 review/actual-implementation-acceptance.json。本审查 PR 的固定 HEAD、作业日志、退出码与测试覆盖回执以该 PR 的官方 Governance Gate 为准。
+
+OPS-053 Foundation completion 本地迁移验证
+Source Commit: 9933cc4fb261d7272a3a2deb0db66bee92db4248
+Implementation Merge: b49f5c408dcf12ce4b2c1eb1113512c9ebfdb066
+Command: python scripts/check-program-plan-transitions.py --base-ref 89b16e4ceefb0a6d96d8bfd09449a48b03358855 --head-ref HEAD --task OPS-053 --branch-name chore/OPS-053-completion
+Result: PASS — Program reservation scope, wave and lifecycle transitions passed (2 active tasks, 18 ordinary completion records)
+Exit Code: 0
+
+结项候选的完整检查命令、退出状态和分片覆盖见该 HEAD 的官方 Governance Gate。
