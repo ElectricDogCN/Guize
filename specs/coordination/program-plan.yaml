@@ -262,7 +262,7 @@ foundationTasks:
     mergeCommit: 4465743f039df9cf7ba086af3215973c06e5486c
   - taskId: OPS-053
     title: 修复冻结恢复证明与治理任务准入互锁
-    status: in_progress
+    status: review
     completionRef: ISSUE-526
     mergeCommit: null
   - taskId: OPS-054
