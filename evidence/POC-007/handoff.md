@@ -1,5 +1,19 @@
 # POC-007 本地播放入口实施交接
 
+## 第 66 轮结项
+
+Status: PASS — 已合入实测与独立审查通过。
+
+POC-007 对应 [#315](https://github.com/ElectricDogCN/Guize/issues/315)。结项分支为 `chore/POC-007-completion`，目标基线为 `76f6430f097ed52f8a1046b5ce1cbe35213dd7c2`，候选提交由 PR 的 head SHA 识别。登记为 [#556](https://github.com/ElectricDogCN/Guize/pull/556)，结项来源为 [#558](https://github.com/ElectricDogCN/Guize/pull/558) 的实际合入提交 `35bea37a94486ecfda19d23642362e1337e3d4f4`。独立审查回执由 [#559](https://github.com/ElectricDogCN/Guize/pull/559) 合入。
+
+角色沿用登记。协调人为 `program-coordinator-agent`，实施人为 `/root`，登记审查人为 `/root/independent_review`，集成人为 `integration-agent`。本阶段角色为 `integrator`。依据 Task Spec v2、Program Plan v1、Active Work v1 和 Completion Ledger v1，交付 `POC-07-EVIDENCE`。原共享路径为 `adr/**` 和 `specs/poc/results-index.yaml`，集成顺序为 `poc-results` 第 3 位。
+
+本候选更新任务规格、Program Plan 的任务及 POC 状态、Active Work、完成账本及本任务的 summary、commands、test-results/README 和 handoff。正式 [结果索引](profiles/local-v1/v1/index.yaml) 对应八项本地测量。[执行签核](profiles/local-v1/v1/attempt-20261210T081000Z/result-signoff.json) 绑定 86 份原件。生产公网资格继续按原计划验收。
+
+[正式实测 PR CI #1620](https://github.com/ElectricDogCN/Guize/actions/runs/48503456881) 和 [审查 PR CI #1623](https://github.com/ElectricDogCN/Guize/actions/runs/48507435319) 的五项作业均成功，退出状态为 0。[结项验证命令](commands.txt) 对应本候选，官方作业结论按候选 PR 的 head 查询。
+
+集成人核对候选 head、目标基线、独立审查、官方 CI 和未解决审查线程。负责人批准并合入后，复验实际主线及名额占用。合入前可关闭候选 PR 撤回此次变更，合入后按仓库治理流程另提受审回退。
+
 ## 第 62 轮激活
 
 实际基线为 `21256e72baca09f2b66008b0e1b57c8e0a665477`，沿用登记分支 `chore/POC-007-reregister`。本候选状态为 `in_progress`，角色为 `implementer`。独立审核人、集成人、租约和共享范围顺序沿用登记。以该 PR 的 head SHA 识别候选提交，按 [七项复验与最小重跑清单](round-62-qualification.md) 审查结论及剩余工作。候选实际文件由 `git diff --name-status 21256e72baca09f2b66008b0e1b57c8e0a665477 HEAD` 列出，离线命令及状态见 [回执](test-results/round-62-offline.txt)。官方门禁以该 head 对应的 PR 作业为准，停在激活候选供 Owner 审批。合入前可撤回候选，合入后依本任务正常生命周期收口。

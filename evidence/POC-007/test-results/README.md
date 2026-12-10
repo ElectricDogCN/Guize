@@ -1,5 +1,13 @@
 # 测试结果
 
+## 第 66 轮结项验证
+
+Status: PASS — POC-007 的正式 `local-v1` 八项测量及独立审查通过。实施由 [#558](https://github.com/ElectricDogCN/Guize/pull/558) 合入 `35bea37a94486ecfda19d23642362e1337e3d4f4`，事后签核绑定 86 份原件。
+
+[正式结果与原件](../profiles/local-v1/v1/attempt-20261210T081000Z/README.md) · [独立审查回执](../review/actual-implementation-acceptance.json) · [实测 CI #1620](https://github.com/ElectricDogCN/Guize/actions/runs/48503456881) · [审查 CI #1623](https://github.com/ElectricDogCN/Guize/actions/runs/48507435319)
+
+[复验命令](../commands.txt) 对应本次结项候选。候选阶段的官方作业及覆盖审计，以结项 PR 当前 head 的 Governance Gate 为准。
+
 登记基线已通过本地七项及官方 1,090 项测试，独立终验接受。[实际主线 CI #1168](https://github.com/ElectricDogCN/Guize/actions/runs/45851386217)
 
 ## 运行环境预检
