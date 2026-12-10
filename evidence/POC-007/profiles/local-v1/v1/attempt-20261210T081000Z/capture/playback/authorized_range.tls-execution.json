@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "kind": "local_access_tls_execution",
+  "context": {
+    "configurationRef": "evidence/POC-007/profiles/local-v1/v1/attempt-20261210T081000Z/res-local-access-path.json",
+    "pathConfigurationRef": "evidence/POC-007/profiles/local-v1/v1/attempt-20261210T081000Z/profile-configuration.json",
+    "resourceId": "RES-LOCAL-ACCESS-PATH",
+    "acceptanceProfile": {
+      "id": "local-v1",
+      "version": 1,
+      "bindingRevision": 1,
+      "scope": "LOCAL_FULL_V1"
+    },
+    "subjectVersion": "Python 3.12.3; OpenSSL 3.0.13 30 Jan 2024; git version 2.43.0",
+    "inputSamples": [
+      {
+        "id": "SAMPLE-RANGE-LARGEFILE",
+        "immutableId": "guize-fresh-de8ad3f-v1-base-64m",
+        "checksum": "sha256:9a30d2bb1a4f1eabcb41baa5b6518628411ba8ac668fc1e7085983261aa5f419"
+      }
+    ],
+    "inputSampleId": "SAMPLE-RANGE-LARGEFILE",
+    "assetId": "poc007-synthetic-media",
+    "sourceVersion": "sha256:9a30d2bb1a4f1eabcb41baa5b6518628411ba8ac668fc1e7085983261aa5f419",
+    "aclVersion": "poc007-local-fixture-v1"
+  },
+  "observerBuild": "sha256:cba7d7de9e95d2ef7dcea9db56630309b9d92d5ed54afcfed2734815e0f8384e",
+  "commandArgs": [
+    "/usr/bin/python3",
+    "-B",
+    "/var/tmp/guize-poc007-r64-20261210/checkout/poc/POC-07-public-network/native_access_capture.py",
+    "--target-origin",
+    "https://localhost:29471",
+    "--connection-id",
+    "0296326f09fe4da6a2975a6a5afb2615",
+    "--tls-ca-file",
+    "evidence/POC-007/profiles/local-v1/v1/attempt-20261210T081000Z/localhost.pem",
+    "--tls-verify-peer",
+    "localhost",
+    "--tls-verify-mode",
+    "strict",
+    "--tls-output",
+    "evidence/POC-007/profiles/local-v1/v1/attempt-20261210T081000Z/capture/playback/range.tls.json"
+  ],
+  "connectionId": "0296326f09fe4da6a2975a6a5afb2615",
+  "processId": 3331036,
+  "startedAt": "2026-12-10T08:10:04.817839Z",
+  "finishedAt": "2026-12-10T08:10:04.902239Z",
+  "exitCode": 0,
+  "stdoutRef": "evidence/POC-007/profiles/local-v1/v1/attempt-20261210T081000Z/capture/playback/range.tls.json",
+  "stdoutSha256": "sha256:559e83251c84cd0af8c196046ee52906695353bf8a70745d78720ff18c869bfe",
+  "stderrRef": "evidence/POC-007/profiles/local-v1/v1/attempt-20261210T081000Z/capture/playback/range.tls.stderr",
+  "stderrSha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

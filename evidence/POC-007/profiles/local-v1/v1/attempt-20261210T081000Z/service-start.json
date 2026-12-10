@@ -1,0 +1,20 @@
+{
+  "observedAt": "2026-12-10T08:10:04.294235+00:00",
+  "pid": 3331016,
+  "argv": [
+    "/var/tmp/guize-poc007-r64-20261210/openlist",
+    "server",
+    "--data",
+    "/var/tmp/guize-poc007-r64-20261210/runtime-m9gv0e1t/data"
+  ],
+  "listeners": [
+    "LISTEN 0      4096   127.0.0.1:29470 0.0.0.0:* users:((\"openlist\",pid=3331016,fd=7))"
+  ],
+  "readOnlyFileMounts": [
+    "/var/tmp/guize-poc007-r64-20261210/runtime-m9gv0e1t/mounted/synthetic.bin ro,relatime",
+    "/var/tmp/guize-poc007-r64-20261210/runtime-m9gv0e1t/mounted/output.bin ro,relatime"
+  ],
+  "networkInterfaces": [
+    "lo"
+  ]
+}

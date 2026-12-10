@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "kind": "access_request_outcome",
+  "configurationRef": "evidence/POC-007/profiles/local-v1/v1/attempt-20261210T081000Z/res-local-access-path.json",
+  "pathConfigurationRef": "evidence/POC-007/profiles/local-v1/v1/attempt-20261210T081000Z/profile-configuration.json",
+  "resourceId": "RES-LOCAL-ACCESS-PATH",
+  "acceptanceProfile": {
+    "id": "local-v1",
+    "version": 1,
+    "bindingRevision": 1,
+    "scope": "LOCAL_FULL_V1"
+  },
+  "subjectVersion": "Python 3.12.3; OpenSSL 3.0.13 30 Jan 2024; git version 2.43.0",
+  "inputSamples": [
+    {
+      "id": "SAMPLE-RANGE-LARGEFILE",
+      "immutableId": "guize-fresh-de8ad3f-v1-base-64m",
+      "checksum": "sha256:9a30d2bb1a4f1eabcb41baa5b6518628411ba8ac668fc1e7085983261aa5f419"
+    }
+  ],
+  "inputSampleId": "SAMPLE-RANGE-LARGEFILE",
+  "assetId": "poc007-synthetic-media",
+  "sourceVersion": "sha256:9a30d2bb1a4f1eabcb41baa5b6518628411ba8ac668fc1e7085983261aa5f419",
+  "aclVersion": "poc007-local-fixture-v1",
+  "case": "rate_limit",
+  "userId": "sample-owner",
+  "grantId": "current",
+  "requestURL": "https://localhost:29471/synthetic.bin",
+  "requestRange": "bytes=1024-131107",
+  "ifRange": "",
+  "cacheKey": "synthetic.bin@9a30d2bb1a4f1eabcb41baa5b6518628411ba8ac668fc1e7085983261aa5f419/bytes=1024-131107",
+  "observedAt": "2026-12-10T08:10:09.258979Z",
+  "rangeStart": 1024,
+  "rangeEnd": 131107,
+  "statusCode": 429,
+  "etag": "",
+  "contentRange": "",
+  "responseBodyRef": "evidence/POC-007/profiles/local-v1/v1/attempt-20261210T081000Z/capture/playback/burst-limited.body",
+  "responseSha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "responseByteCount": 0,
+  "requestCount": 5,
+  "originRequestCount": 0,
+  "maximumBufferedBytes": 145,
+  "rateWindowSeconds": 1.25,
+  "rateAttempts": [
+    {
+      "sequence": 1,
+      "requestId": "2ba921ef731147d4be7614115c868052",
+      "traceId": "47173c8889a44983ad8d4d9215360fd0",
+      "transportRef": "evidence/POC-007/profiles/local-v1/v1/attempt-20261210T081000Z/capture/playback/burst-1.rate.json",
+      "observedAt": "2026-12-10T08:10:08.668865Z",
+      "statusCode": 206,
+      "originContacted": false,
+      "responseBodyRef": "evidence/POC-007/profiles/local-v1/v1/attempt-20261210T081000Z/capture/playback/burst-1.body",
+      "responseSha256": "sha256:7bbea9b0b9b6509111e7d94e978e9b818a90e08a7107c0581405272b22fab53f",
+      "responseByteCount": 130084
+    },
+    {
+      "sequence": 2,
+      "requestId": "78783532653948789196d1fdcbed035c",
+      "traceId": "71d348dbdc044d5a835a4f9e3d4cc658",
+      "transportRef": "evidence/POC-007/profiles/local-v1/v1/attempt-20261210T081000Z/capture/playback/burst-2.rate.json",
+      "observedAt": "2026-12-10T08:10:08.803559Z",
+      "statusCode": 206,
+      "originContacted": false,
+      "responseBodyRef": "evidence/POC-007/profiles/local-v1/v1/attempt-20261210T081000Z/capture/playback/burst-2.body",
+      "responseSha256": "sha256:7bbea9b0b9b6509111e7d94e978e9b818a90e08a7107c0581405272b22fab53f",
+      "responseByteCount": 130084
+    },
+    {
+      "sequence": 3,
+      "requestId": "3bbd19a119d646939309a0e8257e1a34",
+      "traceId": "5d359469a16041a98f94723fbaa4612e",
+      "transportRef": "evidence/POC-007/profiles/local-v1/v1/attempt-20261210T081000Z/capture/playback/burst-3.rate.json",
+      "observedAt": "2026-12-10T08:10:08.946889Z",
+      "statusCode": 206,
+      "originContacted": false,
+      "responseBodyRef": "evidence/POC-007/profiles/local-v1/v1/attempt-20261210T081000Z/capture/playback/burst-3.body",
+      "responseSha256": "sha256:7bbea9b0b9b6509111e7d94e978e9b818a90e08a7107c0581405272b22fab53f",
+      "responseByteCount": 130084
+    },
+    {
+      "sequence": 4,
+      "requestId": "5386c4f0324e4869a6a5d98fa4d95cd1",
+      "traceId": "acc729e9e8f04357aa6f09254b356d76",
+      "transportRef": "evidence/POC-007/profiles/local-v1/v1/attempt-20261210T081000Z/capture/playback/burst-4.rate.json",
+      "observedAt": "2026-12-10T08:10:09.105546Z",
+      "statusCode": 206,
+      "originContacted": false,
+      "responseBodyRef": "evidence/POC-007/profiles/local-v1/v1/attempt-20261210T081000Z/capture/playback/burst-4.body",
+      "responseSha256": "sha256:7bbea9b0b9b6509111e7d94e978e9b818a90e08a7107c0581405272b22fab53f",
+      "responseByteCount": 130084
+    },
+    {
+      "sequence": 5,
+      "requestId": "c27cac30d82e4814a07bfc745db14535",
+      "traceId": "56f6e4005b4149488ee48824328ca03f",
+      "transportRef": "evidence/POC-007/profiles/local-v1/v1/attempt-20261210T081000Z/capture/playback/burst-limited.rate.json",
+      "observedAt": "2026-12-10T08:10:09.258979Z",
+      "statusCode": 429,
+      "originContacted": false,
+      "responseBodyRef": "evidence/POC-007/profiles/local-v1/v1/attempt-20261210T081000Z/capture/playback/burst-limited.body",
+      "responseSha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseByteCount": 0
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "startedAt": "2026-12-10T08:10:03.262711+00:00",
+  "finishedAt": "2026-12-10T08:10:11.744328+00:00",
+  "openListPid": 3331016,
+  "openListProcessPresent": false,
+  "collectorExitCode": 0,
+  "supplementalCases": [
+    "multipart-range",
+    "if-range-miss"
+  ],
+  "remainingListeners": [],
+  "runtimeDirectory": "/var/tmp/guize-poc007-r64-20261210/runtime-m9gv0e1t",
+  "runtimeDirectoryPresent": false
+}

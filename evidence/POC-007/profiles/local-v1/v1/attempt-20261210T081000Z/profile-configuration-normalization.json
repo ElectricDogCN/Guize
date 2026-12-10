@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "independent_evidence_format_normalization",
+  "taskId": "POC-007",
+  "pocId": "POC-07",
+  "reviewer": "/root/independent_review",
+  "originalApprovalAt": "2026-12-10T07:45:16Z",
+  "normalizedAt": "2026-12-10T08:14:49.655911+00:00",
+  "reason": "The existing checker compares measurementIds to the lexicographically sorted IDs from the selected plan.",
+  "originalCheckerFailure": {
+    "function": "specs/poc/check_program.py:validate_execution",
+    "exitCode": 1,
+    "message": "execution record POC-007: profile configuration must bind the exact task, profile, resources and measurements"
+  },
+  "delta": {
+    "field": "measurementIds",
+    "before": [
+      "tls_valid",
+      "unauthorized_identity_denied",
+      "expired_authorization_denied",
+      "cross_user_cache_isolation",
+      "rate_limit_enforced",
+      "local_range_through_path",
+      "local_large_file_streaming",
+      "local_direct_origin_denied"
+    ],
+    "after": [
+      "cross_user_cache_isolation",
+      "expired_authorization_denied",
+      "local_direct_origin_denied",
+      "local_large_file_streaming",
+      "local_range_through_path",
+      "rate_limit_enforced",
+      "tls_valid",
+      "unauthorized_identity_denied"
+    ],
+    "changedFields": [
+      "measurementIds"
+    ]
+  },
+  "immutableOriginalMapping": {
+    "listedArtifact": {
+      "path": "evidence/POC-007/profiles/local-v1/v1/attempt-20261210T081000Z/profile-configuration.json",
+      "byteCount": 1276,
+      "sha256": "bbd3f9dc3635644306a7cfb5c07eb82a91f5fff908c077cbfc7cc867eedc99d1"
+    },
+    "preservedOriginal": {
+      "path": "evidence/POC-007/profiles/local-v1/v1/attempt-20261210T081000Z/profile-configuration.original.json",
+      "byteCount": 1276,
+      "sha256": "bbd3f9dc3635644306a7cfb5c07eb82a91f5fff908c077cbfc7cc867eedc99d1"
+    },
+    "inventories": [
+      {
+        "path": "evidence/POC-007/profiles/local-v1/v1/attempt-20261210T081000Z/preflight-signoff.json",
+        "byteCount": 9132,
+        "sha256": "1fa10791880f35c49d9153809b1fa457502a87687ff2ee9d24f27df76ca8727e"
+      },
+      {
+        "path": "evidence/POC-007/profiles/local-v1/v1/attempt-20261210T081000Z/archive-transfer.json",
+        "byteCount": 29643,
+        "sha256": "a0ca5466adcf4b19bf0664ffa76458cbd6f36d980f813687973e417b81b908f2"
+      }
+    ]
+  },
+  "canonicalProjection": {
+    "path": "evidence/POC-007/profiles/local-v1/v1/attempt-20261210T081000Z/profile-configuration.json",
+    "byteCount": 1276,
+    "sha256": "5e5debf235a18b033ce48920d0470eb6583ec8507e91f7c52089ed0dd1e1d2a5"
+  }
+}

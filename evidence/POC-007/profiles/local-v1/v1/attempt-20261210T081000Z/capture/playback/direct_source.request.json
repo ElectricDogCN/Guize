@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "kind": "local_access_request_transport",
+  "context": {
+    "configurationRef": "evidence/POC-007/profiles/local-v1/v1/attempt-20261210T081000Z/res-local-access-path.json",
+    "pathConfigurationRef": "evidence/POC-007/profiles/local-v1/v1/attempt-20261210T081000Z/profile-configuration.json",
+    "resourceId": "RES-LOCAL-ACCESS-PATH",
+    "acceptanceProfile": {
+      "id": "local-v1",
+      "version": 1,
+      "bindingRevision": 1,
+      "scope": "LOCAL_FULL_V1"
+    },
+    "subjectVersion": "Python 3.12.3; OpenSSL 3.0.13 30 Jan 2024; git version 2.43.0",
+    "inputSamples": [
+      {
+        "id": "SAMPLE-RANGE-LARGEFILE",
+        "immutableId": "guize-fresh-de8ad3f-v1-base-64m",
+        "checksum": "sha256:9a30d2bb1a4f1eabcb41baa5b6518628411ba8ac668fc1e7085983261aa5f419"
+      }
+    ],
+    "inputSampleId": "SAMPLE-RANGE-LARGEFILE",
+    "assetId": "poc007-synthetic-media",
+    "sourceVersion": "sha256:9a30d2bb1a4f1eabcb41baa5b6518628411ba8ac668fc1e7085983261aa5f419",
+    "aclVersion": "poc007-local-fixture-v1"
+  },
+  "case": "direct_source",
+  "requestId": "5fc702ea66574fc9bc9edec22925971f",
+  "traceId": "a8aecc4985bb488dbfdc843aa35dc849",
+  "observerBuild": "sha256:cba7d7de9e95d2ef7dcea9db56630309b9d92d5ed54afcfed2734815e0f8384e",
+  "commandArgs": [
+    "/usr/bin/python3",
+    "-B",
+    "/var/tmp/guize-poc007-r64-20261210/checkout/poc/POC-07-public-network/native_access_capture.py",
+    "--request-id",
+    "5fc702ea66574fc9bc9edec22925971f",
+    "--trace-id",
+    "a8aecc4985bb488dbfdc843aa35dc849",
+    "--target",
+    "http://127.0.0.1:29470/dav/synthetic.bin",
+    "--response",
+    "evidence/POC-007/profiles/local-v1/v1/attempt-20261210T081000Z/capture/playback/origin-anonymous.http"
+  ],
+  "pid": 3331057,
+  "exitCode": 0,
+  "responseRef": "evidence/POC-007/profiles/local-v1/v1/attempt-20261210T081000Z/capture/playback/origin-anonymous.http",
+  "responseBodyRef": "evidence/POC-007/profiles/local-v1/v1/attempt-20261210T081000Z/capture/playback/origin-anonymous.body",
+  "responseSha256": "sha256:db3a34e347f6f6b3e03f11a624cffcd11ef07d365b6fb0ffc74cf67e60b6baac",
+  "startedAt": "2026-12-10T08:10:09.368382Z",
+  "finishedAt": "2026-12-10T08:10:09.372428Z",
+  "peerAddress": "127.0.0.1",
+  "peerPort": 29470,
+  "connectionOutcome": "connected",
+  "maximumBufferedBytes": 146,
+  "events": [
+    {
+      "type": "request",
+      "observedAt": "2026-12-10T08:10:09.371968Z",
+      "requestId": "5fc702ea66574fc9bc9edec22925971f",
+      "traceId": "a8aecc4985bb488dbfdc843aa35dc849",
+      "userId": "anonymous",
+      "grantId": null,
+      "requestURL": "http://127.0.0.1:29470/dav/synthetic.bin",
+      "requestRange": "bytes=1024-131107",
+      "ifRange": "",
+      "cacheKey": "uncached:http://127.0.0.1:29470/dav/synthetic.bin",
+      "httpMethod": "GET"
+    },
+    {
+      "type": "authorization",
+      "observedAt": "2026-12-10T08:10:09.372302Z",
+      "requestId": "5fc702ea66574fc9bc9edec22925971f",
+      "traceId": "a8aecc4985bb488dbfdc843aa35dc849",
+      "assetId": "poc007-synthetic-media",
+      "sourceVersion": "sha256:9a30d2bb1a4f1eabcb41baa5b6518628411ba8ac668fc1e7085983261aa5f419",
+      "aclVersion": "poc007-local-fixture-v1",
+      "decision": "denied",
+      "userId": "anonymous",
+      "grantId": null
+    },
+    {
+      "type": "exit",
+      "observedAt": "2026-12-10T08:10:09.372428Z",
+      "requestId": "5fc702ea66574fc9bc9edec22925971f",
+      "traceId": "a8aecc4985bb488dbfdc843aa35dc849",
+      "exitCode": 0
+    }
+  ]
+}

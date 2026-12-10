@@ -1,0 +1,23 @@
+	Command being timed: "/usr/bin/python3 -B poc/POC-07-public-network/run_local_access_replay.py --fixture evidence/POC-007/profiles/local-v1/v1/attempt-20261210T081000Z/inputs/base.bin --output-fixture evidence/POC-007/profiles/local-v1/v1/attempt-20261210T081000Z/inputs/output.bin --origin-port 29470 --playback-port 29471 --resource-port 29472 --certificate evidence/POC-007/profiles/local-v1/v1/attempt-20261210T081000Z/localhost.pem --certificate-key /var/tmp/guize-poc007-r64-20261210/localhost-key.pem --output evidence/POC-007/profiles/local-v1/v1/attempt-20261210T081000Z/capture --cache-first 1024 --cache-last 131107 --request-limit 4 --window-seconds 1.25 --grant-schedule evidence/POC-007/profiles/local-v1/v1/attempt-20261210T081000Z/grant-schedule.json --native-transport --transport-context evidence/POC-007/profiles/local-v1/v1/attempt-20261210T081000Z/transport-context.json"
+	User time (seconds): 2.45
+	System time (seconds): 0.82
+	Percent of CPU this job got: 52%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:06.26
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 94088
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 100321
+	Voluntary context switches: 295
+	Involuntary context switches: 14
+	Swaps: 0
+	File system inputs: 1800
+	File system outputs: 266000
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "pocId": "POC-07",
+  "taskId": "POC-007",
+  "status": "pass",
+  "evidencePath": "evidence/POC-007",
+  "executionRef": "evidence/POC-007/profiles/local-v1/v1/attempt-20261210T081000Z/execution.json",
+  "decision": "pass",
+  "rationale": "All eight LOCAL_FULL_V1 plan measurements passed on the independently approved source and two loopback resources. The captured TLS 1.3 session verified localhost, the single Range and matching If-Range returned 206, multipart Range returned an empty 400, and a stale If-Range returned the original 64 MiB with HTTP 200. The full sample matched SHA-256, with 64 source segments and a 65,536-byte peak read. The collector and OpenList peaks were 94,088 KiB and 73,176 KiB. The authorization and cache checks returned no protected bytes to denied identities. The warm-cache rate burst returned 206 four times then 429 in 0.743576 seconds without origin reads. The source and staging cleanup receipts confirm the run removed its processes, listeners and temporary directories.",
+  "reviewer": "/root/independent_review",
+  "approvedAt": "2026-12-10T08:15:56Z",
+  "approval": "approved"
+}

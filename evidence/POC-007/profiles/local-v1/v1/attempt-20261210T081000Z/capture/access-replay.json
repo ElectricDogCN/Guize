@@ -1,0 +1,25 @@
+{
+  "startedAt": "2026-12-10T08:10:04.712158Z",
+  "finishedAt": "2026-12-10T08:10:10.405291Z",
+  "sample": {
+    "sampleId": "SAMPLE-RANGE-LARGEFILE",
+    "immutableId": "guize-fresh-de8ad3f-v1-base-64m",
+    "byteCount": 67108864,
+    "checksum": "sha256:9a30d2bb1a4f1eabcb41baa5b6518628411ba8ac668fc1e7085983261aa5f419"
+  },
+  "originPort": 29470,
+  "playbackPort": 29471,
+  "resourcePort": 29472,
+  "playback": {
+    "ref": "playback/replay-result.json",
+    "sha256": "sha256:f9472031240de68f249f083bc180ed9f07968011e5b052a793b51109d7a8dab3"
+  },
+  "resources": {
+    "ref": "resources/resource-replay.json",
+    "sha256": "sha256:588b6f628a069ef5959e2062523ce4db1b59c21e1c41af49948b65a613c60080"
+  },
+  "accessOutcome": {
+    "ref": "access-outcome.json",
+    "sha256": "sha256:673a8cd8869c2ef5aa0d465e2b86c5b20fc0c11443a3a96200321bf5d84cb04f"
+  }
+}
