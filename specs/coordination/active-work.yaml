@@ -22,7 +22,7 @@ tasks:
   integrator: integration-agent
   agentRole: reviewer
   baseBranch: main
-  baseSha: 0dd96d443bbc3dcf12a5c8476c4d2d44d501d2fb
+  baseSha: 0a1d3f40b22da27ce11ec377d4aaf694dae6a19e
   programPlan: specs/coordination/program-plan.yaml
   programTaskId: POC-008
   handoffPath: evidence/POC-008/handoff.md
@@ -51,7 +51,7 @@ tasks:
 - taskId: OPS-057
   issue: 561
   title: 允许取消从未实施的已登记规划修订
-  status: reserved
+  status: in_progress
   riskLevel: medium
   owner: ElectricDogCN
   coordinator: /root
@@ -61,7 +61,7 @@ tasks:
   agentRole: coordinator
   branch: chore/OPS-057-planning-cancellation
   baseBranch: main
-  baseSha: d483ddd289bba5469eee7b35f7f9de3ef3cf52dd
+  baseSha: 0a1d3f40b22da27ce11ec377d4aaf694dae6a19e
   workPackage: WP-M0-01
   programPlan: specs/coordination/program-plan.yaml
   programTaskId: OPS-057
@@ -90,7 +90,7 @@ tasks:
     acquiredAt: '2026-12-10T09:46:01+00:00'
     expiresAt: '2026-12-17T09:46:01+00:00'
 - taskId: GZ-013
-  status: reserved
+  status: in_progress
   agentRole: implementer
   title: 实现 M1 WebDAV→Asset→授权→ATS Range 播放垂直切片
   owner: ElectricDogCN
@@ -105,7 +105,7 @@ tasks:
   reviewer: /root/independent_review
   integrator: ElectricDogCN
   baseBranch: main
-  baseSha: d6c4bea8dbb3e1b97323bdee94f72800e9f633f6
+  baseSha: 0a1d3f40b22da27ce11ec377d4aaf694dae6a19e
   programPlan: specs/coordination/program-plan.yaml
   programTaskId: GZ-013
   handoffPath: evidence/GZ-013/handoff.md
