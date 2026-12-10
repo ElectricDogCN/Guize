@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 2,
+  "pocId": "POC-07",
+  "taskId": "POC-007",
+  "acceptanceProfile": {
+    "id": "local-v1",
+    "version": 1,
+    "bindingRevision": 1,
+    "scope": "LOCAL_FULL_V1"
+  },
+  "kind": "resource_configuration",
+  "resourceId": "RES-OPENLIST-LOCAL",
+  "status": "approved",
+  "approvedAt": "2026-12-10T07:45:16Z",
+  "approvedBy": "/root/independent_review",
+  "validFrom": "2026-12-10T08:10:00Z",
+  "validUntil": "2026-12-10T12:00:00Z",
+  "configuration": {
+    "loopbackOrigin": "http://127.0.0.1:29470",
+    "openList": {
+      "version": "v4.2.6",
+      "platform": "linux/amd64",
+      "sha256": "64d4f1af1097b8bccf9d6d43f9d05a1b83df50d49e4ccf3d8151a5bea7d53742",
+      "packageSha256": "2f2a5008efe45895292018479cb05556c83e828c3eed68a8b8cd3d35e82f03cb",
+      "packageBytes": 49845443,
+      "executableBytes": 142283015,
+      "native": true
+    },
+    "sampleSha256": "sha256:9a30d2bb1a4f1eabcb41baa5b6518628411ba8ac668fc1e7085983261aa5f419",
+    "workerFixtureSha256": "0ae083c8167ad266536cce8e87e4f05fea6942323168afe832d7d76f21b13f82",
+    "workerFixtureBytes": 42,
+    "servedFiles": [
+      "synthetic.bin",
+      "output.bin"
+    ],
+    "storage": "disposable ext4 directory; two read-only synthetic file mounts"
+  }
+}

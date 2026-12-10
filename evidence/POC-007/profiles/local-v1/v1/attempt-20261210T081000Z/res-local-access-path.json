@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 2,
+  "pocId": "POC-07",
+  "taskId": "POC-007",
+  "acceptanceProfile": {
+    "id": "local-v1",
+    "version": 1,
+    "bindingRevision": 1,
+    "scope": "LOCAL_FULL_V1"
+  },
+  "kind": "resource_configuration",
+  "resourceId": "RES-LOCAL-ACCESS-PATH",
+  "status": "approved",
+  "approvedAt": "2026-12-10T07:45:16Z",
+  "approvedBy": "/root/independent_review",
+  "validFrom": "2026-12-10T08:10:00Z",
+  "validUntil": "2026-12-10T12:00:00Z",
+  "configuration": {
+    "accessPolicy": {
+      "grantValidFrom": "2026-12-10T08:10:00Z",
+      "grantValidUntil": "2026-12-10T12:00:00Z",
+      "expiredAt": "2026-12-10T08:09:00Z",
+      "assetId": "poc007-synthetic-media",
+      "sourceVersion": "sha256:9a30d2bb1a4f1eabcb41baa5b6518628411ba8ac668fc1e7085983261aa5f419",
+      "aclVersion": "poc007-local-fixture-v1",
+      "authorizedUserId": "sample-owner",
+      "deniedUserId": "other-sample-user",
+      "authorizedGrantId": "current",
+      "deniedGrantId": "current",
+      "expiredGrantId": "expired",
+      "protectedCacheKey": "synthetic.bin@9a30d2bb1a4f1eabcb41baa5b6518628411ba8ac668fc1e7085983261aa5f419/bytes=1024-131107",
+      "maximumBufferedBytes": 65536,
+      "rateLimit": {
+        "maximumRequests": 4,
+        "windowSeconds": 1.25
+      },
+      "paths": {
+        "range": "https://localhost:29471/synthetic.bin",
+        "stream": "https://localhost:29471/synthetic.bin",
+        "source": "http://127.0.0.1:29470/dav/synthetic.bin",
+        "admin": "http://127.0.0.1:29472/management/storage",
+        "worker": "http://127.0.0.1:29472/worker/output.bin"
+      },
+      "requestTransport": {
+        "observerBuild": "sha256:cba7d7de9e95d2ef7dcea9db56630309b9d92d5ed54afcfed2734815e0f8384e",
+        "commandArgs": [
+          "/usr/bin/python3",
+          "-B",
+          "/var/tmp/guize-poc007-r64-20261210/checkout/poc/POC-07-public-network/native_access_capture.py"
+        ],
+        "maximumResponseCaptureBytes": 68157440,
+        "peers": [
+          {
+            "origin": "http://127.0.0.1:29470",
+            "addresses": [
+              "127.0.0.1"
+            ]
+          },
+          {
+            "origin": "https://localhost:29471",
+            "addresses": [
+              "127.0.0.1"
+            ]
+          },
+          {
+            "origin": "http://127.0.0.1:29472",
+            "addresses": [
+              "127.0.0.1"
+            ]
+          }
+        ],
+        "tlsPolicy": {
+          "trustStoreBuild": "OpenSSL 3.0.13 30 Jan 2024",
+          "trustStoreRef": "evidence/POC-007/profiles/local-v1/v1/attempt-20261210T081000Z/localhost.pem",
+          "trustStoreSha256": "sha256:0ab908cdab8fe7321eeedb030f5b66e6224873afbf9fe8deca66156180f60727",
+          "trustAnchorSha256": "sha256:82f0e422b2c48505b4add45789d9bf49830effe4bb86a81a89e13569c0bf58ff",
+          "approvedProtocols": [
+            "TLSv1.3"
+          ],
+          "approvedCiphers": [
+            "TLS_AES_256_GCM_SHA384"
+          ]
+        }
+      },
+      "rateTransport": {
+        "observerBuild": "sha256:cba7d7de9e95d2ef7dcea9db56630309b9d92d5ed54afcfed2734815e0f8384e",
+        "commandArgs": [
+          "/usr/bin/python3",
+          "-B",
+          "/var/tmp/guize-poc007-r64-20261210/checkout/poc/POC-07-public-network/native_access_capture.py"
+        ]
+      }
+    },
+    "resourceOrigin": "http://127.0.0.1:29472",
+    "network": "private Linux network namespace; loopback only"
+  }
+}

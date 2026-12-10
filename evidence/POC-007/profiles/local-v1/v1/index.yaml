@@ -1,0 +1,10 @@
+schemaVersion: 2
+pocId: POC-07
+pocTaskId: POC-007
+ownerTask: POC-007
+acceptanceProfile:
+  id: local-v1
+  version: 1
+  bindingRevision: 1
+  scope: LOCAL_FULL_V1
+resultRef: evidence/POC-007/profiles/local-v1/v1/attempt-20261210T081000Z/result.json

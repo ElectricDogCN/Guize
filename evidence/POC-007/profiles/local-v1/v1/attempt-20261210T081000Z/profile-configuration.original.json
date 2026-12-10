@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 2,
+  "pocId": "POC-07",
+  "taskId": "POC-007",
+  "acceptanceProfile": {
+    "id": "local-v1",
+    "version": 1,
+    "bindingRevision": 1,
+    "scope": "LOCAL_FULL_V1"
+  },
+  "resourceIds": [
+    "RES-LOCAL-ACCESS-PATH",
+    "RES-OPENLIST-LOCAL"
+  ],
+  "measurementIds": [
+    "tls_valid",
+    "unauthorized_identity_denied",
+    "expired_authorization_denied",
+    "cross_user_cache_isolation",
+    "rate_limit_enforced",
+    "local_range_through_path",
+    "local_large_file_streaming",
+    "local_direct_origin_denied"
+  ],
+  "testedSource": {
+    "commit": "9d7c9e6d81118d79308486ea4e870667e8f57d62",
+    "tree": "a829ef0050e0f130e0b729efcbf4976e3cf33c0a"
+  },
+  "numericDomainReviewRefs": {},
+  "decision": "approved",
+  "approvedAt": "2026-12-10T07:45:16Z",
+  "approvedBy": "/root/independent_review",
+  "capturedSettings": {
+    "local_tls_path_configuration": {
+      "schemaVersion": 1,
+      "scope": "LOCAL_FULL_V1",
+      "entryOrigin": "https://localhost:29471",
+      "openlistOrigin": "http://127.0.0.1:29470",
+      "reverseProxy": "guize-poc007-local-fixture-gateway",
+      "certificateIdentity": "sha256:82f0e422b2c48505b4add45789d9bf49830effe4bb86a81a89e13569c0bf58ff",
+      "sandboxId": "poc007-r64-20261210-wsl-loopback"
+    }
+  }
+}

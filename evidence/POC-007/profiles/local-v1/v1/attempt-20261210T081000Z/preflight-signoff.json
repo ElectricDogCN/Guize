@@ -1,0 +1,232 @@
+{
+  "schemaVersion": 1,
+  "kind": "independent_poc_preflight_signoff",
+  "pocId": "POC-07",
+  "taskId": "POC-007",
+  "profile": {
+    "id": "local-v1",
+    "version": 1,
+    "bindingRevision": 1,
+    "scope": "LOCAL_FULL_V1"
+  },
+  "reviewer": "/root/independent_review",
+  "executor": "/root",
+  "decision": "approved",
+  "approvedAt": "2026-12-10T07:45:16Z",
+  "window": {
+    "validFrom": "2026-12-10T08:10:00Z",
+    "validUntil": "2026-12-10T12:00:00Z"
+  },
+  "source": {
+    "commit": "9d7c9e6d81118d79308486ea4e870667e8f57d62",
+    "tree": "a829ef0050e0f130e0b729efcbf4976e3cf33c0a",
+    "playbackModuleTree": "c9124fc342b30833f696e612d5709ea840d22166",
+    "rangeModuleTree": "c65e93217b4fd0633491569554f9b06f964c67b7"
+  },
+  "sourceArchive": {
+    "byteCount": 3461120,
+    "sha256": "004344cb2dcfdc71d50f2e973f792e68f30e8c8dcc9a7fcc5f4c3af5d3b55c21"
+  },
+  "resources": {
+    "RES-LOCAL-ACCESS-PATH": {
+      "accessPolicy": {
+        "grantValidFrom": "2026-12-10T08:10:00Z",
+        "grantValidUntil": "2026-12-10T12:00:00Z",
+        "expiredAt": "2026-12-10T08:09:00Z",
+        "assetId": "poc007-synthetic-media",
+        "sourceVersion": "sha256:9a30d2bb1a4f1eabcb41baa5b6518628411ba8ac668fc1e7085983261aa5f419",
+        "aclVersion": "poc007-local-fixture-v1",
+        "authorizedUserId": "sample-owner",
+        "deniedUserId": "other-sample-user",
+        "authorizedGrantId": "current",
+        "deniedGrantId": "current",
+        "expiredGrantId": "expired",
+        "protectedCacheKey": "synthetic.bin@9a30d2bb1a4f1eabcb41baa5b6518628411ba8ac668fc1e7085983261aa5f419/bytes=1024-131107",
+        "maximumBufferedBytes": 65536,
+        "rateLimit": {
+          "maximumRequests": 4,
+          "windowSeconds": 1.25
+        },
+        "paths": {
+          "range": "https://localhost:29471/synthetic.bin",
+          "stream": "https://localhost:29471/synthetic.bin",
+          "source": "http://127.0.0.1:29470/dav/synthetic.bin",
+          "admin": "http://127.0.0.1:29472/management/storage",
+          "worker": "http://127.0.0.1:29472/worker/output.bin"
+        },
+        "requestTransport": {
+          "observerBuild": "sha256:cba7d7de9e95d2ef7dcea9db56630309b9d92d5ed54afcfed2734815e0f8384e",
+          "commandArgs": [
+            "/usr/bin/python3",
+            "-B",
+            "/var/tmp/guize-poc007-r64-20261210/checkout/poc/POC-07-public-network/native_access_capture.py"
+          ],
+          "maximumResponseCaptureBytes": 68157440,
+          "peers": [
+            {
+              "origin": "http://127.0.0.1:29470",
+              "addresses": [
+                "127.0.0.1"
+              ]
+            },
+            {
+              "origin": "https://localhost:29471",
+              "addresses": [
+                "127.0.0.1"
+              ]
+            },
+            {
+              "origin": "http://127.0.0.1:29472",
+              "addresses": [
+                "127.0.0.1"
+              ]
+            }
+          ],
+          "tlsPolicy": {
+            "trustStoreBuild": "OpenSSL 3.0.13 30 Jan 2024",
+            "trustStoreRef": "evidence/POC-007/profiles/local-v1/v1/attempt-20261210T081000Z/localhost.pem",
+            "trustStoreSha256": "sha256:0ab908cdab8fe7321eeedb030f5b66e6224873afbf9fe8deca66156180f60727",
+            "trustAnchorSha256": "sha256:82f0e422b2c48505b4add45789d9bf49830effe4bb86a81a89e13569c0bf58ff",
+            "approvedProtocols": [
+              "TLSv1.3"
+            ],
+            "approvedCiphers": [
+              "TLS_AES_256_GCM_SHA384"
+            ]
+          }
+        },
+        "rateTransport": {
+          "observerBuild": "sha256:cba7d7de9e95d2ef7dcea9db56630309b9d92d5ed54afcfed2734815e0f8384e",
+          "commandArgs": [
+            "/usr/bin/python3",
+            "-B",
+            "/var/tmp/guize-poc007-r64-20261210/checkout/poc/POC-07-public-network/native_access_capture.py"
+          ]
+        }
+      },
+      "resourceOrigin": "http://127.0.0.1:29472",
+      "network": "private Linux network namespace; loopback only"
+    },
+    "RES-OPENLIST-LOCAL": {
+      "loopbackOrigin": "http://127.0.0.1:29470",
+      "openList": {
+        "version": "v4.2.6",
+        "platform": "linux/amd64",
+        "sha256": "64d4f1af1097b8bccf9d6d43f9d05a1b83df50d49e4ccf3d8151a5bea7d53742",
+        "packageSha256": "2f2a5008efe45895292018479cb05556c83e828c3eed68a8b8cd3d35e82f03cb",
+        "packageBytes": 49845443,
+        "executableBytes": 142283015,
+        "native": true
+      },
+      "sampleSha256": "sha256:9a30d2bb1a4f1eabcb41baa5b6518628411ba8ac668fc1e7085983261aa5f419",
+      "workerFixtureSha256": "0ae083c8167ad266536cce8e87e4f05fea6942323168afe832d7d76f21b13f82",
+      "workerFixtureBytes": 42,
+      "servedFiles": [
+        "synthetic.bin",
+        "output.bin"
+      ],
+      "storage": "disposable ext4 directory; two read-only synthetic file mounts"
+    }
+  },
+  "samples": [
+    {
+      "id": "SAMPLE-RANGE-LARGEFILE",
+      "immutableId": "guize-fresh-de8ad3f-v1-base-64m",
+      "checksum": "sha256:9a30d2bb1a4f1eabcb41baa5b6518628411ba8ac668fc1e7085983261aa5f419",
+      "byteCount": 67108864,
+      "ref": "evidence/POC-007/profiles/local-v1/v1/attempt-20261210T081000Z/inputs/base.bin"
+    },
+    {
+      "id": "Worker output",
+      "byteCount": 42,
+      "checksum": "sha256:0ae083c8167ad266536cce8e87e4f05fea6942323168afe832d7d76f21b13f82",
+      "ref": "evidence/POC-007/profiles/local-v1/v1/attempt-20261210T081000Z/inputs/output.bin"
+    }
+  ],
+  "certificate": {
+    "ref": "evidence/POC-007/profiles/local-v1/v1/attempt-20261210T081000Z/localhost.pem",
+    "sha256": "0ab908cdab8fe7321eeedb030f5b66e6224873afbf9fe8deca66156180f60727",
+    "derSha256": "sha256:82f0e422b2c48505b4add45789d9bf49830effe4bb86a81a89e13569c0bf58ff",
+    "validity": [
+      "notBefore=Dec 10 07:42:44 2026 GMT",
+      "notAfter=Dec 12 07:42:44 2026 GMT"
+    ]
+  },
+  "proposalRef": "evidence/POC-007/profiles/local-v1/v1/attempt-20261210T081000Z/preflight-proposal.json",
+  "proposalSha256": "226b6073b259830b260a8e8281fc90617c237b7880e23f320ff675545fce95b4",
+  "collectorArgv": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "evidence/POC-007/profiles/local-v1/v1/attempt-20261210T081000Z/collector-rss.txt",
+    "/usr/bin/python3",
+    "-B",
+    "poc/POC-07-public-network/run_local_access_replay.py",
+    "--fixture",
+    "evidence/POC-007/profiles/local-v1/v1/attempt-20261210T081000Z/inputs/base.bin",
+    "--output-fixture",
+    "evidence/POC-007/profiles/local-v1/v1/attempt-20261210T081000Z/inputs/output.bin",
+    "--origin-port",
+    "29470",
+    "--playback-port",
+    "29471",
+    "--resource-port",
+    "29472",
+    "--certificate",
+    "evidence/POC-007/profiles/local-v1/v1/attempt-20261210T081000Z/localhost.pem",
+    "--certificate-key",
+    "/var/tmp/guize-poc007-r64-20261210/localhost-key.pem",
+    "--output",
+    "evidence/POC-007/profiles/local-v1/v1/attempt-20261210T081000Z/capture",
+    "--cache-first",
+    "1024",
+    "--cache-last",
+    "131107",
+    "--request-limit",
+    "4",
+    "--window-seconds",
+    "1.25",
+    "--grant-schedule",
+    "evidence/POC-007/profiles/local-v1/v1/attempt-20261210T081000Z/grant-schedule.json",
+    "--native-transport",
+    "--transport-context",
+    "evidence/POC-007/profiles/local-v1/v1/attempt-20261210T081000Z/transport-context.json"
+  ],
+  "launchArgv": [
+    "unshare",
+    "-Urmn",
+    "/usr/bin/python3",
+    "-B",
+    "/var/tmp/guize-poc007-r64-20261210/checkout/evidence/POC-007/profiles/local-v1/v1/attempt-20261210T081000Z/run_window.py"
+  ],
+  "approvedRecords": [
+    {
+      "path": "evidence/POC-007/profiles/local-v1/v1/attempt-20261210T081000Z/profile-configuration.json",
+      "byteCount": 1276,
+      "sha256": "bbd3f9dc3635644306a7cfb5c07eb82a91f5fff908c077cbfc7cc867eedc99d1"
+    },
+    {
+      "path": "evidence/POC-007/profiles/local-v1/v1/attempt-20261210T081000Z/sample-approval.json",
+      "byteCount": 358,
+      "sha256": "5e3a43c76174efb46bf703792276964721cbc63522ea9252185719b816b1858f"
+    },
+    {
+      "path": "evidence/POC-007/profiles/local-v1/v1/attempt-20261210T081000Z/res-local-access-path.json",
+      "byteCount": 3431,
+      "sha256": "d359004cd09a5dc7daa1f22f9cacaa3bd6d11744f37d038a33c82915d449d564"
+    },
+    {
+      "path": "evidence/POC-007/profiles/local-v1/v1/attempt-20261210T081000Z/res-openlist-local.json",
+      "byteCount": 1248,
+      "sha256": "f875c5471ee7aa1acd7cbc834acd3a0f812df7e8be794241e92c966f0b8d9c0b"
+    }
+  ],
+  "reviewChecks": [
+    "Remote main, registered role and lease, candidate HEAD and Git module trees confirmed",
+    "All 121 archived files match the source Git blobs and staged native bytes",
+    "OpenList package and executable bytes, both fixture sizes and digests, and certificate digests independently verified",
+    "Certificate covers the approved window, the localhost SAN and strict trust verification were checked",
+    "Native private loopback namespace capability, approved commands, settings, four-request limit and 1.25 second window reviewed",
+    "The multipart probe measures the fixed gateway rejection, and the stale If-Range probe measures full response fallback"
+  ]
+}

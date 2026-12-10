@@ -1,0 +1,48 @@
+{
+  "case": "multipart-range",
+  "requestRange": "bytes=1024-1039,2048-2063",
+  "ifRange": null,
+  "status": 400,
+  "headers": {
+    "server": "BaseHTTP/0.6 Python/3.12.3",
+    "date": "Thu, 10 Dec 2026 08:10:10 GMT",
+    "content-length": "0",
+    "connection": "close"
+  },
+  "bodyByteCount": 0,
+  "bodySha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "capture": {
+    "peer_address": "127.0.0.1",
+    "peer_port": 29471,
+    "protocol": "TLSv1.3",
+    "cipher": "TLS_AES_256_GCM_SHA384",
+    "started_at": "2026-12-10T08:10:10.954166+00:00",
+    "connected_at": "2026-12-10T08:10:10.956632+00:00",
+    "finished_at": "2026-12-10T08:10:10.957630+00:00",
+    "request_started_at": "2026-12-10T08:10:10.956709+00:00",
+    "first_response_at": "2026-12-10T08:10:10.957555+00:00",
+    "process_id": 3331007,
+    "peak_receive_bytes": 139,
+    "raw_byte_count": 139,
+    "raw_sha256": "sha256:5f0c3ce42e1b8f25ee6c4d3ca5cd6a1bc94b71aef7db95f3aec4e9a93c0ec097",
+    "certificate_sha256": "sha256:82f0e422b2c48505b4add45789d9bf49830effe4bb86a81a89e13569c0bf58ff",
+    "verified_server_name": "localhost"
+  },
+  "gateway": {
+    "observed_at": "2026-12-10T08:10:10.956988+00:00",
+    "status": 400,
+    "decision": "invalid_range",
+    "range_header": "bytes=1024-1039,2048-2063",
+    "if_range": null,
+    "request_id": "a131f570aa3e41fbbc78056f56d3fff8",
+    "trace_id": "c0a3d475871c42ecb735616dd9ac673e",
+    "cache_hit": false,
+    "source_requested_at": null,
+    "transfer": null,
+    "reads": [],
+    "user_id": "sample-owner",
+    "grant_id": "current",
+    "cache_key": ""
+  },
+  "rawResponse": "evidence/POC-007/profiles/local-v1/v1/attempt-20261210T081000Z/supplemental/capture/playback/multipart-range.http"
+}
