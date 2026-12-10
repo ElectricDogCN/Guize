@@ -277,7 +277,7 @@ foundationTasks:
     mergeCommit: e2a7a0901785ff83d36122aeb3b18f1dbb14db2e
   - taskId: OPS-056
     title: 解除 GZ-013 对 POC-007 的启动依赖
-    status: cancelled
+    status: reserved
     completionRef: ISSUE-546
     mergeCommit: null
 waves:
