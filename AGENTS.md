@@ -419,4 +419,6 @@ OPS-027 的历史实现认证修正依据 [#257 的负责人决定](https://gith
 
 复验命令必须直接运行对应 Python 检查器、完整 tests/governance 与 make verify；生命周期/协调/verify 指定完整 validatedCommit 的 HEAD 和本任务、冻结事件内的完整基线 SHA 及本任务分支。每份原始日志以 Source Commit 和 Command 两行绑定实际测试提交和命令，末尾记录 Exit Code；正文保留实际检查器成功输出，pytest passed 数与 JUnit testcase 数一致，verify 保留全部目标链输出。机器结构校验不能单独证明日志真实性，独立审查和实际 CI 仍然必需。
 
+处于 active Program 的 Foundation 规划编辑仅在原始 `planning-revision.json` 可核验且目标从登记至取消始终符合 `before` 时，才可在独立取消 PR 中撤下自身 Active Work、更新自身取消元数据并新增取消凭证，同时保留全部既有 Evidence、完成账本和其他任务。
+
 完成后的 Evidence 修正不是第二次 Completion：base/head 均 completed；Program、Active Work、Completion Ledger 和完整 Task Spec 的 Git 字节必须不变；所有变更（含重命名两侧）仅限 evidence/<同一 TASK-ID>/**；Issue 必须保持 closed/completed。PR 分支仍需携带同一 Task ID，但不复用旧 Completion 分支或 prior Active Lease。冻结期间该修正不准入，先由治理恢复任务记录自己的 Evidence，解除后单独修正。普通 active→completed 的全部规则不变。

@@ -764,11 +764,99 @@ def stable_spec_matches(
         errors.append(f"{task_id} Task Spec shared paths do not match Active Work")
 
 
+def validate_unapplied_planning_edit_cancellation(
+    root: str, base: str, head: str, task_id: str, entry: dict[str, Any], path: str,
+    base_plan: dict[str, Any], current_plan: dict[str, Any],
+) -> None:
+    require = PLANNING.require
+    raw = PLANNING.blob(root, base, path)
+    manifest = json.loads(raw)
+    parent = manifest["reservationParent"]
+    require(manifest["schemaVersion"] == 1 and manifest["taskId"] == task_id
+            and isinstance(parent, str) and re.fullmatch(r"[0-9a-f]{40}", parent),
+            "Planning edit declaration does not bind its original registration")
+
+    task_path = find_task_path(root, task_id, base)
+    cancellation = f"evidence/{task_id}/cancellation.md"
+    metadata = {PLAN, ACTIVE, task_path}
+    allowed = metadata | {cancellation}
+    history = (PLANNING.git(root, "rev-list", "--first-parent", "--reverse", f"{parent}..{base}") or "").splitlines()
+    require(history and resolve_ref(root, f"{history[0]}^1") == parent,
+            "Planning edit declaration has no first-parent registration")
+    entries = [mapping(PLANNING.document(root, node, ACTIVE).get("tasks")).get(task_id) for node in history]
+    authority = base
+    missing = [index for index, row in enumerate(entries) if row is None]
+    if missing:
+        # Exact metadata rollbacks restore the same lease without a new
+        # registration. Authenticate the original history before the first pair.
+        require(missing[0] > 0, "Planning edit cancellation requires its original registration")
+        authority = history[missing[0] - 1]
+        require(all(PLANNING.same_json(row, entries[missing[0] - 1])
+                    for row in entries[missing[0] + 1:] if row is not None),
+                "Planning edit cancellation requires its original lease after a rollback")
+        for index in missing:
+            require(0 < index < len(history) - 1 and entries[index - 1] is not None
+                    and entries[index + 1] is not None,
+                    "Planning edit cancellation requires an exact rollback of the earlier metadata cancellation")
+            prior, attempt, restored = history[index - 1:index + 2]
+            attempt_paths = changed_files(root, prior, attempt)
+            attempted_plan = copy.deepcopy(PLANNING.document(root, prior, PLAN))
+            mapping(attempted_plan.get("foundationTasks"))[task_id]["status"] = "cancelled"
+            require(
+                not resolve_ref(root, f"{attempt}^2") and not resolve_ref(root, f"{restored}^2")
+                and attempt_paths is not None and metadata <= attempt_paths <= allowed
+                and PLANNING.same_json(attempted_plan, PLANNING.document(root, attempt, PLAN))
+                and PLANNING.same_json(registry_without_task(PLANNING.document(root, prior, ACTIVE), task_id),
+                                      PLANNING.document(root, attempt, ACTIVE))
+                and git(root, "diff", "--quiet", "--no-ext-diff", prior, restored, "--").returncode == 0,
+                "Planning edit cancellation requires an exact rollback of the earlier metadata cancellation",
+            )
+    registration, registered_parent, original = PLANNING.original_registration(root, authority, task_id)
+    require(registration == history[0] and registered_parent == parent,
+            "Planning edit declaration does not bind its original registration")
+    require(PLANNING.immutable_manifest(root, registration, head, task_id) == (path, raw),
+            "Original registered planning manifest changed in history")
+    authorized = PLANNING.registered_scope(root, authority, task_id, registration, original)
+    mutable = {"status", "agentRole", "baseSha", "lease"}
+    require(entry_without_fields(entry, mutable) == entry_without_fields(authorized, mutable),
+            "Foundation planning cancellation requires its own stable registered authority")
+
+    targets = manifest["targets"]
+    require(isinstance(targets, list) and targets and all(
+        target["kind"] == "edit-planned-task" and target["before"]["taskId"] == target["id"]
+        and target["before"]["status"] == "planned" for target in targets
+    ) and len({target["id"] for target in targets}) == len(targets),
+            "Planning edit cancellation requires original planned-task definitions")
+    for node in [parent, *history, head]:
+        if node != parent:
+            require(PLANNING.blob(root, node, path) == raw,
+                    "Original registered planning manifest changed in intermediate history")
+        tasks_at_node = PLANNING.tasks(PLANNING.document(root, node, PLAN))
+        require(all(PLANNING.same_json(tasks_at_node.get(target["id"]), target["before"]) for target in targets),
+                "Planning edit cancellation requires every target to retain its original before definition")
+
+    expected = copy.deepcopy(base_plan)
+    mapping(expected.get("foundationTasks"))[task_id]["status"] = "cancelled"
+    require(PLANNING.same_json(expected, current_plan),
+            "Planning edit cancellation may only change its Program status")
+    paths = changed_files(root, base, head)
+    require(paths is not None and LEDGER not in paths, "Planning edit cancellation must not modify the completion ledger")
+    require(paths == allowed and PLANNING.blob(root, base, cancellation) is None,
+            "Planning edit cancellation must retain all existing Evidence and only add its cancellation record")
+    prior_front, prior_body = parse_front_matter(read_ref(root, base, task_path))
+    front, body = parse_front_matter(read_ref(root, head, task_path))
+    lifecycle = {"status", "baseSha", "workBranch"}
+    require(body == prior_body
+            and yaml.safe_dump(entry_without_fields(front, lifecycle))
+            == yaml.safe_dump(entry_without_fields(prior_front, lifecycle)),
+            "Planning edit cancellation must retain the Task Spec except for cancellation metadata")
+
+
 def validate_unapplied_foundation_cancellation(
     root: str, base: str, head: str, task_id: str, base_plan: dict[str, Any],
     current_plan: dict[str, Any], entry: dict[str, Any],
 ) -> None:
-    """Verify retirement of an unused, already registered V1 split declaration."""
+    """Verify retirement of an unused, already registered planning declaration."""
     require = PLANNING.require
     require(base_plan.get("status") == current_plan.get("status") == "active",
             "Foundation planning cancellation requires an active Program")
@@ -786,6 +874,12 @@ def validate_unapplied_foundation_cancellation(
         and git(root, "diff", "--quiet", "--no-ext-diff", parents[1], head, "--").returncode == 0
     )
     require(direct or ordinary_merge, "Foundation planning cancellation requires one metadata commit on the exact target base")
+    revision = f"evidence/{task_id}/planning-revision.json"
+    if PLANNING.registered_manifest_path(root, base, task_id) == revision:
+        validate_unapplied_planning_edit_cancellation(root, base, head, task_id, entry, revision, base_plan, current_plan)
+        require(all(task_id not in row.get("dependsOn", []) for row in PLANNING.tasks(current_plan).values()),
+                "Foundation planning cancellation would leave other tasks relying on the cancelled planner")
+        return
     reservation, reservation_parent, original = PLANNING.original_registration(root, base, task_id)
     path, raw = PLANNING.immutable_manifest(root, reservation, head, task_id)
     require(path == f"evidence/{task_id}/{PLANNING.SPLIT_MANIFEST}",
