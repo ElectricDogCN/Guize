@@ -89,3 +89,72 @@ tasks:
   lease:
     acquiredAt: '2026-12-10T09:46:01+00:00'
     expiresAt: '2026-12-17T09:46:01+00:00'
+- taskId: GZ-013
+  title: 实现 M1 WebDAV→Asset→授权→ATS Range 播放垂直切片
+  owner: ElectricDogCN
+  branch: chore/GZ-013-m1-webdav-playback
+  workPackage: WP-M1
+  coordinationGroup: gz-013
+  integrationOrder: 1
+  riskLevel: high
+  issue: 563
+  status: reserved
+  coordinator: /root
+  implementer: /root
+  reviewer: /root/independent_review
+  integrator: ElectricDogCN
+  agentRole: coordinator
+  baseBranch: main
+  baseSha: 8063aae76e6d1382aaf496b2c20f6d2207a03ed9
+  programPlan: specs/coordination/program-plan.yaml
+  programTaskId: GZ-013
+  handoffPath: evidence/GZ-013/handoff.md
+  integrationStrategy: merge
+  requirementIds:
+  - REQ-V1-0001
+  - REQ-V1-0002
+  - REQ-V1-0003
+  - REQ-V1-0007
+  - REQ-V1-0008
+  - REQ-V1-0010
+  moduleIds:
+  - MOD-PLATFORM
+  - MOD-IAM
+  - MOD-SOURCE
+  - MOD-ASSET
+  - MOD-TASK
+  - MOD-AUDIT
+  - MOD-CONNECTOR
+  - MOD-PLAYER
+  - MOD-EDGE
+  producesContracts: []
+  consumesContracts:
+  - OPENAPI-V1
+  - EVENT-CATALOG-V1
+  - DATA-SCHEMA-V1
+  - ACCEPTANCE-TRACE-V1
+  - POC-03-EVIDENCE
+  - POC-05-EVIDENCE
+  - POC-07-EVIDENCE
+  dependsOn:
+  - GZ-012
+  - POC-003
+  - POC-005
+  - POC-007
+  - GZ-036
+  programWave: W12
+  exclusivePaths:
+  - backend/guize-identity-access/**
+  - backend/guize-source-management/**
+  - backend/guize-asset-catalog/**
+  - backend/guize-task-workflow/**
+  - backend/guize-audit/**
+  - plugins/connectors/webdav/**
+  - player/**
+  - edge/**
+  - tests/e2e/m1/**
+  - evidence/GZ-013/**
+  sharedPaths: []
+  lease:
+    acquiredAt: '2026-12-10T10:25:06Z'
+    expiresAt: '2026-12-17T10:25:06Z'
