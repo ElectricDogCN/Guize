@@ -1,0 +1,27 @@
+{
+  "taskId": "POC-007",
+  "pr": 558,
+  "reviewer": "dsh-host-review",
+  "conclusion": "approve",
+  "mustFix": [],
+  "head": "98d4700c518257c61fc4f8de6b2dd0a8938466ef",
+  "base": "9d7c9e6d81118d79308486ea4e870667e8f57d62",
+  "merge": "35bea37a94486ecfda19d23642362e1337e3d4f4",
+  "findings": [
+    "正式采集于 2026-12-10T08:10:02.852975Z 启动，含运行时回收于 2026-12-10T08:10:11.785959Z 退出 0，处在批准的 08:10–12:00 UTC 窗口内。local-v1 计划的八项正式测量全部通过。",
+    "多段 Range 返回空正文 HTTP 400，If-Range 落空返回 HTTP 200 和完整 64 MiB，限流在 0.744 秒内依次返回四次 HTTP 206 和一次 HTTP 429。三项结果与既有计划及现行实现一致，均有执行原件。",
+    "独立审核人 /root/independent_review 完成事前签核和事后 PASS。事后回执绑定 86 份执行原件，#558 head 的 local-v1 `--require-results` 校验退出 0。",
+    "回收回执确认无残留进程、监听端口或临时文件。#558 新增正式归档，原有档案保留；公网生产验收按原计划执行。",
+    "#558 对应 HEAD 的官方 Governance Gate #1620 全部五个作业通过。"
+  ],
+  "references": {
+    "implementationPr": "https://github.com/ElectricDogCN/Guize/pull/558",
+    "implementationCi": "https://github.com/ElectricDogCN/Guize/actions/runs/48503456881",
+    "captureSummary": "../profiles/local-v1/v1/attempt-20261210T081000Z/README.md",
+    "preflightSignoff": "../profiles/local-v1/v1/attempt-20261210T081000Z/preflight-signoff.json",
+    "result": "../profiles/local-v1/v1/attempt-20261210T081000Z/result.json",
+    "resultSignoff": "../profiles/local-v1/v1/attempt-20261210T081000Z/result-signoff.json",
+    "runtimeCleanup": "../profiles/local-v1/v1/attempt-20261210T081000Z/runtime-cleanup.json",
+    "stagingCleanup": "../profiles/local-v1/v1/attempt-20261210T081000Z/staging-cleanup.json"
+  }
+}

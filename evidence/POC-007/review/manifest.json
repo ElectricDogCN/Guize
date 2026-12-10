@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "taskId": "POC-007",
+  "source": "98d4700c518257c61fc4f8de6b2dd0a8938466ef",
+  "actualMain": "35bea37a94486ecfda19d23642362e1337e3d4f4",
+  "artifacts": [
+    {
+      "path": "evidence/POC-007/review/actual-implementation-acceptance.json",
+      "canonicalByteCount": 1919,
+      "canonicalSha256": "6be6451dfccdb06384025f775fa74c429be420ef141b6a2ff45b50519bb6abf7"
+    }
+  ]
+}
