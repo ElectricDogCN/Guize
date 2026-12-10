@@ -48,3 +48,44 @@ tasks:
   lease:
     acquiredAt: '2026-12-08T07:48:23Z'
     expiresAt: '2026-12-15T07:48:23Z'
+- taskId: OPS-057
+  issue: 561
+  title: 允许取消从未实施的已登记规划修订
+  status: reserved
+  riskLevel: medium
+  owner: ElectricDogCN
+  coordinator: /root
+  implementer: /root
+  reviewer: dsh-host-review
+  integrator: ElectricDogCN
+  agentRole: coordinator
+  branch: chore/OPS-057-planning-cancellation
+  baseBranch: main
+  baseSha: d483ddd289bba5469eee7b35f7f9de3ef3cf52dd
+  workPackage: WP-M0-01
+  programPlan: specs/coordination/program-plan.yaml
+  programTaskId: OPS-057
+  programWave: FOUNDATION
+  requirementIds:
+  - REQ-V1-0010
+  moduleIds:
+  - MOD-GOV
+  producesContracts: []
+  consumesContracts:
+  - CONTRACT-PROGRAM-PLAN
+  - CONTRACT-TASK-SPEC
+  - CONTRACT-ACTIVE-WORK
+  coordinationGroup: unused-planning-revision-cancellation
+  dependsOn:
+  - GZ-003
+  exclusivePaths:
+  - AGENTS.md
+  - scripts/check-program-plan-transitions.py
+  - tests/governance/test_program_plan_transitions.py
+  sharedPaths: []
+  handoffPath: evidence/OPS-057/handoff.md
+  integrationStrategy: merge
+  integrationOrder: 48
+  lease:
+    acquiredAt: '2026-12-10T09:46:01+00:00'
+    expiresAt: '2026-12-17T09:46:01+00:00'

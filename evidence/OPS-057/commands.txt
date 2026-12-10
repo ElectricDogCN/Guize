@@ -1,0 +1,7 @@
+python -m pytest tests/governance/test_program_plan_transitions.py tests/governance/test_active_metadata_scope.py tests/governance/test_program_lifecycle_guards.py -q
+python scripts/check-task-file.py --task OPS-057
+python scripts/check-evidence.py --task OPS-057
+git diff --check origin/main...HEAD
+python scripts/check-program-plan-transitions.py --base-ref origin/main --head-ref HEAD --task OPS-057 --branch-name chore/OPS-057-planning-cancellation
+python scripts/run-program-lifecycle-gate.py --base-ref origin/main --head-ref HEAD --task OPS-057 --branch-name chore/OPS-057-planning-cancellation
+python scripts/run-agent-coordination-gate.py --base-ref origin/main --head-ref HEAD --task OPS-057 --branch-name chore/OPS-057-planning-cancellation
