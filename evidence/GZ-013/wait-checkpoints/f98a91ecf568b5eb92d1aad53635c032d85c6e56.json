@@ -1,0 +1,7 @@
+{
+    "reason":  "scope metadata does not list the lifecycle paths; returning to reserved to repair the allowed-scope list",
+    "sourceCommit":  "f98a91ecf568b5eb92d1aad53635c032d85c6e56",
+    "priorStatus":  "in_progress",
+    "taskId":  "GZ-013",
+    "resumeWhen":  "allowed range lists the lifecycle paths and the task is re-activated"
+}
