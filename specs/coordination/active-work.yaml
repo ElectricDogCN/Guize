@@ -90,7 +90,7 @@ tasks:
     acquiredAt: '2026-12-10T09:46:01+00:00'
     expiresAt: '2026-12-17T09:46:01+00:00'
 - taskId: GZ-013
-  status: blocked
+  status: reserved
   agentRole: implementer
   title: 实现 M1 WebDAV→Asset→授权→ATS Range 播放垂直切片
   owner: ElectricDogCN

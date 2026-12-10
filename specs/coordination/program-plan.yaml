@@ -1189,7 +1189,7 @@ tasks:
   - taskId: GZ-013
     title: 实现 M1 WebDAV→Asset→授权→ATS Range 播放垂直切片
     kind: vertical-slice
-    status: blocked
+    status: reserved
     workPackage: WP-M1
     riskLevel: high
     ownerRole: task-owner-agent
