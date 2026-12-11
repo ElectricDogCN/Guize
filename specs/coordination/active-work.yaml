@@ -90,8 +90,8 @@ tasks:
     acquiredAt: '2026-12-10T09:46:01+00:00'
     expiresAt: '2026-12-17T09:46:01+00:00'
 - taskId: GZ-013
-  status: in_progress
-  agentRole: implementer
+  status: review
+  agentRole: reviewer
   title: 实现 M1 WebDAV→Asset→授权→ATS Range 播放垂直切片
   owner: ElectricDogCN
   branch: chore/GZ-013-m1-webdav-playback
@@ -105,7 +105,7 @@ tasks:
   reviewer: /root/independent_review
   integrator: ElectricDogCN
   baseBranch: main
-  baseSha: 0a1d3f40b22da27ce11ec377d4aaf694dae6a19e
+  baseSha: cde5dc8586fcefe120c502c65922d5d68f1a935c
   programPlan: specs/coordination/program-plan.yaml
   programTaskId: GZ-013
   handoffPath: evidence/GZ-013/handoff.md
