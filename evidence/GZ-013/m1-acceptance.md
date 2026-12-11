@@ -27,3 +27,24 @@
 ATS 逐请求日志中的入站及转发 Range/If-Range 一致，九次媒体事务均由应用生成响应且为 `TCP_MISS`。应用响应均带 `Cache-Control: no-store`。OpenList 原生 WebDAV 访问日志包含同步时的 PROPFIND、HEAD 和样本探测 GET，以及三次播放 GET。按 trace 对照 [真实联验原始输出](test-results/wsl-ats-e2e.txt)，其中包含 ATS 版本、实际应用配置、逐请求日志和测试退出码。[本地复跑入口](../../edge/ats/README.md)。
 
 正式 exitGate 后续需完成 PostgreSQL 持久化与正式 IAM/OpenBao 的部署联验，覆盖浏览器播放器在实际链路上的 seek、授权失效及适用的缓存隔离和真实来源故障。还需核验 AssetVersion/ACL、受限输入引用及 Task 到六帧流程的交接，再走独立 Review、合入与完成登记。
+
+## 第 74 轮 PostgreSQL + OpenList + ATS 联验
+
+WSL Ubuntu 上使用隔离 PostgreSQL 16.16、既定 OpenList v4.2.6 和 ATS 9.2.3。实测源码为 `fa4e76d6becdc1853770e4269f8dc5a5bbf6d754`。Flyway 为测试库和联验库分别应用 V13，应用重启时校验历史并复用同一数据库。
+
+| 场景 | 实测 |
+| --- | --- |
+| PG 集成 | 两项通过，覆盖跨连接并发登记、重复观察与签发、请求冲突、跨主体拒绝、过期边界、重复撤权及重开后的授权状态 |
+| 联验中的登记与同步重放 | 应用重启前重放同步任务，使用新键再次同步相同对象。重启后以原登记键获得同一来源，只列出一个来源对象和一个资产版本 |
+| 联验中的 Range 和授权 | 同一签发键重复返回同一计划。三次 206 各返回固定 48 字节，每次增加一次 OpenList GET。越界 416、失配 412，以及匿名、跨主体、过期和撤权后的 403 均增加零次 GET |
+| 联验后的数据库 | Flyway V13 已应用，来源 1 行、版本 1 行、播放计划 2 行（已撤权 1 行）。关闭脚本时 PostgreSQL 实例正常停止 |
+| 默认实现回归 | 无 PG 的模拟 WebDAV 端到端通过。默认 Maven 测试按环境条件跳过两项 PG 用例 |
+
+迁移属于 [M1 模块内资源](../../backend/guize-source-management/src/main/resources/db/migration/V13__create_local_m1_playback_state.sql)。MOD-DATA 后续统一搬入全局迁移目录，届时沿用原 SQL 和表结构。[启动说明](../../edge/ats/README.md) · [原始联验日志](test-results/wsl-r74-postgres-ats.txt) · [默认实现](test-results/wsl-r74-memory-webdav.txt) · [插件回归](test-results/wsl-r74-webdav-plugin.txt)。
+
+### GZ-013 剩余验收
+
+- 正式部署中对接 IAM/OpenBao，验证实际用户、资产 ACL、凭据引用、step-up 与授权审计。
+- 用浏览器播放器在部署链路验证 seek、授权失效、启用后的 ATS 缓存隔离及真实来源故障。
+- 验证 AssetVersion/ACL、受限输入引用和可恢复 Task 的六帧流程交接。当前同步任务及其命令回执的状态随应用进程退出。
+- 复核正式部署迁移与恢复、完成独立 Review、获批合入并办理 GZ-013 完成登记。

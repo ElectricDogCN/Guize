@@ -120,9 +120,10 @@ class M1PlaybackCase(unittest.TestCase):
                    GUIZE_WEBDAV_BASIC_USER=DAV_USER, GUIZE_WEBDAV_BASIC_PASSWORD=DAV_PASSWORD,
                    GUIZE_M1_CONNECTOR_PATH=str(ROOT / "plugins/connectors/webdav/package"))
         java = str(Path(os.environ["JAVA_HOME"]) / "bin/java") if "JAVA_HOME" in os.environ else "java"
+        profile = ["--spring.profiles.active=postgres"] if os.environ.get("M1_APP_PROFILE") == "postgres" else []
         proc = subprocess.Popen([java, "-jar", str(JAR), "--server.port=0", "--server.address=127.0.0.1",
                                  "--guize.m1.grant-seconds=8",
-                                 "--spring.output.ansi.enabled=never"],
+                                 "--spring.output.ansi.enabled=never", *profile],
                                 cwd=ROOT, env=env, stdout=log, stderr=subprocess.STDOUT)
         self.addCleanup(self.close_java, proc, log)
         until = time.monotonic() + 45
@@ -131,7 +132,7 @@ class M1PlaybackCase(unittest.TestCase):
             ready = re.search(r"Tomcat started on port (\d+)", output)
             if ready:
                 self.api = "http://127.0.0.1:" + ready.group(1)
-                return
+                return proc
             time.sleep(.15)
         self.fail("The source management application did not start")
 
