@@ -16,20 +16,19 @@ final class LocalSourceSync implements AutoCloseable {
     private static final int MAX_SOURCES = 32;
     private static final int MAX_TASKS = 1024;
 
-    private final Map<String, Source> sources = new HashMap<>();
-    private final Map<String, Registration> registrations = new HashMap<>();
     private final Map<Command, Sync> commands = new HashMap<>();
     private final Map<String, SourceSyncTask> tasks = new HashMap<>();
-    private final Map<String, Version> latest = new HashMap<>();
     private final Map<String, Sync> active = new HashMap<>();
     private final ThreadPoolExecutor worker = new ThreadPoolExecutor(1, 1, 0, TimeUnit.SECONDS,
             new ArrayBlockingQueue<>(MAX_SOURCES));
     private final LocalAssetCatalog catalog;
     private final WebDavBridge bridge;
+    private final SourceRegistry registry;
 
-    LocalSourceSync(LocalAssetCatalog catalog, WebDavBridge bridge) {
+    LocalSourceSync(LocalAssetCatalog catalog, WebDavBridge bridge, SourceRegistry registry) {
         this.catalog = catalog;
         this.bridge = bridge;
+        this.registry = registry;
     }
 
     synchronized Source register(String actor, String key, Draft draft) {
@@ -37,20 +36,21 @@ final class LocalSourceSync implements AutoCloseable {
                 || !bridge.matches(draft.endpoint(), draft.root(), draft.credentialReference())) {
             throw new Rejected(Reason.POLICY_BLOCKED);
         }
-        Registration previous = registrations.get(key);
-        if (previous != null) {
-            if (!previous.draft().equals(draft)) {
-                throw new Rejected(Reason.COMMAND_CONFLICT);
+        return registry.write(() -> {
+            Registration previous = registry.byKey(actor, key);
+            if (previous != null) {
+                if (!previous.draft().equals(draft)) {
+                    throw new Rejected(Reason.COMMAND_CONFLICT);
+                }
+                return previous.source();
             }
-            return previous.source();
-        }
-        if (sources.size() >= MAX_SOURCES) {
-            throw new Rejected(Reason.CAPACITY);
-        }
-        Source source = new Source(id("src_"), draft.name(), actor, draft.credentialReference());
-        sources.put(source.id(), source);
-        registrations.put(key, new Registration(draft, source));
-        return source;
+            if (registry.count() >= MAX_SOURCES) {
+                throw new Rejected(Reason.CAPACITY);
+            }
+            Source source = new Source(id("src_"), draft.name(), actor, draft.credentialReference());
+            registry.save(key, new Registration(draft, source));
+            return source;
+        });
     }
 
     synchronized SourceSyncTask enqueue(String actor, String sourceId, String key, String mode) {
@@ -74,7 +74,7 @@ final class LocalSourceSync implements AutoCloseable {
             commands.put(command, current);
             return current.task();
         }
-        Version prior = latest.get(sourceId);
+        Version prior = catalog.latestForSource(actor, sourceId);
         Sync sync = new Sync(mode, new SourceSyncTask(actor, prior == null ? null : prior.id()));
         try {
             worker.execute(() -> run(source, sync.task()));
@@ -101,7 +101,7 @@ final class LocalSourceSync implements AutoCloseable {
 
     synchronized Version latest(String actor, String sourceId) {
         get(actor, sourceId);
-        return latest.get(sourceId);
+        return catalog.latestForSource(actor, sourceId);
     }
 
     synchronized void authorizeVersionSource(String actor, Content content) {
@@ -113,13 +113,8 @@ final class LocalSourceSync implements AutoCloseable {
         try {
             WebDavBridge.Observation observed = bridge.discover();
             synchronized (this) {
-                Version prior = latest.get(source.id());
-                String sourceObjectId = prior != null && prior.content().locator().equals(observed.locator())
-                        ? prior.sourceObjectId() : id("sob_");
-                Version version = catalog.observe(sourceObjectId, source.owner(),
-                        new Content(source.id(), observed.locator(), observed.size_bytes(), observed.etag(),
-                                observed.header_sha256()));
-                latest.put(source.id(), version);
+                catalog.observeSource(source.owner(), new Content(source.id(), observed.locator(),
+                        observed.size_bytes(), observed.etag(), observed.header_sha256()));
                 task.finish(true);
                 active.remove(source.id());
             }
@@ -132,12 +127,17 @@ final class LocalSourceSync implements AutoCloseable {
     }
 
     private Source get(String actor, String sourceId) {
-        Source source = sources.get(sourceId);
-        if (source == null) {
+        Registration registered = registry.byId(sourceId);
+        if (registered == null) {
             throw new Rejected(Reason.NOT_FOUND);
         }
+        Source source = registered.source();
         if (!actor.equals(source.owner())) {
             throw new Rejected(Reason.DENIED);
+        }
+        Draft draft = registered.draft();
+        if (!bridge.matches(draft.endpoint(), draft.root(), draft.credentialReference())) {
+            throw new Rejected(Reason.POLICY_BLOCKED);
         }
         return source;
     }
@@ -157,7 +157,7 @@ final class LocalSourceSync implements AutoCloseable {
     record Source(String id, String name, String owner, String credentialReference) {
     }
 
-    private record Registration(Draft draft, Source source) {
+    record Registration(Draft draft, Source source) {
     }
 
     private record Command(String sourceId, String key) {

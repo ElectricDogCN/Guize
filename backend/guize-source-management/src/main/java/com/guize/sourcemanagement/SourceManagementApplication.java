@@ -11,13 +11,16 @@ import java.time.Duration;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.autoconfigure.flyway.FlywayAutoConfiguration;
 import org.springframework.boot.autoconfigure.jackson.Jackson2ObjectMapperBuilderCustomizer;
+import org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration;
 import org.springframework.boot.web.server.ConfigurableWebServerFactory;
 import org.springframework.boot.web.server.WebServerFactoryCustomizer;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Import;
+import org.springframework.context.annotation.Profile;
 
-@SpringBootApplication
+@SpringBootApplication(exclude = {DataSourceAutoConfiguration.class, FlywayAutoConfiguration.class})
 @Import(LocalPlaybackEndpoint.class)
 public class SourceManagementApplication {
     public static void main(String[] arguments) {
@@ -43,9 +46,16 @@ public class SourceManagementApplication {
     }
 
     @Bean
+    @Profile("!postgres")
     LocalAssetCatalog localCatalog(LocalPlaybackIdentity identity,
                                    @Value("${guize.m1.grant-seconds:120}") int lifetime) {
         return new LocalAssetCatalog(Clock.systemUTC(), Duration.ofSeconds(lifetime), identity::canAccessPrivateAsset);
+    }
+
+    @Bean
+    @Profile("!postgres")
+    SourceRegistry localSourceRegistry() {
+        return new SourceRegistry.Memory();
     }
 
     @Bean
@@ -57,7 +67,7 @@ public class SourceManagementApplication {
     }
 
     @Bean(destroyMethod = "close")
-    LocalSourceSync localSourceSync(LocalAssetCatalog catalog, WebDavBridge bridge) {
-        return new LocalSourceSync(catalog, bridge);
+    LocalSourceSync localSourceSync(LocalAssetCatalog catalog, WebDavBridge bridge, SourceRegistry registry) {
+        return new LocalSourceSync(catalog, bridge, registry);
     }
 }

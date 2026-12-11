@@ -57,9 +57,9 @@ class TestAtsPlayback(M1PlaybackCase):
         scratch = tempfile.TemporaryDirectory(prefix="guize-m1-")
         self.addCleanup(scratch.cleanup)
         self.work = Path(scratch.name)
+        self.postgres = os.environ.get("M1_APP_PROFILE") == "postgres"
         self.start_openlist()
-        self.start_java()
-        self.start_ats()
+        self.java = self.start_java()
 
     def start_openlist(self):
         binary = Path(os.environ["M1_OPENLIST_BINARY"]).resolve(strict=True)
@@ -189,6 +189,21 @@ class TestAtsPlayback(M1PlaybackCase):
         accepted, _ = self.request("sync OpenList", source + ":sync", 202, data={"mode": "INCREMENTAL"},
                                    method="POST", key="ats_sync_command", schema="TaskAcceptedEnvelope")
         self.finish_task(accepted["data"])
+        if self.postgres:
+            replay, _ = self.request("replay completed sync", source + ":sync", 202, data={"mode": "INCREMENTAL"},
+                                     method="POST", key="ats_sync_command", schema="TaskAcceptedEnvelope")
+            self.assertEqual(replay["data"], accepted["data"])
+            refreshed, _ = self.request("resync unchanged OpenList", source + ":sync", 202,
+                                         data={"mode": "INCREMENTAL"}, method="POST", key="ats_sync_second_cmd",
+                                         schema="TaskAcceptedEnvelope")
+            self.finish_task(refreshed["data"])
+            stop_process(self.java)
+            self.start_java()
+            print("Restarted Java with the same isolated PostgreSQL database", flush=True)
+            reopened, _ = self.request("replay registration after restart", create, 201, data=draft, method="POST",
+                                       key="ats_source_command", headers={"X-Step-Up-Proof": OWNER_PROOF},
+                                       schema="DataSourceEnvelope")
+            self.assertEqual(reopened["data"]["id"], registered["data"]["id"])
         inventory, _ = self.request("list OpenList source objects", source + "/objects", 200, schema="SourceObjectPage")
         [obj] = inventory["data"]["items"]
         self.assertEqual(obj["sizeBytes"], len(SAMPLE))
@@ -197,6 +212,7 @@ class TestAtsPlayback(M1PlaybackCase):
         [version] = versions["data"]["items"]
         self.assertEqual(version["originSourceObjectId"], obj["id"])
         self.assertEqual(version["contentLength"], len(SAMPLE))
+        self.start_ats()
 
         def issue(key):
             envelope, _ = self.request("sign playback plan", asset + "/playback-plans", 201, method="POST", key=key,
@@ -235,6 +251,8 @@ class TestAtsPlayback(M1PlaybackCase):
             return body, returned
 
         grant = issue("ats_owner_plan_01")
+        if self.postgres:
+            self.assertEqual(issue("ats_owner_plan_01"), grant)
         read("ATS authorized range", 206, grant)
         read("ATS matching If-Range", 206, grant, if_range=obj["etag"])
         read("ATS cross-subject replay", 403, grant, actor=VIEWER)

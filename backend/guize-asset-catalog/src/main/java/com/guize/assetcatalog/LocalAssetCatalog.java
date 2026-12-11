@@ -7,76 +7,119 @@ import java.security.SecureRandom;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
-import java.util.ArrayList;
+import java.time.temporal.ChronoUnit;
 import java.util.Base64;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.UUID;
 import java.util.function.BiPredicate;
 import javax.crypto.Mac;
 import javax.crypto.spec.SecretKeySpec;
+import javax.sql.DataSource;
 
 /** Asset versions and private direct-play grants for the isolated M1 application. */
 public final class LocalAssetCatalog {
     private static final int MAX_VERSIONS_PER_OBJECT = 100;
     private static final int MAX_GRANTS = 1024;
 
-    private final Map<String, Asset> assets = new HashMap<>();
-    private final Map<String, Asset> bySourceObject = new HashMap<>();
-    private final Map<String, Issued> grants = new HashMap<>();
-    private final Map<Command, Issued> issuedByCommand = new HashMap<>();
-    private final byte[] signingKey = new SecureRandom().generateSeed(32);
+    private final AssetState state;
+    private final byte[] signingKey;
     private final Clock clock;
     private final Duration grantLifetime;
     private final BiPredicate<String, String> privateAssetAcl;
 
     public LocalAssetCatalog(Clock clock, Duration grantLifetime, BiPredicate<String, String> privateAssetAcl) {
+        this(clock, grantLifetime, privateAssetAcl, new MemoryAssetState(), new SecureRandom().generateSeed(32));
+    }
+
+    public static LocalAssetCatalog postgres(Clock clock, Duration grantLifetime,
+                                              BiPredicate<String, String> privateAssetAcl,
+                                              DataSource dataSource, byte[] signingKey) {
+        return new LocalAssetCatalog(clock, grantLifetime, privateAssetAcl, new PostgresAssetState(dataSource),
+                signingKey);
+    }
+
+    private LocalAssetCatalog(Clock clock, Duration grantLifetime, BiPredicate<String, String> privateAssetAcl,
+                              AssetState state, byte[] signingKey) {
         if (grantLifetime.isNegative() || grantLifetime.isZero() || grantLifetime.compareTo(Duration.ofMinutes(5)) > 0) {
             throw new IllegalArgumentException("Invalid grant lifetime");
         }
+        if (signingKey.length != 32) {
+            throw new IllegalArgumentException("Expected 32 bytes of playback signing material");
+        }
+        this.signingKey = signingKey.clone();
+        this.state = state;
         this.clock = clock;
         this.grantLifetime = grantLifetime;
         this.privateAssetAcl = privateAssetAcl;
     }
 
     public synchronized Version observe(String sourceObjectId, String owner, Content content) {
-        Asset asset = bySourceObject.get(sourceObjectId);
-        if (asset == null) {
-            asset = new Asset(id("ast_"), owner);
-            bySourceObject.put(sourceObjectId, asset);
-            assets.put(asset.id(), asset);
+        return state.write(() -> observeVersion(sourceObjectId, owner, content, state.latestForObject(sourceObjectId)));
+    }
+
+    public synchronized Version observeSource(String owner, Content content) {
+        return state.write(() -> {
+            OwnedVersion previous = state.latestForSource(content.sourceId());
+            if (previous != null && previous.version().content().locator().equals(content.locator())) {
+                return observeVersion(previous.version().sourceObjectId(), owner, content, previous);
+            }
+            return observeVersion(id("sob_"), owner, content, null);
+        });
+    }
+
+    public synchronized Version latestForSource(String actor, String sourceId) {
+        OwnedVersion latest = state.latestForSource(sourceId);
+        if (latest == null) {
+            return null;
         }
-        List<Version> versions = asset.versions();
-        if (!versions.isEmpty()) {
-            Version previous = versions.get(versions.size() - 1);
+        requireAccess(actor, latest.owner());
+        return latest.version();
+    }
+
+    private Version observeVersion(String sourceObjectId, String owner, Content content, OwnedVersion latest) {
+        String assetId = id("ast_");
+        int number = 1;
+        if (latest != null) {
+            Version previous = latest.version();
+            requireAccess(owner, latest.owner());
+            if (!content.sourceId().equals(previous.content().sourceId())) {
+                throw new Rejected(Reason.DENIED);
+            }
             if (previous.content().equals(content)) {
                 return previous;
             }
+            assetId = previous.assetId();
+            number = previous.number() + 1;
         }
-        if (versions.size() >= MAX_VERSIONS_PER_OBJECT) {
+        if (number > MAX_VERSIONS_PER_OBJECT) {
             throw new Rejected(Reason.CAPACITY);
         }
-        Version next = new Version(id("ver_"), asset.id(), sourceObjectId, versions.size() + 1,
-                clock.instant(), id("rnd_"), content);
-        versions.add(next);
+        Version next = new Version(id("ver_"), assetId, sourceObjectId, number,
+                clock.instant().truncatedTo(ChronoUnit.MICROS), id("rnd_"), content);
+        state.saveVersion(new OwnedVersion(owner, next));
         return next;
     }
 
     public synchronized List<Version> versions(String actor, String assetId) {
-        return List.copyOf(authorizedAsset(actor, assetId).versions());
+        authorizeAsset(actor, assetId);
+        return state.versions(assetId);
     }
 
     public synchronized PlaybackPlan issue(String actor, String assetId, PlaybackRequest request, String key) {
-        Asset asset = authorizedAsset(actor, assetId);
-        Version version = asset.versions().stream().filter(v -> v.id().equals(request.versionId())).findFirst()
+        return state.write(() -> issuePlan(actor, assetId, request, key));
+    }
+
+    private PlaybackPlan issuePlan(String actor, String assetId, PlaybackRequest request, String key) {
+        authorizeAsset(actor, assetId);
+        List<Version> versions = state.versions(assetId);
+        Version version = versions.stream().filter(v -> v.id().equals(request.versionId())).findFirst()
                 .orElseThrow(() -> new Rejected(Reason.NOT_FOUND));
-        if (!version.equals(asset.versions().get(asset.versions().size() - 1))
+        if (!version.equals(versions.get(versions.size() - 1))
                 || !request.protocols().contains("RANGE") || !request.codecs().contains("H264")) {
             throw new Rejected(Reason.UNSUPPORTED);
         }
         Command command = new Command(actor, assetId, key);
-        Issued previous = issuedByCommand.get(command);
+        Issued previous = state.issued(command);
         if (previous != null) {
             if (!previous.request().equals(request)) {
                 throw new Rejected(Reason.CONFLICT);
@@ -89,32 +132,32 @@ public final class LocalAssetCatalog {
             }
             return plan(previous);
         }
-        if (grants.size() >= MAX_GRANTS) {
+        if (state.grantCount() >= MAX_GRANTS) {
             throw new Rejected(Reason.CAPACITY);
         }
         String grantId = id("grt_");
-        Issued issued = new Issued(grantId, command, clock.instant().plus(grantLifetime), version, request, false);
-        grants.put(grantId, issued);
-        issuedByCommand.put(command, issued);
+        Issued issued = new Issued(grantId, command, clock.instant().plus(grantLifetime).truncatedTo(ChronoUnit.MICROS),
+                version, request, false);
+        state.saveGrant(issued);
         return plan(issued);
     }
 
     public synchronized void revoke(String actor, String grantId) {
-        Issued issued = grants.get(grantId);
-        if (issued == null) {
-            throw new Rejected(Reason.NOT_FOUND);
-        }
-        if (!issued.command().actor().equals(actor)) {
-            throw new Rejected(Reason.DENIED);
-        }
-        Issued revoked = new Issued(grantId, issued.command(), issued.expiresAt(), issued.version(),
-                issued.request(), true);
-        grants.put(grantId, revoked);
-        issuedByCommand.put(issued.command(), revoked);
+        state.write(() -> {
+            Issued issued = state.grant(grantId);
+            if (issued == null) {
+                throw new Rejected(Reason.NOT_FOUND);
+            }
+            if (!issued.command().actor().equals(actor)) {
+                throw new Rejected(Reason.DENIED);
+            }
+            state.revoke(issued);
+            return null;
+        });
     }
 
     public synchronized Version authorizeRange(String actor, String grantId, String renditionId, String presented) {
-        Issued issued = grants.get(grantId);
+        Issued issued = state.grant(grantId);
         if (issued == null || issued.revoked() || !issued.command().actor().equals(actor)
                 || !issued.version().renditionId().equals(renditionId) || presented == null
                 || !MessageDigest.isEqual(signature(issued).getBytes(StandardCharsets.US_ASCII),
@@ -124,7 +167,7 @@ public final class LocalAssetCatalog {
         if (!clock.instant().isBefore(issued.expiresAt())) {
             throw new Rejected(Reason.EXPIRED);
         }
-        authorizedAsset(actor, issued.version().assetId());
+        authorizeAsset(actor, issued.version().assetId());
         return issued.version();
     }
 
@@ -148,32 +191,32 @@ public final class LocalAssetCatalog {
         }
     }
 
-    private Asset authorizedAsset(String actor, String assetId) {
-        Asset asset = assets.get(assetId);
-        if (asset == null) {
+    private void authorizeAsset(String actor, String assetId) {
+        String owner = state.owner(assetId);
+        if (owner == null) {
             throw new Rejected(Reason.NOT_FOUND);
         }
-        if (!privateAssetAcl.test(actor, asset.owner())) {
+        requireAccess(actor, owner);
+    }
+
+    private void requireAccess(String actor, String owner) {
+        if (!privateAssetAcl.test(actor, owner)) {
             throw new Rejected(Reason.DENIED);
         }
-        return asset;
     }
 
     private static String id(String prefix) {
         return prefix + UUID.randomUUID().toString().replace("-", "");
     }
 
-    private record Asset(String id, String owner, List<Version> versions) {
-        Asset(String id, String owner) {
-            this(id, owner, new ArrayList<>());
-        }
+    record OwnedVersion(String owner, Version version) {
     }
 
-    private record Command(String actor, String assetId, String key) {
+    record Command(String actor, String assetId, String key) {
     }
 
-    private record Issued(String id, Command command, Instant expiresAt, Version version,
-                          PlaybackRequest request, boolean revoked) {
+    record Issued(String id, Command command, Instant expiresAt, Version version,
+                  PlaybackRequest request, boolean revoked) {
     }
 
     public record Content(String sourceId, String locator, long length, String etag, String headerSha256) {

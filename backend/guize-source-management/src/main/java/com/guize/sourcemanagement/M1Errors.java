@@ -5,8 +5,10 @@ import com.guize.assetcatalog.LocalPlaybackEndpoint;
 import com.guize.assetcatalog.M1Response;
 import jakarta.servlet.http.HttpServletRequest;
 import java.util.Map;
+import org.springframework.dao.DataAccessException;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.transaction.TransactionException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
@@ -21,6 +23,11 @@ final class M1Errors {
     @ExceptionHandler(WebDavBridge.Unavailable.class)
     ResponseEntity<?> sourceUnavailable() {
         return failure(new M1Response.Failure(503, "SOURCE_UNAVAILABLE"));
+    }
+
+    @ExceptionHandler({DataAccessException.class, TransactionException.class})
+    ResponseEntity<?> persistenceUnavailable() {
+        return failure(new M1Response.Failure(503, "INTERNAL_UNAVAILABLE"));
     }
 
     @ExceptionHandler(LocalSourceSync.Rejected.class)
