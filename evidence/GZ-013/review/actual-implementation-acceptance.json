@@ -1,0 +1,136 @@
+{
+  "taskId": "GZ-013",
+  "issue": 563,
+  "reviewer": "dsh-host-review",
+  "conclusion": "approve",
+  "mustFix": [],
+  "reviewedMain": "cde5dc8586fcefe120c502c65922d5d68f1a935c",
+  "workBranch": "chore/GZ-013-m1-webdav-playback",
+  "findings": [
+    "固定样本经真实 OpenList v4.2.6 WebDAV 归一为 AssetVersion，由 ACL 签发授权，经 ATS 9.2.3 返回与来源一致的 Range 字节。Chromium 实测播放、seek、续签与撤权（#571、#573）。",
+    "PostgreSQL 16.16 应用 Flyway V13，重启后来源、资产版本、幂等登记和撤权数据一致（#572）。",
+    "OpenList 遭 SIGKILL 后，同步任务进入 FAILED / SOURCE_UNAVAILABLE，数据库中版本数为 0。恢复后幂等重试只写入 1 个版本。播放期间发生来源故障时，ATS 返回 503，响应中没有损坏的媒体字节（#574）。",
+    "ATS 遵守应用的 no-store 响应指令。相同媒体 URL 和 Range 的跨主体请求无法读取已授权主体的字节（#574）。",
+    "六帧流程的 AssetVersion、ACL、受限输入引用与 Task 基础已完成只读交接。在隔离 PostgreSQL 和真实 WebDAV 来源上演练了 V13 迁移回退至 V12 以及版本数据与来源的恢复（#575）。",
+    "在 #570–#575 各自的实现 HEAD 上，所有已触发的官方工作流均成功。各次运行见 implementationChecks。"
+  ],
+  "nonBlockingFollowUps": [
+    "正式 IAM/OpenBao 部署联验留待后续任务。本地联验使用本地 ACL 提供者。",
+    "播放签发暂由 guize-asset-catalog 承担。MOD-MEDIA 尚未立项。",
+    "首次同步的 inputVersionId 仍使用哨兵值。后续修改契约，使该字段可空。"
+  ],
+  "references": {
+    "acceptance": "../m1-acceptance.md",
+    "localCommands": "../commands.txt",
+    "handoff": "../handoff.md",
+    "webdavAts": "../test-results/wsl-ats-e2e.txt",
+    "postgres": "../test-results/wsl-r74-postgres-ats.txt",
+    "browser": "../test-results/wsl-r75-browser.txt",
+    "faultAndCache": "../test-results/wsl-r76-fault-cache.txt",
+    "rollback": "../test-results/wsl-r77-rollback.txt"
+  },
+  "implementationChecks": [
+    {
+      "pr": 570,
+      "head": "9df2545aac76b99a8cd60d1e531a06acb2a73d65",
+      "workflows": [
+        {
+          "name": "Language CI",
+          "conclusion": "success",
+          "url": "https://github.com/ElectricDogCN/Guize/actions/runs/48751269194"
+        },
+        {
+          "name": "Governance Gate",
+          "conclusion": "success",
+          "url": "https://github.com/ElectricDogCN/Guize/actions/runs/48751269206"
+        }
+      ]
+    },
+    {
+      "pr": 571,
+      "head": "a6ce9752753f638c5621f70b4127d374769a66f5",
+      "workflows": [
+        {
+          "name": "Governance Gate",
+          "conclusion": "success",
+          "url": "https://github.com/ElectricDogCN/Guize/actions/runs/48836296746"
+        }
+      ]
+    },
+    {
+      "pr": 572,
+      "head": "d6c977efd60a5740f0d1e9e55985107be4a4144f",
+      "workflows": [
+        {
+          "name": "Language CI",
+          "conclusion": "success",
+          "url": "https://github.com/ElectricDogCN/Guize/actions/runs/48843989300"
+        },
+        {
+          "name": "Governance Gate",
+          "conclusion": "success",
+          "url": "https://github.com/ElectricDogCN/Guize/actions/runs/48843989210"
+        }
+      ]
+    },
+    {
+      "pr": 573,
+      "head": "4c239a8cf485133be2d3f92a92a862b6922e224a",
+      "workflows": [
+        {
+          "name": "Language CI",
+          "conclusion": "success",
+          "url": "https://github.com/ElectricDogCN/Guize/actions/runs/48851994177"
+        },
+        {
+          "name": "Governance Gate",
+          "conclusion": "success",
+          "url": "https://github.com/ElectricDogCN/Guize/actions/runs/48851994544"
+        }
+      ]
+    },
+    {
+      "pr": 574,
+      "head": "7f7a70ffa1ea3ace56d12edb0e4389bb2264e16c",
+      "workflows": [
+        {
+          "name": "Governance Gate",
+          "conclusion": "success",
+          "url": "https://github.com/ElectricDogCN/Guize/actions/runs/48860237587"
+        },
+        {
+          "name": "Language CI",
+          "conclusion": "success",
+          "url": "https://github.com/ElectricDogCN/Guize/actions/runs/48860237604"
+        }
+      ]
+    },
+    {
+      "pr": 575,
+      "head": "30702777c1ac5ae3a1cbfb73541ea367fc00368f",
+      "workflows": [
+        {
+          "name": "Language CI",
+          "conclusion": "success",
+          "url": "https://github.com/ElectricDogCN/Guize/actions/runs/48866830484"
+        },
+        {
+          "name": "Governance Gate",
+          "conclusion": "success",
+          "url": "https://github.com/ElectricDogCN/Guize/actions/runs/48866830506"
+        }
+      ]
+    }
+  ],
+  "transition": {
+    "from": "in_progress",
+    "to": "review",
+    "baseSha": "cde5dc8586fcefe120c502c65922d5d68f1a935c",
+    "agentRole": "reviewer",
+    "registeredReviewer": "/root/independent_review",
+    "scope": "本候选落盘负责人提供的审查结论，并同步 GZ-013 的 Task Spec、Program Plan 和 Active Work。",
+    "verify": "候选 HEAD 执行官方 Governance Gate。业务链路的实测和 CI 见原实现 Evidence 与 implementationChecks。",
+    "rollback": "如需回退已合入的审查状态，由负责人批准后反向提交本候选。此候选仅更新元数据和 Evidence。",
+    "nextActor": "ElectricDogCN 核对候选 HEAD 的官方 CI 和审查回执后决定是否合入。"
+  }
+}
