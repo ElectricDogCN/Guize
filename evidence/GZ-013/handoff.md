@@ -64,6 +64,8 @@ Reviewer 在候选 PR 的实际 HEAD 核对 Java 输入引用字段与跨主体�
 
 ## 第 79 轮结项交接
 
+Status: COMPLETED — GZ-013 结项候选。
+
 任务 GZ-013，[Issue #563](https://github.com/ElectricDogCN/Guize/issues/563)。结项分支 `chore/GZ-013-completion` 从实际 main `8116f53c944404a7cae5d4c806229dedbdf6139d` 建立。原登记为 [PR #564](https://github.com/ElectricDogCN/Guize/pull/564)。[PR #576](https://github.com/ElectricDogCN/Guize/pull/576) 合入的[独立审查](review/actual-implementation-acceptance.json)结论为 approve，无必修项。完成账本绑定 [PR #575](https://github.com/ElectricDogCN/Guize/pull/575) 的实际合并提交 `cde5dc8586fcefe120c502c65922d5d68f1a935c`。
 
 完整交付由 [#570](https://github.com/ElectricDogCN/Guize/pull/570)、[#571](https://github.com/ElectricDogCN/Guize/pull/571)、[#572](https://github.com/ElectricDogCN/Guize/pull/572)、[#573](https://github.com/ElectricDogCN/Guize/pull/573)、[#574](https://github.com/ElectricDogCN/Guize/pull/574) 和 [#575](https://github.com/ElectricDogCN/Guize/pull/575) 构成，涵盖 OpenList/WebDAV、AssetVersion、ACL 与 ATS Range 播放、本地 PostgreSQL 持久化、浏览器播放、来源故障和缓存隔离、六帧只读交接及回滚演练。[固定验收和指标](m1-acceptance.md) · [验证命令与退出码](commands.txt) · [原始回滚日志](test-results/wsl-r77-rollback.txt)。
