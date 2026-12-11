@@ -35,17 +35,17 @@ final class LocalSourceSync implements AutoCloseable {
     synchronized Source register(String actor, String key, Draft draft) {
         if (!"WEBDAV".equals(draft.kind()) || !"PRIVATE".equals(draft.visibility())
                 || !bridge.matches(draft.endpoint(), draft.root(), draft.credentialReference())) {
-            throw new M1Response.Failure(403, "SOURCE_POLICY_BLOCKED");
+            throw new Rejected(Reason.POLICY_BLOCKED);
         }
         Registration previous = registrations.get(key);
         if (previous != null) {
             if (!previous.draft().equals(draft)) {
-                throw new M1Response.Failure(409, "INTERNAL_IDEMPOTENCY_CONFLICT");
+                throw new Rejected(Reason.COMMAND_CONFLICT);
             }
             return previous.source();
         }
         if (sources.size() >= MAX_SOURCES) {
-            throw new M1Response.Failure(429, "INTERNAL_RATE_LIMITED");
+            throw new Rejected(Reason.CAPACITY);
         }
         Source source = new Source(id("src_"), draft.name(), actor, draft.credentialReference());
         sources.put(source.id(), source);
@@ -59,17 +59,17 @@ final class LocalSourceSync implements AutoCloseable {
         Sync previous = commands.get(command);
         if (previous != null) {
             if (!previous.mode().equals(mode)) {
-                throw new M1Response.Failure(409, "INTERNAL_IDEMPOTENCY_CONFLICT");
+                throw new Rejected(Reason.COMMAND_CONFLICT);
             }
             return previous.task();
         }
         if (commands.size() >= MAX_TASKS) {
-            throw new M1Response.Failure(429, "INTERNAL_RATE_LIMITED");
+            throw new Rejected(Reason.CAPACITY);
         }
         Sync current = active.get(sourceId);
         if (current != null) {
             if (!current.mode().equals(mode)) {
-                throw new M1Response.Failure(409, "INTERNAL_IDEMPOTENCY_IN_PROGRESS");
+                throw new Rejected(Reason.COMMAND_IN_PROGRESS);
             }
             commands.put(command, current);
             return current.task();
@@ -79,7 +79,7 @@ final class LocalSourceSync implements AutoCloseable {
         try {
             worker.execute(() -> run(source, sync.task()));
         } catch (RejectedExecutionException busy) {
-            throw new M1Response.Failure(503, "INTERNAL_UNAVAILABLE");
+            throw new Rejected(Reason.UNAVAILABLE);
         }
         active.put(sourceId, sync);
         tasks.put(sync.task().id(), sync.task());
@@ -90,11 +90,11 @@ final class LocalSourceSync implements AutoCloseable {
     synchronized SourceSyncTask.Snapshot status(String actor, String id) {
         SourceSyncTask task = tasks.get(id);
         if (task == null) {
-            throw new M1Response.Failure(404, "ACCESS_NOT_FOUND");
+            throw new Rejected(Reason.NOT_FOUND);
         }
         SourceSyncTask.Snapshot data = task.snapshot();
         if (!actor.equals(data.ownerId())) {
-            throw new M1Response.Failure(403, "ACCESS_DENIED");
+            throw new Rejected(Reason.DENIED);
         }
         return data;
     }
@@ -134,10 +134,10 @@ final class LocalSourceSync implements AutoCloseable {
     private Source get(String actor, String sourceId) {
         Source source = sources.get(sourceId);
         if (source == null) {
-            throw new M1Response.Failure(404, "ACCESS_NOT_FOUND");
+            throw new Rejected(Reason.NOT_FOUND);
         }
         if (!actor.equals(source.owner())) {
-            throw new M1Response.Failure(403, "ACCESS_DENIED");
+            throw new Rejected(Reason.DENIED);
         }
         return source;
     }
@@ -164,5 +164,21 @@ final class LocalSourceSync implements AutoCloseable {
     }
 
     private record Sync(String mode, SourceSyncTask task) {
+    }
+
+    enum Reason {
+        POLICY_BLOCKED, COMMAND_CONFLICT, COMMAND_IN_PROGRESS, CAPACITY, UNAVAILABLE, NOT_FOUND, DENIED
+    }
+
+    static final class Rejected extends RuntimeException {
+        private final Reason reason;
+
+        Rejected(Reason reason) {
+            this.reason = reason;
+        }
+
+        Reason reason() {
+            return reason;
+        }
     }
 }

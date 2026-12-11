@@ -23,6 +23,18 @@ final class M1Errors {
         return failure(new M1Response.Failure(503, "SOURCE_UNAVAILABLE"));
     }
 
+    @ExceptionHandler(LocalSourceSync.Rejected.class)
+    ResponseEntity<?> sourceFailure(LocalSourceSync.Rejected rejected) {
+        return failure(switch (rejected.reason()) {
+            case POLICY_BLOCKED -> new M1Response.Failure(403, "SOURCE_POLICY_BLOCKED");
+            case COMMAND_CONFLICT -> new M1Response.Failure(409, "INTERNAL_IDEMPOTENCY_CONFLICT");
+            case COMMAND_IN_PROGRESS -> new M1Response.Failure(409, "INTERNAL_IDEMPOTENCY_IN_PROGRESS");
+            case CAPACITY -> new M1Response.Failure(429, "INTERNAL_RATE_LIMITED");
+            case UNAVAILABLE -> new M1Response.Failure(503, "INTERNAL_UNAVAILABLE");
+            case NOT_FOUND -> new M1Response.Failure(404, "ACCESS_NOT_FOUND");
+            case DENIED -> new M1Response.Failure(403, "ACCESS_DENIED");
+        });
+    }
     @ExceptionHandler(LocalAssetCatalog.Rejected.class)
     ResponseEntity<?> catalogFailure(LocalAssetCatalog.Rejected rejected, HttpServletRequest request) {
         return failure(switch (rejected.reason()) {
