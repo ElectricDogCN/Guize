@@ -32,3 +32,11 @@ Reviewer 在 PR 当前 HEAD 核验 WSL 原始输出、接口响应与现行契�
 实测基线 `26fb73f61c3dd6f2dbfbb8469dc7690a6ebce564`，实施及测试源码 `94b23679903959a03e77b8badde2abd2491da9ac`。PR 使用注册分支 `chore/GZ-013-m1-webdav-playback`，角色、登记、契约和集成顺序沿用上文。实际文件限于 `edge/ats/` 启动配置和说明、`tests/e2e/m1/` 联验脚本和既有用例的复用，以及本任务 Evidence。[命令及退出码索引](commands.txt) · [验收与剩余项](m1-acceptance.md)。
 
 Reviewer 复核当前 PR HEAD 的官方作业、[真实版本及原始结果](test-results/wsl-ats-e2e.txt)、同一 URL 的撤权及过期重放、对应的应用 trace 和 OpenList 零 GET 增量。Integrator 在独审及负责人批准后决定集成。回滚本地联验时退出脚本以清理三个进程及临时数据。无数据库迁移，批准后可直接回退本轮提交。
+
+## 第 74 轮本地 PostgreSQL 交接
+
+实际基线 `1c79ebe6f54114d9aa4c07c75a39d318fc2ce6d7`，实测源码 `fa4e76d6becdc1853770e4269f8dc5a5bbf6d754`。登记分支、角色、租约和契约延续。修改范围按 [本轮上下文](round-74-context.md)；迁移版本 V13，范围为本地 M1。数据库表由各自模块所有。正式全局迁移收编由 MOD-DATA 后续原样搬运文件。无共享写路径。
+
+本地集成、联验及默认回归退出码均为 0。[验证命令](commands.txt) · [原始测试结果](test-results/wsl-r74-postgres-ats.txt) · [验收和剩余项](m1-acceptance.md)。
+
+Reviewer 核验当前 PR HEAD 的官方作业、迁移位置和各模块写入路径，再对照日志检查重启前后版本唯一性、持久撤权和拒绝请求的零 GET 增量。Integrator 依独立 Review 和负责人批准决定集成。退出启动器清理一次性实例，切回默认 profile 使用内存。持久化本地实例回退时保留数据库或恢复到新的隔离实例。

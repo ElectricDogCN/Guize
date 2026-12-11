@@ -48,3 +48,28 @@ git diff --check 26fb73f61c3dd6f2dbfbb8469dc7690a6ebce564...HEAD
 python scripts/run-task-scope-gate.py --task GZ-013 --base 26fb73f61c3dd6f2dbfbb8469dc7690a6ebce564
 python scripts/check-spec-sync.py --base 26fb73f61c3dd6f2dbfbb8469dc7690a6ebce564
 python scripts/run-agent-coordination-gate.py --base-ref 26fb73f61c3dd6f2dbfbb8469dc7690a6ebce564 --head-ref HEAD --task GZ-013 --branch-name chore/GZ-013-m1-webdav-playback
+
+第 74 轮 WSL PostgreSQL + OpenList + ATS
+Source Commit: fa4e76d6becdc1853770e4269f8dc5a5bbf6d754
+Base: 1c79ebe6f54114d9aa4c07c75a39d318fc2ce6d7
+在实测提交的 Git archive 中运行。OpenList 包继续用第 73 轮固定摘要。Ubuntu 16.16 服务器、客户端和 libpq5 软件包用 apt-get download 获取并用 dpkg-deb -x 安装到隔离运行目录，通过 M1_PG_BIN、M1_PG_SHARE 和 LD_LIBRARY_PATH 选择对应安装文件。其余依赖见 edge/ats/README.md。
+
+bash edge/ats/m1-local-up.sh --postgres
+退出码 0，见 test-results/wsl-r74-postgres-ats.txt。
+
+python3 -B tests/e2e/m1/test_webdav_playback.py
+退出码 0，见 test-results/wsl-r74-memory-webdav.txt。
+
+python3 -B -m unittest discover -s plugins/connectors/webdav/tests -v
+退出码 0，见 test-results/wsl-r74-webdav-plugin.txt。
+
+git diff --check origin/main...HEAD
+git diff --exit-code origin/main HEAD -- data/migrations/
+python scripts/run-task-scope-gate.py --task GZ-013 --base origin/main
+python scripts/run-agent-coordination-gate.py --base-ref origin/main --head-ref HEAD --task GZ-013 --branch-name chore/GZ-013-m1-webdav-playback
+python scripts/check-spec-sync.py --base origin/main
+python scripts/check-evidence.py --task GZ-013
+python scripts/check-secrets.py
+python scripts/check-markdown.py
+
+范围、协调、Evidence、Secrets、规格同步和 Markdown 检查退出码 0。官方 CI 以本轮 PR 的完整 HEAD 为准。
