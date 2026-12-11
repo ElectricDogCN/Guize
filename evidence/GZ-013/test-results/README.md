@@ -1,4 +1,4 @@
-# GZ-013 测试结果
+# GZ-013 完成验收与测试结果
 
 Status: PASS — [独立审查](../review/actual-implementation-acceptance.json)接受 #570–#575 的实施验证，账本绑定最后实现 `cde5dc8586fcefe120c502c65922d5d68f1a935c`。
 
