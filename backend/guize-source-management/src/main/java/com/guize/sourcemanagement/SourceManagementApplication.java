@@ -2,6 +2,7 @@ package com.guize.sourcemanagement;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.guize.assetcatalog.LocalAssetCatalog;
+import com.guize.assetcatalog.LocalPlaybackEndpoint;
 import com.guize.identityaccess.LocalPlaybackIdentity;
 import java.net.InetAddress;
 import java.nio.file.Path;
@@ -14,8 +15,10 @@ import org.springframework.boot.autoconfigure.jackson.Jackson2ObjectMapperBuilde
 import org.springframework.boot.web.server.ConfigurableWebServerFactory;
 import org.springframework.boot.web.server.WebServerFactoryCustomizer;
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Import;
 
 @SpringBootApplication
+@Import(LocalPlaybackEndpoint.class)
 public class SourceManagementApplication {
     public static void main(String[] arguments) {
         SpringApplication.run(SourceManagementApplication.class, arguments);

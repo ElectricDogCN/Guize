@@ -1,8 +1,8 @@
 package com.guize.sourcemanagement;
 
 import com.guize.assetcatalog.LocalAssetCatalog;
+import com.guize.assetcatalog.M1Response;
 import com.guize.assetcatalog.LocalAssetCatalog.Content;
-import com.guize.assetcatalog.LocalAssetCatalog.PlaybackRequest;
 import com.guize.assetcatalog.LocalAssetCatalog.Version;
 import com.guize.identityaccess.LocalPlaybackIdentity;
 import com.guize.taskworkflow.SourceSyncTask;
@@ -10,14 +10,11 @@ import java.time.Instant;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.http.converter.HttpMessageNotReadableException;
-import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -25,7 +22,10 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+
+import static com.guize.assetcatalog.M1Response.actor;
+import static com.guize.assetcatalog.M1Response.key;
+import static com.guize.assetcatalog.M1Response.resourceId;
 
 @RestController
 final class M1Resources {
@@ -33,8 +33,6 @@ final class M1Resources {
     private static final String AUTHORIZATION = HttpHeaders.AUTHORIZATION;
     private static final String IDEMPOTENCY = "Idempotency-Key";
     private static final Pattern BYTE_RANGE = Pattern.compile("bytes=([0-9]{0,19})-([0-9]{0,19})");
-    private static final Set<String> CODECS = Set.of("AV1", "H264", "H265", "VP9", "AAC", "OPUS");
-    private static final Set<String> PROTOCOLS = Set.of("RANGE", "HLS", "DASH");
 
     private final LocalPlaybackIdentity identity;
     private final LocalSourceSync sources;
@@ -53,7 +51,7 @@ final class M1Resources {
                                @RequestHeader(value = "X-Step-Up-Proof", required = false) String proof,
                                @RequestHeader(value = IDEMPOTENCY, required = false) String key,
                                @RequestBody LocalSourceSync.Draft draft) {
-        String actor = actor(auth);
+        String actor = actor(identity, auth);
         if (!identity.canRegister(actor)) {
             throw new M1Response.Failure(403, "ACCESS_DENIED");
         }
@@ -77,7 +75,7 @@ final class M1Resources {
     ResponseEntity<?> sync(@RequestHeader(value = AUTHORIZATION, required = false) String auth,
                            @RequestHeader(value = IDEMPOTENCY, required = false) String key,
                            @PathVariable String sourceId, @RequestBody SyncRequest request) {
-        String actor = actor(auth);
+        String actor = actor(identity, auth);
         if ((!"INCREMENTAL".equals(request.mode()) && !"RECONCILE".equals(request.mode())) || request.cursor() != null) {
             throw M1Response.invalid();
         }
@@ -89,7 +87,7 @@ final class M1Resources {
     @GetMapping("/api/v1/tasks/{taskId}")
     ResponseEntity<?> task(@RequestHeader(value = AUTHORIZATION, required = false) String auth,
                            @PathVariable String taskId) {
-        SourceSyncTask.Snapshot task = sources.status(actor(auth), resourceId(taskId));
+        SourceSyncTask.Snapshot task = sources.status(actor(identity, auth), resourceId(taskId));
         String trace = M1Response.trace();
         Map<String, Object> data = new LinkedHashMap<>();
         data.put("id", task.id());
@@ -112,7 +110,7 @@ final class M1Resources {
     ResponseEntity<?> objects(@RequestHeader(value = AUTHORIZATION, required = false) String auth,
                               @PathVariable String sourceId, @RequestParam(required = false) String cursor,
                               @RequestParam(defaultValue = "25") int limit) {
-        Version version = sources.latest(actor(auth), resourceId(sourceId));
+        Version version = sources.latest(actor(identity, auth), resourceId(sourceId));
         validateLimit(limit);
         if (cursor != null) {
             throw M1Response.invalid();
@@ -131,7 +129,7 @@ final class M1Resources {
     ResponseEntity<?> versions(@RequestHeader(value = AUTHORIZATION, required = false) String auth,
                                @PathVariable String assetId, @RequestParam(required = false) String cursor,
                                @RequestParam(defaultValue = "25") int limit) {
-        List<Version> available = assets.versions(actor(auth), resourceId(assetId));
+        List<Version> available = assets.versions(actor(identity, auth), resourceId(assetId));
         validateLimit(limit);
         int start = 0;
         if (cursor != null) {
@@ -148,25 +146,11 @@ final class M1Resources {
         return M1Response.ok(200, new Page(page, end < available.size() ? available.get(end - 1).id() : null));
     }
 
-    @PostMapping("/api/v1/assets/{assetId}/playback-plans")
-    ResponseEntity<?> plan(@RequestHeader(value = AUTHORIZATION, required = false) String auth,
-                           @RequestHeader(value = IDEMPOTENCY, required = false) String key,
-                           @PathVariable String assetId, @RequestBody PlanRequest request) {
-        String actor = actor(auth);
-        if (!validChoices(request.supportedCodecs(), CODECS) || !validChoices(request.protocols(), PROTOCOLS)
-                || request.allowTemporaryTranscode() == null) {
-            throw M1Response.invalid();
-        }
-        return M1Response.ok(201, assets.issue(actor, resourceId(assetId),
-                new PlaybackRequest(resourceId(request.assetVersionId()), request.supportedCodecs(),
-                        request.protocols(), request.allowTemporaryTranscode()), key(key)));
-    }
-
     @PostMapping("/api/v1/playback-grants/{grantId}:revoke")
     ResponseEntity<?> revoke(@RequestHeader(value = AUTHORIZATION, required = false) String auth,
                              @RequestHeader(value = IDEMPOTENCY, required = false) String key,
                              @PathVariable String grantId) {
-        String actor = actor(auth);
+        String actor = actor(identity, auth);
         key(key);
         assets.revoke(actor, resourceId(grantId));
         return M1Response.ok(200, Map.of("resourceId", grantId, "revision", 2));
@@ -202,74 +186,13 @@ final class M1Resources {
         return ResponseEntity.status(206).headers(headers).body(bytes);
     }
 
-    private String actor(String authorization) {
-        String actor = identity.identify(authorization);
-        if (actor == null) {
-            throw new M1Response.Failure(401, authorization == null ? "AUTH_REQUIRED" : "AUTH_INVALID");
-        }
-        return actor;
-    }
-
-    private static String resourceId(String value) {
-        if (value == null || !value.matches("[a-z]{2,12}_[A-Za-z0-9_-]{1,64}")) {
-            throw M1Response.invalid();
-        }
-        return value;
-    }
-
-    private static String key(String value) {
-        if (value == null || !value.matches("[A-Za-z0-9_-]{16,128}")) {
-            throw M1Response.invalid();
-        }
-        return value;
-    }
-
     private static void validateLimit(int limit) {
         if (limit < 1 || limit > 100) {
             throw M1Response.invalid();
         }
     }
 
-    private static boolean validChoices(List<String> values, Set<String> allowed) {
-        return values != null && values.size() <= allowed.size()
-                && values.stream().allMatch(value -> value != null && allowed.contains(value));
-    }
-
-    @ExceptionHandler({HttpMessageNotReadableException.class, MethodArgumentTypeMismatchException.class})
-    ResponseEntity<?> malformed() {
-        return failure(M1Response.invalid());
-    }
-
-    @ExceptionHandler(WebDavBridge.Unavailable.class)
-    ResponseEntity<?> sourceUnavailable() {
-        return failure(new M1Response.Failure(503, "SOURCE_UNAVAILABLE"));
-    }
-
-    @ExceptionHandler(LocalAssetCatalog.Rejected.class)
-    ResponseEntity<?> catalogFailure(LocalAssetCatalog.Rejected rejected, jakarta.servlet.http.HttpServletRequest request) {
-        return failure(switch (rejected.reason()) {
-            case NOT_FOUND -> new M1Response.Failure(404, "ACCESS_NOT_FOUND");
-            case DENIED -> new M1Response.Failure(403, "ACCESS_DENIED");
-            case EXPIRED -> new M1Response.Failure(request.getServletPath().startsWith("/media/") ? 403 : 401,
-                    "MEDIA_GRANT_EXPIRED");
-            case UNSUPPORTED -> new M1Response.Failure(422, "MEDIA_UNSUPPORTED");
-            case CONFLICT -> new M1Response.Failure(409, "INTERNAL_IDEMPOTENCY_CONFLICT");
-            case CAPACITY -> new M1Response.Failure(429, "INTERNAL_RATE_LIMITED");
-        });
-    }
-
-    @ExceptionHandler(M1Response.Failure.class)
-    ResponseEntity<?> failure(M1Response.Failure failure) {
-        String trace = M1Response.trace();
-        return ResponseEntity.status(failure.status).headers(M1Response.headers(trace)).body(
-                Map.of("code", failure.code, "message", "Request rejected.", "details", Map.of(), "traceId", trace));
-    }
-
     record SyncRequest(String mode, String cursor) {
-    }
-
-    record PlanRequest(String assetVersionId, List<String> supportedCodecs, List<String> protocols,
-                       Boolean allowTemporaryTranscode) {
     }
 
     record Page(List<?> items, String nextCursor) {
