@@ -110,17 +110,8 @@ class DavFixture(BaseHTTPRequestHandler):
         pass
 
 
-class TestWebDavPlayback(unittest.TestCase):
-    def setUp(self):
-        self.origin = ThreadingHTTPServer(("127.0.0.1", 0), DavFixture)
-        self.origin.range_reads = 0
-        self.origin.etag = '"fixture-v1"'
-        self.origin.available = True
-        self.endpoint = f"http://127.0.0.1:{self.origin.server_port}/dav/"
-        thread = Thread(target=self.origin.serve_forever, daemon=True)
-        thread.start()
-        self.addCleanup(self.close_origin, thread)
-
+class M1PlaybackCase(unittest.TestCase):
+    def start_java(self):
         log = tempfile.TemporaryFile(mode="w+b")
         self.addCleanup(log.close)
         env = dict(os.environ, GUIZE_M1_OWNER_SESSION=OWNER, GUIZE_M1_VIEWER_SESSION=VIEWER,
@@ -129,7 +120,8 @@ class TestWebDavPlayback(unittest.TestCase):
                    GUIZE_WEBDAV_BASIC_USER=DAV_USER, GUIZE_WEBDAV_BASIC_PASSWORD=DAV_PASSWORD,
                    GUIZE_M1_CONNECTOR_PATH=str(ROOT / "plugins/connectors/webdav/package"))
         java = str(Path(os.environ["JAVA_HOME"]) / "bin/java") if "JAVA_HOME" in os.environ else "java"
-        proc = subprocess.Popen([java, "-jar", str(JAR), "--server.port=0", "--guize.m1.grant-seconds=8",
+        proc = subprocess.Popen([java, "-jar", str(JAR), "--server.port=0", "--server.address=127.0.0.1",
+                                 "--guize.m1.grant-seconds=8",
                                  "--spring.output.ansi.enabled=never"],
                                 cwd=ROOT, env=env, stdout=log, stderr=subprocess.STDOUT)
         self.addCleanup(self.close_java, proc, log)
@@ -142,11 +134,6 @@ class TestWebDavPlayback(unittest.TestCase):
                 return
             time.sleep(.15)
         self.fail("The source management application did not start")
-
-    def close_origin(self, thread):
-        self.origin.shutdown()
-        thread.join()
-        self.origin.server_close()
 
     @staticmethod
     def close_java(proc, log):
@@ -162,7 +149,7 @@ class TestWebDavPlayback(unittest.TestCase):
         print(log.read().decode(errors="replace"), end="", flush=True)
 
     def request(self, label, path, expected, *, data=None, actor=OWNER, method="GET", key=None, headers=None,
-                schema=None):
+                schema=None, origin=None):
         supplied = dict(headers or {})
         if actor is not None:
             supplied["Authorization"] = "Bearer " + actor
@@ -171,7 +158,7 @@ class TestWebDavPlayback(unittest.TestCase):
         if data is not None:
             supplied["Content-Type"] = "application/json"
         wire = json.dumps(data).encode() if data is not None else None
-        req = Request(self.api + path, data=wire, headers=supplied, method=method)
+        req = Request((origin or self.api) + path, data=wire, headers=supplied, method=method)
         try:
             response = urlopen(req, timeout=18)
         except HTTPError as error:
@@ -207,6 +194,25 @@ class TestWebDavPlayback(unittest.TestCase):
                 return task
             time.sleep(.1)
         self.fail("Source sync did not finish")
+
+
+class TestWebDavPlayback(M1PlaybackCase):
+    def setUp(self):
+        self.origin = ThreadingHTTPServer(("127.0.0.1", 0), DavFixture)
+        self.origin.range_reads = 0
+        self.origin.etag = '"fixture-v1"'
+        self.origin.available = True
+        self.endpoint = f"http://127.0.0.1:{self.origin.server_port}/dav/"
+        thread = Thread(target=self.origin.serve_forever, daemon=True)
+        thread.start()
+        self.addCleanup(self.close_origin, thread)
+
+        self.start_java()
+
+    def close_origin(self, thread):
+        self.origin.shutdown()
+        thread.join()
+        self.origin.server_close()
 
     def test_m1_register_sync_issue_range_and_revoke(self):
         self.assertEqual(hashlib.sha256(SAMPLE).hexdigest(), SAMPLE_HASH)

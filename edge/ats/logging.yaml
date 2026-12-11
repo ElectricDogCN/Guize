@@ -1,0 +1,9 @@
+logging:
+  formats:
+    - name: m1_edge
+      # Client and forwarded range headers, application and edge status, cache result, response trace.
+      format: '%<cqhm>|%<sssc>|%<pssc>|%<crc>|%<{Range}cqh>|%<{Range}pqh>|%<{If-Range}cqh>|%<{If-Range}pqh>|%<{X-Trace-Id}psh>'
+  logs:
+    - filename: m1-edge
+      format: m1_edge
+      mode: ascii
