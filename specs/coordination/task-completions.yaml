@@ -164,3 +164,12 @@ records:
     taskSpec: specs/tasks/POC-007.md
     evidencePath: evidence/POC-007
     handoffPath: evidence/POC-007/handoff.md
+
+  - taskId: GZ-013
+    reservationRef: PR-564
+    reservationCommit: d6c4bea8dbb3e1b97323bdee94f72800e9f633f6
+    completionRef: PR-575
+    mergeCommit: cde5dc8586fcefe120c502c65922d5d68f1a935c
+    taskSpec: specs/tasks/GZ-013.md
+    evidencePath: evidence/GZ-013
+    handoffPath: evidence/GZ-013/handoff.md
