@@ -1,3 +1,14 @@
+# POC-004 第 80 轮登记交接
+
+Issue [#444](https://github.com/ElectricDogCN/Guize/issues/444)。登记分支 `chore/POC-004-r80-reservation`，工作分支 `chore/POC-004-r80-local-storage`，实际基线 `803a57b046a08a84fdcc3dbd1da49ae580a4372f`。候选阶段为 `reserved/coordinator`。Coordinator、Implementer、Integrator 为 /root，Reviewer 为 /root/gz022_planning_independent_review。依赖 GZ-010，消费 POC-PROTOCOL-V1，集成组 `poc-results`、顺序 1。
+
+本次提交包含 Program Plan、Active Work、Task Spec、本交接和[登记及证据盘点](round-80-reservation.md)。现有等待检查点继续作为恢复依据。精确提交、官方作业、退出结果和审批绑定登记 PR。审查者核对本轮登记三处、两条原检查点、租约与原证据。合入前可撤回候选。
+
+候选经独立审查、人工批准与完整官方 CI 后方可合入。实际主线通过完整官方 CI 后，Coordinator 从实际主线另提激活变更。激活接受后，Implementer 优先复验固定联合实测及已结项 M1 原件，再为缺项准备可复跑脚本和前瞻签核。现场结束后停止实验专属进程、卸载限额卷、核对临时样本目录和数据库清理并附回执。
+
+<details>
+<summary>历史交接</summary>
+
 # POC-004 恢复登记交接
 
 Task POC-004，Issue [#444](https://github.com/ElectricDogCN/Guize/issues/444)，分支 `chore/POC-004-local-openlist-validation`，实际基线 `e361fb8334493ae66ae016b83d05fe979557cb5c`。当前阶段为 `reserved/coordinator`，允许范围及共享写入见 [Task Spec](../../specs/tasks/POC-004.md)。Coordinator、Implementer、Integrator 为 /root，Reviewer 为 /root/gz022_planning_independent_review。依赖 GZ-010，继续消费 POC-PROTOCOL-V1。
@@ -48,5 +59,7 @@ Reviewer 核对准确源、登记、完整 CI 和原证据边界。Integrator �
 ## 撤回与返修
 
 合入前按审核结果修订或撤回当前候选。合入后按正常生命周期取消自身登记或在新基线上修订，保留原批准、失败和测量记录，恢复后复验准确源和实际主线。
+
+</details>
 
 </details>
