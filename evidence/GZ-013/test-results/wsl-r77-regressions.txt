@@ -1,0 +1,101 @@
+Source Commit: ee368fb218792de4946d7b082367e1bf94a4d9b7
+Command: /opt/anaconda3/bin/python -B -m unittest discover -s plugins/connectors/webdav/tests -v
+test_healthy_fixture_completes_in_probe_budget (test_connector.TestLocalWebDav.test_healthy_fixture_completes_in_probe_budget) ... ok
+test_list_stat_range_and_complete_transfer (test_connector.TestLocalWebDav.test_list_stat_range_and_complete_transfer) ... ok
+test_unicode_and_space_in_configured_root_are_encoded_once (test_connector.TestLocalWebDav.test_unicode_and_space_in_configured_root_are_encoded_once) ... ok
+test_version_change_leaves_preexisting_stage_untouched (test_connector.TestLocalWebDav.test_version_change_leaves_preexisting_stage_untouched) ... ok
+test_deadline_cancels_waiting_connection_and_releases_handles (test_connector.TestReadinessBudget.test_deadline_cancels_waiting_connection_and_releases_handles) ... ok
+test_shared_budget_stops_later_capabilities (test_connector.TestReadinessBudget.test_shared_budget_stops_later_capabilities) ... ok
+test_digest_covers_all_ranges_with_a_shared_deadline (test_local_m1.FullHandoffDigestTest.test_digest_covers_all_ranges_with_a_shared_deadline) ... ok
+test_digest_rejects_a_changed_header_or_an_object_above_the_limit (test_local_m1.FullHandoffDigestTest.test_digest_rejects_a_changed_header_or_an_object_above_the_limit) ... ok
+test_synthetic_clip_has_the_expected_codec_and_plain_text_does_not (test_local_m1.LocalRenditionTest.test_synthetic_clip_has_the_expected_codec_and_plain_text_does_not) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.338s
+
+OK
+Exit Code: 0
+Command: /opt/anaconda3/bin/python -B tests/e2e/m1/test_webdav_playback.py
+test_m1_register_sync_issue_range_and_revoke (__main__.TestWebDavPlayback.test_m1_register_sync_issue_range_and_revoke) ... sample length=1664 sha256=8ee4194c28b66157ede3b8d434b5c37b9205368e4989bef20b37dc23627eaf5a
+anonymous registration -> 401 trace=85097c69-992d-4315-93bb-cfbc5b0aa4cc
+missing step-up -> 403 trace=e32a3db6-6297-4b22-b2b0-0dc416c1b3ba
+endpoint allowlist -> 403 trace=76937863-fc9b-45c9-bae6-0f14af84837e
+unknown credential field -> 400 trace=34c87ad1-546a-4662-965e-b7930e903bfc
+register -> 201 trace=0d766bd8-b758-4560-b815-3466f1906539
+concurrent sync replay -> 202 trace=16503db5-e043-4262-a98c-5af1a41eb8e5
+sync -> 202 trace=28317413-6770-42fd-aba2-7d7c3889f851
+task status -> 200 trace=7cb94890-edba-46fa-bc05-46e8b1708ebf
+task status -> 200 trace=2f888073-00e3-4f15-928b-d32b1e3bf449
+task status -> 200 trace=e4d12010-037d-4cc0-9651-966f8f47a5f6
+task terminal: SUCCEEDED revision=3
+terminal sync replay -> 202 trace=df2dc675-a0bf-4839-99be-dc48330e40fb
+reused key changed payload -> 409 trace=06ac2208-dd3a-4bf4-a0f0-e9e029a2c1a8
+list synced objects -> 200 trace=8d5d93a6-a6ab-42b8-a130-bba15804a3e2
+asset versions -> 200 trace=29f22b95-096d-42fc-9a10-0d53e9bd8d83
+sync with new key -> 202 trace=d5a73ce8-f4ca-4928-853f-94f8a0049e5f
+task status -> 200 trace=90fdee9a-42a2-4438-88ce-a65ee53f17a8
+task status -> 200 trace=f6814a80-a166-4ef5-8c9d-bd98527f913f
+task terminal: SUCCEEDED revision=3
+unchanged asset versions -> 200 trace=781bd51b-2c56-46e2-a042-c8a39e7868a3
+cross-subject list -> 403 trace=67f4c06f-0dcc-444f-a0d8-c73897fba1c6
+cross-subject signing -> 403 trace=00dba26a-d4c8-4c61-87df-9d15a6ff1c81
+unsupported protocol -> 422 trace=e124c5fe-2d89-4649-b0cc-c8f94fa4351e
+sign playback plan -> 201 trace=2bca47fc-2ae6-4974-9793-1bceafdf9845
+plan replay -> 201 trace=982cb3ff-d538-47ce-8613-e9e7c5dba5e2
+cross-subject range -> 403 trace=d4a52058-44cc-4852-a1e4-30a76c54c914
+anonymous range -> 403 trace=814f1d26-6b83-4106-9e80-0444894063a6
+invalid signature -> 403 trace=dbc0b065-bcb4-4930-9fcd-7cdb8f0bc051
+authorized byte range -> 206 trace=84201302-14db-48d4-bf70-440109252cce content-range=bytes 16-63/1664
+range payload length=48 sha256=ae340b55f25b5b7471ed064200c9cc9614058120e599f9193492ab2c6edf589d
+unsatisfiable range -> 416 trace=021caf11-4f00-4af6-99bd-e98e8ab08416 content-range=bytes */1664
+stale If-Range -> 412 trace=ff405877-4204-4af3-8fad-d7fbd34363a3
+cross-subject revoke -> 403 trace=c1f34c40-7208-4103-ba94-05d50be3de3f
+revoke grant -> 200 trace=32487096-3fd8-4fcc-8bfc-20688911f8b0
+revoked grant replay -> 403 trace=7338cae2-015f-4dbc-ad7a-508ce2bd0332
+sign to check expiration -> 201 trace=bd99f2e1-4bce-4bf4-956d-1fbb9284a296
+expired grant -> 403 trace=9171880e-2a7e-4d88-b4c9-e52765cefc7b
+sign before source changes -> 201 trace=ea78d2f9-2255-40dc-8dc4-7ec379c11eed
+changed upstream version -> 503 trace=52de9745-66d6-484d-ba36-543d83ba218f
+sync changed version -> 202 trace=2cbd2e16-037b-4ddc-a4d8-b1dcf11ccfde
+task status -> 200 trace=2b85bac0-f525-4eff-9429-6b83a9fc3d9d
+task status -> 200 trace=4f2a8906-afbd-4074-9db8-6618b933dfbe
+task status -> 200 trace=0d27962a-1d30-42d2-8a54-4e9dcad4f32f
+task terminal: SUCCEEDED revision=3
+list changed versions -> 200 trace=6fc97f93-53d4-4647-8158-e298c4201ef8
+sync offline source -> 202 trace=1103f446-e5a4-4922-ac9f-935543ce3b73
+task status -> 200 trace=bd2e1e6a-d72f-4b1b-a66c-50888d6afa86
+task status -> 200 trace=592149bd-9d32-4a8f-ab8e-781ac2d6b683
+task terminal: FAILED revision=3
+version list after failed sync -> 200 trace=e77dc5c4-76c8-412e-ba7c-fc6f7ed55647
+--- Spring Boot raw output ---
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-12T04:12:44.362+08:00  INFO 3403900 --- [           main] c.g.s.SourceManagementApplication        : Starting SourceManagementApplication v0.1.0-SNAPSHOT using Java 17.0.21.1 with PID 3403900 (/tmp/guize-r77-proof.rOgwxCDr/backend/guize-source-management/target/guize-source-management-0.1.0-SNAPSHOT-local-m1.jar started by sur in /tmp/guize-r77-proof.rOgwxCDr)
+2026-12-12T04:12:44.370+08:00  INFO 3403900 --- [           main] c.g.s.SourceManagementApplication        : No active profile set, falling back to 1 default profile: "default"
+2026-12-12T04:12:46.535+08:00  INFO 3403900 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-12-12T04:12:46.570+08:00  INFO 3403900 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-12T04:12:46.570+08:00  INFO 3403900 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.55]
+2026-12-12T04:12:46.653+08:00  INFO 3403900 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-12T04:12:46.654+08:00  INFO 3403900 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2141 ms
+2026-12-12T04:12:47.529+08:00  INFO 3403900 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 33767 (http) with context path '/'
+2026-12-12T04:12:47.595+08:00  INFO 3403900 --- [           main] c.g.s.SourceManagementApplication        : Started SourceManagementApplication in 4.106 seconds (process running for 5.384)
+2026-12-12T04:12:47.682+08:00  INFO 3403900 --- [1-auto-1-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-12T04:12:47.684+08:00  INFO 3403900 --- [1-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-12T04:12:47.685+08:00  INFO 3403900 --- [1-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-12-12T04:12:57.048+08:00  INFO 3403900 --- [ionShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-12T04:12:57.058+08:00  INFO 3403900 --- [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 15.383s
+
+OK
+Exit Code: 0

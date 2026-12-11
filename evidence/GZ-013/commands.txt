@@ -112,3 +112,13 @@ python scripts/check-secrets.py
 python scripts/check-markdown.py
 
 ????????? 0??? Governance Gate ? Language CI ??? PR ? HEAD ????????
+
+第 77 轮六帧交接与回滚
+Source Commit: ee368fb218792de4946d7b082367e1bf94a4d9b7
+Base: 66f09dc9122d766b72f804cc2aa23c9bea024110
+
+bash edge/ats/m1-local-up.sh --rollback-drill
+python -B -m unittest discover -s plugins/connectors/webdav/tests -v
+python -B tests/e2e/m1/test_webdav_playback.py
+
+在 WSL Ubuntu amd64 运行，使用 JDK 17、Maven 3.9.11、PostgreSQL 16.16、OpenList v4.2.6 和 ATS 9.2.3。临时库、备份和测试来源由启动器清理。三条命令退出码均为 0。Java 全量 Maven 构建运行 19 项测试，零失败、错误和跳过。原始命令、SQL、206 的字节数和 SHA-256 在 test-results/wsl-r77-rollback.txt，插件和模拟来源回归在 test-results/wsl-r77-regressions.txt。

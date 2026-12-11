@@ -1,0 +1,789 @@
+Source Commit: ee368fb218792de4946d7b082367e1bf94a4d9b7
+Command: bash edge/ats/m1-local-up.sh --rollback-drill
+Traffic Server 9.2.3 Feb 12 2026 02:40:38 localhost
+traffic_server: using root directory '/usr'
+Apache Traffic Server - traffic_server - 9.2.3 - (build # 021202 on Feb 12 2026 at 02:40:38)
+trafficserver	9.2.3+ds-1+deb12u1ubuntu0.1
+Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)
+Maven home: /tmp/guize-gz012-maven.CKOICNEv/apache-maven-3.9.11
+Java version: 17.0.21.1, vendor: Eclipse Adoptium, runtime: /mnt/d/Guize-Lab/gz012-toolchain-prep/jdk17
+Default locale: en, platform encoding: UTF-8
+OS name: "linux", version: "6.18.58.1-microsoft-standard-wsl2", arch: "amd64", family: "unix"
+postgres (PostgreSQL) 16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)
+The files belonging to this database system will be owned by user "sur".
+This user must also own the server process.
+
+The database cluster will be initialized with locale "C".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/guize-m1.dUpYPMpE/pg ... ok
+creating subdirectories ... ok
+selecting dynamic shared memory implementation ... posix
+selecting default max_connections ... 100
+selecting default shared_buffers ... 128MB
+selecting default time zone ... Asia/Shanghai
+creating configuration files ... ok
+running bootstrap script ... ok
+performing post-bootstrap initialization ... ok
+syncing data to disk ... ok
+waiting for server to start.... done
+server started
+/mnt/c/Users/13997/AppData/Local/Temp/guize-m1-openlist-v4.2.6.tar.gz: OK
+Built At: 2026-09-01 15:22:53 +0000
+Go Version: go1.27.0 linux/amd64
+Author: The OpenList Projects Contributors <noreply@openlist.team>
+Commit ID: 2bdf16d
+Version: v4.2.6
+WebVersion: v4.2.6
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] guize-bootstrap                                                    [jar]
+[INFO] guize-backend                                                      [pom]
+[INFO] guize-identity-access                                              [jar]
+[INFO] guize-asset-catalog                                                [jar]
+[INFO] guize-task-workflow                                                [jar]
+[INFO] guize-source-management                                            [jar]
+[INFO] guize-audit                                                        [jar]
+[INFO] 
+[INFO] ---------------------< com.guize:guize-bootstrap >----------------------
+[INFO] Building guize-bootstrap 0.1.0-SNAPSHOT                            [1/7]
+[INFO]   from guize-bootstrap/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ guize-bootstrap ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ guize-bootstrap ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 2 source files with javac [debug parameters release 17] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ guize-bootstrap ---
+[INFO] skip non existing resourceDirectory /tmp/guize-r77-proof.rOgwxCDr/backend/guize-bootstrap/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ guize-bootstrap ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug parameters release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ guize-bootstrap ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.guize.bootstrap.BootstrapSmokeTest
+04:11:11.015 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.guize.bootstrap.BootstrapSmokeTest]: BootstrapSmokeTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+04:11:11.199 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.guize.bootstrap.GuizeBootstrapApplication for test class com.guize.bootstrap.BootstrapSmokeTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-12T04:11:11.931+08:00  INFO 3402869 --- [guize-bootstrap] [           main] com.guize.bootstrap.BootstrapSmokeTest   : Starting BootstrapSmokeTest using Java 17.0.21.1 with PID 3402869 (started by sur in /tmp/guize-r77-proof.rOgwxCDr/backend/guize-bootstrap)
+2026-12-12T04:11:11.933+08:00  INFO 3402869 --- [guize-bootstrap] [           main] com.guize.bootstrap.BootstrapSmokeTest   : No active profile set, falling back to 1 default profile: "default"
+2026-12-12T04:11:14.468+08:00  INFO 3402869 --- [guize-bootstrap] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-12-12T04:11:14.488+08:00  INFO 3402869 --- [guize-bootstrap] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-12T04:11:14.489+08:00  INFO 3402869 --- [guize-bootstrap] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.55]
+2026-12-12T04:11:14.535+08:00  INFO 3402869 --- [guize-bootstrap] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-12T04:11:14.538+08:00  INFO 3402869 --- [guize-bootstrap] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2577 ms
+2026-12-12T04:11:15.685+08:00  INFO 3402869 --- [guize-bootstrap] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-12T04:11:16.397+08:00  INFO 3402869 --- [guize-bootstrap] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 40511 (http) with context path '/'
+2026-12-12T04:11:16.418+08:00  INFO 3402869 --- [guize-bootstrap] [           main] com.guize.bootstrap.BootstrapSmokeTest   : Started BootstrapSmokeTest in 5.014 seconds (process running for 6.486)
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+2026-12-12T04:11:17.727+08:00  INFO 3402869 --- [guize-bootstrap] [1-auto-1-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-12T04:11:17.727+08:00  INFO 3402869 --- [guize-bootstrap] [1-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-12T04:11:17.729+08:00  INFO 3402869 --- [guize-bootstrap] [1-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.201 s -- in com.guize.bootstrap.BootstrapSmokeTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ guize-bootstrap ---
+[INFO] Building jar: /tmp/guize-r77-proof.rOgwxCDr/backend/guize-bootstrap/target/guize-bootstrap-0.1.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- spring-boot:3.5.16:repackage (repackage) @ guize-bootstrap ---
+[INFO] Replacing main artifact /tmp/guize-r77-proof.rOgwxCDr/backend/guize-bootstrap/target/guize-bootstrap-0.1.0-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to /tmp/guize-r77-proof.rOgwxCDr/backend/guize-bootstrap/target/guize-bootstrap-0.1.0-SNAPSHOT.jar.original
+[INFO] 
+[INFO] ----------------------< com.guize:guize-backend >-----------------------
+[INFO] Building guize-backend 0.1.0-SNAPSHOT                              [2/7]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] ------------------< com.guize:guize-identity-access >-------------------
+[INFO] Building guize-identity-access 0.1.0-SNAPSHOT                      [3/7]
+[INFO]   from guize-identity-access/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ guize-identity-access ---
+[INFO] skip non existing resourceDirectory /tmp/guize-r77-proof.rOgwxCDr/backend/guize-identity-access/src/main/resources
+[INFO] skip non existing resourceDirectory /tmp/guize-r77-proof.rOgwxCDr/backend/guize-identity-access/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ guize-identity-access ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 2 source files with javac [debug parameters release 17] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ guize-identity-access ---
+[INFO] skip non existing resourceDirectory /tmp/guize-r77-proof.rOgwxCDr/backend/guize-identity-access/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ guize-identity-access ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 2 source files with javac [debug parameters release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ guize-identity-access ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.guize.identityaccess.IdentityAccessModuleTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-12T04:11:21.793+08:00  INFO 3403004 --- [           main] c.g.i.IdentityAccessModuleTest           : Starting IdentityAccessModuleTest using Java 17.0.21.1 with PID 3403004 (started by sur in /tmp/guize-r77-proof.rOgwxCDr/backend/guize-identity-access)
+2026-12-12T04:11:21.796+08:00  INFO 3403004 --- [           main] c.g.i.IdentityAccessModuleTest           : No active profile set, falling back to 1 default profile: "default"
+2026-12-12T04:11:21.922+08:00  INFO 3403004 --- [           main] c.g.i.IdentityAccessModuleTest           : Started IdentityAccessModuleTest in 0.565 seconds (process running for 1.74)
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.958 s -- in com.guize.identityaccess.IdentityAccessModuleTest
+[INFO] Running com.guize.identityaccess.LocalPlaybackIdentityTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.074 s -- in com.guize.identityaccess.LocalPlaybackIdentityTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ guize-identity-access ---
+[INFO] Building jar: /tmp/guize-r77-proof.rOgwxCDr/backend/guize-identity-access/target/guize-identity-access-0.1.0-SNAPSHOT.jar
+[INFO] 
+[INFO] -------------------< com.guize:guize-asset-catalog >--------------------
+[INFO] Building guize-asset-catalog 0.1.0-SNAPSHOT                        [4/7]
+[INFO]   from guize-asset-catalog/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ guize-asset-catalog ---
+[INFO] skip non existing resourceDirectory /tmp/guize-r77-proof.rOgwxCDr/backend/guize-asset-catalog/src/main/resources
+[INFO] skip non existing resourceDirectory /tmp/guize-r77-proof.rOgwxCDr/backend/guize-asset-catalog/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ guize-asset-catalog ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 7 source files with javac [debug parameters release 17] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ guize-asset-catalog ---
+[INFO] skip non existing resourceDirectory /tmp/guize-r77-proof.rOgwxCDr/backend/guize-asset-catalog/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ guize-asset-catalog ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 2 source files with javac [debug parameters release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ guize-asset-catalog ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.guize.assetcatalog.AssetCatalogModuleTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-12T04:11:29.014+08:00  INFO 3403092 --- [           main] c.g.assetcatalog.AssetCatalogModuleTest  : Starting AssetCatalogModuleTest using Java 17.0.21.1 with PID 3403092 (started by sur in /tmp/guize-r77-proof.rOgwxCDr/backend/guize-asset-catalog)
+2026-12-12T04:11:29.018+08:00  INFO 3403092 --- [           main] c.g.assetcatalog.AssetCatalogModuleTest  : No active profile set, falling back to 1 default profile: "default"
+2026-12-12T04:11:29.133+08:00  INFO 3403092 --- [           main] c.g.assetcatalog.AssetCatalogModuleTest  : Started AssetCatalogModuleTest in 0.582 seconds (process running for 1.979)
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.816 s -- in com.guize.assetcatalog.AssetCatalogModuleTest
+[INFO] Running com.guize.assetcatalog.LocalAssetCatalogTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.302 s -- in com.guize.assetcatalog.LocalAssetCatalogTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ guize-asset-catalog ---
+[INFO] Building jar: /tmp/guize-r77-proof.rOgwxCDr/backend/guize-asset-catalog/target/guize-asset-catalog-0.1.0-SNAPSHOT.jar
+[INFO] 
+[INFO] -------------------< com.guize:guize-task-workflow >--------------------
+[INFO] Building guize-task-workflow 0.1.0-SNAPSHOT                        [5/7]
+[INFO]   from guize-task-workflow/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ guize-task-workflow ---
+[INFO] skip non existing resourceDirectory /tmp/guize-r77-proof.rOgwxCDr/backend/guize-task-workflow/src/main/resources
+[INFO] skip non existing resourceDirectory /tmp/guize-r77-proof.rOgwxCDr/backend/guize-task-workflow/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ guize-task-workflow ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 2 source files with javac [debug parameters release 17] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ guize-task-workflow ---
+[INFO] skip non existing resourceDirectory /tmp/guize-r77-proof.rOgwxCDr/backend/guize-task-workflow/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ guize-task-workflow ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 2 source files with javac [debug parameters release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ guize-task-workflow ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.guize.taskworkflow.TaskWorkflowModuleTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-12T04:11:32.600+08:00  INFO 3403186 --- [           main] c.g.taskworkflow.TaskWorkflowModuleTest  : Starting TaskWorkflowModuleTest using Java 17.0.21.1 with PID 3403186 (started by sur in /tmp/guize-r77-proof.rOgwxCDr/backend/guize-task-workflow)
+2026-12-12T04:11:32.602+08:00  INFO 3403186 --- [           main] c.g.taskworkflow.TaskWorkflowModuleTest  : No active profile set, falling back to 1 default profile: "default"
+2026-12-12T04:11:32.707+08:00  INFO 3403186 --- [           main] c.g.taskworkflow.TaskWorkflowModuleTest  : Started TaskWorkflowModuleTest in 0.518 seconds (process running for 1.909)
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.849 s -- in com.guize.taskworkflow.TaskWorkflowModuleTest
+[INFO] Running com.guize.taskworkflow.SourceSyncTaskTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.083 s -- in com.guize.taskworkflow.SourceSyncTaskTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ guize-task-workflow ---
+[INFO] Building jar: /tmp/guize-r77-proof.rOgwxCDr/backend/guize-task-workflow/target/guize-task-workflow-0.1.0-SNAPSHOT.jar
+[INFO] 
+[INFO] -----------------< com.guize:guize-source-management >------------------
+[INFO] Building guize-source-management 0.1.0-SNAPSHOT                    [6/7]
+[INFO]   from guize-source-management/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ guize-source-management ---
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ guize-source-management ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 10 source files with javac [debug parameters release 17] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ guize-source-management ---
+[INFO] skip non existing resourceDirectory /tmp/guize-r77-proof.rOgwxCDr/backend/guize-source-management/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ guize-source-management ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 5 source files with javac [debug parameters release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ guize-source-management ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.guize.sourcemanagement.SourceManagementModuleTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-12T04:11:37.184+08:00  INFO 3403277 --- [           main] c.g.s.SourceManagementModuleTest         : Starting SourceManagementModuleTest using Java 17.0.21.1 with PID 3403277 (started by sur in /tmp/guize-r77-proof.rOgwxCDr/backend/guize-source-management)
+2026-12-12T04:11:37.189+08:00  INFO 3403277 --- [           main] c.g.s.SourceManagementModuleTest         : No active profile set, falling back to 1 default profile: "default"
+2026-12-12T04:11:37.378+08:00  INFO 3403277 --- [           main] c.g.s.SourceManagementModuleTest         : Started SourceManagementModuleTest in 0.758 seconds (process running for 2.299)
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.591 s -- in com.guize.sourcemanagement.SourceManagementModuleTest
+[INFO] Running com.guize.sourcemanagement.M1MigrationRollbackTest
+2026-12-12T04:11:39.248+08:00  INFO 3403277 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://127.0.0.1:45265/m1_schema (PostgreSQL 16.16)
+2026-12-12T04:11:39.315+08:00  INFO 3403277 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-12-12T04:11:39.323+08:00  INFO 3403277 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 13 migrations (execution time 00:00.037s)
+2026-12-12T04:11:39.343+08:00  INFO 3403277 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-12-12T04:11:39.447+08:00  INFO 3403277 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-12-12T04:11:39.466+08:00  INFO 3403277 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - create module namespaces"
+2026-12-12T04:11:39.537+08:00  INFO 3403277 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - create source and asset identity"
+2026-12-12T04:11:39.777+08:00  INFO 3403277 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "3 - create task plan and attempt"
+2026-12-12T04:11:40.017+08:00  INFO 3403277 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "4 - create task resource accounting"
+2026-12-12T04:11:40.101+08:00  INFO 3403277 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "5 - create artifact lineage and outbox"
+2026-12-12T04:11:40.240+08:00  INFO 3403277 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "6 - create identity and asset acl"
+2026-12-12T04:11:40.471+08:00  INFO 3403277 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "7 - create source sync state"
+2026-12-12T04:11:40.627+08:00  INFO 3403277 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "8 - create media and storage state"
+2026-12-12T04:11:40.954+08:00  INFO 3403277 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "9 - create asset classification and merge evidence"
+2026-12-12T04:11:41.096+08:00  INFO 3403277 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "10 - create ai and search state"
+2026-12-12T04:11:41.421+08:00  INFO 3403277 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "11 - create policy config and audit state"
+2026-12-12T04:11:41.705+08:00  INFO 3403277 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "12 - persist source connection location"
+2026-12-12T04:11:41.735+08:00  INFO 3403277 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 12 migrations to schema "public", now at version v12 (execution time 00:01.978s)
+--- PostgreSQL V12 before V13 ---
+flyway|1|-2097809407|t
+flyway|2|314692816|t
+flyway|3|-109842364|t
+flyway|4|648100990|t
+flyway|5|1877430148|t
+flyway|6|426816131|t
+flyway|7|205051212|t
+flyway|8|1781849475|t
+flyway|9|1982244485|t
+flyway|10|-1120409682|t
+flyway|11|306600644|t
+flyway|12|-128499631|t
+tables|t|f|f|f
+v12-source|src_rollback|WEBDAV|PRIVATE|usr_rollback|ACTIVE|1|media
+Command: /tmp/guize-gz013-r74-pg/runtime/usr/lib/postgresql/16/bin/pg_dump --host=/tmp/guize-m1.dUpYPMpE --port=45265 --username=m1_local --format=custom --no-password --file=/tmp/guize-m1.dUpYPMpE/pre-v13.dump --dbname=m1_schema
+Exit Code: 0
+2026-12-12T04:11:42.164+08:00  INFO 3403277 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://127.0.0.1:45265/m1_schema (PostgreSQL 16.16)
+2026-12-12T04:11:42.190+08:00  INFO 3403277 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 13 migrations (execution time 00:00.013s)
+2026-12-12T04:11:42.205+08:00  INFO 3403277 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": 12
+2026-12-12T04:11:42.208+08:00  INFO 3403277 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "13 - create local m1 playback state"
+2026-12-12T04:11:42.215+08:00  WARN 3403277 --- [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : DB: schema "source" already exists, skipping (SQL State: 42P06 - Error Code: 0)
+2026-12-12T04:11:42.217+08:00  WARN 3403277 --- [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : DB: schema "asset" already exists, skipping (SQL State: 42P06 - Error Code: 0)
+2026-12-12T04:11:42.328+08:00  INFO 3403277 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 1 migration to schema "public", now at version v13 (execution time 00:00.109s)
+--- PostgreSQL V13 before rollback ---
+flyway|1|-2097809407|t
+flyway|2|314692816|t
+flyway|3|-109842364|t
+flyway|4|648100990|t
+flyway|5|1877430148|t
+flyway|6|426816131|t
+flyway|7|205051212|t
+flyway|8|1781849475|t
+flyway|9|1982244485|t
+flyway|10|-1120409682|t
+flyway|11|306600644|t
+flyway|12|-128499631|t
+flyway|13|690173480|t
+tables|t|t|t|t
+v12-source|src_rollback|WEBDAV|PRIVATE|usr_rollback|ACTIVE|1|media
+Command: /tmp/guize-gz013-r74-pg/runtime/usr/lib/postgresql/16/bin/pg_restore --host=/tmp/guize-m1.dUpYPMpE --port=45265 --username=m1_local --exit-on-error --single-transaction --no-password --dbname=m1_schema_restored /tmp/guize-m1.dUpYPMpE/pre-v13.dump
+Exit Code: 0
+2026-12-12T04:11:44.781+08:00  INFO 3403277 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://127.0.0.1:45265/m1_schema_restored (PostgreSQL 16.16)
+2026-12-12T04:11:44.818+08:00  INFO 3403277 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 13 migrations (execution time 00:00.023s)
+--- PostgreSQL V12 after restore ---
+flyway|1|-2097809407|t
+flyway|2|314692816|t
+flyway|3|-109842364|t
+flyway|4|648100990|t
+flyway|5|1877430148|t
+flyway|6|426816131|t
+flyway|7|205051212|t
+flyway|8|1781849475|t
+flyway|9|1982244485|t
+flyway|10|-1120409682|t
+flyway|11|306600644|t
+flyway|12|-128499631|t
+tables|t|f|f|f
+v12-source|src_rollback|WEBDAV|PRIVATE|usr_rollback|ACTIVE|1|media
+V12 restore matched the original migration history, schema presence and fixture row
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.390 s -- in com.guize.sourcemanagement.M1MigrationRollbackTest
+[INFO] Running com.guize.sourcemanagement.LocalPostgresM1Test
+2026-12-12T04:11:45.121+08:00  INFO 3403277 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://127.0.0.1:45265/m1_test?adaptiveFetch=false&adaptiveFetchMaximum=-1&adaptiveFetchMinimum=0&allowEncodingChanges=false&ApplicationName=PostgreSQL+JDBC+Driver&autosave=never&binaryTransfer=true&binaryTransferDisable=&binaryTransferEnable=&cancelSignalTimeout=10&channelBinding=prefer&cleanupSavepoints=false&connectTimeout=5&convertBooleanToNumeric=false&databaseMetadataCacheFields=65536&databaseMetadataCacheFieldsMiB=5&defaultRowFetchSize=0&disableColumnSanitiser=false&escapeSyntaxCallMode=select&groupStartupParameters=false&gssEncMode=allow&gsslib=auto&gssResponseTimeout=5000&gssUseDefaultCreds=false&hideUnprivilegedObjects=false&hostRecheckSeconds=10&jaasApplicationName=pgjdbc&jaasLogin=true&loadBalanceHosts=false&loginTimeout=0&logServerErrorDetail=true&logUnclosedConnections=false&maxSendBufferSize=8192&pemKeyAlgorithm=RSA&preferQueryMode=extended&preparedStatementCacheQueries=256&preparedStatementCacheSizeMiB=5&prepareThreshold=5&protocolVersion=3&queryTimeout=0&quoteReturningIdentifiers=true&readOnly=false&readOnlyMode=transaction&receiveBufferSize=-1&reWriteBatchedInserts=false&scramMaxIterations=100000&sendBufferSize=-1&socketTimeout=10&sslfactory=org.postgresql.ssl.LibPQFactory&sslNegotiation=postgres&sslResponseTimeout=5000&sspiServiceClass=POSTGRES&targetServerType=any&tcpKeepAlive=false&tcpNoDelay=true&unknownLength=2147483647&useSpnego=false&xmlFactoryFactory= (PostgreSQL 16.16)
+2026-12-12T04:11:45.134+08:00  INFO 3403277 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-12-12T04:11:45.135+08:00  INFO 3403277 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 1 migration (execution time 00:00.005s)
+2026-12-12T04:11:45.143+08:00  INFO 3403277 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-12-12T04:11:45.193+08:00  INFO 3403277 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-12-12T04:11:45.198+08:00  INFO 3403277 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "13 - create local m1 playback state"
+2026-12-12T04:11:45.316+08:00  INFO 3403277 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 1 migration to schema "public", now at version v13 (execution time 00:00.103s)
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.821 s -- in com.guize.sourcemanagement.LocalPostgresM1Test
+[INFO] Running com.guize.sourcemanagement.M1ResourcesTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in com.guize.sourcemanagement.M1ResourcesTest
+[INFO] Running com.guize.sourcemanagement.M1HandoffContractTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.036 s -- in com.guize.sourcemanagement.M1HandoffContractTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ guize-source-management ---
+[INFO] Building jar: /tmp/guize-r77-proof.rOgwxCDr/backend/guize-source-management/target/guize-source-management-0.1.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- spring-boot:3.5.16:repackage (repackage) @ guize-source-management ---
+[INFO] Attaching repackaged archive /tmp/guize-r77-proof.rOgwxCDr/backend/guize-source-management/target/guize-source-management-0.1.0-SNAPSHOT-local-m1.jar with classifier local-m1
+[INFO] 
+[INFO] -----------------------< com.guize:guize-audit >------------------------
+[INFO] Building guize-audit 0.1.0-SNAPSHOT                                [7/7]
+[INFO]   from guize-audit/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ guize-audit ---
+[INFO] skip non existing resourceDirectory /tmp/guize-r77-proof.rOgwxCDr/backend/guize-audit/src/main/resources
+[INFO] skip non existing resourceDirectory /tmp/guize-r77-proof.rOgwxCDr/backend/guize-audit/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ guize-audit ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 1 source file with javac [debug parameters release 17] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ guize-audit ---
+[INFO] skip non existing resourceDirectory /tmp/guize-r77-proof.rOgwxCDr/backend/guize-audit/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ guize-audit ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug parameters release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ guize-audit ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.guize.audit.AuditModuleTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-12T04:11:49.753+08:00  INFO 3403457 --- [           main] com.guize.audit.AuditModuleTest          : Starting AuditModuleTest using Java 17.0.21.1 with PID 3403457 (started by sur in /tmp/guize-r77-proof.rOgwxCDr/backend/guize-audit)
+2026-12-12T04:11:49.760+08:00  INFO 3403457 --- [           main] com.guize.audit.AuditModuleTest          : No active profile set, falling back to 1 default profile: "default"
+2026-12-12T04:11:49.939+08:00  INFO 3403457 --- [           main] com.guize.audit.AuditModuleTest          : Started AuditModuleTest in 0.806 seconds (process running for 2.331)
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.283 s -- in com.guize.audit.AuditModuleTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ guize-audit ---
+[INFO] Building jar: /tmp/guize-r77-proof.rOgwxCDr/backend/guize-audit/target/guize-audit-0.1.0-SNAPSHOT.jar
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for guize-backend 0.1.0-SNAPSHOT:
+[INFO] 
+[INFO] guize-bootstrap .................................... SUCCESS [ 13.069 s]
+[INFO] guize-backend ...................................... SUCCESS [  0.001 s]
+[INFO] guize-identity-access .............................. SUCCESS [  3.682 s]
+[INFO] guize-asset-catalog ................................ SUCCESS [  7.280 s]
+[INFO] guize-task-workflow ................................ SUCCESS [  3.375 s]
+[INFO] guize-source-management ............................ SUCCESS [ 13.494 s]
+[INFO] guize-audit ........................................ SUCCESS [  3.745 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  45.144 s
+[INFO] Finished at: 2026-12-12T04:11:50+08:00
+[INFO] ------------------------------------------------------------------------
+test_restored_version_replays_the_original_bytes (__main__.TestRollbackPlayback.test_restored_version_replays_the_original_bytes) ... OpenList executable sha256=64d4f1af1097b8bccf9d6d43f9d05a1b83df50d49e4ccf3d8151a5bea7d53742
+register OpenList -> 201 trace=de6e933f-ecd9-4bec-8199-1380327cef6d
+sync OpenList fixture -> 202 trace=064451d6-aeb8-46b3-9f84-49b0819f382d
+task status -> 200 trace=0b1bbddd-ac9c-4623-8cca-0af5840be89c
+task status -> 200 trace=070fd48e-7a54-4016-94dc-eb3132568535
+task status -> 200 trace=7d5cd630-26e0-49fa-83bb-d0fa51b410cd
+task terminal: SUCCEEDED revision=3
+list original source object -> 200 trace=c7d6f421-ed03-4c3f-8a45-9bb9539c7e37
+list versions -> 200 trace=acb94893-f6b4-4be0-89b9-48718818c13c
+sign exact version -> 201 trace=7ceb0873-8b06-4a85-835f-68218faaf8b3
+--- ATS applied records.config ---
+# ATS 9.2, local M1 only. The launcher renders the loopback port.
+CONFIG proxy.config.http.server_ports STRING 43327:ip-in=127.0.0.1
+CONFIG proxy.config.admin.user_id STRING #-1
+CONFIG proxy.config.reverse_proxy.enabled INT 1
+CONFIG proxy.config.url_remap.remap_required INT 1
+CONFIG proxy.config.http.cache.http INT 0
+CONFIG proxy.config.http.cache.range.lookup INT 0
+CONFIG proxy.config.http.cache.range.write INT 0
+CONFIG proxy.config.log.logging_enabled INT 3
+CONFIG proxy.config.log.max_secs_per_buffer INT 1
+--- ATS applied remap.config ---
+map http://127.0.0.1:43327/media/v1/ http://127.0.0.1:36625/media/v1/
+--- ATS applied logging.yaml ---
+logging:
+  formats:
+    - name: m1_edge
+      # Client and forwarded range headers, application and edge status, cache result, response trace.
+      format: '%<cqhm>|%<sssc>|%<pssc>|%<crc>|%<{Range}cqh>|%<{Range}pqh>|%<{If-Range}cqh>|%<{If-Range}pqh>|%<{X-Trace-Id}psh>'
+  logs:
+    - filename: m1-edge
+      format: m1_edge
+      mode: ascii
+NOTE: using the environment variable TS_RUNROOT
+NOTE: VERIFY
+
+NOTE: VERIFY config dir: /tmp/guize-m1-13pjj56o/ats/etc...
+
+INFO: Successfully loaded plugin.config
+
+INFO: Successfully loaded remap.config
+
+INFO: Successfully loaded records.config
+
+INFO: Successfully loaded ssl multicert.config
+
+INFO: Successfully initialized SSL client context
+
+Traffic Server 9.2.3 Feb 12 2026 02:40:38 localhost
+traffic_server: using root directory '/usr'
+ATS original version -> 206 trace=b6f1f1c3-bcf1-488e-b657-79bd22fbc1f2 content-range=bytes 16-63/1664
+HTTP/1.1 206 
+X-Trace-Id: b6f1f1c3-bcf1-488e-b657-79bd22fbc1f2
+Cache-Control: no-store
+X-Content-Type-Options: nosniff
+Accept-Ranges: bytes
+ETag: "6b1c5907-680"
+Content-Range: bytes 16-63/1664
+Content-Type: video/mp4
+Content-Length: 48
+Date: Fri, 11 Dec 2026 20:11:59 GMT
+Age: 0
+Connection: close
+Server: ATS/9.2.3
+
+body bytes=48 sha256=ae340b55f25b5b7471ed064200c9cc9614058120e599f9193492ab2c6edf589d
+206 version=ver_d6e7c8be13904277be01a59ea14af993 byte-for-byte match; observed and expected SHA-256=ae340b55f25b5b7471ed064200c9cc9614058120e599f9193492ab2c6edf589d
+--- PostgreSQL before the incorrect sync ---
+Command: /tmp/guize-gz013-r74-pg/runtime/usr/lib/postgresql/16/bin/psql --no-password --host=/tmp/guize-m1.dUpYPMpE --port=45265 --username=m1_local -XAt -v ON_ERROR_STOP=1 --dbname=m1_playback -c '
+SELECT '"'"'migration'"'"', version, checksum, success FROM public.flyway_schema_history ORDER BY installed_rank;
+SELECT '"'"'source'"'"', id, owner_id, visibility FROM source.data_sources ORDER BY id;
+SELECT '"'"'version'"'"', id, asset_id, source_id, source_object_id, version_number, rendition_id, locator, content_length,
+       etag, header_sha256 FROM asset.asset_versions ORDER BY asset_id, version_number;
+SELECT '"'"'plan'"'"', id, actor_id, asset_id, version_id, expires_at, revoked
+    FROM asset.playback_plans ORDER BY id;
+'
+Exit Code: 0
+migration|13|690173480|t
+source|src_95b3a67ab06648ea84b4b843ba4de816|usr_m1_owner|PRIVATE
+version|ver_d6e7c8be13904277be01a59ea14af993|ast_996993d9fb6f4be08196f66a128c19f5|src_95b3a67ab06648ea84b4b843ba4de816|sob_37e3aeffecfa45dab17e019455e27e1a|1|rnd_7724f3c1bd444165879f67f63bff12d2|media/sample.mp4|1664|"6b1c5907-680"|8ee4194c28b66157ede3b8d434b5c37b9205368e4989bef20b37dc23627eaf5a
+plan|grt_7205af722f2d4b9cacd47fb282896868|usr_m1_owner|ast_996993d9fb6f4be08196f66a128c19f5|ver_d6e7c8be13904277be01a59ea14af993|2026-12-12 04:13:59.544397+08|f
+Command: /opt/anaconda3/bin/python -B -m guize_webdav.local_m1 (sha256 over observed version ver_d6e7c8be13904277be01a59ea14af993)
+Exit Code: 0
+OpenList full SHA-256=8ee4194c28b66157ede3b8d434b5c37b9205368e4989bef20b37dc23627eaf5a
+Command: /tmp/guize-gz013-r74-pg/runtime/usr/lib/postgresql/16/bin/pg_dump --no-password --host=/tmp/guize-m1.dUpYPMpE --port=45265 --username=m1_local --format=custom --file=/tmp/guize-m1-13pjj56o/before-sync.dump --dbname=m1_playback
+Exit Code: 0
+Source snapshot SHA-256=8ee4194c28b66157ede3b8d434b5c37b9205368e4989bef20b37dc23627eaf5a; changed source SHA-256=8f8e1f2abbcb57ba00a625216f84a9d3e95f1c625e13c75d32ebcfcd8adb5751
+sync OpenList fixture -> 202 trace=2e23849e-5a35-447c-9ac3-30a70d5463ae
+task status -> 200 trace=de756812-c3d2-4fae-98e0-1c085022f927
+task status -> 200 trace=9731f5e8-c2fe-4e2e-88b6-757f239de780
+task terminal: SUCCEEDED revision=3
+list versions -> 200 trace=f9c904ea-b44e-4f65-bbca-0ccea20e9850
+sign exact version -> 201 trace=fa405fcd-8b13-404b-99c3-9716383a28c0
+ATS incorrectly synced version -> 206 trace=a302a129-b390-40cb-b1cd-6deac42fd844 content-range=bytes 16-63/1664
+HTTP/1.1 206 
+X-Trace-Id: a302a129-b390-40cb-b1cd-6deac42fd844
+Cache-Control: no-store
+X-Content-Type-Options: nosniff
+Accept-Ranges: bytes
+ETag: "6b1c5943-680"
+Content-Range: bytes 16-63/1664
+Content-Type: video/mp4
+Content-Length: 48
+Date: Fri, 11 Dec 2026 20:12:00 GMT
+Age: 0
+Connection: close
+Server: ATS/9.2.3
+
+body bytes=48 sha256=c27a5a8e2ec83a2d4fdcbe2768bf0c1861cfe57e5cf387483b0a4ab3e529dd2f
+206 version=ver_328eba36abf34bddb1784a4ec870caaa byte-for-byte match; observed and expected SHA-256=c27a5a8e2ec83a2d4fdcbe2768bf0c1861cfe57e5cf387483b0a4ab3e529dd2f
+--- PostgreSQL after the incorrect sync ---
+Command: /tmp/guize-gz013-r74-pg/runtime/usr/lib/postgresql/16/bin/psql --no-password --host=/tmp/guize-m1.dUpYPMpE --port=45265 --username=m1_local -XAt -v ON_ERROR_STOP=1 --dbname=m1_playback -c '
+SELECT '"'"'migration'"'"', version, checksum, success FROM public.flyway_schema_history ORDER BY installed_rank;
+SELECT '"'"'source'"'"', id, owner_id, visibility FROM source.data_sources ORDER BY id;
+SELECT '"'"'version'"'"', id, asset_id, source_id, source_object_id, version_number, rendition_id, locator, content_length,
+       etag, header_sha256 FROM asset.asset_versions ORDER BY asset_id, version_number;
+SELECT '"'"'plan'"'"', id, actor_id, asset_id, version_id, expires_at, revoked
+    FROM asset.playback_plans ORDER BY id;
+'
+Exit Code: 0
+migration|13|690173480|t
+source|src_95b3a67ab06648ea84b4b843ba4de816|usr_m1_owner|PRIVATE
+version|ver_d6e7c8be13904277be01a59ea14af993|ast_996993d9fb6f4be08196f66a128c19f5|src_95b3a67ab06648ea84b4b843ba4de816|sob_37e3aeffecfa45dab17e019455e27e1a|1|rnd_7724f3c1bd444165879f67f63bff12d2|media/sample.mp4|1664|"6b1c5907-680"|8ee4194c28b66157ede3b8d434b5c37b9205368e4989bef20b37dc23627eaf5a
+version|ver_328eba36abf34bddb1784a4ec870caaa|ast_996993d9fb6f4be08196f66a128c19f5|src_95b3a67ab06648ea84b4b843ba4de816|sob_37e3aeffecfa45dab17e019455e27e1a|2|rnd_d7b21e4a26324a09b736ba93a3bb0b57|media/sample.mp4|1664|"6b1c5943-680"|8f8e1f2abbcb57ba00a625216f84a9d3e95f1c625e13c75d32ebcfcd8adb5751
+plan|grt_7205af722f2d4b9cacd47fb282896868|usr_m1_owner|ast_996993d9fb6f4be08196f66a128c19f5|ver_d6e7c8be13904277be01a59ea14af993|2026-12-12 04:13:59.544397+08|f
+plan|grt_a22a7d6881b5473caab3647ce7fc7b3c|usr_m1_owner|ast_996993d9fb6f4be08196f66a128c19f5|ver_328eba36abf34bddb1784a4ec870caaa|2026-12-12 04:14:00.382645+08|f
+Command: /tmp/guize-gz013-r74-pg/runtime/usr/lib/postgresql/16/bin/pg_restore --no-password --host=/tmp/guize-m1.dUpYPMpE --port=45265 --username=m1_local --exit-on-error --single-transaction --dbname=m1_playback_restored /tmp/guize-m1-13pjj56o/before-sync.dump
+Exit Code: 0
+--- PostgreSQL after database restore ---
+Command: /tmp/guize-gz013-r74-pg/runtime/usr/lib/postgresql/16/bin/psql --no-password --host=/tmp/guize-m1.dUpYPMpE --port=45265 --username=m1_local -XAt -v ON_ERROR_STOP=1 --dbname=m1_playback_restored -c '
+SELECT '"'"'migration'"'"', version, checksum, success FROM public.flyway_schema_history ORDER BY installed_rank;
+SELECT '"'"'source'"'"', id, owner_id, visibility FROM source.data_sources ORDER BY id;
+SELECT '"'"'version'"'"', id, asset_id, source_id, source_object_id, version_number, rendition_id, locator, content_length,
+       etag, header_sha256 FROM asset.asset_versions ORDER BY asset_id, version_number;
+SELECT '"'"'plan'"'"', id, actor_id, asset_id, version_id, expires_at, revoked
+    FROM asset.playback_plans ORDER BY id;
+'
+Exit Code: 0
+migration|13|690173480|t
+source|src_95b3a67ab06648ea84b4b843ba4de816|usr_m1_owner|PRIVATE
+version|ver_d6e7c8be13904277be01a59ea14af993|ast_996993d9fb6f4be08196f66a128c19f5|src_95b3a67ab06648ea84b4b843ba4de816|sob_37e3aeffecfa45dab17e019455e27e1a|1|rnd_7724f3c1bd444165879f67f63bff12d2|media/sample.mp4|1664|"6b1c5907-680"|8ee4194c28b66157ede3b8d434b5c37b9205368e4989bef20b37dc23627eaf5a
+plan|grt_7205af722f2d4b9cacd47fb282896868|usr_m1_owner|ast_996993d9fb6f4be08196f66a128c19f5|ver_d6e7c8be13904277be01a59ea14af993|2026-12-12 04:13:59.544397+08|f
+list versions -> 200 trace=d8beb5fa-c135-4b0d-9bdc-4d7f147add21
+ATS before restoring the source snapshot -> 503 trace=82a03b84-3314-46d9-9066-518bebc29c5a
+HTTP/1.1 503 
+X-Trace-Id: 82a03b84-3314-46d9-9066-518bebc29c5a
+Cache-Control: no-store
+X-Content-Type-Options: nosniff
+Content-Type: application/json
+Date: Fri, 11 Dec 2026 20:12:10 GMT
+Age: 0
+Transfer-Encoding: chunked
+Connection: close
+Server: ATS/9.2.3
+
+{"details":{},"traceId":"82a03b84-3314-46d9-9066-518bebc29c5a","message":"Request rejected.","code":"SOURCE_UNAVAILABLE"}
+ATS restored original grant -> 206 trace=44572ded-b860-4b35-ae81-634b78cdf063 content-range=bytes 16-63/1664
+HTTP/1.1 206 
+X-Trace-Id: 44572ded-b860-4b35-ae81-634b78cdf063
+Cache-Control: no-store
+X-Content-Type-Options: nosniff
+Accept-Ranges: bytes
+ETag: "6b1c5907-680"
+Content-Range: bytes 16-63/1664
+Content-Type: video/mp4
+Content-Length: 48
+Date: Fri, 11 Dec 2026 20:12:10 GMT
+Age: 0
+Connection: close
+Server: ATS/9.2.3
+
+body bytes=48 sha256=ae340b55f25b5b7471ed064200c9cc9614058120e599f9193492ab2c6edf589d
+206 version=ver_d6e7c8be13904277be01a59ea14af993 byte-for-byte match; observed and expected SHA-256=ae340b55f25b5b7471ed064200c9cc9614058120e599f9193492ab2c6edf589d
+ATS incorrect grant removed by restore -> 403 trace=356bda02-0e3f-4179-a246-a0c85827838f
+HTTP/1.1 403 
+X-Trace-Id: 356bda02-0e3f-4179-a246-a0c85827838f
+Cache-Control: no-store
+X-Content-Type-Options: nosniff
+Content-Type: application/json
+Date: Fri, 11 Dec 2026 20:12:10 GMT
+Age: 0
+Transfer-Encoding: chunked
+Connection: close
+Server: ATS/9.2.3
+
+{"details":{},"traceId":"356bda02-0e3f-4179-a246-a0c85827838f","message":"Request rejected.","code":"ACCESS_DENIED"}
+sign exact version -> 201 trace=2e8b895a-2bf0-4a2d-873a-a23c00e1d112
+ATS restored version newly signed -> 206 trace=9bc7bf78-8c67-43c7-9642-43dc2fcabb1b content-range=bytes 16-63/1664
+HTTP/1.1 206 
+X-Trace-Id: 9bc7bf78-8c67-43c7-9642-43dc2fcabb1b
+Cache-Control: no-store
+X-Content-Type-Options: nosniff
+Accept-Ranges: bytes
+ETag: "6b1c5907-680"
+Content-Range: bytes 16-63/1664
+Content-Type: video/mp4
+Content-Length: 48
+Date: Fri, 11 Dec 2026 20:12:11 GMT
+Age: 0
+Connection: close
+Server: ATS/9.2.3
+
+body bytes=48 sha256=ae340b55f25b5b7471ed064200c9cc9614058120e599f9193492ab2c6edf589d
+206 version=ver_d6e7c8be13904277be01a59ea14af993 byte-for-byte match; observed and expected SHA-256=ae340b55f25b5b7471ed064200c9cc9614058120e599f9193492ab2c6edf589d
+--- ATS rollback transactions ---
+GET|206|206|TCP_MISS|bytes=16-63|bytes=16-63|-|-|b6f1f1c3-bcf1-488e-b657-79bd22fbc1f2
+GET|206|206|TCP_MISS|bytes=16-63|bytes=16-63|-|-|a302a129-b390-40cb-b1cd-6deac42fd844
+GET|503|503|TCP_MISS|bytes=16-63|bytes=16-63|-|-|82a03b84-3314-46d9-9066-518bebc29c5a
+GET|206|206|TCP_MISS|bytes=16-63|bytes=16-63|-|-|44572ded-b860-4b35-ae81-634b78cdf063
+GET|403|403|TCP_MISS|bytes=16-63|bytes=16-63|-|-|356bda02-0e3f-4179-a246-a0c85827838f
+GET|206|206|TCP_MISS|bytes=16-63|bytes=16-63|-|-|9bc7bf78-8c67-43c7-9642-43dc2fcabb1b
+--- Spring Boot raw output ---
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-12T04:12:05.758+08:00  INFO 3403728 --- [           main] c.g.s.SourceManagementApplication        : Starting SourceManagementApplication v0.1.0-SNAPSHOT using Java 17.0.21.1 with PID 3403728 (/tmp/guize-r77-proof.rOgwxCDr/backend/guize-source-management/target/guize-source-management-0.1.0-SNAPSHOT-local-m1.jar started by sur in /tmp/guize-r77-proof.rOgwxCDr)
+2026-12-12T04:12:05.764+08:00  INFO 3403728 --- [           main] c.g.s.SourceManagementApplication        : The following 1 profile is active: "postgres"
+2026-12-12T04:12:07.995+08:00  INFO 3403728 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 36625 (http)
+2026-12-12T04:12:08.020+08:00  INFO 3403728 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-12T04:12:08.021+08:00  INFO 3403728 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.55]
+2026-12-12T04:12:08.066+08:00  INFO 3403728 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-12T04:12:08.068+08:00  INFO 3403728 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2216 ms
+2026-12-12T04:12:09.191+08:00  INFO 3403728 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://127.0.0.1:45265/m1_playback_restored?adaptiveFetch=false&adaptiveFetchMaximum=-1&adaptiveFetchMinimum=0&allowEncodingChanges=false&ApplicationName=PostgreSQL+JDBC+Driver&autosave=never&binaryTransfer=true&binaryTransferDisable=&binaryTransferEnable=&cancelSignalTimeout=10&channelBinding=prefer&cleanupSavepoints=false&connectTimeout=5&convertBooleanToNumeric=false&databaseMetadataCacheFields=65536&databaseMetadataCacheFieldsMiB=5&defaultRowFetchSize=0&disableColumnSanitiser=false&escapeSyntaxCallMode=select&groupStartupParameters=false&gssEncMode=allow&gsslib=auto&gssResponseTimeout=5000&gssUseDefaultCreds=false&hideUnprivilegedObjects=false&hostRecheckSeconds=10&jaasApplicationName=pgjdbc&jaasLogin=true&loadBalanceHosts=false&loginTimeout=0&logServerErrorDetail=true&logUnclosedConnections=false&maxSendBufferSize=8192&pemKeyAlgorithm=RSA&preferQueryMode=extended&preparedStatementCacheQueries=256&preparedStatementCacheSizeMiB=5&prepareThreshold=5&protocolVersion=3&queryTimeout=0&quoteReturningIdentifiers=true&readOnly=false&readOnlyMode=transaction&receiveBufferSize=-1&reWriteBatchedInserts=false&scramMaxIterations=100000&sendBufferSize=-1&socketTimeout=10&sslfactory=org.postgresql.ssl.LibPQFactory&sslNegotiation=postgres&sslResponseTimeout=5000&sspiServiceClass=POSTGRES&targetServerType=any&tcpKeepAlive=false&tcpNoDelay=true&unknownLength=2147483647&useSpnego=false&xmlFactoryFactory= (PostgreSQL 16.16)
+2026-12-12T04:12:09.309+08:00  INFO 3403728 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 1 migration (execution time 00:00.063s)
+2026-12-12T04:12:09.355+08:00  INFO 3403728 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": 13
+2026-12-12T04:12:09.368+08:00  INFO 3403728 --- [           main] o.f.core.internal.command.DbMigrate      : Schema "public" is up to date. No migration necessary.
+2026-12-12T04:12:10.057+08:00  INFO 3403728 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 36625 (http) with context path '/'
+2026-12-12T04:12:10.075+08:00  INFO 3403728 --- [           main] c.g.s.SourceManagementApplication        : Started SourceManagementApplication in 5.049 seconds (process running for 6.145)
+2026-12-12T04:12:10.257+08:00  INFO 3403728 --- [.1-36625-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-12T04:12:10.257+08:00  INFO 3403728 --- [.1-36625-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-12T04:12:10.258+08:00  INFO 3403728 --- [.1-36625-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-12-12T04:12:14.967+08:00  INFO 3403728 --- [ionShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-12T04:12:14.970+08:00  INFO 3403728 --- [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
+--- Spring Boot raw output ---
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-12T04:11:54.222+08:00  INFO 3403554 --- [           main] c.g.s.SourceManagementApplication        : Starting SourceManagementApplication v0.1.0-SNAPSHOT using Java 17.0.21.1 with PID 3403554 (/tmp/guize-r77-proof.rOgwxCDr/backend/guize-source-management/target/guize-source-management-0.1.0-SNAPSHOT-local-m1.jar started by sur in /tmp/guize-r77-proof.rOgwxCDr)
+2026-12-12T04:11:54.229+08:00  INFO 3403554 --- [           main] c.g.s.SourceManagementApplication        : The following 1 profile is active: "postgres"
+2026-12-12T04:11:56.334+08:00  INFO 3403554 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-12-12T04:11:56.358+08:00  INFO 3403554 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-12T04:11:56.359+08:00  INFO 3403554 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.55]
+2026-12-12T04:11:56.404+08:00  INFO 3403554 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-12T04:11:56.405+08:00  INFO 3403554 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2078 ms
+2026-12-12T04:11:57.582+08:00  INFO 3403554 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://127.0.0.1:45265/m1_playback?adaptiveFetch=false&adaptiveFetchMaximum=-1&adaptiveFetchMinimum=0&allowEncodingChanges=false&ApplicationName=PostgreSQL+JDBC+Driver&autosave=never&binaryTransfer=true&binaryTransferDisable=&binaryTransferEnable=&cancelSignalTimeout=10&channelBinding=prefer&cleanupSavepoints=false&connectTimeout=5&convertBooleanToNumeric=false&databaseMetadataCacheFields=65536&databaseMetadataCacheFieldsMiB=5&defaultRowFetchSize=0&disableColumnSanitiser=false&escapeSyntaxCallMode=select&groupStartupParameters=false&gssEncMode=allow&gsslib=auto&gssResponseTimeout=5000&gssUseDefaultCreds=false&hideUnprivilegedObjects=false&hostRecheckSeconds=10&jaasApplicationName=pgjdbc&jaasLogin=true&loadBalanceHosts=false&loginTimeout=0&logServerErrorDetail=true&logUnclosedConnections=false&maxSendBufferSize=8192&pemKeyAlgorithm=RSA&preferQueryMode=extended&preparedStatementCacheQueries=256&preparedStatementCacheSizeMiB=5&prepareThreshold=5&protocolVersion=3&queryTimeout=0&quoteReturningIdentifiers=true&readOnly=false&readOnlyMode=transaction&receiveBufferSize=-1&reWriteBatchedInserts=false&scramMaxIterations=100000&sendBufferSize=-1&socketTimeout=10&sslfactory=org.postgresql.ssl.LibPQFactory&sslNegotiation=postgres&sslResponseTimeout=5000&sspiServiceClass=POSTGRES&targetServerType=any&tcpKeepAlive=false&tcpNoDelay=true&unknownLength=2147483647&useSpnego=false&xmlFactoryFactory= (PostgreSQL 16.16)
+2026-12-12T04:11:57.661+08:00  INFO 3403554 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-12-12T04:11:57.666+08:00  INFO 3403554 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 1 migration (execution time 00:00.036s)
+2026-12-12T04:11:57.688+08:00  INFO 3403554 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-12-12T04:11:57.869+08:00  INFO 3403554 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-12-12T04:11:57.888+08:00  INFO 3403554 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "13 - create local m1 playback state"
+2026-12-12T04:11:58.116+08:00  INFO 3403554 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 1 migration to schema "public", now at version v13 (execution time 00:00.190s)
+2026-12-12T04:11:58.732+08:00  INFO 3403554 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 36625 (http) with context path '/'
+2026-12-12T04:11:58.751+08:00  INFO 3403554 --- [           main] c.g.s.SourceManagementApplication        : Started SourceManagementApplication in 5.324 seconds (process running for 6.41)
+2026-12-12T04:11:58.944+08:00  INFO 3403554 --- [1-auto-1-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-12T04:11:58.945+08:00  INFO 3403554 --- [1-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-12T04:11:58.946+08:00  INFO 3403554 --- [1-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-12-12T04:12:00.557+08:00  INFO 3403554 --- [ionShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-12T04:12:00.559+08:00  INFO 3403554 --- [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
+--- OpenList WebDAV access rows ---
+[GIN] 2026/12/12 - 04:11:59 | 207 |   3.19ms |       127.0.0.1 | PROPFIND  "/dav/media/"
+[GIN] 2026/12/12 - 04:11:59 | 200 | 531.979µs |       127.0.0.1 | HEAD     "/dav/media/sample.mp4"
+[GIN] 2026/12/12 - 04:11:59 | 206 | 290.519µs |       127.0.0.1 | GET      "/dav/media/sample.mp4"
+[GIN] 2026/12/12 - 04:11:59 | 206 | 360.068µs |       127.0.0.1 | GET      "/dav/media/sample.mp4"
+[GIN] 2026/12/12 - 04:12:00 | 206 | 287.489µs |       127.0.0.1 | GET      "/dav/media/sample.mp4"
+[GIN] 2026/12/12 - 04:12:00 | 207 | 367.286µs |       127.0.0.1 | PROPFIND  "/dav/media/"
+[GIN] 2026/12/12 - 04:12:00 | 200 | 142.413µs |       127.0.0.1 | HEAD     "/dav/media/sample.mp4"
+[GIN] 2026/12/12 - 04:12:00 | 206 | 274.557µs |       127.0.0.1 | GET      "/dav/media/sample.mp4"
+[GIN] 2026/12/12 - 04:12:00 | 206 | 161.488µs |       127.0.0.1 | GET      "/dav/media/sample.mp4"
+[GIN] 2026/12/12 - 04:12:10 | 200 | 857.906µs |       127.0.0.1 | GET      "/dav/media/sample.mp4"
+[GIN] 2026/12/12 - 04:12:10 | 206 | 368.113µs |       127.0.0.1 | GET      "/dav/media/sample.mp4"
+[GIN] 2026/12/12 - 04:12:11 | 206 | 204.862µs |       127.0.0.1 | GET      "/dav/media/sample.mp4"
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 21.523s
+
+OK
+waiting for server to shut down...... done
+server stopped
+Exit Code: 0
