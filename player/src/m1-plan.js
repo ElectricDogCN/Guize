@@ -57,7 +57,7 @@ export function parsePlan(body, versionId, mediaBase, now = Date.now()) {
     grant: plan.grant,
     url: new URL(plan.mediaPath.slice("/media/v1/".length), mediaBase).href,
     expiresAt,
-    renewAt: expiresAt - Math.min(CHECK_INTERVAL_MS, Math.floor((expiresAt - now) / 4)),
+    renewAt: expiresAt - Math.min(CHECK_INTERVAL_MS, Math.floor((expiresAt - now) / 2)),
   };
 }
 

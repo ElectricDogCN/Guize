@@ -174,7 +174,7 @@ class TestBrowserPlayback(AtsPlaybackStack):
         with sync_playwright() as playwright, playwright.chromium.launch(**launch) as browser:
             print(f"Chromium {browser.version}", flush=True)
             page = browser.new_page(viewport={"width": 1000, "height": 700})
-            errors, media, plans = [], [], []
+            errors, media, plans, probes = [], [], [], []
             page.on("pageerror", lambda error: errors.append(str(error)))
 
             def record(response):
@@ -182,6 +182,9 @@ class TestBrowserPlayback(AtsPlaybackStack):
                     media.append(response)
                 if self.is_plan(response):
                     plans.append(response)
+                if (urlsplit(response.url).path.startswith("/media/v1/") and
+                        response.request.resource_type == "fetch"):
+                    probes.append((response.status, response.header_value("x-trace-id")))
 
             page.on("response", record)
             self.load(page, VIEWER, 403)
@@ -218,13 +221,13 @@ class TestBrowserPlayback(AtsPlaybackStack):
             self.assertEqual(self.verify_range(initial), 0)
             self.assertGreater(self.verify_range(sought), 65536)
             print(f"Seek target={target:.3f}s actual={position:.3f}s", flush=True)
-            if evidence:
-                page.screenshot(path=evidence, animations="disabled")
-
             deadline = time.monotonic() + 10
             while len(plans) < 2 and time.monotonic() < deadline:
                 page.wait_for_timeout(100)
-            self.assertEqual(len(plans), 2)
+            self.assertEqual(len(plans), 2, (
+                page.get_by_role("status").inner_text(), probes,
+                [(response.status, response.header_value("x-trace-id")) for response in media],
+            ))
             renewed = plans[1]
             current = renewed.json()["data"]
             self.assertEqual(renewed.status, 201)
@@ -236,6 +239,8 @@ class TestBrowserPlayback(AtsPlaybackStack):
               return video.currentSrc.endsWith(path) && !video.paused && video.currentTime > target;
             }""", {"path": current["mediaPath"], "target": target}), "playback after renewal")
             print("Pre-expiry renewal issued a new grant and resumed the same version and position", flush=True)
+            if evidence:
+                page.screenshot(path=evidence)
 
             self.request("revoke active browser grant", f"/api/v1/playback-grants/{current['grantId']}:revoke",
                          200, method="POST", key="browser_revoke_command", schema="AcknowledgementEnvelope")

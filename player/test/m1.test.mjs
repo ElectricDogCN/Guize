@@ -48,9 +48,9 @@ test("checks authorization periodically and renews before the exact expiry bound
   assert.equal(grantAction(plan, now + 105_000), "renew");
   assert.equal(grantAction(plan, now + 120_000), "expire");
   const short = parsePlan(envelope({ expiresAt: "2026-12-12T00:00:08Z" }), version, base, now);
-  assert.equal(nextGrantCheck(short, now), 6000);
-  assert.equal(nextGrantCheck(short, now + 5000), 1000);
-  assert.equal(grantAction(short, now + 6000), "renew");
+  assert.equal(nextGrantCheck(short, now), 4000);
+  assert.equal(nextGrantCheck(short, now + 3000), 1000);
+  assert.equal(grantAction(short, now + 4000), "renew");
   assert.equal(grantAction(short, now + 8000), "expire");
 });
 
