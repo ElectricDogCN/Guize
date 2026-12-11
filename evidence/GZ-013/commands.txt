@@ -122,3 +122,29 @@ python -B -m unittest discover -s plugins/connectors/webdav/tests -v
 python -B tests/e2e/m1/test_webdav_playback.py
 
 在 WSL Ubuntu amd64 运行，使用 JDK 17、Maven 3.9.11、PostgreSQL 16.16、OpenList v4.2.6 和 ATS 9.2.3。临时库、备份和测试来源由启动器清理。三条命令退出码均为 0。Java 全量 Maven 构建运行 19 项测试，零失败、错误和跳过。原始命令、SQL、206 的字节数和 SHA-256 在 test-results/wsl-r77-rollback.txt，插件和模拟来源回归在 test-results/wsl-r77-regressions.txt。
+
+
+
+第 79 轮结项
+Task: GZ-013
+Base: 8116f53c944404a7cae5d4c806229dedbdf6139d
+Implementation merge: cde5dc8586fcefe120c502c65922d5d68f1a935c
+
+初版候选 66b563d28562965d3e4c9c9b457fe711aa5e767e 的本地回执如下。
+Command: git diff --check 8116f53c944404a7cae5d4c806229dedbdf6139d...HEAD
+Exit Code: 0
+Result: PASS
+
+Command: python scripts/check-task-file.py --task GZ-013
+Exit Code: 0
+Result: PASS
+
+Command: python scripts/check-evidence.py --task GZ-013
+Exit Code: 0
+Result: PASS
+
+Command: python scripts/run-program-lifecycle-gate.py --base-ref 8116f53c944404a7cae5d4c806229dedbdf6139d --head-ref HEAD --task GZ-013 --branch-name chore/GZ-013-completion
+Exit Code: 1
+Result: FAIL，缺少结项摘要、命令和测试结果索引的更新。Windows 本地 Python 以 UTF-8 模式运行。
+
+补齐结构化证据后的结项候选使用同一命令复验。官方 Controls、三个治理测试分片和汇总检查以结项 PR 当前 HEAD 的 Actions 回执为准。

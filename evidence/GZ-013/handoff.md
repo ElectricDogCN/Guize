@@ -61,3 +61,21 @@ Reviewer ???? HEAD ??? CI ????????????????????????????????????? ATS ??? TCP_HIT 
 GZ-013 / #563，登记分支 `chore/GZ-013-m1-webdav-playback`。本轮实际基线 `66f09dc9122d766b72f804cc2aa23c9bea024110`，实施及联验 Git 提交 `ee368fb218792de4946d7b082367e1bf94a4d9b7`。沿用登记角色、独占路径和集成顺序。实际文件为 MOD-ASSET、MOD-SOURCE、MOD-TASK 交接实现与测试、WebDAV 摘要及其测试、ATS 启动脚本和说明、M1 端到端和本任务证据。公开 OpenAPI V1 和本地 V13 按既定版本使用。[本轮设计](round-77-context.md) · [验收表](m1-acceptance.md) · [命令与退出码](commands.txt) · [原始回滚日志](test-results/wsl-r77-rollback.txt)。
 
 Reviewer 在候选 PR 的实际 HEAD 核对 Java 输入引用字段与跨主体拒绝，复核命令及前后表快照，确认旧版本三次 206 与误同步版本的摘要关系，并检查 Governance Gate、Language CI 各作业。Integrator 按正式独审和负责人批准决定集成。本轮恢复地点为一次性本地库和来源目录，停止脚本即清理。代码回退可由负责人在批准后反向提交。本地演练使用已固定 OpenList 和 M1 测试用户。同步状态和签发时间回执仍随应用进程退出。
+
+## 第 79 轮结项交接
+
+Status: COMPLETED — GZ-013 结项候选。
+
+任务 GZ-013，[Issue #563](https://github.com/ElectricDogCN/Guize/issues/563)。结项分支 `chore/GZ-013-completion` 从实际 main `8116f53c944404a7cae5d4c806229dedbdf6139d` 建立。原登记为 [PR #564](https://github.com/ElectricDogCN/Guize/pull/564)。[PR #576](https://github.com/ElectricDogCN/Guize/pull/576) 合入的[独立审查](review/actual-implementation-acceptance.json)结论为 approve，无必修项。完成账本绑定 [PR #575](https://github.com/ElectricDogCN/Guize/pull/575) 的实际合并提交 `cde5dc8586fcefe120c502c65922d5d68f1a935c`。
+
+完整交付由 [#570](https://github.com/ElectricDogCN/Guize/pull/570)、[#571](https://github.com/ElectricDogCN/Guize/pull/571)、[#572](https://github.com/ElectricDogCN/Guize/pull/572)、[#573](https://github.com/ElectricDogCN/Guize/pull/573)、[#574](https://github.com/ElectricDogCN/Guize/pull/574) 和 [#575](https://github.com/ElectricDogCN/Guize/pull/575) 构成，涵盖 OpenList/WebDAV、AssetVersion、ACL 与 ATS Range 播放、本地 PostgreSQL 持久化、浏览器播放、来源故障和缓存隔离、六帧只读交接及回滚演练。[固定验收和指标](m1-acceptance.md) · [验证命令与退出码](commands.txt) · [原始回滚日志](test-results/wsl-r77-rollback.txt)。
+
+本次从 `review` 转为 `completed`，范围为 Task Spec、Program Plan、Active Work、完成账本及本交接。角色沿用登记，当前为 `integrator`，集成人 `ElectricDogCN`，集成顺序 1，无共享路径。使用 Task Spec v2、Program Plan v1、Active Work v1 和 Completion Ledger v1，业务契约版本见 [Task Spec](../../specs/tasks/GZ-013.md)。
+
+三项遗留按独立审查交给后续任务。
+
+1. 正式 IAM/OpenBao 部署联验。本次 M1 实测使用本地 ACL 提供者。
+2. 播放签发暂由 `guize-asset-catalog` 承担，生产归属待 MOD-MEDIA 立项时确认。
+3. 首次同步的 `inputVersionId` 暂用哨兵值，后续通过独立契约变更使该字段可空。
+
+结项候选的提交 SHA、官方检查结果和退出状态以 PR 当前 HEAD 对应的 GitHub Actions 回执为准。集成人核对候选 HEAD、基线、独立审查和未解决线程，在负责人批准后集成并核验实际 main 的 Active Work。合入前可撤回候选。合入后如需回退，由负责人批准后提交受审的前向修正。
