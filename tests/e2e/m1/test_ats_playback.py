@@ -52,7 +52,9 @@ def stop_process(process):
             process.wait()
 
 
-class TestAtsPlayback(M1PlaybackCase):
+class AtsPlaybackStack(M1PlaybackCase):
+    sample = SAMPLE
+
     def setUp(self):
         scratch = tempfile.TemporaryDirectory(prefix="guize-m1-")
         self.addCleanup(scratch.cleanup)
@@ -70,7 +72,7 @@ class TestAtsPlayback(M1PlaybackCase):
         media = self.work / "mount/media"
         data.mkdir()
         media.mkdir(parents=True)
-        (media / "sample.mp4").write_bytes(SAMPLE)
+        (media / "sample.mp4").write_bytes(self.sample)
         port = loopback_port()
         base = f"http://127.0.0.1:{port}"
         self.endpoint = base + "/dav/"
@@ -176,6 +178,7 @@ class TestAtsPlayback(M1PlaybackCase):
 
         wait_until(listening, "ATS loopback listener")
 
+class TestAtsPlayback(AtsPlaybackStack):
     def test_register_sync_issue_and_read_via_ats(self):
         self.assertEqual(hashlib.sha256(SAMPLE).hexdigest(), SAMPLE_HASH)
         print(f"sample length={len(SAMPLE)} sha256={SAMPLE_HASH}", flush=True)

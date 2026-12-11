@@ -1,0 +1,59 @@
+Source Commit: 5953c68946493777c88fb93be2b99ff9b6cca498
+Command: npm test --prefix player
+v22.14.0
+
+> @guize/player@0.1.0 test
+> node --test test/registration.test.mjs test/m1.test.mjs
+
+TAP version 13
+# Subtest: binds the Range plan to its version, scope, and configured media base
+ok 1 - binds the Range plan to its version, scope, and configured media base
+  ---
+  duration_ms: 0.9503
+  ...
+# Subtest: rejects unsafe or mismatched plans before media loading
+ok 2 - rejects unsafe or mismatched plans before media loading
+  ---
+  duration_ms: 2.4116
+  ...
+# Subtest: checks authorization periodically and renews before the exact expiry boundary
+ok 3 - checks authorization periodically and renews before the exact expiry boundary
+  ---
+  duration_ms: 0.3628
+  ...
+# Subtest: clamps seeks to the browser media duration and handles missing metadata
+ok 4 - clamps seeks to the browser media duration and handles missing metadata
+  ---
+  duration_ms: 0.2333
+  ...
+# Subtest: maps stable API codes and HTTP media failures to local messages
+ok 5 - maps stable API codes and HTTP media failures to local messages
+  ---
+  duration_ms: 0.3988
+  ...
+# Subtest: bounds native ranges while preserving the requested start and small ranges
+ok 6 - bounds native ranges while preserving the requested start and small ranges
+  ---
+  duration_ms: 0.2172
+  ...
+# Subtest: registers the player custom element once
+ok 7 - registers the player custom element once
+  ---
+  duration_ms: 0.6914
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 168.6838
+Exit Code: 0
+Command: npm run build --prefix player
+
+> @guize/player@0.1.0 build
+> node build.mjs
+
+Exit Code: 0

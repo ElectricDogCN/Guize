@@ -42,9 +42,23 @@ WSL Ubuntu 上使用隔离 PostgreSQL 16.16、既定 OpenList v4.2.6 和 ATS 9.2
 
 迁移属于 [M1 模块内资源](../../backend/guize-source-management/src/main/resources/db/migration/V13__create_local_m1_playback_state.sql)。MOD-DATA 后续统一搬入全局迁移目录，届时沿用原 SQL 和表结构。[启动说明](../../edge/ats/README.md) · [原始联验日志](test-results/wsl-r74-postgres-ats.txt) · [默认实现](test-results/wsl-r74-memory-webdav.txt) · [插件回归](test-results/wsl-r74-webdav-plugin.txt)。
 
+## 第 75 轮播放器
+
+在 WSL Ubuntu 上用无头 Chromium 151.0.7922.34 播放，通过本地 Java M1、OpenList v4.2.6 和 ATS 9.2.3 走实际回环链路。FFmpeg 7.0.2 生成了 32 秒、1,071,518 字节的 H.264 MP4。测试按相同 `X-Trace-Id` 对照 Chromium 收到的响应、ATS 请求日志及回环采集点原样转发的响应体，并逐字节比较源文件切片。
+
+| 场景 | 浏览器实测 |
+| --- | --- |
+| 初次播放 | 签发 201，原生视频解码并推进播放时间。初始请求 `bytes=0-` 返回 206 和 `bytes 0-65535/1071518`，65,536 字节与源切片一致。 |
+| 跳到中段 | 设置 `video.currentTime = 17.6` 后完成跳转。Chromium 发起新的 `bytes=557056-` 请求，ATS 返回 206 和 `bytes 557056-622591/1071518`，65,536 字节与源切片一致。 |
+| 续签 | 短时测试授权到期前，用不同幂等键签发同一版本的新授权，恢复播放位置和播放状态。 |
+| 撤销与跨主体 | 撤销当前授权后播放器暂停并清除媒体地址，显示「授权已失效」。非所有者查询版本收到 403，页面未签发计划或发起媒体请求。 |
+| 过期 | 在浏览器挂起续签请求直至原授权到期。播放器暂停并清除媒体地址，显示「授权已失效」，没有再次请求续签。 |
+
+Node 测试 7 项通过，涵盖计划校验、过期和续签时点、跳转钳制、错误提示和 Range 约束。原有 ATS 固定样本回归也通过。[播放器启动说明](../../player/README.md) · [浏览器日志](test-results/wsl-r75-browser.txt) · [播放截图](test-results/r75-browser.png) · [Node 测试及构建](test-results/r75-player-node.txt) · [ATS 回归](test-results/wsl-r75-ats-regression.txt)。
+
 ### GZ-013 剩余验收
 
 - 正式部署中对接 IAM/OpenBao，验证实际用户、资产 ACL、凭据引用、step-up 与授权审计。
-- 用浏览器播放器在部署链路验证 seek、授权失效、启用后的 ATS 缓存隔离及真实来源故障。
+- 在正式部署链路复验浏览器播放、seek 与授权失效，并覆盖启用 ATS 缓存后的跨主体隔离，以及真实来源故障。
 - 验证 AssetVersion/ACL、受限输入引用和可恢复 Task 的六帧流程交接。当前同步任务及其命令回执的状态随应用进程退出。
 - 复核正式部署迁移与恢复、完成独立 Review、获批合入并办理 GZ-013 完成登记。

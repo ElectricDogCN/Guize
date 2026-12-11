@@ -40,3 +40,9 @@ Reviewer 复核当前 PR HEAD 的官方作业、[真实版本及原始结果](te
 本地集成、联验及默认回归退出码均为 0。[验证命令](commands.txt) · [原始测试结果](test-results/wsl-r74-postgres-ats.txt) · [验收和剩余项](m1-acceptance.md)。
 
 Reviewer 核验当前 PR HEAD 的官方作业、迁移位置和各模块写入路径，再对照日志检查重启前后版本唯一性、持久撤权和拒绝请求的零 GET 增量。Integrator 依独立 Review 和负责人批准决定集成。退出启动器清理一次性实例，切回默认 profile 使用内存。持久化本地实例回退时保留数据库或恢复到新的隔离实例。
+
+## 第 75 轮浏览器播放器交接
+
+实际基线 `497baa3c90866aed9e25ff9aa2dc25d5fff1fb6e`，浏览器实测源码 `6d5399639b09cd5c3a36b75fdbe18999e172706e`。沿用 #563 的登记分支、角色、租约、契约和集成顺序。实际改动限于 `player/**`、`tests/e2e/m1/**` 和 `evidence/GZ-013/**`，无共享路径。[范围和风险](round-75-context.md) · [命令与退出码](commands.txt) · [验收和剩余项](m1-acceptance.md)。
+
+Reviewer 对照当前 HEAD 的官方作业、Chromium 到 ATS 的 trace 与字节比较、续签后播放恢复和撤权后的停止结果。Integrator 继续依正式独立 Review 和负责人批准决定合入。退出播放器入口和隔离联验即可回滚本地运行。批准后的代码回退可撤销本轮实现和证据提交。

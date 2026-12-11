@@ -1,0 +1,126 @@
+Source Commit: ef5365eecaf643473d99cebdc1421088acd9f7d2
+Command: python -B tests/e2e/m1/test_ats_playback.py
+
+test_register_sync_issue_and_read_via_ats (__main__.TestAtsPlayback.test_register_sync_issue_and_read_via_ats) ... OpenList executable sha256=64d4f1af1097b8bccf9d6d43f9d05a1b83df50d49e4ccf3d8151a5bea7d53742
+sample length=1664 sha256=8ee4194c28b66157ede3b8d434b5c37b9205368e4989bef20b37dc23627eaf5a
+register OpenList -> 201 trace=20d9b420-bf84-4ac4-9bd4-6597e502c5e6
+sync OpenList -> 202 trace=186d1fe3-24e3-4776-a9e2-276ef21a346f
+task status -> 200 trace=8f545671-7d11-44f7-aea1-3cfceea77319
+task status -> 200 trace=fd5ca711-45fb-496b-aaf0-088d24471f76
+task status -> 200 trace=68614814-24df-45c6-bbac-06c514134553
+task terminal: SUCCEEDED revision=3
+list OpenList source objects -> 200 trace=bf80eb77-8e63-4a7e-b05e-06b3e9660812
+list asset versions -> 200 trace=10eb0dfa-1c8a-4429-b479-feb7d2e12a43
+--- ATS applied records.config ---
+# ATS 9.2, local M1 only. The launcher renders the loopback port.
+CONFIG proxy.config.http.server_ports STRING 47703:ip-in=127.0.0.1
+CONFIG proxy.config.admin.user_id STRING #-1
+CONFIG proxy.config.reverse_proxy.enabled INT 1
+CONFIG proxy.config.url_remap.remap_required INT 1
+CONFIG proxy.config.http.cache.http INT 0
+CONFIG proxy.config.http.cache.range.lookup INT 0
+CONFIG proxy.config.http.cache.range.write INT 0
+CONFIG proxy.config.log.logging_enabled INT 3
+CONFIG proxy.config.log.max_secs_per_buffer INT 1
+--- ATS applied remap.config ---
+map http://127.0.0.1:47703/media/v1/ http://127.0.0.1:41573/media/v1/
+--- ATS applied logging.yaml ---
+logging:
+  formats:
+    - name: m1_edge
+      # Client and forwarded range headers, application and edge status, cache result, response trace.
+      format: '%<cqhm>|%<sssc>|%<pssc>|%<crc>|%<{Range}cqh>|%<{Range}pqh>|%<{If-Range}cqh>|%<{If-Range}pqh>|%<{X-Trace-Id}psh>'
+  logs:
+    - filename: m1-edge
+      format: m1_edge
+      mode: ascii
+NOTE: using the environment variable TS_RUNROOT
+NOTE: VERIFY
+
+NOTE: VERIFY config dir: /tmp/guize-m1-s5ngz66s/ats/etc...
+
+INFO: Successfully loaded plugin.config
+
+INFO: Successfully loaded remap.config
+
+INFO: Successfully loaded records.config
+
+INFO: Successfully loaded ssl multicert.config
+
+INFO: Successfully initialized SSL client context
+
+Traffic Server 9.2.3 Feb 12 2026 02:40:38 localhost
+traffic_server: using root directory '/usr'
+sign playback plan -> 201 trace=8eae0513-499e-4a29-b844-247ed9a68a1a
+ATS authorized range -> 206 trace=46f59cd1-917a-466e-972c-357275777bc7 content-range=bytes 16-63/1664
+ATS authorized range OpenList GET before=1 after=2 delta=1
+ATS authorized range returned length=48 sha256=ae340b55f25b5b7471ed064200c9cc9614058120e599f9193492ab2c6edf589d
+ATS matching If-Range -> 206 trace=f3ce1f9e-360b-48cf-95a7-450dcc99c7d0 content-range=bytes 16-63/1664
+ATS matching If-Range OpenList GET before=2 after=3 delta=1
+ATS matching If-Range returned length=48 sha256=ae340b55f25b5b7471ed064200c9cc9614058120e599f9193492ab2c6edf589d
+ATS cross-subject replay -> 403 trace=55893bc2-90e4-4dee-ac47-6d03b2804131
+ATS cross-subject replay OpenList GET before=3 after=3 delta=0
+ATS anonymous replay -> 403 trace=c2ee248c-bb32-4805-a3a4-f369457cea6d
+ATS anonymous replay OpenList GET before=3 after=3 delta=0
+ATS out-of-bounds range -> 416 trace=66739d60-fa3b-418f-a9d5-c1ff3aec31bf content-range=bytes */1664
+ATS out-of-bounds range OpenList GET before=3 after=3 delta=0
+ATS stale If-Range -> 412 trace=9dd75dab-b85b-4acc-8417-8557a3748504
+ATS stale If-Range OpenList GET before=3 after=3 delta=0
+revoke grant -> 200 trace=6149ad66-84cc-44f9-be39-abd76374678a
+ATS revoked replay -> 403 trace=e5612cf7-be77-46aa-8947-f2b0b57567e6
+ATS revoked replay OpenList GET before=3 after=3 delta=0
+sign playback plan -> 201 trace=f3d73e65-6c82-49ae-b9ce-d4f3de1275ef
+ATS range before expiry -> 206 trace=a0264382-678f-4f12-a902-21142b015ca0 content-range=bytes 16-63/1664
+ATS range before expiry OpenList GET before=3 after=4 delta=1
+ATS range before expiry returned length=48 sha256=ae340b55f25b5b7471ed064200c9cc9614058120e599f9193492ab2c6edf589d
+ATS expired replay -> 403 trace=85eef7c3-1d97-41d0-8200-868d5f837a6c
+ATS expired replay OpenList GET before=4 after=4 delta=0
+--- ATS request rows (method|app status|edge status|cache|in Range|out Range|in If-Range|out If-Range|trace) ---
+GET|206|206|TCP_MISS|bytes=16-63|bytes=16-63|-|-|46f59cd1-917a-466e-972c-357275777bc7
+GET|206|206|TCP_MISS|bytes=16-63|bytes=16-63|"6b1c44bc-680"|"6b1c44bc-680"|f3ce1f9e-360b-48cf-95a7-450dcc99c7d0
+GET|403|403|TCP_MISS|bytes=16-63|bytes=16-63|-|-|55893bc2-90e4-4dee-ac47-6d03b2804131
+GET|403|403|TCP_MISS|bytes=16-63|bytes=16-63|-|-|c2ee248c-bb32-4805-a3a4-f369457cea6d
+GET|416|416|TCP_MISS|bytes=1664-|bytes=1664-|-|-|66739d60-fa3b-418f-a9d5-c1ff3aec31bf
+GET|412|412|TCP_MISS|bytes=16-63|bytes=16-63|"stale-m1"|"stale-m1"|9dd75dab-b85b-4acc-8417-8557a3748504
+GET|403|403|TCP_MISS|bytes=16-63|bytes=16-63|-|-|e5612cf7-be77-46aa-8947-f2b0b57567e6
+GET|206|206|TCP_MISS|bytes=16-63|bytes=16-63|-|-|a0264382-678f-4f12-a902-21142b015ca0
+GET|403|403|TCP_MISS|bytes=16-63|bytes=16-63|-|-|85eef7c3-1d97-41d0-8200-868d5f837a6c
+--- Spring Boot raw output ---
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-12T02:45:19.697+08:00  INFO 3393865 --- [           main] c.g.s.SourceManagementApplication        : Starting SourceManagementApplication v0.1.0-SNAPSHOT using Java 21.0.13.1 with PID 3393865 (/tmp/guize-r75-source/backend/guize-source-management/target/guize-source-management-0.1.0-SNAPSHOT-local-m1.jar started by sur in /tmp/guize-r75-source)
+2026-12-12T02:45:19.702+08:00  INFO 3393865 --- [           main] c.g.s.SourceManagementApplication        : No active profile set, falling back to 1 default profile: "default"
+2026-12-12T02:45:22.372+08:00  INFO 3393865 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-12-12T02:45:22.421+08:00  INFO 3393865 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-12T02:45:22.421+08:00  INFO 3393865 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.55]
+2026-12-12T02:45:22.488+08:00  INFO 3393865 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-12T02:45:22.496+08:00  INFO 3393865 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2659 ms
+2026-12-12T02:45:23.328+08:00  INFO 3393865 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 41573 (http) with context path '/'
+2026-12-12T02:45:23.354+08:00  INFO 3393865 --- [           main] c.g.s.SourceManagementApplication        : Started SourceManagementApplication in 4.695 seconds (process running for 5.794)
+2026-12-12T02:45:23.508+08:00  INFO 3393865 --- [1-auto-1-exec-2] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-12T02:45:23.508+08:00  INFO 3393865 --- [1-auto-1-exec-2] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-12T02:45:23.511+08:00  INFO 3393865 --- [1-auto-1-exec-2] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-12-12T02:45:40.568+08:00  INFO 3393865 --- [ionShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-12T02:45:40.576+08:00  INFO 3393865 --- [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
+--- OpenList WebDAV access rows ---
+[GIN] 2026/12/12 - 02:45:23 | 207 | 880.953µs |       127.0.0.1 | PROPFIND  "/dav/media/"
+[GIN] 2026/12/12 - 02:45:23 | 200 | 509.111µs |       127.0.0.1 | HEAD     "/dav/media/sample.mp4"
+[GIN] 2026/12/12 - 02:45:23 | 206 | 288.646µs |       127.0.0.1 | GET      "/dav/media/sample.mp4"
+[GIN] 2026/12/12 - 02:45:24 | 206 | 189.681µs |       127.0.0.1 | GET      "/dav/media/sample.mp4"
+[GIN] 2026/12/12 - 02:45:24 | 206 | 236.895µs |       127.0.0.1 | GET      "/dav/media/sample.mp4"
+[GIN] 2026/12/12 - 02:45:24 | 206 | 200.821µs |       127.0.0.1 | GET      "/dav/media/sample.mp4"
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 21.484s
+
+OK
+Exit Code: 0

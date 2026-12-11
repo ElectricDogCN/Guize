@@ -8,6 +8,6 @@
   ],
   "scripts": {
     "build": "node build.mjs",
-    "test": "node --test test/registration.test.mjs"
+    "test": "node --test test/registration.test.mjs test/m1.test.mjs"
   }
 }
