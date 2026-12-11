@@ -18,3 +18,11 @@ Coordinator 与 Implementer 为 `/root`，Reviewer 为 `/root/independent_review
 M1 开跑前依据 [GZ-009 验收摘要](../GZ-009/summary.md) 和 [界面操作映射](../../specs/ui/ui-contract-v1.yaml) 固定构建、样本长度与摘要、主体和版本、Range 集合及预期成功／失败。用 `probeDataSource`、`syncDataSource`、`listSourceObjects` 对照来源，用 `listAssetVersions` 核验版本，用 `getAssetAcl`、`replaceAssetAcl`、`createPlaybackPlan`、`revokePlaybackGrant` 对照授权与撤销。ATS 字节请求另外留存原始响应及摘要。
 
 预约 CI 通过后交独立 Reviewer 核对元数据与租约，再由 Integrator 提请批准。登记实际合入后，Implementer 从当时的 main 创建登记分支并激活，先落实 [首批文件与本地验证](follow-ups.md)。[风险与回滚](risks.md)。
+
+## 第 72 轮实施交接
+
+本轮实施基线是 `b203684151ac1b8268687050c53d5e0654286a94`，保留登记的任务、分支、角色和独占范围。使用既有 OpenAPI V1、任务及 WebDAV 契约。签发临时放在 MOD-ASSET，并按 [哨兵处置](round-72-scope/summary.md) 在任务响应映射中处理首次同步。
+
+实施变更以 [变更清单](changed-files.md) 为准。本地端到端覆盖 202 重放、当前任务和资产版本 Schema、授权后 206、跨主体 403、越界 416、撤权和过期 403、来源变化及不可用。审查时对照 [固定验收条件](m1-acceptance.md)、[验证命令](commands.txt) 和 [原始结果](test-results/)。
+
+Reviewer 在 PR 当前 HEAD 核验 WSL 原始输出、接口响应与现行契约、ACL 先于来源读取、撤销与失效，以及官方 Governance Gate 和 Language CI。Integrator 等待独立审查与人工批准。回滚时停止隔离实例，并在批准后回退实现提交。真实 OpenList、PostgreSQL、正式 IAM/OpenBao、ATS 与播放器联验仍属于 M1 收口。

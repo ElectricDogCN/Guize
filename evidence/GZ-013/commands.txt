@@ -17,3 +17,15 @@ python scripts/run-task-scope-gate.py --task GZ-013 --base 8063aae76e6d1382aaf49
 Command: python3 -m unittest discover -s tests
 Result: Ran 6 tests in 0.292s. OK.
 Exit Code: 0
+
+第 72 轮本地验证，从 Git 工作树根目录在 WSL JDK 17 执行
+
+java -version
+mvn --batch-mode --no-transfer-progress -f backend/pom.xml package
+python3 -B -m unittest discover -s plugins/connectors/webdav/tests -v
+python3 -B tests/e2e/m1/test_webdav_playback.py
+python scripts/run-task-scope-gate.py --task GZ-013 --base origin/main
+python scripts/check-spec-sync.py --base origin/main
+git diff --check origin/main...HEAD
+
+E2E Python 环境需要 requirements-governance.txt 中的 PyYAML 和 JSON Schema 依赖。测试自行启动回环 WebDAV 和实际 Java 进程，并在退出时关闭两者。
