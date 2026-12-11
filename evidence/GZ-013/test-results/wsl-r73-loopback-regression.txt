@@ -1,0 +1,89 @@
+Source Commit: 94b23679903959a03e77b8badde2abd2491da9ac
+Command: python3 -B tests/e2e/m1/test_webdav_playback.py
+test_m1_register_sync_issue_range_and_revoke (__main__.TestWebDavPlayback.test_m1_register_sync_issue_range_and_revoke) ... sample length=1664 sha256=8ee4194c28b66157ede3b8d434b5c37b9205368e4989bef20b37dc23627eaf5a
+anonymous registration -> 401 trace=480924ae-b81f-44cf-b144-0dcb50c7ccc4
+missing step-up -> 403 trace=7b8a155c-e072-4eb9-baaa-59ede950de77
+endpoint allowlist -> 403 trace=7b8b1451-8e4a-46a7-ad4b-f155a91d5c4c
+unknown credential field -> 400 trace=30817e88-597d-48e4-92f5-0631eaa8a059
+register -> 201 trace=fef6b660-2c41-4fc1-95d2-2e6b9bf9dba4
+sync -> 202 trace=9ef659fd-0da5-4b9e-90b7-da239e2e5d45
+concurrent sync replay -> 202 trace=3652c7b4-ef12-4015-b15f-00f64fe08276
+task status -> 200 trace=b2c21f52-45bb-4d83-94e2-b3b69146996d
+task status -> 200 trace=ef21bb10-ffec-485a-be00-61aab186d4d9
+task status -> 200 trace=42063823-521a-4171-96c5-494f9f9ec84f
+task status -> 200 trace=c2885f14-5e9f-4d45-b5ad-05d436291a45
+task terminal: SUCCEEDED revision=3
+terminal sync replay -> 202 trace=5cfec6ff-cebf-45d0-930b-c133339c9a2b
+reused key changed payload -> 409 trace=bc9f522e-518b-4ee7-bd19-a672064c4cb6
+list synced objects -> 200 trace=7ce14366-9eff-4e63-9f6d-af18f09ac9c6
+asset versions -> 200 trace=cd711951-248b-4c47-b48d-b1e100c04442
+sync with new key -> 202 trace=d715ea95-73f4-42a2-bf74-cc3ef7377478
+task status -> 200 trace=adb887c6-2b52-4851-a329-5c49c46c6367
+task status -> 200 trace=6fc9fcf8-0246-47b2-b358-ce91a1bb84ce
+task status -> 200 trace=e24b4af1-955f-4944-9829-351e01baf73a
+task terminal: SUCCEEDED revision=3
+unchanged asset versions -> 200 trace=dc024664-92ec-4e2f-8808-4b4bb8f995ad
+cross-subject list -> 403 trace=0ba2063f-1e4c-4ba6-b2d9-2a9caa478e67
+cross-subject signing -> 403 trace=82244b13-ec55-4eab-a7df-bcd12afb4d4c
+unsupported protocol -> 422 trace=b659b7d7-d685-4861-8174-e7ef506053e5
+sign playback plan -> 201 trace=e38ab795-b686-4970-a246-e37f714ab9bc
+plan replay -> 201 trace=09ae343d-e96d-4fd5-89fb-7d71066e40de
+cross-subject range -> 403 trace=83457e53-24cb-40c4-96ac-295fa393ccc9
+anonymous range -> 403 trace=a1b59911-53c8-45b2-8be1-d88fed003b13
+invalid signature -> 403 trace=099a0f14-d363-4583-bab1-61dc5925d8d8
+authorized byte range -> 206 trace=1ca0b33f-92b3-4184-a184-76d90f97d275 content-range=bytes 16-63/1664
+range payload length=48 sha256=ae340b55f25b5b7471ed064200c9cc9614058120e599f9193492ab2c6edf589d
+unsatisfiable range -> 416 trace=80905f37-f4af-48a9-bcdf-39be94421f46 content-range=bytes */1664
+stale If-Range -> 412 trace=9892461c-fb9f-4659-a387-ee7107338d48
+cross-subject revoke -> 403 trace=e01fc668-00dc-4e3e-a458-7aa7266c32ca
+revoke grant -> 200 trace=e16050ae-2caa-4710-a1de-2782bc138183
+revoked grant replay -> 403 trace=fb5b0d33-23cc-41c2-905f-81d8b99089ad
+sign to check expiration -> 201 trace=f2687df8-4efb-462d-8d7f-14e5b9eef5ec
+expired grant -> 403 trace=596345f7-7e3d-4f1b-b3a7-32ba6ffdc8c7
+sign before source changes -> 201 trace=a5157043-05c2-4e63-86b9-99960c9acf3e
+changed upstream version -> 503 trace=6389cca4-19b5-4707-b04c-e407750963ee
+sync changed version -> 202 trace=c56054d3-0651-4b54-a8cb-fbb658ecd62f
+task status -> 200 trace=7f28ae83-a901-483e-80a7-3f92d31dbf69
+task status -> 200 trace=b926b6ff-5b80-49dc-99b3-078a62501e32
+task status -> 200 trace=df48ab36-2ebb-4ca0-a538-2fd278c982f5
+task status -> 200 trace=8f4e099b-26e9-4997-b331-ed9434976369
+task terminal: SUCCEEDED revision=3
+list changed versions -> 200 trace=7f4f2459-626b-4f74-a6b6-f1285ba13dfe
+sync offline source -> 202 trace=21ff903c-a1c9-45e5-a021-c9b3e44cdd98
+task status -> 200 trace=6da82061-b74f-4db9-bdbe-aaf6cd5dbfdf
+task status -> 200 trace=c3b460a1-8650-43bc-9a12-7d766a7ad59f
+task status -> 200 trace=6612f2db-da85-4410-9b3a-3e0ab92d0bdf
+task terminal: FAILED revision=3
+version list after failed sync -> 200 trace=7205c95b-597d-47ea-80c7-b7cb538817fb
+--- Spring Boot raw output ---
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-12T01:25:07.601+08:00  INFO 3388696 --- [           main] c.g.s.SourceManagementApplication        : Starting SourceManagementApplication v0.1.0-SNAPSHOT using Java 21.0.13.1 with PID 3388696 (/mnt/c/Users/13997/.codex/guize-gz013-round73/backend/guize-source-management/target/guize-source-management-0.1.0-SNAPSHOT-local-m1.jar started by sur in /mnt/c/Users/13997/.codex/guize-gz013-round73)
+2026-12-12T01:25:07.612+08:00  INFO 3388696 --- [           main] c.g.s.SourceManagementApplication        : No active profile set, falling back to 1 default profile: "default"
+2026-12-12T01:25:10.380+08:00  INFO 3388696 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-12-12T01:25:10.411+08:00  INFO 3388696 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-12T01:25:10.411+08:00  INFO 3388696 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.55]
+2026-12-12T01:25:10.475+08:00  INFO 3388696 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-12T01:25:10.477+08:00  INFO 3388696 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2656 ms
+2026-12-12T01:25:11.338+08:00  INFO 3388696 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 38505 (http) with context path '/'
+2026-12-12T01:25:11.357+08:00  INFO 3388696 --- [           main] c.g.s.SourceManagementApplication        : Started SourceManagementApplication in 5.399 seconds (process running for 6.84)
+2026-12-12T01:25:11.622+08:00  INFO 3388696 --- [1-auto-1-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-12T01:25:11.623+08:00  INFO 3388696 --- [1-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-12T01:25:11.624+08:00  INFO 3388696 --- [1-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-12-12T01:25:24.817+08:00  INFO 3388696 --- [ionShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-12T01:25:24.823+08:00  INFO 3388696 --- [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 17.868s
+
+OK
+Exit Code: 0

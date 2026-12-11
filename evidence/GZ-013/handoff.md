@@ -26,3 +26,9 @@ M1 开跑前依据 [GZ-009 验收摘要](../GZ-009/summary.md) 和 [界面操作
 WSL 实测源码为 `0faed45c4fc17d229e62071092dffca80b7cb3bc`。Java 全量构建 11 项测试、WebDAV 7 项测试和本地端到端均返回 0。实施变更以 [变更清单](changed-files.md) 为准。本地端到端覆盖 202 重放、当前任务和资产版本 Schema、授权后 206、跨主体 403、越界 416、撤权和过期 403、来源变化及不可用。审查时对照 [固定验收条件](m1-acceptance.md)、[验证命令](commands.txt) 和 [原始结果](test-results/)。
 
 Reviewer 在 PR 当前 HEAD 核验 WSL 原始输出、接口响应与现行契约、ACL 先于来源读取、撤销与失效，以及官方 Governance Gate 和 Language CI。Integrator 等待独立审查与人工批准。回滚时停止隔离实例，并在批准后回退实现提交。真实 OpenList、PostgreSQL、正式 IAM/OpenBao、ATS 与播放器联验仍属于 M1 收口。
+
+## 第 73 轮真实 OpenList + ATS 联验交接
+
+实测基线 `26fb73f61c3dd6f2dbfbb8469dc7690a6ebce564`，实施及测试源码 `94b23679903959a03e77b8badde2abd2491da9ac`。PR 使用注册分支 `chore/GZ-013-m1-webdav-playback`，角色、登记、契约和集成顺序沿用上文。实际文件限于 `edge/ats/` 启动配置和说明、`tests/e2e/m1/` 联验脚本和既有用例的复用，以及本任务 Evidence。[命令及退出码索引](commands.txt) · [验收与剩余项](m1-acceptance.md)。
+
+Reviewer 复核当前 PR HEAD 的官方作业、[真实版本及原始结果](test-results/wsl-ats-e2e.txt)、同一 URL 的撤权及过期重放、对应的应用 trace 和 OpenList 零 GET 增量。Integrator 在独审及负责人批准后决定集成。回滚本地联验时退出脚本以清理三个进程及临时数据。无数据库迁移，批准后可直接回退本轮提交。

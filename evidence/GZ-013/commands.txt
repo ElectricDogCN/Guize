@@ -29,3 +29,22 @@ python scripts/check-spec-sync.py --base origin/main
 git diff --check origin/main...HEAD
 
 E2E Python 环境需要 requirements-governance.txt 中的 PyYAML 和 JSON Schema 依赖。测试自行启动回环 WebDAV 和实际 Java 进程，并在退出时关闭两者。
+
+第 73 轮真实 OpenList + ATS 联验，在 GZ-013 实测源码的 Git 工作树中运行
+Source Commit: 94b23679903959a03e77b8badde2abd2491da9ac
+Base: 26fb73f61c3dd6f2dbfbb8469dc7690a6ebce564
+
+WSL Ubuntu amd64 准备
+apt-get install -y trafficserver
+apt-get install -y openjdk-21-jdk-headless
+
+第 73 轮在宿主机下载 OpenList v4.2.6 Linux amd64 发布包，WSL 中使用 M1_OPENLIST_ARCHIVE 指定该包。Java 21 已在 WSL 安装，原环境仅有运行时，此次补装 JDK。用 JAVA_HOME 指向该 JDK，MVN 指向已装的 Maven 3.9.11，PYTHONPATH 指向已安装 PyYAML、jsonschema 和 referencing 的依赖目录。便携复跑方式见 edge/ats/README.md。
+bash edge/ats/m1-local-up.sh
+python3 -B -m unittest discover -s plugins/connectors/webdav/tests -v
+python3 -B tests/e2e/m1/test_webdav_playback.py
+
+原始结果见 test-results/wsl-ats-e2e.txt、test-results/wsl-r73-webdav-regression.txt、test-results/wsl-r73-loopback-regression.txt。
+git diff --check 26fb73f61c3dd6f2dbfbb8469dc7690a6ebce564...HEAD
+python scripts/run-task-scope-gate.py --task GZ-013 --base 26fb73f61c3dd6f2dbfbb8469dc7690a6ebce564
+python scripts/check-spec-sync.py --base 26fb73f61c3dd6f2dbfbb8469dc7690a6ebce564
+python scripts/run-agent-coordination-gate.py --base-ref 26fb73f61c3dd6f2dbfbb8469dc7690a6ebce564 --head-ref HEAD --task GZ-013 --branch-name chore/GZ-013-m1-webdav-playback
