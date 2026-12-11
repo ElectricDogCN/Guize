@@ -4,6 +4,7 @@ import com.guize.assetcatalog.LocalAssetCatalog;
 import com.guize.assetcatalog.LocalAssetCatalog.Content;
 import com.guize.assetcatalog.LocalAssetCatalog.Version;
 import com.guize.taskworkflow.SourceSyncTask;
+import com.guize.taskworkflow.SourceSyncTask.Failure;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
@@ -61,6 +62,13 @@ final class LocalSourceSync implements AutoCloseable {
             if (!previous.mode().equals(mode)) {
                 throw new Rejected(Reason.COMMAND_CONFLICT);
             }
+            if (previous.task().canRetry()) {
+                if (active.containsKey(sourceId)) {
+                    throw new Rejected(Reason.COMMAND_IN_PROGRESS);
+                }
+                submit(source, previous);
+                previous.task().retry();
+            }
             return previous.task();
         }
         if (commands.size() >= MAX_TASKS) {
@@ -76,12 +84,7 @@ final class LocalSourceSync implements AutoCloseable {
         }
         Version prior = catalog.latestForSource(actor, sourceId);
         Sync sync = new Sync(mode, new SourceSyncTask(actor, prior == null ? null : prior.id()));
-        try {
-            worker.execute(() -> run(source, sync.task()));
-        } catch (RejectedExecutionException busy) {
-            throw new Rejected(Reason.UNAVAILABLE);
-        }
-        active.put(sourceId, sync);
+        submit(source, sync);
         tasks.put(sync.task().id(), sync.task());
         commands.put(command, sync);
         return sync.task();
@@ -108,19 +111,31 @@ final class LocalSourceSync implements AutoCloseable {
         get(actor, content.sourceId());
     }
 
+    private void submit(Source source, Sync sync) {
+        try {
+            worker.execute(() -> run(source, sync.task()));
+        } catch (RejectedExecutionException busy) {
+            throw new Rejected(Reason.UNAVAILABLE);
+        }
+        active.put(source.id(), sync);
+    }
+
     private void run(Source source, SourceSyncTask task) {
-        task.start();
+        synchronized (this) {
+            task.start();
+        }
         try {
             WebDavBridge.Observation observed = bridge.discover();
             synchronized (this) {
                 catalog.observeSource(source.owner(), new Content(source.id(), observed.locator(),
                         observed.size_bytes(), observed.etag(), observed.header_sha256()));
-                task.finish(true);
+                task.finish(null);
                 active.remove(source.id());
             }
         } catch (RuntimeException failure) {
             synchronized (this) {
-                task.finish(false);
+                task.finish(failure instanceof WebDavBridge.Unavailable ? Failure.SOURCE_UNAVAILABLE
+                        : Failure.INTERNAL_ERROR);
                 active.remove(source.id());
             }
         }

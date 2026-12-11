@@ -58,7 +58,9 @@ final class M1Errors {
     @ExceptionHandler(M1Response.Failure.class)
     ResponseEntity<?> failure(M1Response.Failure failure) {
         String trace = M1Response.trace();
+        Map<String, Integer> details = "INTERNAL_IDEMPOTENCY_IN_PROGRESS".equals(failure.code())
+                ? Map.of("retryAfterSeconds", 1) : Map.of();
         return ResponseEntity.status(failure.status()).headers(M1Response.headers(trace)).body(
-                Map.of("code", failure.code(), "message", "Request rejected.", "details", Map.of(), "traceId", trace));
+                Map.of("code", failure.code(), "message", "Request rejected.", "details", details, "traceId", trace));
     }
 }

@@ -73,33 +73,20 @@ class AtsPlaybackStack(M1PlaybackCase):
         data.mkdir()
         media.mkdir(parents=True)
         (media / "sample.mp4").write_bytes(self.sample)
-        port = loopback_port()
-        base = f"http://127.0.0.1:{port}"
+        self.dav_port = loopback_port()
+        base = f"http://127.0.0.1:{self.dav_port}"
         self.endpoint = base + "/dav/"
         (data / "config.json").write_text(json.dumps({
             "force": True, "site_url": base, "last_launched_version": "v4.2.6",
             "log": {"enable": True, "filter": {"enable": False}},
-            "scheme": {"address": "127.0.0.1", "http_port": port, "https_port": -1, "force_https": False},
+            "scheme": {"address": "127.0.0.1", "http_port": self.dav_port, "https_port": -1, "force_https": False},
         }), encoding="utf-8")
         admin = secrets.token_urlsafe(32)
         self.dav_log = self.work / "openlist.log"
         self.addCleanup(self.print_dav_log)
-        with self.dav_log.open("wb") as log:
-            process = subprocess.Popen(
-                [str(binary), "server", "--data", str(data), "--log-std"], cwd=self.work,
-                env=dict(os.environ, OPENLIST_ADMIN_PASSWORD=admin), stdout=log, stderr=subprocess.STDOUT,
-            )
-        self.addCleanup(stop_process, process)
-
-        def ready():
-            self.assertIsNone(process.poll(), "OpenList exited at startup")
-            try:
-                with urlopen(base + "/ping", timeout=1) as response:
-                    return response.status == 200
-            except (URLError, TimeoutError):
-                return False
-
-        wait_until(ready, "OpenList /ping")
+        self.openlist_command = [str(binary), "server", "--data", str(data), "--log-std"]
+        self.openlist_env = dict(os.environ, OPENLIST_ADMIN_PASSWORD=admin)
+        self.launch_openlist()
 
         def configure(path, body, auth=None):
             headers = {"Content-Type": "application/json"}
@@ -120,6 +107,23 @@ class AtsPlaybackStack(M1PlaybackCase):
             "username": DAV_USER, "password": DAV_PASSWORD, "base_path": "/m1", "role": 0, "permission": 256,
         }, admin_session)
 
+    def launch_openlist(self):
+        with self.dav_log.open("ab") as log:
+            self.openlist = subprocess.Popen(self.openlist_command, cwd=self.work, env=self.openlist_env,
+                                             stdout=log, stderr=subprocess.STDOUT)
+        process = self.openlist
+        self.addCleanup(stop_process, process)
+
+        def ready():
+            self.assertIsNone(process.poll(), "OpenList exited at startup")
+            try:
+                with urlopen(f"http://127.0.0.1:{self.dav_port}/ping", timeout=1) as response:
+                    return response.status == 200
+            except (URLError, TimeoutError):
+                return False
+
+        wait_until(ready, "OpenList /ping")
+
     def dav_requests(self):
         raw = self.dav_log.read_text(encoding="utf-8", errors="replace")
         return [match.groups() for match in DAV_ACCESS.finditer(raw)]
@@ -133,7 +137,7 @@ class AtsPlaybackStack(M1PlaybackCase):
             if DAV_ACCESS.search(line):
                 print(line, flush=True)
 
-    def start_ats(self):
+    def start_ats(self, *, probe_port=None):
         ats = self.work / "ats"
         config = ats / "etc"
         config.mkdir(parents=True)
@@ -151,10 +155,21 @@ class AtsPlaybackStack(M1PlaybackCase):
         for name in ("records.config", "remap.config", "logging.yaml"):
             source = (ATS_CONFIG / name).read_text(encoding="utf-8")
             rendered = source.replace("@ATS_PORT@", str(port)).replace("@APP_PORT@", self.api.rsplit(":", 1)[1])
+            if probe_port is not None:
+                if name == "records.config":
+                    rendered = rendered.replace("proxy.config.http.cache.http INT 0",
+                                                "proxy.config.http.cache.http INT 1")
+                    rendered += "CONFIG proxy.config.http.cache.ignore_server_no_cache INT 0\n"
+                if name == "remap.config":
+                    plugin = " @plugin=cache_range_requests.so"
+                    rendered = rendered.rstrip() + plugin + "\n"
+                    rendered += f"map {self.edge}/cache-probe/ http://127.0.0.1:{probe_port}/cache-probe/{plugin}\n"
             (config / name).write_text(rendered, encoding="utf-8")
             print(f"--- ATS applied {name} ---\n{rendered}", end="", flush=True)
-        for name in ("plugin.config", "storage.config", "ssl_multicert.config"):
+        for name in ("plugin.config", "ssl_multicert.config"):
             (config / name).write_text("", encoding="utf-8")
+        storage = f"{ats / 'cache'} 128M\n" if probe_port is not None else ""
+        (config / "storage.config").write_text(storage, encoding="utf-8")
 
         (config / "ip_allow.yaml").write_text(
             "ip_allow:\n  - apply: in\n    ip_addrs: 127.0.0.1\n    action: allow\n    methods: ALL\n",

@@ -12,10 +12,19 @@ fi
 python=${PYTHON:-python3}
 maven=${MVN:-mvn}
 profile=memory
-if [[ $# == 1 && $1 == --postgres ]]; then
-    profile=postgres
-elif [[ $# != 0 ]]; then
-    echo "Usage: bash edge/ats/m1-local-up.sh [--postgres]" >&2
+scenario=test_ats_playback.py
+case "${1:-}" in
+    '') ;;
+    --postgres) profile=postgres ;;
+    --fault-drill)
+        profile=postgres
+        scenario=test_source_faults_and_cache.py
+        command -v ss >/dev/null || { echo "Missing dependency: ss" >&2; exit 1; }
+        ;;
+    *) echo "Usage: bash edge/ats/m1-local-up.sh [--postgres|--fault-drill]" >&2; exit 2 ;;
+esac
+if [[ $# -gt 1 ]]; then
+    echo "Usage: bash edge/ats/m1-local-up.sh [--postgres|--fault-drill]" >&2
     exit 2
 fi
 for command in java javac "$maven" "$python" traffic_server sha256sum tar; do
@@ -65,6 +74,7 @@ if [[ $profile == postgres ]]; then
     for database in m1_test m1_playback; do
         "$pg_bin/createdb" --host="$scratch" --port="$pg_port" --username="$GUIZE_M1_PG_USER" "$database"
     done
+    export M1_PG_BIN="$pg_bin" M1_PG_SOCKET="$scratch" M1_PG_PORT="$pg_port"
     export GUIZE_M1_PG_TEST_URL="jdbc:postgresql://127.0.0.1:$pg_port/m1_test"
     export GUIZE_M1_PG_JDBC_URL="jdbc:postgresql://127.0.0.1:$pg_port/m1_playback"
 fi
@@ -81,8 +91,8 @@ tar --extract --to-stdout --gzip --file "$archive" openlist > "$scratch/openlist
 chmod 700 "$scratch/openlist"
 "$scratch/openlist" version
 "$maven" --batch-mode --no-transfer-progress -f backend/pom.xml package
-M1_APP_PROFILE="$profile" M1_OPENLIST_BINARY="$scratch/openlist" "$python" -B tests/e2e/m1/test_ats_playback.py
-if [[ $profile == postgres ]]; then
+M1_APP_PROFILE="$profile" M1_OPENLIST_BINARY="$scratch/openlist" "$python" -B tests/e2e/m1/"$scenario"
+if [[ $profile == postgres && $scenario == test_ats_playback.py ]]; then
     pg_state=$("$pg_bin/psql" -X -At -v ON_ERROR_STOP=1 --host="$scratch" --port="$pg_port" \
         --username="$GUIZE_M1_PG_USER" m1_playback <<'SQL'
 SELECT version, (SELECT count(*) FROM source.data_sources),
