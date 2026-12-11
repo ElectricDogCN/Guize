@@ -1,0 +1,780 @@
+Source Commit: 80164707980df0722758ead1e207b208584c2cf3
+Command: bash edge/ats/m1-local-up.sh --fault-drill
+Traffic Server 9.2.3 Feb 12 2026 02:40:38 localhost
+traffic_server: using root directory '/usr'
+Apache Traffic Server - traffic_server - 9.2.3 - (build # 021202 on Feb 12 2026 at 02:40:38)
+trafficserver	9.2.3+ds-1+deb12u1ubuntu0.1
+Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)
+Maven home: /tmp/guize-gz012-maven.CKOICNEv/apache-maven-3.9.11
+Java version: 21.0.13.1, vendor: Ubuntu, runtime: /usr/lib/jvm/java-21-openjdk-amd64
+Default locale: en, platform encoding: UTF-8
+OS name: "linux", version: "6.18.58.1-microsoft-standard-wsl2", arch: "amd64", family: "unix"
+postgres (PostgreSQL) 16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)
+The files belonging to this database system will be owned by user "sur".
+This user must also own the server process.
+
+The database cluster will be initialized with locale "C".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/guize-m1.fXzndrDn/pg ... ok
+creating subdirectories ... ok
+selecting dynamic shared memory implementation ... posix
+selecting default max_connections ... 100
+selecting default shared_buffers ... 128MB
+selecting default time zone ... Asia/Shanghai
+creating configuration files ... ok
+running bootstrap script ... ok
+performing post-bootstrap initialization ... ok
+syncing data to disk ... ok
+waiting for server to start.... done
+server started
+/mnt/c/Users/13997/AppData/Local/Temp/guize-m1-openlist-v4.2.6.tar.gz: OK
+Built At: 2026-09-01 15:22:53 +0000
+Go Version: go1.27.0 linux/amd64
+Author: The OpenList Projects Contributors <noreply@openlist.team>
+Commit ID: 2bdf16d
+Version: v4.2.6
+WebVersion: v4.2.6
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] guize-bootstrap                                                    [jar]
+[INFO] guize-backend                                                      [pom]
+[INFO] guize-identity-access                                              [jar]
+[INFO] guize-asset-catalog                                                [jar]
+[INFO] guize-task-workflow                                                [jar]
+[INFO] guize-source-management                                            [jar]
+[INFO] guize-audit                                                        [jar]
+[INFO] 
+[INFO] ---------------------< com.guize:guize-bootstrap >----------------------
+[INFO] Building guize-bootstrap 0.1.0-SNAPSHOT                            [1/7]
+[INFO]   from guize-bootstrap/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ guize-bootstrap ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ guize-bootstrap ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 2 source files with javac [debug parameters release 17] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ guize-bootstrap ---
+[INFO] skip non existing resourceDirectory /tmp/guize-r76-80164707.dUCAyJet/backend/guize-bootstrap/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ guize-bootstrap ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug parameters release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ guize-bootstrap ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.guize.bootstrap.BootstrapSmokeTest
+03:34:48.606 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.guize.bootstrap.BootstrapSmokeTest]: BootstrapSmokeTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+03:34:48.754 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.guize.bootstrap.GuizeBootstrapApplication for test class com.guize.bootstrap.BootstrapSmokeTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-12T03:34:49.379+08:00  INFO 3400348 --- [guize-bootstrap] [           main] com.guize.bootstrap.BootstrapSmokeTest   : Starting BootstrapSmokeTest using Java 21.0.13.1 with PID 3400348 (started by sur in /tmp/guize-r76-80164707.dUCAyJet/backend/guize-bootstrap)
+2026-12-12T03:34:49.381+08:00  INFO 3400348 --- [guize-bootstrap] [           main] com.guize.bootstrap.BootstrapSmokeTest   : No active profile set, falling back to 1 default profile: "default"
+2026-12-12T03:34:50.902+08:00  INFO 3400348 --- [guize-bootstrap] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-12-12T03:34:50.919+08:00  INFO 3400348 --- [guize-bootstrap] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-12T03:34:50.921+08:00  INFO 3400348 --- [guize-bootstrap] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.55]
+2026-12-12T03:34:50.964+08:00  INFO 3400348 --- [guize-bootstrap] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-12T03:34:50.965+08:00  INFO 3400348 --- [guize-bootstrap] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1552 ms
+2026-12-12T03:34:51.910+08:00  INFO 3400348 --- [guize-bootstrap] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-12T03:34:55.836+08:00  INFO 3400348 --- [guize-bootstrap] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 38187 (http) with context path '/'
+2026-12-12T03:34:55.860+08:00  INFO 3400348 --- [guize-bootstrap] [           main] com.guize.bootstrap.BootstrapSmokeTest   : Started BootstrapSmokeTest in 6.945 seconds (process running for 4.457)
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (/home/sur/.m2/repository/net/bytebuddy/byte-buddy-agent/1.17.8/byte-buddy-agent-1.17.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+2026-12-12T03:34:57.195+08:00  INFO 3400348 --- [guize-bootstrap] [1-auto-1-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-12T03:34:57.196+08:00  INFO 3400348 --- [guize-bootstrap] [1-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-12T03:34:57.197+08:00  INFO 3400348 --- [guize-bootstrap] [1-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.050 s -- in com.guize.bootstrap.BootstrapSmokeTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ guize-bootstrap ---
+[INFO] Building jar: /tmp/guize-r76-80164707.dUCAyJet/backend/guize-bootstrap/target/guize-bootstrap-0.1.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- spring-boot:3.5.16:repackage (repackage) @ guize-bootstrap ---
+[INFO] Replacing main artifact /tmp/guize-r76-80164707.dUCAyJet/backend/guize-bootstrap/target/guize-bootstrap-0.1.0-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to /tmp/guize-r76-80164707.dUCAyJet/backend/guize-bootstrap/target/guize-bootstrap-0.1.0-SNAPSHOT.jar.original
+[INFO] 
+[INFO] ----------------------< com.guize:guize-backend >-----------------------
+[INFO] Building guize-backend 0.1.0-SNAPSHOT                              [2/7]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] ------------------< com.guize:guize-identity-access >-------------------
+[INFO] Building guize-identity-access 0.1.0-SNAPSHOT                      [3/7]
+[INFO]   from guize-identity-access/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ guize-identity-access ---
+[INFO] skip non existing resourceDirectory /tmp/guize-r76-80164707.dUCAyJet/backend/guize-identity-access/src/main/resources
+[INFO] skip non existing resourceDirectory /tmp/guize-r76-80164707.dUCAyJet/backend/guize-identity-access/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ guize-identity-access ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 2 source files with javac [debug parameters release 17] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ guize-identity-access ---
+[INFO] skip non existing resourceDirectory /tmp/guize-r76-80164707.dUCAyJet/backend/guize-identity-access/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ guize-identity-access ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 2 source files with javac [debug parameters release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ guize-identity-access ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.guize.identityaccess.IdentityAccessModuleTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-12T03:35:02.289+08:00  INFO 3400467 --- [           main] c.g.i.IdentityAccessModuleTest           : Starting IdentityAccessModuleTest using Java 21.0.13.1 with PID 3400467 (started by sur in /tmp/guize-r76-80164707.dUCAyJet/backend/guize-identity-access)
+2026-12-12T03:35:02.293+08:00  INFO 3400467 --- [           main] c.g.i.IdentityAccessModuleTest           : No active profile set, falling back to 1 default profile: "default"
+2026-12-12T03:35:02.406+08:00  INFO 3400467 --- [           main] c.g.i.IdentityAccessModuleTest           : Started IdentityAccessModuleTest in 0.557 seconds (process running for 2.445)
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (/home/sur/.m2/repository/net/bytebuddy/byte-buddy-agent/1.17.8/byte-buddy-agent-1.17.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.311 s -- in com.guize.identityaccess.IdentityAccessModuleTest
+[INFO] Running com.guize.identityaccess.LocalPlaybackIdentityTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.070 s -- in com.guize.identityaccess.LocalPlaybackIdentityTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ guize-identity-access ---
+[INFO] Building jar: /tmp/guize-r76-80164707.dUCAyJet/backend/guize-identity-access/target/guize-identity-access-0.1.0-SNAPSHOT.jar
+[INFO] 
+[INFO] -------------------< com.guize:guize-asset-catalog >--------------------
+[INFO] Building guize-asset-catalog 0.1.0-SNAPSHOT                        [4/7]
+[INFO]   from guize-asset-catalog/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ guize-asset-catalog ---
+[INFO] skip non existing resourceDirectory /tmp/guize-r76-80164707.dUCAyJet/backend/guize-asset-catalog/src/main/resources
+[INFO] skip non existing resourceDirectory /tmp/guize-r76-80164707.dUCAyJet/backend/guize-asset-catalog/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ guize-asset-catalog ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 7 source files with javac [debug parameters release 17] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ guize-asset-catalog ---
+[INFO] skip non existing resourceDirectory /tmp/guize-r76-80164707.dUCAyJet/backend/guize-asset-catalog/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ guize-asset-catalog ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 2 source files with javac [debug parameters release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ guize-asset-catalog ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.guize.assetcatalog.AssetCatalogModuleTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-12T03:35:06.415+08:00  INFO 3400567 --- [           main] c.g.assetcatalog.AssetCatalogModuleTest  : Starting AssetCatalogModuleTest using Java 21.0.13.1 with PID 3400567 (started by sur in /tmp/guize-r76-80164707.dUCAyJet/backend/guize-asset-catalog)
+2026-12-12T03:35:06.417+08:00  INFO 3400567 --- [           main] c.g.assetcatalog.AssetCatalogModuleTest  : No active profile set, falling back to 1 default profile: "default"
+2026-12-12T03:35:06.539+08:00  INFO 3400567 --- [           main] c.g.assetcatalog.AssetCatalogModuleTest  : Started AssetCatalogModuleTest in 0.511 seconds (process running for 1.781)
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (/home/sur/.m2/repository/net/bytebuddy/byte-buddy-agent/1.17.8/byte-buddy-agent-1.17.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.713 s -- in com.guize.assetcatalog.AssetCatalogModuleTest
+[INFO] Running com.guize.assetcatalog.LocalAssetCatalogTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.133 s -- in com.guize.assetcatalog.LocalAssetCatalogTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ guize-asset-catalog ---
+[INFO] Building jar: /tmp/guize-r76-80164707.dUCAyJet/backend/guize-asset-catalog/target/guize-asset-catalog-0.1.0-SNAPSHOT.jar
+[INFO] 
+[INFO] -------------------< com.guize:guize-task-workflow >--------------------
+[INFO] Building guize-task-workflow 0.1.0-SNAPSHOT                        [5/7]
+[INFO]   from guize-task-workflow/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ guize-task-workflow ---
+[INFO] skip non existing resourceDirectory /tmp/guize-r76-80164707.dUCAyJet/backend/guize-task-workflow/src/main/resources
+[INFO] skip non existing resourceDirectory /tmp/guize-r76-80164707.dUCAyJet/backend/guize-task-workflow/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ guize-task-workflow ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 2 source files with javac [debug parameters release 17] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ guize-task-workflow ---
+[INFO] skip non existing resourceDirectory /tmp/guize-r76-80164707.dUCAyJet/backend/guize-task-workflow/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ guize-task-workflow ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 2 source files with javac [debug parameters release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ guize-task-workflow ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.guize.taskworkflow.TaskWorkflowModuleTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-12T03:35:09.383+08:00  INFO 3400665 --- [           main] c.g.taskworkflow.TaskWorkflowModuleTest  : Starting TaskWorkflowModuleTest using Java 21.0.13.1 with PID 3400665 (started by sur in /tmp/guize-r76-80164707.dUCAyJet/backend/guize-task-workflow)
+2026-12-12T03:35:09.386+08:00  INFO 3400665 --- [           main] c.g.taskworkflow.TaskWorkflowModuleTest  : No active profile set, falling back to 1 default profile: "default"
+2026-12-12T03:35:09.508+08:00  INFO 3400665 --- [           main] c.g.taskworkflow.TaskWorkflowModuleTest  : Started TaskWorkflowModuleTest in 0.531 seconds (process running for 1.635)
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (/home/sur/.m2/repository/net/bytebuddy/byte-buddy-agent/1.17.8/byte-buddy-agent-1.17.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.761 s -- in com.guize.taskworkflow.TaskWorkflowModuleTest
+[INFO] Running com.guize.taskworkflow.SourceSyncTaskTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.088 s -- in com.guize.taskworkflow.SourceSyncTaskTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ guize-task-workflow ---
+[INFO] Building jar: /tmp/guize-r76-80164707.dUCAyJet/backend/guize-task-workflow/target/guize-task-workflow-0.1.0-SNAPSHOT.jar
+[INFO] 
+[INFO] -----------------< com.guize:guize-source-management >------------------
+[INFO] Building guize-source-management 0.1.0-SNAPSHOT                    [6/7]
+[INFO]   from guize-source-management/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ guize-source-management ---
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ guize-source-management ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 9 source files with javac [debug parameters release 17] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ guize-source-management ---
+[INFO] skip non existing resourceDirectory /tmp/guize-r76-80164707.dUCAyJet/backend/guize-source-management/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ guize-source-management ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 3 source files with javac [debug parameters release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ guize-source-management ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.guize.sourcemanagement.SourceManagementModuleTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-12T03:35:12.997+08:00  INFO 3400755 --- [           main] c.g.s.SourceManagementModuleTest         : Starting SourceManagementModuleTest using Java 21.0.13.1 with PID 3400755 (started by sur in /tmp/guize-r76-80164707.dUCAyJet/backend/guize-source-management)
+2026-12-12T03:35:13.001+08:00  INFO 3400755 --- [           main] c.g.s.SourceManagementModuleTest         : No active profile set, falling back to 1 default profile: "default"
+2026-12-12T03:35:13.137+08:00  INFO 3400755 --- [           main] c.g.s.SourceManagementModuleTest         : Started SourceManagementModuleTest in 0.62 seconds (process running for 1.816)
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (/home/sur/.m2/repository/net/bytebuddy/byte-buddy-agent/1.17.8/byte-buddy-agent-1.17.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.951 s -- in com.guize.sourcemanagement.SourceManagementModuleTest
+[INFO] Running com.guize.sourcemanagement.LocalPostgresM1Test
+2026-12-12T03:35:14.989+08:00  INFO 3400755 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://127.0.0.1:38427/m1_test?adaptiveFetch=false&adaptiveFetchMaximum=-1&adaptiveFetchMinimum=0&allowEncodingChanges=false&ApplicationName=PostgreSQL+JDBC+Driver&autosave=never&binaryTransfer=true&binaryTransferDisable=&binaryTransferEnable=&cancelSignalTimeout=10&channelBinding=prefer&cleanupSavepoints=false&connectTimeout=5&convertBooleanToNumeric=false&databaseMetadataCacheFields=65536&databaseMetadataCacheFieldsMiB=5&defaultRowFetchSize=0&disableColumnSanitiser=false&escapeSyntaxCallMode=select&groupStartupParameters=false&gssEncMode=allow&gsslib=auto&gssResponseTimeout=5000&gssUseDefaultCreds=false&hideUnprivilegedObjects=false&hostRecheckSeconds=10&jaasApplicationName=pgjdbc&jaasLogin=true&loadBalanceHosts=false&loginTimeout=0&logServerErrorDetail=true&logUnclosedConnections=false&maxSendBufferSize=8192&pemKeyAlgorithm=RSA&preferQueryMode=extended&preparedStatementCacheQueries=256&preparedStatementCacheSizeMiB=5&prepareThreshold=5&protocolVersion=3&queryTimeout=0&quoteReturningIdentifiers=true&readOnly=false&readOnlyMode=transaction&receiveBufferSize=-1&reWriteBatchedInserts=false&scramMaxIterations=100000&sendBufferSize=-1&socketTimeout=10&sslfactory=org.postgresql.ssl.LibPQFactory&sslNegotiation=postgres&sslResponseTimeout=5000&sspiServiceClass=POSTGRES&targetServerType=any&tcpKeepAlive=false&tcpNoDelay=true&unknownLength=2147483647&useSpnego=false&xmlFactoryFactory= (PostgreSQL 16.16)
+2026-12-12T03:35:15.099+08:00  INFO 3400755 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-12-12T03:35:15.103+08:00  INFO 3400755 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 1 migration (execution time 00:00.046s)
+2026-12-12T03:35:15.131+08:00  INFO 3400755 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-12-12T03:35:15.251+08:00  INFO 3400755 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-12-12T03:35:15.292+08:00  INFO 3400755 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "13 - create local m1 playback state"
+2026-12-12T03:35:15.489+08:00  INFO 3400755 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 1 migration to schema "public", now at version v13 (execution time 00:00.162s)
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.241 s -- in com.guize.sourcemanagement.LocalPostgresM1Test
+[INFO] Running com.guize.sourcemanagement.M1ResourcesTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in com.guize.sourcemanagement.M1ResourcesTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ guize-source-management ---
+[INFO] Building jar: /tmp/guize-r76-80164707.dUCAyJet/backend/guize-source-management/target/guize-source-management-0.1.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- spring-boot:3.5.16:repackage (repackage) @ guize-source-management ---
+[INFO] Attaching repackaged archive /tmp/guize-r76-80164707.dUCAyJet/backend/guize-source-management/target/guize-source-management-0.1.0-SNAPSHOT-local-m1.jar with classifier local-m1
+[INFO] 
+[INFO] -----------------------< com.guize:guize-audit >------------------------
+[INFO] Building guize-audit 0.1.0-SNAPSHOT                                [7/7]
+[INFO]   from guize-audit/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ guize-audit ---
+[INFO] skip non existing resourceDirectory /tmp/guize-r76-80164707.dUCAyJet/backend/guize-audit/src/main/resources
+[INFO] skip non existing resourceDirectory /tmp/guize-r76-80164707.dUCAyJet/backend/guize-audit/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ guize-audit ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 1 source file with javac [debug parameters release 17] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ guize-audit ---
+[INFO] skip non existing resourceDirectory /tmp/guize-r76-80164707.dUCAyJet/backend/guize-audit/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ guize-audit ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug parameters release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ guize-audit ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.guize.audit.AuditModuleTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-12T03:35:18.410+08:00  INFO 3400904 --- [           main] com.guize.audit.AuditModuleTest          : Starting AuditModuleTest using Java 21.0.13.1 with PID 3400904 (started by sur in /tmp/guize-r76-80164707.dUCAyJet/backend/guize-audit)
+2026-12-12T03:35:18.413+08:00  INFO 3400904 --- [           main] com.guize.audit.AuditModuleTest          : No active profile set, falling back to 1 default profile: "default"
+2026-12-12T03:35:18.552+08:00  INFO 3400904 --- [           main] com.guize.audit.AuditModuleTest          : Started AuditModuleTest in 0.638 seconds (process running for 1.812)
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (/home/sur/.m2/repository/net/bytebuddy/byte-buddy-agent/1.17.8/byte-buddy-agent-1.17.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.154 s -- in com.guize.audit.AuditModuleTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ guize-audit ---
+[INFO] Building jar: /tmp/guize-r76-80164707.dUCAyJet/backend/guize-audit/target/guize-audit-0.1.0-SNAPSHOT.jar
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for guize-backend 0.1.0-SNAPSHOT:
+[INFO] 
+[INFO] guize-bootstrap .................................... SUCCESS [ 14.162 s]
+[INFO] guize-backend ...................................... SUCCESS [  0.001 s]
+[INFO] guize-identity-access .............................. SUCCESS [  4.512 s]
+[INFO] guize-asset-catalog ................................ SUCCESS [  3.875 s]
+[INFO] guize-task-workflow ................................ SUCCESS [  3.013 s]
+[INFO] guize-source-management ............................ SUCCESS [  6.004 s]
+[INFO] guize-audit ........................................ SUCCESS [  3.169 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  35.213 s
+[INFO] Finished at: 2026-12-12T03:35:19+08:00
+[INFO] ------------------------------------------------------------------------
+test_fault_recovery_and_private_cache_isolation (__main__.TestSourceFaultsAndCache.test_fault_recovery_and_private_cache_isolation) ... OpenList executable sha256=64d4f1af1097b8bccf9d6d43f9d05a1b83df50d49e4ccf3d8151a5bea7d53742
+2026-12-11T19:35:25.832465+00:00 source sample bytes=1664 sha256=8ee4194c28b66157ede3b8d434b5c37b9205368e4989bef20b37dc23627eaf5a
+register OpenList -> 201 trace=40b913fa-aa1b-4e6c-918f-d81dfd4e66af
+2026-12-11T19:35:26.106225+00:00 PostgreSQL after registration
+counts|1|0|0
+source|src_805df5dff9d344f2bc33ab4892e3ab1d|usr_m1_owner|PRIVATE
+2026-12-11T19:35:26.106344+00:00 attempt 1: SIGSTOP OpenList pid=3400981
+same-key sync attempt -> 202 trace=aab0dcdd-c730-42ca-8cef-199eeeeb77e1
+2026-12-11T19:35:26.317155+00:00 kernel queued request (Recv-Q Send-Q Local Peer): 506    0      127.0.0.1:39925 127.0.0.1:39830
+sync in progress -> 200 trace=891b300c-2ea5-42de-800a-44faca7c701b
+HTTP/1.1 200 
+X-Trace-Id: 891b300c-2ea5-42de-800a-44faca7c701b
+Cache-Control: no-store
+X-Content-Type-Options: nosniff
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Fri, 11 Dec 2026 19:35:26 GMT
+Connection: close
+
+{"data":{"id":"tsk_b6ecd247-082e-4a44-a748-01edff319851","type":"source.sync.v1","ownerId":"usr_m1_owner","status":"RUNNING","priority":4,"progress":0,"inputVersionId":"ver_00000000000000000000000000000000","revision":2,"traceId":"891b300c-2ea5-42de-800a-44faca7c701b"},"traceId":"891b300c-2ea5-42de-800a-44faca7c701b","message":"Success.","code":"SUCCESS"}
+2026-12-11T19:35:26.336608+00:00 SIGKILL OpenList pid=3400981; loopback listener refused connection
+task status -> 200 trace=8dd2d926-1497-48b6-b38f-9911e1ebd801
+task status -> 200 trace=fbd39832-675d-4465-911a-a6de4ec09395
+task terminal: FAILED revision=3
+raw failed task response -> 200 trace=7c902ca6-8c72-4630-8181-b17e9932db6f
+HTTP/1.1 200 
+X-Trace-Id: 7c902ca6-8c72-4630-8181-b17e9932db6f
+Cache-Control: no-store
+X-Content-Type-Options: nosniff
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Fri, 11 Dec 2026 19:35:26 GMT
+Connection: close
+
+{"data":{"id":"tsk_b6ecd247-082e-4a44-a748-01edff319851","type":"source.sync.v1","ownerId":"usr_m1_owner","status":"FAILED","priority":4,"progress":0,"inputVersionId":"ver_00000000000000000000000000000000","revision":3,"traceId":"7c902ca6-8c72-4630-8181-b17e9932db6f","failure":{"details":{},"retryable":true,"attempts":1,"code":"SOURCE_UNAVAILABLE"}},"traceId":"7c902ca6-8c72-4630-8181-b17e9932db6f","message":"Success.","code":"SUCCESS"}
+2026-12-11T19:35:26.467573+00:00 PostgreSQL after failed attempt 1
+counts|1|0|0
+source|src_805df5dff9d344f2bc33ab4892e3ab1d|usr_m1_owner|PRIVATE
+2026-12-11T19:35:26.569883+00:00 restarted OpenList pid=3401074; /ping returned 200
+2026-12-11T19:35:26.570161+00:00 attempt 2: SIGSTOP OpenList pid=3401074
+same-key sync attempt -> 202 trace=6167ce7f-cab0-4f08-9bde-b7cfedd990f7
+2026-12-11T19:35:26.698198+00:00 kernel queued request (Recv-Q Send-Q Local Peer): 506    0      127.0.0.1:39925 127.0.0.1:39878
+sync in progress -> 200 trace=4d63cf50-c935-4f76-a8b6-d030f1f9681e
+HTTP/1.1 200 
+X-Trace-Id: 4d63cf50-c935-4f76-a8b6-d030f1f9681e
+Cache-Control: no-store
+X-Content-Type-Options: nosniff
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Fri, 11 Dec 2026 19:35:26 GMT
+Connection: close
+
+{"data":{"id":"tsk_b6ecd247-082e-4a44-a748-01edff319851","type":"source.sync.v1","ownerId":"usr_m1_owner","status":"RUNNING","priority":4,"progress":0,"inputVersionId":"ver_00000000000000000000000000000000","revision":5,"traceId":"4d63cf50-c935-4f76-a8b6-d030f1f9681e"},"traceId":"4d63cf50-c935-4f76-a8b6-d030f1f9681e","message":"Success.","code":"SUCCESS"}
+2026-12-11T19:35:26.703723+00:00 chmod 000 on the OpenList source file; SIGCONT lets OpenList list it and fail to open it
+task status -> 200 trace=5fe28f1d-65bc-4639-8077-8507e8cd623f
+task status -> 200 trace=bdbef321-85f3-40d4-9fed-087b2842dedb
+task terminal: FAILED revision=6
+raw failed task response -> 200 trace=0a68f383-d0c7-4a9c-b975-2119dbe3cd54
+HTTP/1.1 200 
+X-Trace-Id: 0a68f383-d0c7-4a9c-b975-2119dbe3cd54
+Cache-Control: no-store
+X-Content-Type-Options: nosniff
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Fri, 11 Dec 2026 19:35:26 GMT
+Connection: close
+
+{"data":{"id":"tsk_b6ecd247-082e-4a44-a748-01edff319851","type":"source.sync.v1","ownerId":"usr_m1_owner","status":"FAILED","priority":4,"progress":0,"inputVersionId":"ver_00000000000000000000000000000000","revision":6,"traceId":"0a68f383-d0c7-4a9c-b975-2119dbe3cd54","failure":{"details":{},"retryable":true,"attempts":2,"code":"SOURCE_UNAVAILABLE"}},"traceId":"0a68f383-d0c7-4a9c-b975-2119dbe3cd54","message":"Success.","code":"SUCCESS"}
+2026-12-11T19:35:26.826819+00:00 PostgreSQL after failed attempt 2
+counts|1|0|0
+source|src_805df5dff9d344f2bc33ab4892e3ab1d|usr_m1_owner|PRIVATE
+2026-12-11T19:35:26.827037+00:00 restored OpenList source file permissions
+2026-12-11T19:35:26.827078+00:00 attempt 3: SIGSTOP OpenList pid=3401074
+same-key sync attempt -> 202 trace=d64e62c0-85fd-4ed5-8624-5dc5b3ff9bdb
+2026-12-11T19:35:26.952149+00:00 kernel queued request (Recv-Q Send-Q Local Peer): 506    0      127.0.0.1:39925 127.0.0.1:39890
+sync in progress -> 200 trace=ce520593-8a3b-4be2-87d5-e92c9858c2bd
+HTTP/1.1 200 
+X-Trace-Id: ce520593-8a3b-4be2-87d5-e92c9858c2bd
+Cache-Control: no-store
+X-Content-Type-Options: nosniff
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Fri, 11 Dec 2026 19:35:26 GMT
+Connection: close
+
+{"data":{"id":"tsk_b6ecd247-082e-4a44-a748-01edff319851","type":"source.sync.v1","ownerId":"usr_m1_owner","status":"RUNNING","priority":4,"progress":0,"inputVersionId":"ver_00000000000000000000000000000000","revision":8,"traceId":"ce520593-8a3b-4be2-87d5-e92c9858c2bd"},"traceId":"ce520593-8a3b-4be2-87d5-e92c9858c2bd","message":"Success.","code":"SUCCESS"}
+task status -> 200 trace=8db5ed2e-35fc-43a8-9ae0-57533baf5249
+task status -> 200 trace=aa81365d-fde8-4c8a-bfe9-f75f8735a562
+task status -> 200 trace=bcdacec8-d53c-4efa-85d8-05b90e2aad3a
+task status -> 200 trace=6c9ec7a4-0651-4014-9159-d4490113ec10
+task status -> 200 trace=cb243445-fec7-4bff-b8e1-ff79c1f0735c
+task status -> 200 trace=fbe5cfb6-3f3e-4bc4-b1d9-ed657afac4f1
+task status -> 200 trace=2f3f2c8d-a0c7-4488-8619-a074d694af1b
+task status -> 200 trace=c6bbd6c5-8b1e-43ae-97c6-f7570905cfa2
+task status -> 200 trace=905f04d7-b172-4195-88f8-40e74733af14
+task status -> 200 trace=9d796a81-fa08-4a17-9d9a-1f6ecac76efe
+task status -> 200 trace=f9c60a46-0a6f-46f0-b148-3938bf1cff9a
+task status -> 200 trace=0ca6c922-1e1c-485d-adbe-c75bb30da382
+task status -> 200 trace=687ac1af-ef78-47eb-963b-594f7ea017f2
+task status -> 200 trace=8299c0fc-d3ef-4a70-b64e-9f3b9f7d4ad8
+task status -> 200 trace=b701d2f5-e01c-4d50-80e1-e8718a49e16f
+task status -> 200 trace=854f67f2-5b03-4554-bf14-c712cd2dbb11
+task status -> 200 trace=097d3f41-175c-4dbe-9ee1-6894cbc3fd11
+task status -> 200 trace=60489474-bb44-4a0a-a968-80e9041af54a
+task status -> 200 trace=a8784a98-a7b0-44f4-96ed-0dabf2bf14d1
+task status -> 200 trace=676fb1bf-e94c-4901-bc48-e8ccff4df4c4
+task status -> 200 trace=44788dc6-6d8e-4bc7-8ca2-197c7ab07fb2
+task status -> 200 trace=0f43b89d-025a-4193-8262-035da54b956f
+task status -> 200 trace=0865dfa1-a6ee-441d-bc90-fb32609cd96c
+task status -> 200 trace=b9ef5d76-cb63-4b6c-9029-fd63e9978b6f
+task status -> 200 trace=5ba0908b-dd16-4364-933d-c4b068cf77b0
+task status -> 200 trace=be39952e-6907-4773-9556-18142ec88360
+task status -> 200 trace=cd2d6f58-6e57-4718-9fbe-e6d4279045e8
+task status -> 200 trace=9a4f6ecb-802a-4a31-b70a-5045c861fe8c
+task status -> 200 trace=f0a94acb-4f10-4dfb-b459-67b40759398e
+task status -> 200 trace=1081644d-8f59-4714-a5c9-1b37ef57967e
+task terminal: FAILED revision=9
+raw failed task response -> 200 trace=14814473-6ef7-46e5-b8a2-09b9dac02950
+HTTP/1.1 200 
+X-Trace-Id: 14814473-6ef7-46e5-b8a2-09b9dac02950
+Cache-Control: no-store
+X-Content-Type-Options: nosniff
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Fri, 11 Dec 2026 19:35:33 GMT
+Connection: close
+
+{"data":{"id":"tsk_b6ecd247-082e-4a44-a748-01edff319851","type":"source.sync.v1","ownerId":"usr_m1_owner","status":"FAILED","priority":4,"progress":0,"inputVersionId":"ver_00000000000000000000000000000000","revision":9,"traceId":"14814473-6ef7-46e5-b8a2-09b9dac02950","failure":{"details":{},"retryable":true,"attempts":3,"code":"SOURCE_UNAVAILABLE"}},"traceId":"14814473-6ef7-46e5-b8a2-09b9dac02950","message":"Success.","code":"SUCCESS"}
+2026-12-11T19:35:33.585660+00:00 PostgreSQL after failed attempt 3
+counts|1|0|0
+source|src_805df5dff9d344f2bc33ab4892e3ab1d|usr_m1_owner|PRIVATE
+2026-12-11T19:35:33.585750+00:00 OpenList still suspended when sync failed after 3.189s
+2026-12-11T19:35:33.585981+00:00 SIGCONT OpenList after connector timeout
+changed payload on failed key -> 409 trace=ad0c496d-eef6-4550-b2e4-9f9ec3777c7f
+recovered same key -> 202 trace=9c29c223-dc83-446a-a7c6-022b67ac51a1
+concurrent same key -> 202 trace=45f0165d-fb69-469e-84c9-5861c7187e4d
+task status -> 200 trace=27a139b1-d61d-4c73-bdf2-7d6741139424
+task status -> 200 trace=445a86fc-966c-43fe-94f4-81b4ae7b3e5f
+task terminal: SUCCEEDED revision=12
+replay successful sync -> 202 trace=5e145f90-7c5f-4056-b8f0-b95f3b1ed167
+2026-12-11T19:35:33.784776+00:00 concurrent same-key retry and successful replay OpenList GET delta=1
+2026-12-11T19:35:33.794281+00:00 PostgreSQL after successful retry and replay
+counts|1|1|0
+source|src_805df5dff9d344f2bc33ab4892e3ab1d|usr_m1_owner|PRIVATE
+version|ver_42dcc84f3a1944d3b08508986ec4b322|src_805df5dff9d344f2bc33ab4892e3ab1d|ast_78d881a6cc424cdbbea5da0ae1c62b4f|1|1664
+list source objects -> 200 trace=9f8d58f3-c3f2-4ce7-aef4-950424341054
+list asset versions -> 200 trace=eefff1ee-b003-4c71-9f6b-0447b67f1902
+--- ATS applied records.config ---
+# ATS 9.2, local M1 only. The launcher renders the loopback port.
+CONFIG proxy.config.http.server_ports STRING 42155:ip-in=127.0.0.1
+CONFIG proxy.config.admin.user_id STRING #-1
+CONFIG proxy.config.reverse_proxy.enabled INT 1
+CONFIG proxy.config.url_remap.remap_required INT 1
+CONFIG proxy.config.http.cache.http INT 1
+CONFIG proxy.config.http.cache.range.lookup INT 0
+CONFIG proxy.config.http.cache.range.write INT 0
+CONFIG proxy.config.log.logging_enabled INT 3
+CONFIG proxy.config.log.max_secs_per_buffer INT 1
+CONFIG proxy.config.http.cache.ignore_server_no_cache INT 0
+--- ATS applied remap.config ---
+map http://127.0.0.1:42155/media/v1/ http://127.0.0.1:33945/media/v1/ @plugin=cache_range_requests.so
+map http://127.0.0.1:42155/cache-probe/ http://127.0.0.1:41147/cache-probe/ @plugin=cache_range_requests.so
+--- ATS applied logging.yaml ---
+logging:
+  formats:
+    - name: m1_edge
+      # Client and forwarded range headers, application and edge status, cache result, response trace.
+      format: '%<cqhm>|%<sssc>|%<pssc>|%<crc>|%<{Range}cqh>|%<{Range}pqh>|%<{If-Range}cqh>|%<{If-Range}pqh>|%<{X-Trace-Id}psh>'
+  logs:
+    - filename: m1-edge
+      format: m1_edge
+      mode: ascii
+NOTE: using the environment variable TS_RUNROOT
+NOTE: VERIFY
+
+NOTE: VERIFY config dir: /tmp/guize-m1-lsyrlagv/ats/etc...
+
+INFO: Successfully loaded plugin.config
+
+INFO: Successfully loaded remap.config
+
+INFO: Successfully loaded records.config
+
+INFO: Successfully loaded ssl multicert.config
+
+INFO: Successfully initialized SSL client context
+
+Traffic Server 9.2.3 Feb 12 2026 02:40:38 localhost
+traffic_server: using root directory '/usr'
+2026-12-11T19:35:34.044016+00:00 ATS probe public/1 status=206 cache-control=public, max-age=60 range=bytes 16-63/1664 trace=4568d00b-255e-4d47-bf1d-545f1bc1b974
+2026-12-11T19:35:38.110200+00:00 ATS probe public/2 status=206 cache-control=public, max-age=60 range=bytes 16-63/1664 trace=4568d00b-255e-4d47-bf1d-545f1bc1b974
+2026-12-11T19:35:43.088281+00:00 ATS probe no-store/1 status=206 cache-control=public, max-age=60, no-store range=bytes 16-63/1664 trace=33c905df-554b-43d7-8b54-371a2c09c4b6
+2026-12-11T19:35:48.071600+00:00 ATS probe no-store/2 status=206 cache-control=public, max-age=60, no-store range=bytes 16-63/1664 trace=58c8345e-8580-435f-8b61-03879d253f14
+owner signs plan -> 201 trace=314946ae-7d71-4844-a1c7-da9c591b9fe7
+2026-12-11T19:35:53.126299+00:00 201 response headers: Cache-Control: no-store; Content-Type: application/json; X-Trace-Id: 314946ae-7d71-4844-a1c7-da9c591b9fe7
+viewer signing denied -> 403 trace=968b724a-761e-4c05-adca-70c6be1c5999
+HTTP/1.1 403 
+X-Trace-Id: 968b724a-761e-4c05-adca-70c6be1c5999
+Cache-Control: no-store
+X-Content-Type-Options: nosniff
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Fri, 11 Dec 2026 19:35:53 GMT
+Connection: close
+
+{"details":{},"traceId":"968b724a-761e-4c05-adca-70c6be1c5999","message":"Request rejected.","code":"ACCESS_DENIED"}
+2026-12-11T19:35:53.160578+00:00 PostgreSQL after owner sign and viewer deny
+counts|1|1|1
+source|src_805df5dff9d344f2bc33ab4892e3ab1d|usr_m1_owner|PRIVATE
+version|ver_42dcc84f3a1944d3b08508986ec4b322|src_805df5dff9d344f2bc33ab4892e3ab1d|ast_78d881a6cc424cdbbea5da0ae1c62b4f|1|1664
+plan|grt_7701f380deea43c9968bd5eb27755386|usr_m1_owner|ast_78d881a6cc424cdbbea5da0ae1c62b4f|ver_42dcc84f3a1944d3b08508986ec4b322|f|t
+2026-12-11T19:35:53.160672+00:00 owner and viewer request the same media URL, grant and Range in sequence
+owner cache-isolation Range -> 206 trace=19d064c0-6f79-4bd6-9a44-781f6ae33a73 content-range=bytes 16-63/1664
+HTTP/1.1 206 
+X-Trace-Id: 19d064c0-6f79-4bd6-9a44-781f6ae33a73
+Cache-Control: no-store
+X-Content-Type-Options: nosniff
+Accept-Ranges: bytes
+ETag: "6b1c5078-680"
+Content-Range: bytes 16-63/1664
+Content-Type: video/mp4
+Content-Length: 48
+Date: Fri, 11 Dec 2026 19:35:53 GMT
+Age: 0
+Connection: close
+Server: ATS/9.2.3
+
+body bytes=48 sha256=ae340b55f25b5b7471ed064200c9cc9614058120e599f9193492ab2c6edf589d
+viewer cache-isolation Range -> 403 trace=247037ff-d664-428f-b521-09ea41817b82
+HTTP/1.1 403 
+X-Trace-Id: 247037ff-d664-428f-b521-09ea41817b82
+Cache-Control: no-store
+X-Content-Type-Options: nosniff
+Content-Type: application/json
+Date: Fri, 11 Dec 2026 19:35:53 GMT
+Age: 0
+Transfer-Encoding: chunked
+Connection: close
+Server: ATS/9.2.3
+
+{"details":{},"traceId":"247037ff-d664-428f-b521-09ea41817b82","message":"Request rejected.","code":"ACCESS_DENIED"}
+2026-12-11T19:35:53.397666+00:00 viewer request OpenList GET delta=0
+2026-12-11T19:35:53.413887+00:00 SIGKILL OpenList pid=3401074; loopback listener refused connection
+issued grant while source is down -> 503 trace=ac0c7e91-ed93-441f-842a-6f50d8b09739
+HTTP/1.1 503 
+X-Trace-Id: ac0c7e91-ed93-441f-842a-6f50d8b09739
+Cache-Control: no-store
+X-Content-Type-Options: nosniff
+Content-Type: application/json
+Date: Fri, 11 Dec 2026 19:35:53 GMT
+Age: 0
+Transfer-Encoding: chunked
+Connection: close
+Server: ATS/9.2.3
+
+{"details":{},"traceId":"ac0c7e91-ed93-441f-842a-6f50d8b09739","message":"Request rejected.","code":"SOURCE_UNAVAILABLE"}
+2026-12-11T19:35:53.673845+00:00 restarted OpenList pid=3401197; /ping returned 200
+same grant after OpenList recovery -> 206 trace=58f233ee-d903-4349-9ca3-a9bef22c9099 content-range=bytes 16-63/1664
+HTTP/1.1 206 
+X-Trace-Id: 58f233ee-d903-4349-9ca3-a9bef22c9099
+Cache-Control: no-store
+X-Content-Type-Options: nosniff
+Accept-Ranges: bytes
+ETag: "6b1c5078-680"
+Content-Range: bytes 16-63/1664
+Content-Type: video/mp4
+Content-Length: 48
+Date: Fri, 11 Dec 2026 19:35:53 GMT
+Age: 0
+Connection: close
+Server: ATS/9.2.3
+
+body bytes=48 sha256=ae340b55f25b5b7471ed064200c9cc9614058120e599f9193492ab2c6edf589d
+--- ATS request rows (method|origin status|edge status|cache|in Range|out Range|in If-Range|out If-Range|trace) ---
+GET|200|206|TCP_MISS|bytes=16-63|bytes=16-63|-|-|4568d00b-255e-4d47-bf1d-545f1bc1b974
+GET|000|206|TCP_HIT|bytes=16-63|-|-|-|4568d00b-255e-4d47-bf1d-545f1bc1b974
+GET|200|206|TCP_MISS|bytes=16-63|bytes=16-63|-|-|33c905df-554b-43d7-8b54-371a2c09c4b6
+GET|200|206|TCP_MISS|bytes=16-63|bytes=16-63|-|-|58c8345e-8580-435f-8b61-03879d253f14
+GET|200|206|TCP_MISS|bytes=16-63|bytes=16-63|-|-|19d064c0-6f79-4bd6-9a44-781f6ae33a73
+GET|403|403|TCP_MISS|-|bytes=16-63|-|-|247037ff-d664-428f-b521-09ea41817b82
+GET|503|503|TCP_MISS|-|bytes=16-63|-|-|ac0c7e91-ed93-441f-842a-6f50d8b09739
+GET|200|206|TCP_MISS|bytes=16-63|bytes=16-63|-|-|58f233ee-d903-4349-9ca3-a9bef22c9099
+2026-12-11T19:35:58.142044+00:00 PostgreSQL after source recovery and ATS checks
+counts|1|1|1
+source|src_805df5dff9d344f2bc33ab4892e3ab1d|usr_m1_owner|PRIVATE
+version|ver_42dcc84f3a1944d3b08508986ec4b322|src_805df5dff9d344f2bc33ab4892e3ab1d|ast_78d881a6cc424cdbbea5da0ae1c62b4f|1|1664
+plan|grt_7701f380deea43c9968bd5eb27755386|usr_m1_owner|ast_78d881a6cc424cdbbea5da0ae1c62b4f|ver_42dcc84f3a1944d3b08508986ec4b322|f|t
+--- Spring Boot raw output ---
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-12T03:35:22.391+08:00  INFO 3400993 --- [           main] c.g.s.SourceManagementApplication        : Starting SourceManagementApplication v0.1.0-SNAPSHOT using Java 21.0.13.1 with PID 3400993 (/tmp/guize-r76-80164707.dUCAyJet/backend/guize-source-management/target/guize-source-management-0.1.0-SNAPSHOT-local-m1.jar started by sur in /tmp/guize-r76-80164707.dUCAyJet)
+2026-12-12T03:35:22.395+08:00  INFO 3400993 --- [           main] c.g.s.SourceManagementApplication        : The following 1 profile is active: "postgres"
+2026-12-12T03:35:24.080+08:00  INFO 3400993 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-12-12T03:35:24.104+08:00  INFO 3400993 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-12T03:35:24.105+08:00  INFO 3400993 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.55]
+2026-12-12T03:35:24.147+08:00  INFO 3400993 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-12T03:35:24.148+08:00  INFO 3400993 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1673 ms
+2026-12-12T03:35:24.962+08:00  INFO 3400993 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://127.0.0.1:38427/m1_playback?adaptiveFetch=false&adaptiveFetchMaximum=-1&adaptiveFetchMinimum=0&allowEncodingChanges=false&ApplicationName=PostgreSQL+JDBC+Driver&autosave=never&binaryTransfer=true&binaryTransferDisable=&binaryTransferEnable=&cancelSignalTimeout=10&channelBinding=prefer&cleanupSavepoints=false&connectTimeout=5&convertBooleanToNumeric=false&databaseMetadataCacheFields=65536&databaseMetadataCacheFieldsMiB=5&defaultRowFetchSize=0&disableColumnSanitiser=false&escapeSyntaxCallMode=select&groupStartupParameters=false&gssEncMode=allow&gsslib=auto&gssResponseTimeout=5000&gssUseDefaultCreds=false&hideUnprivilegedObjects=false&hostRecheckSeconds=10&jaasApplicationName=pgjdbc&jaasLogin=true&loadBalanceHosts=false&loginTimeout=0&logServerErrorDetail=true&logUnclosedConnections=false&maxSendBufferSize=8192&pemKeyAlgorithm=RSA&preferQueryMode=extended&preparedStatementCacheQueries=256&preparedStatementCacheSizeMiB=5&prepareThreshold=5&protocolVersion=3&queryTimeout=0&quoteReturningIdentifiers=true&readOnly=false&readOnlyMode=transaction&receiveBufferSize=-1&reWriteBatchedInserts=false&scramMaxIterations=100000&sendBufferSize=-1&socketTimeout=10&sslfactory=org.postgresql.ssl.LibPQFactory&sslNegotiation=postgres&sslResponseTimeout=5000&sspiServiceClass=POSTGRES&targetServerType=any&tcpKeepAlive=false&tcpNoDelay=true&unknownLength=2147483647&useSpnego=false&xmlFactoryFactory= (PostgreSQL 16.16)
+2026-12-12T03:35:25.009+08:00  INFO 3400993 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-12-12T03:35:25.013+08:00  INFO 3400993 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 1 migration (execution time 00:00.022s)
+2026-12-12T03:35:25.027+08:00  INFO 3400993 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-12-12T03:35:25.119+08:00  INFO 3400993 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-12-12T03:35:25.141+08:00  INFO 3400993 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "13 - create local m1 playback state"
+2026-12-12T03:35:25.263+08:00  INFO 3400993 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 1 migration to schema "public", now at version v13 (execution time 00:00.099s)
+2026-12-12T03:35:25.798+08:00  INFO 3400993 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 33945 (http) with context path '/'
+2026-12-12T03:35:25.809+08:00  INFO 3400993 --- [           main] c.g.s.SourceManagementApplication        : Started SourceManagementApplication in 4.073 seconds (process running for 4.779)
+2026-12-12T03:35:25.896+08:00  INFO 3400993 --- [1-auto-1-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-12T03:35:25.896+08:00  INFO 3400993 --- [1-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-12T03:35:25.898+08:00  INFO 3400993 --- [1-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+2026-12-12T03:35:59.590+08:00  INFO 3400993 --- [ionShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-12T03:35:59.593+08:00  INFO 3400993 --- [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
+--- OpenList WebDAV access rows ---
+[GIN] 2026/12/12 - 03:35:26 | 207 |   1.18ms |       127.0.0.1 | PROPFIND  "/dav/media/"
+[GIN] 2026/12/12 - 03:35:26 | 500 | 426.034µs |       127.0.0.1 | HEAD     "/dav/media/sample.mp4"
+[GIN] 2026/12/12 - 03:35:33 | 207 | 769.795µs |       127.0.0.1 | PROPFIND  "/dav/media/"
+[GIN] 2026/12/12 - 03:35:33 | 207 | 218.224µs |       127.0.0.1 | PROPFIND  "/dav/media/"
+[GIN] 2026/12/12 - 03:35:33 | 200 | 157.298µs |       127.0.0.1 | HEAD     "/dav/media/sample.mp4"
+[GIN] 2026/12/12 - 03:35:33 | 206 | 152.817µs |       127.0.0.1 | GET      "/dav/media/sample.mp4"
+[GIN] 2026/12/12 - 03:35:53 | 206 | 353.458µs |       127.0.0.1 | GET      "/dav/media/sample.mp4"
+[GIN] 2026/12/12 - 03:35:53 | 206 | 827.642µs |       127.0.0.1 | GET      "/dav/media/sample.mp4"
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 35.593s
+
+OK
+waiting for server to shut down...... done
+server stopped
+Exit Code: 0

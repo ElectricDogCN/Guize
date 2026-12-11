@@ -87,3 +87,28 @@ python -B tests/e2e/m1/test_ats_playback.py
 Node 22.14.0、JDK 21、Python 3.12、Playwright 1.62.0、Chromium 151.0.7922.34、FFmpeg 7.0.2、OpenList v4.2.6、ATS 9.2.3。先按 edge/ats/README.md 核验并解包 OpenList，设置 M1_OPENLIST_BINARY。浏览器测试可用 M1_NODE、M1_FFMPEG、M1_CHROMIUM 指定本机二进制，用 M1_BROWSER_SCREENSHOT 指定截图。未指定 Chromium 时使用 Playwright 安装的浏览器。两项端到端测试各自启动并清理回环应用、OpenList 与 ATS。
 
 各命令退出码 0。Node 与原固定样本回归的执行提交以各自日志首行为准。浏览器、原固定样本回归及 Node 输出见 test-results/。官方 CI 以第 75 轮 PR HEAD 回执为准。
+
+
+? 76 ? WSL OpenList ????? ATS ??
+Source Commit: 80164707980df0722758ead1e207b208584c2cf3
+Base: d3d985ceb13b6478defe80bcc3e425fccffe4cd6
+
+? Git archive ? Linux ??????????? 74 ???? PG 16.16?OpenList ?? v4.2.6 ???ATS 9.2.3?Maven 3.9.11?JDK 21 ? Python 3.12????????? edge/ats/README.md?
+
+bash edge/ats/m1-local-up.sh --fault-drill
+??? 0?? test-results/wsl-r76-fault-cache.txt??????? Maven ????? PostgreSQL ?????
+
+python3 -B tests/e2e/m1/test_webdav_playback.py
+python3 -B -m unittest discover -s plugins/connectors/webdav/tests -v
+M1_OPENLIST_BINARY=/tmp/guize-r75-tools/openlist python3 -B tests/e2e/m1/test_ats_playback.py
+???? 0?? test-results/wsl-r76-regressions.txt?
+
+git diff --check origin/main...HEAD
+python scripts/run-task-scope-gate.py --task GZ-013 --base origin/main
+python scripts/run-agent-coordination-gate.py --base-ref origin/main --head-ref HEAD --task GZ-013 --branch-name chore/GZ-013-m1-webdav-playback
+python scripts/check-spec-sync.py --base origin/main
+python scripts/check-evidence.py --task GZ-013
+python scripts/check-secrets.py
+python scripts/check-markdown.py
+
+????????? 0??? Governance Gate ? Language CI ??? PR ? HEAD ????????

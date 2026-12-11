@@ -111,6 +111,8 @@ class DavFixture(BaseHTTPRequestHandler):
 
 
 class M1PlaybackCase(unittest.TestCase):
+    grant_seconds = 8
+
     def start_java(self):
         log = tempfile.TemporaryFile(mode="w+b")
         self.addCleanup(log.close)
@@ -122,7 +124,7 @@ class M1PlaybackCase(unittest.TestCase):
         java = str(Path(os.environ["JAVA_HOME"]) / "bin/java") if "JAVA_HOME" in os.environ else "java"
         profile = ["--spring.profiles.active=postgres"] if os.environ.get("M1_APP_PROFILE") == "postgres" else []
         proc = subprocess.Popen([java, "-jar", str(JAR), "--server.port=0", "--server.address=127.0.0.1",
-                                 "--guize.m1.grant-seconds=8",
+                                 f"--guize.m1.grant-seconds={self.grant_seconds}",
                                  "--spring.output.ansi.enabled=never", *profile],
                                 cwd=ROOT, env=env, stdout=log, stderr=subprocess.STDOUT)
         self.addCleanup(self.close_java, proc, log)
@@ -150,7 +152,7 @@ class M1PlaybackCase(unittest.TestCase):
         print(log.read().decode(errors="replace"), end="", flush=True)
 
     def request(self, label, path, expected, *, data=None, actor=OWNER, method="GET", key=None, headers=None,
-                schema=None, origin=None):
+                schema=None, origin=None, record=False):
         supplied = dict(headers or {})
         if actor is not None:
             supplied["Authorization"] = "Bearer " + actor
@@ -171,6 +173,14 @@ class M1PlaybackCase(unittest.TestCase):
             print(f"{label} -> {response.status} trace={trace}"
                   + (f" content-range={response.headers['Content-Range']}" if "Content-Range" in response.headers else ""),
                   flush=True)
+            if record:
+                version = f"{response.version // 10}.{response.version % 10}"
+                print(f"HTTP/{version} {response.status} {response.reason}\n{response.headers.as_string()}",
+                      end="", flush=True)
+                if response.status != 206:
+                    print(raw.decode("utf-8"), flush=True)
+                else:
+                    print(f"body bytes={len(raw)} sha256={hashlib.sha256(raw).hexdigest()}", flush=True)
             self.assertEqual(response.status, expected)
             self.assertIsNotNone(trace)
             self.assertEqual(response.headers["Cache-Control"], "no-store")

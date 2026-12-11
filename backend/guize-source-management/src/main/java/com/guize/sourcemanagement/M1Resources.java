@@ -100,8 +100,9 @@ final class M1Resources {
         data.put("revision", task.revision());
         data.put("traceId", trace);
         if (task.status() == SourceSyncTask.Status.FAILED) {
-            data.put("failure", Map.of("code", "SOURCE_UNAVAILABLE", "retryable", true,
-                    "attempts", 1, "details", Map.of()));
+            data.put("failure", Map.of("code", task.failure().name(),
+                    "retryable", task.failure() == SourceSyncTask.Failure.SOURCE_UNAVAILABLE,
+                    "attempts", task.attempts(), "details", Map.of()));
         }
         return M1Response.ok(200, data, trace);
     }
