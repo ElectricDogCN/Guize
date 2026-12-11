@@ -16,15 +16,19 @@ scenario=test_ats_playback.py
 case "${1:-}" in
     '') ;;
     --postgres) profile=postgres ;;
+    --rollback-drill)
+        profile=postgres
+        scenario=test_rollback_playback.py
+        ;;
     --fault-drill)
         profile=postgres
         scenario=test_source_faults_and_cache.py
         command -v ss >/dev/null || { echo "Missing dependency: ss" >&2; exit 1; }
         ;;
-    *) echo "Usage: bash edge/ats/m1-local-up.sh [--postgres|--fault-drill]" >&2; exit 2 ;;
+    *) echo "Usage: bash edge/ats/m1-local-up.sh [--postgres|--fault-drill|--rollback-drill]" >&2; exit 2 ;;
 esac
 if [[ $# -gt 1 ]]; then
-    echo "Usage: bash edge/ats/m1-local-up.sh [--postgres|--fault-drill]" >&2
+    echo "Usage: bash edge/ats/m1-local-up.sh [--postgres|--fault-drill|--rollback-drill]" >&2
     exit 2
 fi
 for command in java javac "$maven" "$python" traffic_server sha256sum tar; do
@@ -52,7 +56,14 @@ trap 'exit 143' TERM
 
 if [[ $profile == postgres ]]; then
     pg_bin=${M1_PG_BIN:-$(pg_config --bindir)}
-    for executable in initdb pg_ctl createdb psql postgres; do
+    executables=(initdb pg_ctl createdb psql postgres)
+    databases=(m1_test m1_playback)
+    if [[ $scenario == test_rollback_playback.py ]]; then
+        executables+=(pg_dump pg_restore)
+        databases+=(m1_schema m1_schema_restored m1_playback_restored)
+        export M1_PG_MIGRATION_DRILL=1
+    fi
+    for executable in "${executables[@]}"; do
         [[ -x $pg_bin/$executable ]] || { echo "Missing PostgreSQL binary: $pg_bin/$executable" >&2; exit 1; }
     done
     "$pg_bin/postgres" --version
@@ -71,7 +82,7 @@ if [[ $profile == postgres ]]; then
         --pwfile="$GUIZE_M1_PG_PASSWORD_FILE"
     "$pg_bin/pg_ctl" -w -D "$scratch/pg" -l "$scratch/postgres.log" \
         -o "-h 127.0.0.1 -p $pg_port -k $scratch" start
-    for database in m1_test m1_playback; do
+    for database in "${databases[@]}"; do
         "$pg_bin/createdb" --host="$scratch" --port="$pg_port" --username="$GUIZE_M1_PG_USER" "$database"
     done
     export M1_PG_BIN="$pg_bin" M1_PG_SOCKET="$scratch" M1_PG_PORT="$pg_port"

@@ -1,5 +1,7 @@
 package com.guize.taskworkflow;
 
+import java.time.Clock;
+import java.time.Instant;
 import java.util.UUID;
 
 /** Local source task state. The input is absent until an earlier version exists. */
@@ -9,12 +11,19 @@ public final class SourceSyncTask {
     private final String id = "tsk_" + UUID.randomUUID();
     private final String ownerId;
     private final String inputVersionId;
+    private final Clock clock;
     private Snapshot snapshot;
 
     public SourceSyncTask(String ownerId, String inputVersionId) {
+        this(ownerId, inputVersionId, Clock.systemUTC());
+    }
+
+    SourceSyncTask(String ownerId, String inputVersionId, Clock clock) {
+        this.clock = clock;
         this.ownerId = ownerId;
         this.inputVersionId = inputVersionId;
-        snapshot = new Snapshot(id, ownerId, inputVersionId, Status.QUEUED, 0, 1, 0, null);
+        Instant now = clock.instant();
+        snapshot = new Snapshot(id, ownerId, inputVersionId, Status.QUEUED, 0, 1, 0, null, now, now);
     }
 
     public String id() {
@@ -50,7 +59,8 @@ public final class SourceSyncTask {
         if (snapshot.status() != expected) {
             throw new IllegalStateException("Invalid source sync task transition");
         }
-        snapshot = new Snapshot(id, ownerId, inputVersionId, next, progress, snapshot.revision() + 1, attempts, failure);
+        snapshot = new Snapshot(id, ownerId, inputVersionId, next, progress, snapshot.revision() + 1, attempts,
+                failure, snapshot.createdAt(), clock.instant());
     }
 
     public enum Status {
@@ -62,6 +72,7 @@ public final class SourceSyncTask {
     }
 
     public record Snapshot(String id, String ownerId, String inputVersionId,
-                           Status status, int progress, int revision, int attempts, Failure failure) {
+                           Status status, int progress, int revision, int attempts, Failure failure,
+                           Instant createdAt, Instant updatedAt) {
     }
 }
