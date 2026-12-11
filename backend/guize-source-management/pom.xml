@@ -8,8 +8,23 @@
   <artifactId>guize-source-management</artifactId>
   <dependencies>
     <dependency>
+      <groupId>com.guize</groupId>
+      <artifactId>guize-asset-catalog</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>com.guize</groupId>
+      <artifactId>guize-identity-access</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>com.guize</groupId>
+      <artifactId>guize-task-workflow</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
       <groupId>org.springframework.boot</groupId>
-      <artifactId>spring-boot-starter</artifactId>
+      <artifactId>spring-boot-starter-web</artifactId>
     </dependency>
     <dependency>
       <groupId>org.springframework.boot</groupId>
@@ -17,4 +32,16 @@
       <scope>test</scope>
     </dependency>
   </dependencies>
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-maven-plugin</artifactId>
+        <configuration>
+          <mainClass>com.guize.sourcemanagement.SourceManagementApplication</mainClass>
+          <classifier>local-m1</classifier>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
 </project>

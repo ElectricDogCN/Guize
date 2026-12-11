@@ -1,0 +1,15 @@
+Source Commit: 0faed45c4fc17d229e62071092dffca80b7cb3bc
+Command: python3 -B -m unittest discover -s plugins/connectors/webdav/tests -v
+test_healthy_fixture_completes_in_probe_budget (test_connector.TestLocalWebDav.test_healthy_fixture_completes_in_probe_budget) ... ok
+test_list_stat_range_and_complete_transfer (test_connector.TestLocalWebDav.test_list_stat_range_and_complete_transfer) ... ok
+test_unicode_and_space_in_configured_root_are_encoded_once (test_connector.TestLocalWebDav.test_unicode_and_space_in_configured_root_are_encoded_once) ... ok
+test_version_change_leaves_preexisting_stage_untouched (test_connector.TestLocalWebDav.test_version_change_leaves_preexisting_stage_untouched) ... ok
+test_deadline_cancels_waiting_connection_and_releases_handles (test_connector.TestReadinessBudget.test_deadline_cancels_waiting_connection_and_releases_handles) ... ok
+test_shared_budget_stops_later_capabilities (test_connector.TestReadinessBudget.test_shared_budget_stops_later_capabilities) ... ok
+test_synthetic_clip_has_the_expected_codec_and_plain_text_does_not (test_local_m1.LocalRenditionTest.test_synthetic_clip_has_the_expected_codec_and_plain_text_does_not) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.302s
+
+OK
+Exit Code: 0

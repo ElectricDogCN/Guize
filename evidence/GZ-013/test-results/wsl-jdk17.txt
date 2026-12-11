@@ -1,0 +1,6 @@
+Source Commit: 0faed45c4fc17d229e62071092dffca80b7cb3bc
+Command: java -version
+openjdk version "17.0.21.1" 2026-11-17
+OpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)
+OpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)
+Exit Code: 0
