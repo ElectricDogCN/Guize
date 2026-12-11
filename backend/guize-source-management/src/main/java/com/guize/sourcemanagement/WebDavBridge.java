@@ -5,6 +5,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.URI;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -59,6 +60,15 @@ final class WebDavBridge {
         } catch (IOException failure) {
             throw new Unavailable();
         }
+    }
+
+    String sha256(String locator, long size, String etag, String headerSha256) {
+        String digest = new String(run(Map.of("op", "sha256", "locator", locator, "size", size,
+                "etag", etag, "header_sha256", headerSha256), 64), StandardCharsets.US_ASCII);
+        if (!digest.matches("[a-f0-9]{64}")) {
+            throw new Unavailable();
+        }
+        return digest;
     }
 
     byte[] read(String locator, long size, String etag, long start, long end) {

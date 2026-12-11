@@ -9,7 +9,9 @@ import java.time.Duration;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.Base64;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 import java.util.function.BiPredicate;
 import javax.crypto.Mac;
@@ -22,6 +24,7 @@ public final class LocalAssetCatalog {
     private static final int MAX_GRANTS = 1024;
 
     private final AssetState state;
+    private final Map<String, Instant> signedAt = new HashMap<>();
     private final byte[] signingKey;
     private final Clock clock;
     private final Duration grantLifetime;
@@ -106,10 +109,24 @@ public final class LocalAssetCatalog {
     }
 
     public synchronized PlaybackPlan issue(String actor, String assetId, PlaybackRequest request, String key) {
-        return state.write(() -> issuePlan(actor, assetId, request, key));
+        Issuance result = state.write(() -> issuePlan(actor, assetId, request, key));
+        if (result.signedAt() != null) {
+            signedAt.put(result.plan().grantId(), result.signedAt());
+        }
+        return result.plan();
     }
 
-    private PlaybackPlan issuePlan(String actor, String assetId, PlaybackRequest request, String key) {
+    public synchronized GrantStatus grantStatus(String actor, String assetId, String grantId) {
+        authorizeAsset(actor, assetId);
+        Issued issued = state.grant(grantId);
+        if (issued == null || !issued.command().actor().equals(actor) || !issued.command().assetId().equals(assetId)) {
+            throw new Rejected(Reason.NOT_FOUND);
+        }
+        boolean playable = !issued.revoked() && clock.instant().isBefore(issued.expiresAt());
+        return new GrantStatus(playable, issued.expiresAt(), signedAt.get(grantId));
+    }
+
+    private Issuance issuePlan(String actor, String assetId, PlaybackRequest request, String key) {
         authorizeAsset(actor, assetId);
         List<Version> versions = state.versions(assetId);
         Version version = versions.stream().filter(v -> v.id().equals(request.versionId())).findFirst()
@@ -130,16 +147,17 @@ public final class LocalAssetCatalog {
             if (!clock.instant().isBefore(previous.expiresAt())) {
                 throw new Rejected(Reason.EXPIRED);
             }
-            return plan(previous);
+            return new Issuance(plan(previous), null);
         }
         if (state.grantCount() >= MAX_GRANTS) {
             throw new Rejected(Reason.CAPACITY);
         }
         String grantId = id("grt_");
-        Issued issued = new Issued(grantId, command, clock.instant().plus(grantLifetime).truncatedTo(ChronoUnit.MICROS),
+        Instant now = clock.instant();
+        Issued issued = new Issued(grantId, command, now.plus(grantLifetime).truncatedTo(ChronoUnit.MICROS),
                 version, request, false);
         state.saveGrant(issued);
-        return plan(issued);
+        return new Issuance(plan(issued), now);
     }
 
     public synchronized void revoke(String actor, String grantId) {
@@ -181,6 +199,15 @@ public final class LocalAssetCatalog {
     private String signature(Issued issued) {
         String payload = String.join("|", issued.id(), issued.command().actor(), issued.version().id(),
                 issued.version().renditionId(), issued.expiresAt().toString(), "play", "1", "BOUNDED");
+        return sign(payload);
+    }
+
+    /** Scope the input reference to its subject and version without creating a playback grant. */
+    public String inputHandle(String actor, Version version, String sha256) {
+        return "inp_" + sign(String.join("|", "m1-input-v1", actor, version.assetId(), version.id(), sha256));
+    }
+
+    private String sign(String payload) {
         try {
             Mac mac = Mac.getInstance("HmacSHA256");
             mac.init(new SecretKeySpec(signingKey, "HmacSHA256"));
@@ -217,6 +244,12 @@ public final class LocalAssetCatalog {
 
     record Issued(String id, Command command, Instant expiresAt, Version version,
                   PlaybackRequest request, boolean revoked) {
+    }
+
+    private record Issuance(PlaybackPlan plan, Instant signedAt) {
+    }
+
+    public record GrantStatus(boolean playable, Instant expiresAt, Instant signedAt) {
     }
 
     public record Content(String sourceId, String locator, long length, String etag, String headerSha256) {

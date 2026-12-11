@@ -66,6 +66,12 @@ public class SourceManagementApplication {
         return new WebDavBridge(mapper, packagePath, endpoint, root, reference);
     }
 
+    @Bean
+    M1Handoff m1Handoff(LocalPlaybackIdentity identity, LocalAssetCatalog assets,
+                        LocalSourceSync sources, WebDavBridge bridge) {
+        return new M1Handoff(identity, assets, sources, bridge);
+    }
+
     @Bean(destroyMethod = "close")
     LocalSourceSync localSourceSync(LocalAssetCatalog catalog, WebDavBridge bridge, SourceRegistry registry) {
         return new LocalSourceSync(catalog, bridge, registry);

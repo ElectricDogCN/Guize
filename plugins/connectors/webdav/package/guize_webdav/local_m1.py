@@ -12,6 +12,7 @@ from .transport import OpenListSource, SourceError
 
 MAX_RANGE = 1024 * 1024
 HEADER_BYTES = 128 * 1024
+MAX_HANDOFF_BYTES = 16 * 1024 * 1024
 
 
 def boxes(data):
@@ -69,6 +70,20 @@ def discover(connector, root):
     return {**asdict(version), "header_sha256": sha256(header).hexdigest()}
 
 
+def content_sha256(connector, version, header_sha256):
+    if not 8 <= version.size_bytes <= MAX_HANDOFF_BYTES:
+        raise SourceError("M1_HANDOFF_SIZE_LIMIT")
+    deadline = time.monotonic() + 8
+    digest = sha256()
+    for start in range(0, version.size_bytes, MAX_RANGE):
+        end = min(version.size_bytes, start + MAX_RANGE) - 1
+        data = connector.read_range(version, start, end, deadline=deadline)
+        if start == 0 and sha256(data[:HEADER_BYTES]).hexdigest() != header_sha256:
+            raise SourceError("M1_VERSION_METADATA_INCONSISTENT")
+        digest.update(data)
+    return digest.hexdigest().encode("ascii")
+
+
 def run(settings, request):
     connector = WebDavConnector(OpenListSource(
         settings["GUIZE_M1_DAV_ENDPOINT"], timeout=3,
@@ -76,14 +91,16 @@ def run(settings, request):
     ), directory_limit=64 * 1024)
     if request == {"op": "discover"}:
         return json.dumps(discover(connector, settings["GUIZE_M1_DAV_ROOT"])).encode()
-    if set(request) != {"op", "locator", "size", "etag", "start", "end"} or request["op"] != "range":
-        raise SourceError("M1_UNKNOWN_OPERATION")
     if request["locator"].rpartition("/")[0] != settings["GUIZE_M1_DAV_ROOT"]:
         raise SourceError("M1_LOCATOR_OUTSIDE_ROOT")
-    if request["end"] - request["start"] + 1 > MAX_RANGE:
-        raise SourceError("M1_RANGE_LIMIT")
     version = FileVersion(request["locator"], request["size"], request["etag"])
-    return connector.read_range(version, request["start"], request["end"], deadline=time.monotonic() + 4)
+    if request["op"] == "sha256" and set(request) == {"op", "locator", "size", "etag", "header_sha256"}:
+        return content_sha256(connector, version, request["header_sha256"])
+    if request["op"] == "range" and set(request) == {"op", "locator", "size", "etag", "start", "end"}:
+        if request["end"] - request["start"] + 1 > MAX_RANGE:
+            raise SourceError("M1_RANGE_LIMIT")
+        return connector.read_range(version, request["start"], request["end"], deadline=time.monotonic() + 4)
+    raise SourceError("M1_UNKNOWN_OPERATION")
 
 
 def main():
