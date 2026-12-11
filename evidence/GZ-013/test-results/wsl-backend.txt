@@ -1,0 +1,368 @@
+Source Commit: 0faed45c4fc17d229e62071092dffca80b7cb3bc
+Command: mvn --batch-mode --no-transfer-progress -f backend/pom.xml package
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] guize-bootstrap                                                    [jar]
+[INFO] guize-backend                                                      [pom]
+[INFO] guize-identity-access                                              [jar]
+[INFO] guize-asset-catalog                                                [jar]
+[INFO] guize-task-workflow                                                [jar]
+[INFO] guize-source-management                                            [jar]
+[INFO] guize-audit                                                        [jar]
+[INFO] 
+[INFO] ---------------------< com.guize:guize-bootstrap >----------------------
+[INFO] Building guize-bootstrap 0.1.0-SNAPSHOT                            [1/7]
+[INFO]   from guize-bootstrap/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ guize-bootstrap ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ guize-bootstrap ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 2 source files with javac [debug parameters release 17] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ guize-bootstrap ---
+[INFO] skip non existing resourceDirectory /tmp/guize-gz013-r72.SfSfGg/backend/guize-bootstrap/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ guize-bootstrap ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug parameters release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ guize-bootstrap ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.guize.bootstrap.BootstrapSmokeTest
+17:06:20.562 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.guize.bootstrap.BootstrapSmokeTest]: BootstrapSmokeTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+17:06:20.731 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.guize.bootstrap.GuizeBootstrapApplication for test class com.guize.bootstrap.BootstrapSmokeTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-11T17:06:21.468+08:00  INFO 3379342 --- [guize-bootstrap] [           main] com.guize.bootstrap.BootstrapSmokeTest   : Starting BootstrapSmokeTest using Java 17.0.21.1 with PID 3379342 (started by sur in /tmp/guize-gz013-r72.SfSfGg/backend/guize-bootstrap)
+2026-12-11T17:06:21.472+08:00  INFO 3379342 --- [guize-bootstrap] [           main] com.guize.bootstrap.BootstrapSmokeTest   : No active profile set, falling back to 1 default profile: "default"
+2026-12-11T17:06:23.611+08:00  INFO 3379342 --- [guize-bootstrap] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-12-11T17:06:23.635+08:00  INFO 3379342 --- [guize-bootstrap] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-11T17:06:23.636+08:00  INFO 3379342 --- [guize-bootstrap] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.55]
+2026-12-11T17:06:23.707+08:00  INFO 3379342 --- [guize-bootstrap] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-11T17:06:23.709+08:00  INFO 3379342 --- [guize-bootstrap] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2197 ms
+2026-12-11T17:06:24.618+08:00  INFO 3379342 --- [guize-bootstrap] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-11T17:06:25.189+08:00  INFO 3379342 --- [guize-bootstrap] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 34693 (http) with context path '/'
+2026-12-11T17:06:25.208+08:00  INFO 3379342 --- [guize-bootstrap] [           main] com.guize.bootstrap.BootstrapSmokeTest   : Started BootstrapSmokeTest in 4.293 seconds (process running for 5.64)
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+2026-12-11T17:06:26.337+08:00  INFO 3379342 --- [guize-bootstrap] [1-auto-1-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-11T17:06:26.338+08:00  INFO 3379342 --- [guize-bootstrap] [1-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-11T17:06:26.339+08:00  INFO 3379342 --- [guize-bootstrap] [1-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.191 s -- in com.guize.bootstrap.BootstrapSmokeTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ guize-bootstrap ---
+[INFO] Building jar: /tmp/guize-gz013-r72.SfSfGg/backend/guize-bootstrap/target/guize-bootstrap-0.1.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- spring-boot:3.5.16:repackage (repackage) @ guize-bootstrap ---
+[INFO] Replacing main artifact /tmp/guize-gz013-r72.SfSfGg/backend/guize-bootstrap/target/guize-bootstrap-0.1.0-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to /tmp/guize-gz013-r72.SfSfGg/backend/guize-bootstrap/target/guize-bootstrap-0.1.0-SNAPSHOT.jar.original
+[INFO] 
+[INFO] ----------------------< com.guize:guize-backend >-----------------------
+[INFO] Building guize-backend 0.1.0-SNAPSHOT                              [2/7]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] ------------------< com.guize:guize-identity-access >-------------------
+[INFO] Building guize-identity-access 0.1.0-SNAPSHOT                      [3/7]
+[INFO]   from guize-identity-access/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ guize-identity-access ---
+[INFO] skip non existing resourceDirectory /tmp/guize-gz013-r72.SfSfGg/backend/guize-identity-access/src/main/resources
+[INFO] skip non existing resourceDirectory /tmp/guize-gz013-r72.SfSfGg/backend/guize-identity-access/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ guize-identity-access ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 2 source files with javac [debug parameters release 17] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ guize-identity-access ---
+[INFO] skip non existing resourceDirectory /tmp/guize-gz013-r72.SfSfGg/backend/guize-identity-access/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ guize-identity-access ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 2 source files with javac [debug parameters release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ guize-identity-access ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.guize.identityaccess.IdentityAccessModuleTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-11T17:06:30.327+08:00  INFO 3379466 --- [           main] c.g.i.IdentityAccessModuleTest           : Starting IdentityAccessModuleTest using Java 17.0.21.1 with PID 3379466 (started by sur in /tmp/guize-gz013-r72.SfSfGg/backend/guize-identity-access)
+2026-12-11T17:06:30.330+08:00  INFO 3379466 --- [           main] c.g.i.IdentityAccessModuleTest           : No active profile set, falling back to 1 default profile: "default"
+2026-12-11T17:06:30.470+08:00  INFO 3379466 --- [           main] c.g.i.IdentityAccessModuleTest           : Started IdentityAccessModuleTest in 0.517 seconds (process running for 1.647)
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.861 s -- in com.guize.identityaccess.IdentityAccessModuleTest
+[INFO] Running com.guize.identityaccess.LocalPlaybackIdentityTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.078 s -- in com.guize.identityaccess.LocalPlaybackIdentityTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ guize-identity-access ---
+[INFO] Building jar: /tmp/guize-gz013-r72.SfSfGg/backend/guize-identity-access/target/guize-identity-access-0.1.0-SNAPSHOT.jar
+[INFO] 
+[INFO] -------------------< com.guize:guize-asset-catalog >--------------------
+[INFO] Building guize-asset-catalog 0.1.0-SNAPSHOT                        [4/7]
+[INFO]   from guize-asset-catalog/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ guize-asset-catalog ---
+[INFO] skip non existing resourceDirectory /tmp/guize-gz013-r72.SfSfGg/backend/guize-asset-catalog/src/main/resources
+[INFO] skip non existing resourceDirectory /tmp/guize-gz013-r72.SfSfGg/backend/guize-asset-catalog/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ guize-asset-catalog ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 4 source files with javac [debug parameters release 17] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ guize-asset-catalog ---
+[INFO] skip non existing resourceDirectory /tmp/guize-gz013-r72.SfSfGg/backend/guize-asset-catalog/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ guize-asset-catalog ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 2 source files with javac [debug parameters release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ guize-asset-catalog ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.guize.assetcatalog.AssetCatalogModuleTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-11T17:06:33.948+08:00  INFO 3379550 --- [           main] c.g.assetcatalog.AssetCatalogModuleTest  : Starting AssetCatalogModuleTest using Java 17.0.21.1 with PID 3379550 (started by sur in /tmp/guize-gz013-r72.SfSfGg/backend/guize-asset-catalog)
+2026-12-11T17:06:33.953+08:00  INFO 3379550 --- [           main] c.g.assetcatalog.AssetCatalogModuleTest  : No active profile set, falling back to 1 default profile: "default"
+2026-12-11T17:06:34.066+08:00  INFO 3379550 --- [           main] c.g.assetcatalog.AssetCatalogModuleTest  : Started AssetCatalogModuleTest in 0.55 seconds (process running for 1.741)
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.808 s -- in com.guize.assetcatalog.AssetCatalogModuleTest
+[INFO] Running com.guize.assetcatalog.LocalAssetCatalogTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.213 s -- in com.guize.assetcatalog.LocalAssetCatalogTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ guize-asset-catalog ---
+[INFO] Building jar: /tmp/guize-gz013-r72.SfSfGg/backend/guize-asset-catalog/target/guize-asset-catalog-0.1.0-SNAPSHOT.jar
+[INFO] 
+[INFO] -------------------< com.guize:guize-task-workflow >--------------------
+[INFO] Building guize-task-workflow 0.1.0-SNAPSHOT                        [5/7]
+[INFO]   from guize-task-workflow/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ guize-task-workflow ---
+[INFO] skip non existing resourceDirectory /tmp/guize-gz013-r72.SfSfGg/backend/guize-task-workflow/src/main/resources
+[INFO] skip non existing resourceDirectory /tmp/guize-gz013-r72.SfSfGg/backend/guize-task-workflow/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ guize-task-workflow ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 2 source files with javac [debug parameters release 17] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ guize-task-workflow ---
+[INFO] skip non existing resourceDirectory /tmp/guize-gz013-r72.SfSfGg/backend/guize-task-workflow/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ guize-task-workflow ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 2 source files with javac [debug parameters release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ guize-task-workflow ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.guize.taskworkflow.TaskWorkflowModuleTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-11T17:06:37.258+08:00  INFO 3379641 --- [           main] c.g.taskworkflow.TaskWorkflowModuleTest  : Starting TaskWorkflowModuleTest using Java 17.0.21.1 with PID 3379641 (started by sur in /tmp/guize-gz013-r72.SfSfGg/backend/guize-task-workflow)
+2026-12-11T17:06:37.261+08:00  INFO 3379641 --- [           main] c.g.taskworkflow.TaskWorkflowModuleTest  : No active profile set, falling back to 1 default profile: "default"
+2026-12-11T17:06:37.385+08:00  INFO 3379641 --- [           main] c.g.taskworkflow.TaskWorkflowModuleTest  : Started TaskWorkflowModuleTest in 0.601 seconds (process running for 1.72)
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.894 s -- in com.guize.taskworkflow.TaskWorkflowModuleTest
+[INFO] Running com.guize.taskworkflow.SourceSyncTaskTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.061 s -- in com.guize.taskworkflow.SourceSyncTaskTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ guize-task-workflow ---
+[INFO] Building jar: /tmp/guize-gz013-r72.SfSfGg/backend/guize-task-workflow/target/guize-task-workflow-0.1.0-SNAPSHOT.jar
+[INFO] 
+[INFO] -----------------< com.guize:guize-source-management >------------------
+[INFO] Building guize-source-management 0.1.0-SNAPSHOT                    [6/7]
+[INFO]   from guize-source-management/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ guize-source-management ---
+[INFO] skip non existing resourceDirectory /tmp/guize-gz013-r72.SfSfGg/backend/guize-source-management/src/main/resources
+[INFO] skip non existing resourceDirectory /tmp/guize-gz013-r72.SfSfGg/backend/guize-source-management/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ guize-source-management ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 6 source files with javac [debug parameters release 17] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ guize-source-management ---
+[INFO] skip non existing resourceDirectory /tmp/guize-gz013-r72.SfSfGg/backend/guize-source-management/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ guize-source-management ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 2 source files with javac [debug parameters release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ guize-source-management ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.guize.sourcemanagement.SourceManagementModuleTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-11T17:06:41.253+08:00  INFO 3379727 --- [           main] c.g.s.SourceManagementModuleTest         : Starting SourceManagementModuleTest using Java 17.0.21.1 with PID 3379727 (started by sur in /tmp/guize-gz013-r72.SfSfGg/backend/guize-source-management)
+2026-12-11T17:06:41.259+08:00  INFO 3379727 --- [           main] c.g.s.SourceManagementModuleTest         : No active profile set, falling back to 1 default profile: "default"
+2026-12-11T17:06:41.387+08:00  INFO 3379727 --- [           main] c.g.s.SourceManagementModuleTest         : Started SourceManagementModuleTest in 0.615 seconds (process running for 2.168)
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.119 s -- in com.guize.sourcemanagement.SourceManagementModuleTest
+[INFO] Running com.guize.sourcemanagement.M1ResourcesTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.071 s -- in com.guize.sourcemanagement.M1ResourcesTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ guize-source-management ---
+[INFO] Building jar: /tmp/guize-gz013-r72.SfSfGg/backend/guize-source-management/target/guize-source-management-0.1.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- spring-boot:3.5.16:repackage (repackage) @ guize-source-management ---
+[INFO] Attaching repackaged archive /tmp/guize-gz013-r72.SfSfGg/backend/guize-source-management/target/guize-source-management-0.1.0-SNAPSHOT-local-m1.jar with classifier local-m1
+[INFO] 
+[INFO] -----------------------< com.guize:guize-audit >------------------------
+[INFO] Building guize-audit 0.1.0-SNAPSHOT                                [7/7]
+[INFO]   from guize-audit/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ guize-audit ---
+[INFO] skip non existing resourceDirectory /tmp/guize-gz013-r72.SfSfGg/backend/guize-audit/src/main/resources
+[INFO] skip non existing resourceDirectory /tmp/guize-gz013-r72.SfSfGg/backend/guize-audit/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ guize-audit ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 1 source file with javac [debug parameters release 17] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ guize-audit ---
+[INFO] skip non existing resourceDirectory /tmp/guize-gz013-r72.SfSfGg/backend/guize-audit/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ guize-audit ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug parameters release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ guize-audit ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.guize.audit.AuditModuleTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-11T17:06:44.404+08:00  INFO 3379832 --- [           main] com.guize.audit.AuditModuleTest          : Starting AuditModuleTest using Java 17.0.21.1 with PID 3379832 (started by sur in /tmp/guize-gz013-r72.SfSfGg/backend/guize-audit)
+2026-12-11T17:06:44.407+08:00  INFO 3379832 --- [           main] com.guize.audit.AuditModuleTest          : No active profile set, falling back to 1 default profile: "default"
+2026-12-11T17:06:44.506+08:00  INFO 3379832 --- [           main] com.guize.audit.AuditModuleTest          : Started AuditModuleTest in 0.511 seconds (process running for 1.62)
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.737 s -- in com.guize.audit.AuditModuleTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ guize-audit ---
+[INFO] Building jar: /tmp/guize-gz013-r72.SfSfGg/backend/guize-audit/target/guize-audit-0.1.0-SNAPSHOT.jar
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for guize-backend 0.1.0-SNAPSHOT:
+[INFO] 
+[INFO] guize-bootstrap .................................... SUCCESS [ 11.740 s]
+[INFO] guize-backend ...................................... SUCCESS [  0.010 s]
+[INFO] guize-identity-access .............................. SUCCESS [  3.708 s]
+[INFO] guize-asset-catalog ................................ SUCCESS [  3.651 s]
+[INFO] guize-task-workflow ................................ SUCCESS [  3.194 s]
+[INFO] guize-source-management ............................ SUCCESS [  4.187 s]
+[INFO] guize-audit ........................................ SUCCESS [  2.789 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  29.937 s
+[INFO] Finished at: 2026-12-11T17:06:45+08:00
+[INFO] ------------------------------------------------------------------------
+Exit Code: 0
