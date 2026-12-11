@@ -240,7 +240,11 @@ class TestBrowserPlayback(AtsPlaybackStack):
             }""", {"path": current["mediaPath"], "target": target}), "playback after renewal")
             print("Pre-expiry renewal issued a new grant and resumed the same version and position", flush=True)
             if evidence:
-                page.screenshot(path=evidence)
+                presented = video.evaluate("""video => new Promise(resolve => {
+                  video.requestVideoFrameCallback((_, frame) => resolve(frame.mediaTime));
+                })""")
+                self.assertGreater(presented, target)
+                page.screenshot(path=evidence, timeout=5000)
 
             self.request("revoke active browser grant", f"/api/v1/playback-grants/{current['grantId']}:revoke",
                          200, method="POST", key="browser_revoke_command", schema="AcknowledgementEnvelope")
