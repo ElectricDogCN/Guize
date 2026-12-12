@@ -1,0 +1,7 @@
+{
+  "taskId": "POC-004",
+  "sourceCommit": "358024151d1540f8db191df4ce2d8bd4a3228e82",
+  "priorStatus": "in_progress",
+  "reason": "必需测量 5 项（iSCSI 传输、断连恢复、ZFS 快照恢复、500 GiB 底线、最低空闲字节）须真实 TrueNAS/iSCSI 环境，WSL 无 `/dev/zfs` 与 sudo",
+  "resumeWhen": "具备真机存储环境后恢复"
+}
